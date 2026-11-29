@@ -47,6 +47,10 @@
     "kids": "Kinder",
     "settings": "Einstellungen",
     "zakat": "Zakat-Rechner",
+    "virtues": "Vorzüge",
+    "mosques": "Moscheen in der Nähe",
+    "islamicDays": "Gesegnete Tage",
+    "misbaha": "Misbaha",
     "home": "Startseite",
     "about": "Über die App",
     "privacy": "Datenschutzerklärung"
@@ -239,6 +243,22 @@
     "repeat": "Hören und dem Rezitator nachsprechen",
     "lettersAudio": "Die Aussprache der Buchstaben kommt hinzu, sobald eine benannte Quelle gewählt ist."
   },
+  "virtues": {
+    "only": "Nur authentische Hadithe, wörtlich mit ihrer Einstufung; schwache Überlieferungen werden weggelassen.",
+    "leftOut": "{{n}} von der Quelle nicht als sahih oder hasan eingestuft — weggelassen"
+  },
+  "misbaha": {
+    "tap": "Zum Zählen den Kreis antippen",
+    "open": "Offen",
+    "count": "Anzahl",
+    "today": "Heute {{n}}",
+    "rounds": "Runden {{n}}",
+    "reset": "Zurücksetzen",
+    "vibrate": "Eine kurze Vibration am Ende jeder Runde.",
+    "wordsNote": "Die Worte und Zahlen der Adhkar kommen aus «Hisn al-Muslim», sobald dessen Erlaubnis vorliegt. Bis dahin die Hadithe über Dhikr bei HadeethEnc:",
+    "virtueOfDhikr": "Die Vorzüge des Dhikr",
+    "generalAdhkar": "Adhkar zu jeder Zeit"
+  },
   "zakat": {
     "money": "Geld und Ersparnisse",
     "due": "Fällige Zakat",
@@ -326,5 +346,38 @@
   "privacy": {
     "draft": "Entwurf — die endgültige Fassung erscheint vor der ersten Veröffentlichung.",
     "languages": "Die Datenschutzerklärung erscheint auf Arabisch und Englisch."
+  },
+  "islamicDays": {
+    "note": "Das nächste Datum jedes Tages im Umm-al-Qura-Kalender mit Ihrer Anpassung und seine Hadith-Kapitel bei HadeethEnc.",
+    "ramadan": "Beginn des Ramadan",
+    "lastTen": "Die letzten zehn Nächte des Ramadan",
+    "eidFitr": "Id al-Fitr",
+    "dhulHijjahTen": "Die ersten zehn Tage des Dhul-Hiddscha",
+    "arafah": "Der Tag von Arafa",
+    "eidAdha": "Id al-Adha",
+    "ashura": "Der Tag von Aschura",
+    "whiteDays": "Die weißen Tage (13., 14. und 15.)",
+    "mondayThursday": "Montage und Donnerstage",
+    "friday": "Der Freitag"
+  },
+  "mosques": {
+    "privacy": "Ihr Ort bleibt auf Ihrem Gerät; unser Server wird nur nach den Quadraten ringsum gefragt (etwa 110 km), die Entfernungen werden hier gemessen.",
+    "unavailable": "Die Moscheen können gerade nicht gelesen werden; bitte versuchen Sie es gleich noch einmal.",
+    "none": "Um diesen Ort ist in OpenStreetMap keine Moschee eingetragen.",
+    "unnamed": "Moschee ohne Namen auf der Karte",
+    "onOsm": "Auf OpenStreetMap",
+    "mapped": "Die Moscheen, wie die Freiwilligen von OpenStreetMap sie eingetragen haben; manche können fehlen oder anders liegen.",
+    "dir": {
+      "n": "Norden",
+      "ne": "Nordosten",
+      "e": "Osten",
+      "se": "Südosten",
+      "s": "Süden",
+      "sw": "Südwesten",
+      "w": "Westen",
+      "nw": "Nordwesten"
+    },
+    "firstTime": "Die erste Suche in einer Gegend kann ein bis zwei Minuten dauern; danach geht es sofort.",
+    "moreComing": "Die Moscheen der Nachbarquadrate kommen hinzu, sobald sie eintreffen…"
   }
 }

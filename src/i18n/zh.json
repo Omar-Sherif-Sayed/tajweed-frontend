@@ -47,6 +47,10 @@
     "kids": "儿童",
     "settings": "设置",
     "zakat": "天课计算器",
+    "virtues": "功德",
+    "mosques": "附近的清真寺",
+    "islamicDays": "尊贵的日子",
+    "misbaha": "念珠",
     "home": "首页",
     "about": "关于",
     "privacy": "隐私政策"
@@ -239,6 +243,22 @@
     "repeat": "听并跟随诵读者复诵",
     "lettersAudio": "字母的读音将在选定有名可查的来源后加入。"
   },
+  "virtues": {
+    "only": "只用正确圣训，逐字并附等级；不列软弱的传述。",
+    "leftOut": "{{n}}条未被来源评为正确或良好——未列出"
+  },
+  "misbaha": {
+    "tap": "点按圆圈计数",
+    "open": "不限",
+    "count": "次数",
+    "today": "今天 {{n}}",
+    "rounds": "轮数 {{n}}",
+    "reset": "清零",
+    "vibrate": "每一轮结束时轻微振动。",
+    "wordsNote": "赞念词的文字和次数将在获得《穆斯林堡垒》许可后加入。在此之前，请看 HadeethEnc 中关于赞念的圣训：",
+    "virtueOfDhikr": "赞念的贵重",
+    "generalAdhkar": "随时的赞念"
+  },
   "zakat": {
     "money": "现金与存款",
     "due": "应缴天课",
@@ -326,5 +346,38 @@
   "privacy": {
     "draft": "草案——首次发布前公布定稿。",
     "languages": "隐私政策以阿拉伯语和英语发布。"
+  },
+  "islamicDays": {
+    "note": "按乌姆古拉历（含您的调整）显示每个日子的下一个日期，以及HadeethEnc中相关的圣训章节。",
+    "ramadan": "斋月开始",
+    "lastTen": "斋月最后十夜",
+    "eidFitr": "开斋节",
+    "dhulHijjahTen": "朝觐月前十天",
+    "arafah": "阿拉法特日",
+    "eidAdha": "宰牲节",
+    "ashura": "阿舒拉日",
+    "whiteDays": "白日（13、14、15日）",
+    "mondayThursday": "星期一和星期四",
+    "friday": "主麻日（星期五）"
+  },
+  "mosques": {
+    "privacy": "您的位置只留在设备上；只向我们的服务器请求周围的方格（约110公里），距离在此计算。",
+    "unavailable": "暂时无法读取清真寺数据，请稍后再试。",
+    "none": "此地周围在 OpenStreetMap 上没有标注清真寺。",
+    "unnamed": "地图上未命名的清真寺",
+    "onOsm": "在 OpenStreetMap 上",
+    "mapped": "这些清真寺由 OpenStreetMap 志愿者标注，可能有遗漏或位置不同。",
+    "dir": {
+      "n": "北",
+      "ne": "东北",
+      "e": "东",
+      "se": "东南",
+      "s": "南",
+      "sw": "西南",
+      "w": "西",
+      "nw": "西北"
+    },
+    "firstTime": "某个地区的首次搜索可能需要一两分钟，之后即时显示。",
+    "moreComing": "相邻方格的清真寺到达后即加入…"
   }
 }

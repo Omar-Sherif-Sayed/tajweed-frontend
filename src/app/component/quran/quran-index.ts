@@ -4,7 +4,8 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { SettingsService } from '@shared/service/settings.service';
-import { localNumber, surahName } from '@shared/utils/quran-text';
+import { DtoSurah } from '@shared/schema/response/quran';
+import { localNumber, surahMeaning, surahName } from '@shared/utils/quran-text';
 
 /**
  * The index of the mushaf (F2, AGENTS.md §8.1): the 114 surahs with Makki / Madani, their ayahs and first page, the 30
@@ -51,9 +52,19 @@ export class QuranIndexComponent {
   protected readonly lang = computed(() => this.settings.preferences().lang);
 
   /**
+   * The meaning of a surah's name in the interface language, shown beside the name.
+   *
+   * @param s the surah
+   * @returns the meaning, or `null`
+   */
+  protected meaningOf(s: DtoSurah): string | null {
+    return surahMeaning(s, this.lang());
+  }
+
+  /**
    * A surah's name in the interface language.
    *
-   * @param n the surah
+   * @param n the surah's number
    * @returns its name
    */
   protected nameOf(n: number): string {

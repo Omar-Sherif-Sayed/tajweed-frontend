@@ -164,6 +164,18 @@ const FROM_DESIGN = {
   'kids.letters': ['design3-screens', 'kd_letters'],
   'kids.repeat': ['design3-screens', 'kd_repeat'],
   'nav.zakat': ['design3-screens', 't_f42'],
+  'nav.virtues': ['design3-screens', 't_f29'],
+  'nav.mosques': ['design3-screens', 't_f46'],
+  'nav.islamicDays': ['design3-screens', 't_f35'],
+  'nav.misbaha': ['extras', 'ex_misbaha'],
+  'virtues.only': ['extras', 'ex_virtue_ph'],
+  'misbaha.tap': ['extras', 'ex_tap'],
+  'misbaha.open': ['extras', 'ex_free'],
+  'misbaha.count': ['extras', 'ex_target'],
+  'misbaha.today': ['extras', 'ex_today_total'],
+  'misbaha.rounds': ['extras', 'ex_round'],
+  'misbaha.reset': ['extras', 'ex_reset'],
+  'misbaha.vibrate': ['extras', 'ex_vibrate'],
   'zakat.money': ['design3-screens', 'z_cash'],
   'zakat.due': ['design3-screens', 'z_due'],
   'zakat.noInheritance': ['design3-screens', 'z_noinh'],
@@ -281,7 +293,7 @@ writeFileSync(join(root, 'src', 'app', 'shared', 'constants', 'directions.ts'), 
 // 3. Icons, logo, landscapes
 // ---------------------------------------------------------------------------------------------------------------
 const ICONS = ['globe', 'down', 'search', 'sun', 'moon', 'home', 'book', 'ear', 'shadow', 'more',
-  'radio', 'tafsir', 'kaaba', 'ex-cal', 'sheet', 'next', 'prev', 'mark', 'pin', 'qalam', 'dots', 'd3-hifz'];
+  'radio', 'tafsir', 'kaaba', 'ex-cal', 'sheet', 'next', 'prev', 'mark', 'pin', 'qalam', 'dots', 'd3-hifz', 'ex-misbaha'];
 const icons = {};
 for (const name of ICONS) {
   let svg = readFileSync(join(docs, 'elements', 'design-3', 'icons', `${name}.svg`), 'utf8').trim();

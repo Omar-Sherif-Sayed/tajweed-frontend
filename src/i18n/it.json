@@ -47,6 +47,10 @@
     "kids": "Bambini",
     "settings": "Impostazioni",
     "zakat": "Calcolatore della zakat",
+    "virtues": "Virtù",
+    "mosques": "Moschee vicine",
+    "islamicDays": "Giorni benedetti",
+    "misbaha": "Misbaha",
     "home": "Home",
     "about": "Informazioni",
     "privacy": "Informativa sulla privacy"
@@ -239,6 +243,22 @@
     "repeat": "Ascolta e ripeti dopo il recitatore",
     "lettersAudio": "I suoni delle lettere saranno aggiunti quando sarà scelta una fonte indicata per nome."
   },
+  "virtues": {
+    "only": "Solo hadith autentici, parola per parola con il loro grado; le narrazioni deboli sono escluse.",
+    "leftOut": "{{n}} non classificati sahih o hasan dalla fonte — esclusi"
+  },
+  "misbaha": {
+    "tap": "Tocca il cerchio per contare",
+    "open": "Libero",
+    "count": "Numero",
+    "today": "Oggi {{n}}",
+    "rounds": "Giri {{n}}",
+    "reset": "Azzera",
+    "vibrate": "Una breve vibrazione alla fine di ogni giro.",
+    "wordsNote": "Le parole e i numeri degli adhkar verranno da «Hisn al-Muslim» quando arriverà il suo permesso. Nel frattempo, gli hadith sul dhikr su HadeethEnc:",
+    "virtueOfDhikr": "I meriti del dhikr",
+    "generalAdhkar": "Adhkar in ogni momento"
+  },
   "zakat": {
     "money": "Denaro e risparmi",
     "due": "Zakat dovuta",
@@ -326,5 +346,38 @@
   "privacy": {
     "draft": "Bozza — la versione definitiva sarà pubblicata prima della prima versione.",
     "languages": "L'informativa sulla privacy è pubblicata in arabo e in inglese."
+  },
+  "islamicDays": {
+    "note": "La prossima data di ogni giorno nel calendario Umm al-Qura con la tua correzione, e i suoi capitoli di hadith su HadeethEnc.",
+    "ramadan": "L'inizio del Ramadan",
+    "lastTen": "Le ultime dieci notti del Ramadan",
+    "eidFitr": "Eid al-Fitr",
+    "dhulHijjahTen": "I primi dieci giorni di Dhul-Hijja",
+    "arafah": "Il giorno di Arafah",
+    "eidAdha": "Eid al-Adha",
+    "ashura": "Il giorno di Ashura",
+    "whiteDays": "I giorni bianchi (13, 14 e 15)",
+    "mondayThursday": "Lunedì e giovedì",
+    "friday": "Il venerdì"
+  },
+  "mosques": {
+    "privacy": "La tua posizione resta sul dispositivo; al nostro server si chiedono solo i riquadri intorno (circa 110 km) e le distanze si calcolano qui.",
+    "unavailable": "Le moschee non possono essere lette ora; riprova tra poco.",
+    "none": "Nessuna moschea è mappata in OpenStreetMap intorno a questo luogo.",
+    "unnamed": "Moschea senza nome sulla mappa",
+    "onOsm": "Su OpenStreetMap",
+    "mapped": "Le moschee come le hanno mappate i volontari di OpenStreetMap; alcune potrebbero mancare o essere altrove.",
+    "dir": {
+      "n": "nord",
+      "ne": "nord-est",
+      "e": "est",
+      "se": "sud-est",
+      "s": "sud",
+      "sw": "sud-ovest",
+      "w": "ovest",
+      "nw": "nord-ovest"
+    },
+    "firstTime": "La prima ricerca in una zona può richiedere un minuto o due; poi è immediata.",
+    "moreComing": "Le moschee dei riquadri vicini si aggiungono man mano che arrivano…"
   }
 }

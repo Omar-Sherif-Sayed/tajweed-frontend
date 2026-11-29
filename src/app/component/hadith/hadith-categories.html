@@ -36,8 +36,11 @@
       @for (page of hadiths.data()?.pages ?? []; track page.page) {
         @for (h of page.hadiths; track h.id) {
           <li>
-            <a [routerLink]="['/', lang(), 'hadith', h.id]" class="block rounded-xl border border-border bg-page px-3 py-2.5 hover:border-dot" [attr.lang]="h.titleLanguage">
-              {{ h.title }}
+            <a [routerLink]="['/', lang(), 'hadith', h.id]" class="flex items-start gap-2 rounded-xl border border-border bg-page px-3 py-2.5 hover:border-dot">
+              <span class="flex-1" [attr.lang]="h.titleLanguage">{{ h.title }}</span>
+              @if (h.grade) {
+                <span class="shrink-0 rounded-full bg-dotsoft px-2 py-0.5 text-xs" lang="ar">{{ h.grade }}</span>
+              }
             </a>
           </li>
         }

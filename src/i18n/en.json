@@ -47,6 +47,10 @@
     "kids": "Kids",
     "settings": "Settings",
     "zakat": "Zakat calculator",
+    "virtues": "Virtues",
+    "mosques": "Nearby mosques",
+    "islamicDays": "Blessed days",
+    "misbaha": "Misbaha",
     "home": "Home",
     "about": "About",
     "privacy": "Privacy policy"
@@ -239,6 +243,22 @@
     "repeat": "Listen and repeat after the reciter",
     "lettersAudio": "The letters' sounds are added once a named source for them is chosen."
   },
+  "virtues": {
+    "only": "Only authentic hadiths, verbatim with their grade; weak narrations are left out.",
+    "leftOut": "{{n}} not graded sahih or hasan by the source — left out"
+  },
+  "misbaha": {
+    "tap": "Tap the ring to count",
+    "open": "Open",
+    "count": "Count",
+    "today": "Today {{n}}",
+    "rounds": "Rounds {{n}}",
+    "reset": "Reset",
+    "vibrate": "A short vibration at the end of each round.",
+    "wordsNote": "The words and counts of the adhkar will come from «Hisn al-Muslim» once its permission arrives. Meanwhile, the hadiths on dhikr in HadeethEnc:",
+    "virtueOfDhikr": "The virtues of dhikr",
+    "generalAdhkar": "Adhkar at any time"
+  },
   "zakat": {
     "money": "Cash and savings",
     "due": "Zakat due",
@@ -326,5 +346,38 @@
   "privacy": {
     "draft": "Draft — published in its final form before the first release.",
     "languages": "The privacy policy is published in Arabic and English."
+  },
+  "islamicDays": {
+    "note": "Each day's next date in the Umm al-Qura calendar with your adjustment, and its chapters of hadith in HadeethEnc.",
+    "ramadan": "The start of Ramadan",
+    "lastTen": "The last ten nights of Ramadan",
+    "eidFitr": "Eid al-Fitr",
+    "dhulHijjahTen": "The first ten days of Dhul-Hijjah",
+    "arafah": "The day of Arafah",
+    "eidAdha": "Eid al-Adha",
+    "ashura": "The day of Ashura",
+    "whiteDays": "The white days (13th, 14th and 15th)",
+    "mondayThursday": "Mondays and Thursdays",
+    "friday": "Friday"
+  },
+  "mosques": {
+    "privacy": "Your place stays on your device; our server is asked only for the squares around it (about 110 km), and the distances are measured here.",
+    "unavailable": "The mosques cannot be read right now; please try again shortly.",
+    "none": "No mosque is mapped in OpenStreetMap around this place.",
+    "unnamed": "A mosque with no name on the map",
+    "onOsm": "On OpenStreetMap",
+    "mapped": "The mosques as OpenStreetMap's volunteers mapped them; some may be missing or placed differently.",
+    "dir": {
+      "n": "north",
+      "ne": "north-east",
+      "e": "east",
+      "se": "south-east",
+      "s": "south",
+      "sw": "south-west",
+      "w": "west",
+      "nw": "north-west"
+    },
+    "firstTime": "The first search of an area can take a minute or two; after that it is instant.",
+    "moreComing": "The mosques of the neighbouring squares are added as they arrive…"
   }
 }

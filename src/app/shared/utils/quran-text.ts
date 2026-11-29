@@ -14,6 +14,22 @@ export function surahName(surah: Pick<DtoSurah, 'nameAr' | 'nameTransliteration'
 }
 
 /**
+ * The meaning of a surah's name in the interface language, shown beside the name: Tanzil's English for English, the
+ * Quran Foundation's meaning for the languages it has one in (the backend leaves it out otherwise), nothing for Arabic,
+ * whose name is itself the meaning.
+ *
+ * @param surah the surah
+ * @param lang the interface language
+ * @returns the meaning, or `null`
+ */
+export function surahMeaning(surah: Pick<DtoSurah, 'nameEn' | 'nameMeaning'>, lang: string): string | null {
+  if (lang === 'en') {
+    return surah.nameEn;
+  }
+  return lang === 'ar' ? null : (surah.nameMeaning ?? null);
+}
+
+/**
  * An ayah number as the mushaf prints it, in Arabic-Indic digits (٢٥٥) — in every interface language, like the
  * printed copy.
  *

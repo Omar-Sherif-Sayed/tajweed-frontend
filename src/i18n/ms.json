@@ -47,6 +47,10 @@
     "kids": "Kanak-kanak",
     "settings": "Tetapan",
     "zakat": "Kalkulator zakat",
+    "virtues": "Kelebihan",
+    "mosques": "Masjid berdekatan",
+    "islamicDays": "Hari-hari mulia",
+    "misbaha": "Tasbih",
     "home": "Laman utama",
     "about": "Perihal",
     "privacy": "Dasar privasi"
@@ -239,6 +243,22 @@
     "repeat": "Dengar dan ulang selepas qari",
     "lettersAudio": "Bunyi huruf akan ditambah setelah sumber yang dinamakan dipilih."
   },
+  "virtues": {
+    "only": "Hanya hadis sahih, kata demi kata dengan tarafnya; riwayat lemah tidak dimasukkan.",
+    "leftOut": "{{n}} tidak dinilai sahih atau hasan oleh sumber — ditinggalkan"
+  },
+  "misbaha": {
+    "tap": "Ketik bulatan untuk mengira",
+    "open": "Bebas",
+    "count": "Bilangan",
+    "today": "Hari ini {{n}}",
+    "rounds": "Pusingan {{n}}",
+    "reset": "Set semula",
+    "vibrate": "Getaran pendek di akhir setiap pusingan.",
+    "wordsNote": "Lafaz dan bilangan zikir akan datang daripada «Hisnul Muslim» setelah izinnya diterima. Sementara itu, hadis tentang zikir di HadeethEnc:",
+    "virtueOfDhikr": "Kelebihan zikir",
+    "generalAdhkar": "Zikir pada bila-bila masa"
+  },
   "zakat": {
     "money": "Wang tunai dan simpanan",
     "due": "Zakat yang wajib",
@@ -326,5 +346,38 @@
   "privacy": {
     "draft": "Draf — diterbitkan dalam bentuk akhir sebelum keluaran pertama.",
     "languages": "Dasar privasi diterbitkan dalam bahasa Arab dan Inggeris."
+  },
+  "islamicDays": {
+    "note": "Tarikh seterusnya setiap hari dalam kalendar Ummul Qura dengan pelarasan anda, serta bab hadisnya di HadeethEnc.",
+    "ramadan": "Permulaan Ramadan",
+    "lastTen": "Sepuluh malam terakhir Ramadan",
+    "eidFitr": "Hari Raya Aidilfitri",
+    "dhulHijjahTen": "Sepuluh hari pertama Zulhijjah",
+    "arafah": "Hari Arafah",
+    "eidAdha": "Hari Raya Aidiladha",
+    "ashura": "Hari Asyura",
+    "whiteDays": "Hari-hari putih (13, 14 dan 15)",
+    "mondayThursday": "Isnin dan Khamis",
+    "friday": "Hari Jumaat"
+  },
+  "mosques": {
+    "privacy": "Lokasi anda kekal pada peranti; pelayan kami hanya ditanya petak di sekelilingnya (kira-kira 110 km), dan jarak dikira di sini.",
+    "unavailable": "Data masjid tidak dapat dibaca sekarang; cuba lagi sebentar lagi.",
+    "none": "Tiada masjid dipetakan dalam OpenStreetMap di sekitar tempat ini.",
+    "unnamed": "Masjid tanpa nama pada peta",
+    "onOsm": "Di OpenStreetMap",
+    "mapped": "Masjid seperti yang dipetakan sukarelawan OpenStreetMap; ada yang mungkin tiada atau letaknya berbeza.",
+    "dir": {
+      "n": "utara",
+      "ne": "timur laut",
+      "e": "timur",
+      "se": "tenggara",
+      "s": "selatan",
+      "sw": "barat daya",
+      "w": "barat",
+      "nw": "barat laut"
+    },
+    "firstTime": "Carian pertama di sesuatu kawasan boleh mengambil masa satu dua minit; selepas itu serta-merta.",
+    "moreComing": "Masjid petak jiran ditambah sebaik tiba…"
   }
 }

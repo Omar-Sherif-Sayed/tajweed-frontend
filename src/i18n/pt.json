@@ -47,6 +47,10 @@
     "kids": "Crianças",
     "settings": "Definições",
     "zakat": "Calculadora de zakat",
+    "virtues": "Virtudes",
+    "mosques": "Mesquitas próximas",
+    "islamicDays": "Dias abençoados",
+    "misbaha": "Misbaha",
     "home": "Início",
     "about": "Sobre",
     "privacy": "Política de privacidade"
@@ -239,6 +243,22 @@
     "repeat": "Ouve e repete depois do recitador",
     "lettersAudio": "Os sons das letras serão acrescentados quando for escolhida uma fonte identificada."
   },
+  "virtues": {
+    "only": "Só hadiths autênticos, palavra por palavra com o seu grau; as narrações fracas ficam de fora.",
+    "leftOut": "{{n}} sem grau de sahih ou hasan na fonte — deixados de fora"
+  },
+  "misbaha": {
+    "tap": "Toque no círculo para contar",
+    "open": "Livre",
+    "count": "Quantidade",
+    "today": "Hoje {{n}}",
+    "rounds": "Voltas {{n}}",
+    "reset": "Reiniciar",
+    "vibrate": "Uma vibração curta no fim de cada volta.",
+    "wordsNote": "As palavras e os números dos adhkar virão do «Hisn al-Muslim» quando chegar a sua autorização. Até lá, os hadiths sobre o dhikr no HadeethEnc:",
+    "virtueOfDhikr": "As virtudes do dhikr",
+    "generalAdhkar": "Adhkar a qualquer momento"
+  },
   "zakat": {
     "money": "Dinheiro e poupanças",
     "due": "Zakat devido",
@@ -326,5 +346,38 @@
   "privacy": {
     "draft": "Rascunho — publicado na versão final antes do primeiro lançamento.",
     "languages": "A política de privacidade é publicada em árabe e inglês."
+  },
+  "islamicDays": {
+    "note": "A próxima data de cada dia no calendário Umm al-Qura com o seu ajuste, e os seus capítulos de hadiths no HadeethEnc.",
+    "ramadan": "O início do Ramadão",
+    "lastTen": "As últimas dez noites do Ramadão",
+    "eidFitr": "Eid al-Fitr",
+    "dhulHijjahTen": "Os primeiros dez dias de Dhul-Hijja",
+    "arafah": "O dia de Arafah",
+    "eidAdha": "Eid al-Adha",
+    "ashura": "O dia de Ashura",
+    "whiteDays": "Os dias brancos (13, 14 e 15)",
+    "mondayThursday": "Segundas e quintas-feiras",
+    "friday": "A sexta-feira"
+  },
+  "mosques": {
+    "privacy": "A sua localização fica no seu dispositivo; ao nosso servidor só se pedem os quadrados à volta (cerca de 110 km), e as distâncias são medidas aqui.",
+    "unavailable": "Não é possível ler as mesquitas agora; tente novamente daqui a pouco.",
+    "none": "Nenhuma mesquita está mapeada no OpenStreetMap à volta deste lugar.",
+    "unnamed": "Mesquita sem nome no mapa",
+    "onOsm": "No OpenStreetMap",
+    "mapped": "As mesquitas tal como os voluntários do OpenStreetMap as mapearam; algumas podem faltar ou estar noutro sítio.",
+    "dir": {
+      "n": "norte",
+      "ne": "nordeste",
+      "e": "este",
+      "se": "sudeste",
+      "s": "sul",
+      "sw": "sudoeste",
+      "w": "oeste",
+      "nw": "noroeste"
+    },
+    "firstTime": "A primeira pesquisa numa zona pode demorar um ou dois minutos; depois é imediata.",
+    "moreComing": "As mesquitas dos quadrados vizinhos são acrescentadas à medida que chegam…"
   }
 }

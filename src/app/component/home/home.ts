@@ -19,8 +19,12 @@ const TILES = [
   { path: 'radio', key: 'nav.radio', icon: 'radio' },
   { path: 'prayer', key: 'nav.prayer', icon: 'shadow' },
   { path: 'qibla', key: 'nav.qibla', icon: 'kaaba' },
+  { path: 'mosques', key: 'nav.mosques', icon: 'pin' },
   { path: 'hijri', key: 'nav.hijri', icon: 'ex-cal' },
   { path: 'hadith', key: 'nav.hadith', icon: 'qalam' },
+  { path: 'virtues', key: 'nav.virtues', icon: 'mark' },
+  { path: 'islamic-days', key: 'nav.islamicDays', icon: 'ex-cal' },
+  { path: 'misbaha', key: 'nav.misbaha', icon: 'ex-misbaha' },
   { path: 'hifz', key: 'nav.hifz', icon: 'd3-hifz' },
   { path: 'khatma', key: 'nav.khatma', icon: 'book' },
   { path: 'notes', key: 'nav.notes', icon: 'mark' },
@@ -56,6 +60,17 @@ export class HomeComponent {
 
   /** The sections. */
   protected readonly tiles = TILES;
+
+  /**
+   * The colour direction's landscape, day or night, as the home page's wallpaper (the author, 2026-11-29: «landscape
+   * wallpaper في الصفحة الرئيسية»; design 3 puts it at the top of the home screen). A band across the top that fades
+   * into the page, so the title, the date and the sections stay on the page's own colours — their contrast is the
+   * direction's checked contrast, never text over a picture.
+   */
+  protected readonly landscape = computed(() => {
+    const p = this.settings.preferences();
+    return `/landscapes/${p.direction}-${p.night ? 'night' : 'day'}.svg`;
+  });
 
   /** The current time — set in the browser only, so the server's clock and time zone are never shown. */
   protected readonly now = signal<Date | null>(null);

@@ -58,7 +58,12 @@
         >
           <span class="grid size-9 shrink-0 place-items-center rounded-full border border-dot text-sm text-dot">{{ num(s.number) }}</span>
           <span class="min-w-0 flex-1">
-            <span class="block truncate font-bold text-ink">{{ nameOf(s.number) }}</span>
+            <span class="block truncate font-bold text-ink">
+              {{ nameOf(s.number) }}
+              @if (meaningOf(s); as m) {
+                <span class="font-normal text-muted"> · {{ m }}</span>
+              }
+            </span>
             <span class="block text-xs text-muted">
               {{ 'quran.indexLine' | translate: { type: ((s.revelationType === 'MECCAN' ? 'quran.makki' : 'quran.madani') | translate), n: num(s.ayahCount) } }}
             </span>

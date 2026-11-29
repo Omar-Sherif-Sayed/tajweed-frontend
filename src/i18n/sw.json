@@ -47,6 +47,10 @@
     "kids": "Watoto",
     "settings": "Mipangilio",
     "zakat": "Kikokotoo cha zaka",
+    "virtues": "Fadhila",
+    "mosques": "Misikiti iliyo karibu",
+    "islamicDays": "Siku zenye fadhila",
+    "misbaha": "Tasbihi",
     "home": "Mwanzo",
     "about": "Kuhusu",
     "privacy": "Sera ya faragha"
@@ -239,6 +243,22 @@
     "repeat": "Sikiliza na urudie baada ya msomaji",
     "lettersAudio": "Sauti za herufi zitaongezwa baada ya kuchagua chanzo chenye jina."
   },
+  "virtues": {
+    "only": "Hadithi sahihi tu, neno kwa neno pamoja na daraja; riwaya dhaifu haziwekwi.",
+    "leftOut": "{{n}} hazikupewa daraja ya sahih au hasan na chanzo — zimeachwa"
+  },
+  "misbaha": {
+    "tap": "Gusa duara kuhesabu",
+    "open": "Bila kikomo",
+    "count": "Idadi",
+    "today": "Leo {{n}}",
+    "rounds": "Mizunguko {{n}}",
+    "reset": "Anza upya",
+    "vibrate": "Mtetemo mfupi mwishoni mwa kila mzunguko.",
+    "wordsNote": "Maneno na idadi ya adhkar yatatoka kwenye «Hisn al-Muslim» ruhusa yake ikifika. Kwa sasa, hadithi za dhikr katika HadeethEnc:",
+    "virtueOfDhikr": "Fadhila za dhikr",
+    "generalAdhkar": "Adhkar za wakati wowote"
+  },
   "zakat": {
     "money": "Fedha na akiba",
     "due": "Zaka inayodaiwa",
@@ -326,5 +346,38 @@
   "privacy": {
     "draft": "Rasimu — itachapishwa kwa umbo lake la mwisho kabla ya toleo la kwanza.",
     "languages": "Sera ya faragha inachapishwa kwa Kiarabu na Kiingereza."
+  },
+  "islamicDays": {
+    "note": "Tarehe ijayo ya kila siku katika kalenda ya Umm al-Qura kwa marekebisho yako, na milango yake ya hadithi katika HadeethEnc.",
+    "ramadan": "Mwanzo wa Ramadhani",
+    "lastTen": "Masiku kumi ya mwisho ya Ramadhani",
+    "eidFitr": "Idd al-Fitr",
+    "dhulHijjahTen": "Siku kumi za kwanza za Dhul-Hijja",
+    "arafah": "Siku ya Arafa",
+    "eidAdha": "Idd al-Adha",
+    "ashura": "Siku ya Ashura",
+    "whiteDays": "Siku nyeupe (13, 14 na 15)",
+    "mondayThursday": "Jumatatu na Alhamisi",
+    "friday": "Siku ya Ijumaa"
+  },
+  "mosques": {
+    "privacy": "Mahali ulipo hubaki kwenye kifaa chako; seva yetu huulizwa tu miraba inayozunguka (karibu km 110), na umbali hupimwa hapa.",
+    "unavailable": "Taarifa za misikiti haziwezi kusomwa sasa; jaribu tena baada ya muda mfupi.",
+    "none": "Hakuna msikiti uliowekwa kwenye OpenStreetMap karibu na mahali hapa.",
+    "unnamed": "Msikiti usio na jina kwenye ramani",
+    "onOsm": "Kwenye OpenStreetMap",
+    "mapped": "Misikiti kama walivyoiweka wanaojitolea wa OpenStreetMap; baadhi huenda haipo au mahali pake ni tofauti.",
+    "dir": {
+      "n": "kaskazini",
+      "ne": "kaskazini mashariki",
+      "e": "mashariki",
+      "se": "kusini mashariki",
+      "s": "kusini",
+      "sw": "kusini magharibi",
+      "w": "magharibi",
+      "nw": "kaskazini magharibi"
+    },
+    "firstTime": "Utafutaji wa kwanza katika eneo unaweza kuchukua dakika moja au mbili; baada ya hapo ni papo hapo.",
+    "moreComing": "Misikiti ya miraba jirani huongezwa inapofika…"
   }
 }

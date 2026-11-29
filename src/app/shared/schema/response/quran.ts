@@ -18,6 +18,8 @@ export interface DtoSurah {
   readonly ayahCount: number;
   /** The page of the Madinah mushaf it starts on. */
   readonly startPage: number;
+  /** The meaning of its name in the request's language, from the Quran Foundation, or `null` where it has none. */
+  readonly nameMeaning?: string | null;
 }
 
 /** An ayah (`DtoAyah`). `text` is shown exactly as received — never trimmed or changed (AGENTS.md §6.1). */

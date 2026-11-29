@@ -1,0 +1,38 @@
+<h1 class="font-heading text-2xl font-bold text-ink">{{ 'nav.mosques' | translate }}</h1>
+<p class="mt-1 text-sm text-muted">{{ 'mosques.privacy' | translate }}</p>
+
+@if (ready()) {
+  <tj-place-form class="mt-4 block" />
+
+  @if (prayer.place()) {
+    @if (home.isPending()) {
+      <p class="mt-4 text-sm text-muted" role="status">{{ 'common.loading' | translate }} {{ 'mosques.firstTime' | translate }}</p>
+    } @else if (home.isError()) {
+      <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'mosques.unavailable' | translate }}</p>
+    } @else if (home.data(); as a) {
+      @if (around.isPending()) {
+        <p class="mt-4 text-xs text-muted" role="status">{{ 'mosques.moreComing' | translate }}</p>
+      }
+      @if (nearest().length === 0) {
+        <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'mosques.none' | translate }}</p>
+      } @else {
+        <ul class="mt-4 space-y-2">
+          @for (n of nearest(); track n.mosque.osmType + n.mosque.osmId) {
+            <li class="flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5">
+              <span class="min-w-0 flex-1">
+                <span class="block truncate font-semibold text-ink">{{ nameOf(n.mosque) ?? ('mosques.unnamed' | translate) }}</span>
+                <span class="block text-xs text-muted">{{ distance(n.km) }} · {{ 'mosques.dir.' + n.point | translate }}</span>
+              </span>
+              <a [href]="osmUrl(n.mosque)" target="_blank" rel="noopener" class="shrink-0 text-xs text-dot underline">{{ 'mosques.onOsm' | translate }}</a>
+            </li>
+          }
+        </ul>
+      }
+      <p class="mt-4 text-xs text-muted">
+        {{ 'mosques.mapped' | translate }}
+        <a [href]="a.credit.url" target="_blank" rel="noopener" class="underline">{{ a.credit.name }}</a> ·
+        <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener" class="underline">ODbL 1.0</a>
+      </p>
+    }
+  }
+}

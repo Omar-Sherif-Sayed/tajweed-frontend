@@ -47,6 +47,10 @@
     "kids": "Anak-anak",
     "settings": "Pengaturan",
     "zakat": "Kalkulator zakat",
+    "virtues": "Keutamaan",
+    "mosques": "Masjid terdekat",
+    "islamicDays": "Hari-hari utama",
+    "misbaha": "Tasbih",
     "home": "Beranda",
     "about": "Tentang",
     "privacy": "Kebijakan privasi"
@@ -239,6 +243,22 @@
     "repeat": "Dengarkan dan tirukan qari",
     "lettersAudio": "Suara huruf ditambahkan setelah sumber yang jelas dipilih."
   },
+  "virtues": {
+    "only": "Hanya hadis sahih, kata demi kata dengan derajatnya; riwayat lemah tidak dicantumkan.",
+    "leftOut": "{{n}} tidak dinilai sahih atau hasan oleh sumber — tidak ditampilkan"
+  },
+  "misbaha": {
+    "tap": "Ketuk lingkaran untuk menghitung",
+    "open": "Bebas",
+    "count": "Jumlah",
+    "today": "Hari ini {{n}}",
+    "rounds": "Putaran {{n}}",
+    "reset": "Atur ulang",
+    "vibrate": "Getaran singkat di akhir setiap putaran.",
+    "wordsNote": "Lafaz dan jumlah zikir akan diambil dari «Hisnul Muslim» setelah izinnya datang. Sementara itu, hadis-hadis tentang zikir di HadeethEnc:",
+    "virtueOfDhikr": "Keutamaan zikir",
+    "generalAdhkar": "Zikir kapan saja"
+  },
   "zakat": {
     "money": "Uang dan tabungan",
     "due": "Zakat yang wajib",
@@ -326,5 +346,38 @@
   "privacy": {
     "draft": "Draf — diterbitkan dalam bentuk akhir sebelum rilis pertama.",
     "languages": "Kebijakan privasi diterbitkan dalam bahasa Arab dan Inggris."
+  },
+  "islamicDays": {
+    "note": "Tanggal berikutnya tiap hari dalam kalender Ummul Qura dengan penyesuaian Anda, beserta bab hadisnya di HadeethEnc.",
+    "ramadan": "Awal Ramadan",
+    "lastTen": "Sepuluh malam terakhir Ramadan",
+    "eidFitr": "Idulfitri",
+    "dhulHijjahTen": "Sepuluh hari pertama Zulhijah",
+    "arafah": "Hari Arafah",
+    "eidAdha": "Iduladha",
+    "ashura": "Hari Asyura",
+    "whiteDays": "Ayyamul Bidh (13, 14, 15)",
+    "mondayThursday": "Senin dan Kamis",
+    "friday": "Hari Jumat"
+  },
+  "mosques": {
+    "privacy": "Lokasi Anda tetap di perangkat; server kami hanya ditanya kotak-kotak di sekitarnya (sekitar 110 km), dan jarak dihitung di sini.",
+    "unavailable": "Data masjid tidak dapat dibaca sekarang; coba lagi sebentar lagi.",
+    "none": "Tidak ada masjid yang dipetakan di OpenStreetMap di sekitar tempat ini.",
+    "unnamed": "Masjid tanpa nama di peta",
+    "onOsm": "Di OpenStreetMap",
+    "mapped": "Masjid sebagaimana dipetakan relawan OpenStreetMap; sebagian mungkin belum ada atau letaknya berbeda.",
+    "dir": {
+      "n": "utara",
+      "ne": "timur laut",
+      "e": "timur",
+      "se": "tenggara",
+      "s": "selatan",
+      "sw": "barat daya",
+      "w": "barat",
+      "nw": "barat laut"
+    },
+    "firstTime": "Pencarian pertama di suatu area bisa memakan satu-dua menit; setelah itu langsung.",
+    "moreComing": "Masjid dari kotak-kotak sebelah ditambahkan begitu tiba…"
   }
 }

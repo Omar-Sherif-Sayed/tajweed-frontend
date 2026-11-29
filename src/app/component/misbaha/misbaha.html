@@ -1,0 +1,64 @@
+<h1 class="font-heading text-2xl font-bold text-ink">{{ 'nav.misbaha' | translate }}</h1>
+<p class="mt-1 text-xs text-muted">{{ 'common.device' | translate }} · {{ 'common.noRemind' | translate }}</p>
+
+<div class="mt-4 flex flex-wrap items-center justify-center gap-2" role="group" [attr.aria-label]="'misbaha.count' | translate">
+  <span class="text-sm text-muted">{{ 'misbaha.count' | translate }}</span>
+  @for (t of targets; track t) {
+    <button
+      type="button"
+      class="rounded-full border px-3 py-1 text-sm"
+      [class.bg-primary]="target() === t"
+      [class.text-onprimary]="target() === t"
+      [class.border-primary]="target() === t"
+      [class.border-border]="target() !== t"
+      [attr.aria-pressed]="target() === t"
+      (click)="choose(t)"
+    >
+      {{ t ? num(t) : ('misbaha.open' | translate) }}
+    </button>
+  }
+</div>
+
+<button
+  type="button"
+  class="relative mx-auto mt-6 grid size-64 place-items-center rounded-full bg-surface shadow-sm select-none active:scale-[0.98] sm:size-72"
+  [attr.aria-label]="'misbaha.tap' | translate"
+  (click)="tap()"
+>
+  <svg viewBox="0 0 100 100" class="absolute inset-0 size-full -rotate-90" aria-hidden="true">
+    <circle cx="50" cy="50" r="45" fill="none" stroke="var(--t-border)" stroke-width="4" />
+    <circle
+      cx="50"
+      cy="50"
+      r="45"
+      fill="none"
+      stroke="var(--t-dot)"
+      stroke-width="4"
+      stroke-linecap="round"
+      pathLength="100"
+      [attr.stroke-dasharray]="progress() * 100 + ' 100'"
+    />
+  </svg>
+  <span class="relative text-center">
+    <span class="block font-heading text-6xl font-bold text-ink" aria-live="polite">{{ num(count()) }}</span>
+    @if (target()) {
+      <span class="block text-sm text-muted">/ {{ num(target()) }}</span>
+    }
+  </span>
+</button>
+<p class="mt-2 text-center text-xs text-muted">{{ 'misbaha.tap' | translate }}</p>
+
+<div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-sm">
+  <span>{{ 'misbaha.rounds' | translate: { n: num(rounds()) } }}</span>
+  <span>{{ 'misbaha.today' | translate: { n: num(today()?.total ?? 0) } }}</span>
+  <button type="button" class="rounded-full border border-border px-3 py-1" (click)="reset()">{{ 'misbaha.reset' | translate }}</button>
+</div>
+<p class="mt-2 text-center text-xs text-muted">{{ 'misbaha.vibrate' | translate }}</p>
+
+<section class="mt-6 rounded-2xl border border-border bg-surface p-4 text-sm">
+  <p class="text-muted">{{ 'misbaha.wordsNote' | translate }}</p>
+  <ul class="mt-2 flex flex-wrap gap-2">
+    <li><a [routerLink]="['/', lang(), 'hadith']" [queryParams]="{ category: 278 }" class="inline-block rounded-full border border-border px-3 py-1 text-xs hover:border-dot">{{ 'misbaha.virtueOfDhikr' | translate }}</a></li>
+    <li><a [routerLink]="['/', lang(), 'hadith']" [queryParams]="{ category: 302 }" class="inline-block rounded-full border border-border px-3 py-1 text-xs hover:border-dot">{{ 'misbaha.generalAdhkar' | translate }}</a></li>
+  </ul>
+</section>

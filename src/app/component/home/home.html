@@ -1,4 +1,9 @@
-<section class="flex flex-wrap items-center gap-3">
+<div class="relative -mx-4 -mt-6 h-[clamp(180px,42vw,380px)] overflow-hidden sm:rounded-b-3xl" aria-hidden="true">
+  <img [src]="landscape()" alt="" class="size-full object-cover" />
+  <div class="absolute inset-0" style="background: linear-gradient(to bottom, transparent 55%, var(--t-bg))"></div>
+</div>
+
+<section class="relative -mt-10 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-surface p-3 shadow-sm">
   <tj-logo-mark class="size-14" />
   <div class="min-w-0 flex-1">
     <h1 class="font-heading text-2xl font-bold text-ink">{{ 'app.name' | translate }}</h1>

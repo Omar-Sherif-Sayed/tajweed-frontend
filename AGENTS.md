@@ -164,6 +164,16 @@ public/landscapes/             GENERATED copies of design 3's 56 landscapes (day
   side, the app never choosing — the measures in `shared/utils/zakat.ts` (with its spec), the bodies and their fatwas
   (linked, never copied — their sites reserve their rights) in `shared/constants/zakat-bodies.ts`; no inheritance
   calculator.
+- **Worship and the area around** (2026-11-29): the virtues (F29, `/virtues` — HadeethEnc's own virtue categories,
+  `shared/utils/virtues.ts`; each hadith with HadeethEnc's Arabic grade, only sahih and hasan listed); the blessed days
+  (F35, `/islamic-days` — the next date of each in the Umm al-Qura calendar with the visitor's adjustment, linked to
+  HadeethEnc's categories, `shared/utils/islamic-days.ts`; the platform's relative-time wording); the misbaha (F24,
+  `/misbaha` — 33 / 100 / open, a short vibration, rounds and the day's total on the device; no dhikr words until
+  «حصن المسلم»'s permission); nearby mosques (F46, `/mosques` — the place of the prayer times, the four half-degree
+  squares around it asked of `/v1/mosques`, the visitor's own first; distances and directions measured in the browser,
+  `shared/utils/mosques.ts`; a list, no map tiles; «© OpenStreetMap contributors» and the ODbL). The home page has the
+  direction's landscape as its wallpaper — a band across the top that fades into the page (the author, 2026-11-29),
+  and the surah index shows the meaning of each name in the interface language (`nameMeaning`).
 - **Playback** (`shared/service/audio`): one `PlayerService` for recitations and radio — the rules of the client
   guide §5 and parent §8.3: sources in priority order (`FAILING` last, never dropped), the same source twice then the
   next, waits 1 s, 2 s, 4 s … capped at 30 s, without limit, at once on `online`; a surah file resumes at the last

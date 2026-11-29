@@ -78,6 +78,8 @@ export interface DtoHadithSummary {
   readonly title: string;
   /** The title's language. */
   readonly titleLanguage: string;
+  /** Its grade in Arabic as HadeethEnc states it (e.g. «صحيح»), or `null`. */
+  readonly grade: string | null;
 }
 
 /** A page of a category's hadiths (`DtoHadithPage`). */

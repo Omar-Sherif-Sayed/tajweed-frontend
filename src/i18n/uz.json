@@ -47,6 +47,10 @@
     "kids": "Bolalar",
     "settings": "Sozlamalar",
     "zakat": "Zakot kalkulyatori",
+    "virtues": "Fazilatlar",
+    "mosques": "Yaqin masjidlar",
+    "islamicDays": "Fazilatli kunlar",
+    "misbaha": "Tasbeh",
     "home": "Bosh sahifa",
     "about": "Ilova haqida",
     "privacy": "Maxfiylik siyosati"
@@ -239,6 +243,22 @@
     "repeat": "Tinglang va qoridan keyin takrorlang",
     "lettersAudio": "Harflar talaffuzi nomi aniq manba tanlangach qoʻshiladi."
   },
+  "virtues": {
+    "only": "Faqat sahih hadislar, soʻzma-soʻz va darajasi bilan; zaif rivoyatlar keltirilmaydi.",
+    "leftOut": "Manbada sahih yoki hasan deb baholanmagan {{n}} ta — chiqarib tashlandi"
+  },
+  "misbaha": {
+    "tap": "Sanash uchun doirani bosing",
+    "open": "Cheksiz",
+    "count": "Soni",
+    "today": "Bugun {{n}}",
+    "rounds": "Aylanishlar {{n}}",
+    "reset": "Nolga qaytarish",
+    "vibrate": "Har aylanish oxirida qisqa tebranish.",
+    "wordsNote": "Zikrlarning lafzlari va sanoqlari «Hisnul Muslim» ruxsati kelgach qo‘shiladi. Hozircha HadeethEnc'dagi zikr haqidagi hadislar:",
+    "virtueOfDhikr": "Zikrning fazilatlari",
+    "generalAdhkar": "Istalgan vaqtdagi zikrlar"
+  },
   "zakat": {
     "money": "Naqd pul va jamgʻarma",
     "due": "Toʻlanadigan zakot",
@@ -326,5 +346,38 @@
   "privacy": {
     "draft": "Qoralama — birinchi chiqarilishdan oldin yakuniy shaklda eʼlon qilinadi.",
     "languages": "Maxfiylik siyosati arab va ingliz tillarida eʼlon qilinadi."
+  },
+  "islamicDays": {
+    "note": "Har bir kunning Ummul-Quro taqvimidagi (tuzatishingiz bilan) navbatdagi sanasi va HadeethEnc'dagi hadis boblari.",
+    "ramadan": "Ramazonning boshlanishi",
+    "lastTen": "Ramazonning so‘nggi o‘n kechasi",
+    "eidFitr": "Ramazon hayiti",
+    "dhulHijjahTen": "Zulhijjaning dastlabki o‘n kuni",
+    "arafah": "Arafa kuni",
+    "eidAdha": "Qurbon hayiti",
+    "ashura": "Ashuro kuni",
+    "whiteDays": "Oq kunlar (13, 14 va 15)",
+    "mondayThursday": "Dushanba va payshanba",
+    "friday": "Juma kuni"
+  },
+  "mosques": {
+    "privacy": "Joylashuvingiz qurilmangizda qoladi; serverimizdan faqat atrofdagi kvadratlar (taxminan 110 km) so‘raladi, masofalar shu yerda o‘lchanadi.",
+    "unavailable": "Masjidlar ma’lumotini hozir o‘qib bo‘lmayapti; birozdan keyin qayta urinib ko‘ring.",
+    "none": "Bu joy atrofida OpenStreetMap'da birorta masjid belgilanmagan.",
+    "unnamed": "Xaritada nomsiz masjid",
+    "onOsm": "OpenStreetMap'da",
+    "mapped": "Masjidlar OpenStreetMap ko‘ngillilari belgilaganidek; ba’zilari bo‘lmasligi yoki joyi boshqacha bo‘lishi mumkin.",
+    "dir": {
+      "n": "shimol",
+      "ne": "shimoli-sharq",
+      "e": "sharq",
+      "se": "janubi-sharq",
+      "s": "janub",
+      "sw": "janubi-g‘arb",
+      "w": "g‘arb",
+      "nw": "shimoli-g‘arb"
+    },
+    "firstTime": "Hududdagi birinchi qidiruv bir-ikki daqiqa olishi mumkin; keyin darhol.",
+    "moreComing": "Qo‘shni kvadratlar masjidlari kelishi bilan qo‘shiladi…"
   }
 }

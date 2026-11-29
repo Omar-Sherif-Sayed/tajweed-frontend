@@ -47,6 +47,10 @@
     "kids": "어린이",
     "settings": "설정",
     "zakat": "자카트 계산기",
+    "virtues": "덕목",
+    "mosques": "가까운 모스크",
+    "islamicDays": "복된 날들",
+    "misbaha": "미스바하",
     "home": "홈",
     "about": "앱 정보",
     "privacy": "개인정보 처리방침"
@@ -239,6 +243,22 @@
     "repeat": "듣고 낭송자를 따라 하세요",
     "lettersAudio": "글자의 소리는 출처가 정해지면 추가됩니다."
   },
+  "virtues": {
+    "only": "진정한 하디스만, 원문 그대로 등급과 함께; 약한 전승은 제외합니다.",
+    "leftOut": "출처가 사히흐나 하산으로 평가하지 않은 {{n}}개 — 제외됨"
+  },
+  "misbaha": {
+    "tap": "원을 눌러 세기",
+    "open": "제한 없음",
+    "count": "횟수",
+    "today": "오늘 {{n}}",
+    "rounds": "회차 {{n}}",
+    "reset": "초기화",
+    "vibrate": "한 회차가 끝날 때마다 짧은 진동.",
+    "wordsNote": "아즈카르의 말과 횟수는 「히스눌 무슬림」의 허락이 오면 넣습니다. 그동안은 HadeethEnc의 디크르 하디스:",
+    "virtueOfDhikr": "디크르의 공덕",
+    "generalAdhkar": "언제든 하는 아즈카르"
+  },
   "zakat": {
     "money": "현금과 저축",
     "due": "납부할 자카트",
@@ -326,5 +346,38 @@
   "privacy": {
     "draft": "초안 — 첫 출시 전에 최종본이 게시됩니다.",
     "languages": "개인정보 처리방침은 아랍어와 영어로 게시됩니다."
+  },
+  "islamicDays": {
+    "note": "움무 알쿠라 달력에서 조정을 반영한 각 날의 다음 날짜와 HadeethEnc의 해당 하디스 장입니다.",
+    "ramadan": "라마단의 시작",
+    "lastTen": "라마단의 마지막 열흘 밤",
+    "eidFitr": "이드 알피트르",
+    "dhulHijjahTen": "둘히자의 첫 열흘",
+    "arafah": "아라파의 날",
+    "eidAdha": "이드 알아드하",
+    "ashura": "아슈라의 날",
+    "whiteDays": "하얀 날들 (13·14·15일)",
+    "mondayThursday": "월요일과 목요일",
+    "friday": "금요일 (주무아)"
+  },
+  "mosques": {
+    "privacy": "위치는 기기에만 남습니다. 서버에는 주변 구역(약 110km)만 요청하고 거리는 여기에서 계산합니다.",
+    "unavailable": "지금은 모스크 정보를 읽을 수 없습니다. 잠시 후 다시 시도하세요.",
+    "none": "이 주변에는 OpenStreetMap에 표시된 모스크가 없습니다.",
+    "unnamed": "지도에 이름이 없는 모스크",
+    "onOsm": "OpenStreetMap에서",
+    "mapped": "OpenStreetMap 자원봉사자들이 표시한 모스크입니다. 빠졌거나 위치가 다를 수 있습니다.",
+    "dir": {
+      "n": "북쪽",
+      "ne": "북동쪽",
+      "e": "동쪽",
+      "se": "남동쪽",
+      "s": "남쪽",
+      "sw": "남서쪽",
+      "w": "서쪽",
+      "nw": "북서쪽"
+    },
+    "firstTime": "한 지역의 첫 검색은 1~2분 걸릴 수 있으며, 그 뒤로는 바로 나옵니다.",
+    "moreComing": "이웃 구역의 모스크는 도착하는 대로 추가됩니다…"
   }
 }

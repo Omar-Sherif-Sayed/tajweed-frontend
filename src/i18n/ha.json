@@ -47,6 +47,10 @@
     "kids": "Yara",
     "settings": "Saituna",
     "zakat": "Lissafin zakka",
+    "virtues": "Falaloli",
+    "mosques": "Masallatai na kusa",
+    "islamicDays": "Ranaku masu falala",
+    "misbaha": "Carbi",
     "home": "Gida",
     "about": "Game da manhajar",
     "privacy": "Manufar sirri"
@@ -239,6 +243,22 @@
     "repeat": "Saurara ka maimaita bayan makaranci",
     "lettersAudio": "Za a ƙara sautin haruffa da zarar an zaɓi tushe mai suna."
   },
+  "virtues": {
+    "only": "Ingantattun hadisai kawai, kalma da kalma tare da darajarsu; ba a kawo raunannun ruwayoyi.",
+    "leftOut": "{{n}} da majiyar ba ta ce sahihi ko hasan ba — an bar su"
+  },
+  "misbaha": {
+    "tap": "Taɓa da'irar don ƙirga",
+    "open": "Babu iyaka",
+    "count": "Adadi",
+    "today": "Yau {{n}}",
+    "rounds": "Zagaye {{n}}",
+    "reset": "Sake farawa",
+    "vibrate": "Ɗan girgiza a ƙarshen kowane zagaye.",
+    "wordsNote": "Kalmomin azkar da adadinsu za su zo daga «Hisn al-Muslim» idan izininsa ya iso. Kafin nan, hadisan zikiri a HadeethEnc:",
+    "virtueOfDhikr": "Falalar zikiri",
+    "generalAdhkar": "Azkar na kowane lokaci"
+  },
   "zakat": {
     "money": "Kuɗi da ajiya",
     "due": "Zakkar da ta wajaba",
@@ -326,5 +346,38 @@
   "privacy": {
     "draft": "Daftari — za a wallafa shi a tsarinsa na ƙarshe kafin fitowar farko.",
     "languages": "Ana wallafa manufar sirri da Larabci da Turanci."
+  },
+  "islamicDays": {
+    "note": "Kwanan wata na gaba na kowace rana a kalandar Umm al-Qura tare da gyaranka, da babobin hadisanta a HadeethEnc.",
+    "ramadan": "Farkon Ramadan",
+    "lastTen": "Darare goma na ƙarshe na Ramadan",
+    "eidFitr": "Sallar Azumi (Idi al-Fitr)",
+    "dhulHijjahTen": "Kwanaki goma na farko na Zul-Hijja",
+    "arafah": "Ranar Arafa",
+    "eidAdha": "Babbar Sallah (Idi al-Adha)",
+    "ashura": "Ranar Ashura",
+    "whiteDays": "Kwanakin farare (13, 14 da 15)",
+    "mondayThursday": "Litinin da Alhamis",
+    "friday": "Ranar Juma'a"
+  },
+  "mosques": {
+    "privacy": "Wurinka yana zama a na'urarka; ana tambayar sabarmu kawai murabba'ai da ke kewaye (kusan km 110), kuma ana auna nisa a nan.",
+    "unavailable": "Ba a iya karanta bayanan masallatai yanzu; a sake gwadawa nan ba da jimawa ba.",
+    "none": "Babu masallacin da aka zana a OpenStreetMap a kusa da wannan wuri.",
+    "unnamed": "Masallaci marar suna a taswira",
+    "onOsm": "A OpenStreetMap",
+    "mapped": "Masallatai kamar yadda masu sa kai na OpenStreetMap suka zana su; wasu na iya ɓacewa ko wurinsu ya bambanta.",
+    "dir": {
+      "n": "arewa",
+      "ne": "arewa maso gabas",
+      "e": "gabas",
+      "se": "kudu maso gabas",
+      "s": "kudu",
+      "sw": "kudu maso yamma",
+      "w": "yamma",
+      "nw": "arewa maso yamma"
+    },
+    "firstTime": "Binciken farko a wani yanki na iya ɗaukar minti ɗaya ko biyu; bayan haka nan take.",
+    "moreComing": "Ana ƙara masallatan murabba'ai makwabta yayin da suke isowa…"
   }
 }

@@ -47,6 +47,10 @@
     "kids": "Çocuklar",
     "settings": "Ayarlar",
     "zakat": "Zekât hesaplayıcı",
+    "virtues": "Faziletler",
+    "mosques": "Yakındaki camiler",
+    "islamicDays": "Mübarek günler",
+    "misbaha": "Tesbih",
     "home": "Ana sayfa",
     "about": "Hakkında",
     "privacy": "Gizlilik politikası"
@@ -239,6 +243,22 @@
     "repeat": "Dinle ve kâriden sonra tekrarla",
     "lettersAudio": "Harflerin sesleri, adı belli bir kaynak seçildiğinde eklenecek."
   },
+  "virtues": {
+    "only": "Yalnızca sahih hadisler, kelimesi kelimesine ve dereceleriyle; zayıf rivayetler alınmaz.",
+    "leftOut": "Kaynakça sahih veya hasen sayılmayan {{n}} hadis — çıkarıldı"
+  },
+  "misbaha": {
+    "tap": "Saymak için halkaya dokunun",
+    "open": "Serbest",
+    "count": "Sayı",
+    "today": "Bugün {{n}}",
+    "rounds": "Tur {{n}}",
+    "reset": "Sıfırla",
+    "vibrate": "Her tur bitince kısa bir titreşim.",
+    "wordsNote": "Zikirlerin lafızları ve sayıları «Hısnu'l-Müslim»in izni gelince eklenecek. O zamana kadar HadeethEnc'deki zikir hadisleri:",
+    "virtueOfDhikr": "Zikrin faziletleri",
+    "generalAdhkar": "Her zaman okunan zikirler"
+  },
   "zakat": {
     "money": "Nakit ve birikim",
     "due": "Ödenecek zekât",
@@ -326,5 +346,38 @@
   "privacy": {
     "draft": "Taslak — ilk sürümden önce son hâliyle yayımlanacak.",
     "languages": "Gizlilik politikası Arapça ve İngilizce yayımlanır."
+  },
+  "islamicDays": {
+    "note": "Her günün Ümmü'l-Kurâ takviminde (ayarınızla) bir sonraki tarihi ve HadeethEnc'deki hadis bölümleri.",
+    "ramadan": "Ramazan'ın başlangıcı",
+    "lastTen": "Ramazan'ın son on gecesi",
+    "eidFitr": "Ramazan Bayramı",
+    "dhulHijjahTen": "Zilhicce'nin ilk on günü",
+    "arafah": "Arefe günü",
+    "eidAdha": "Kurban Bayramı",
+    "ashura": "Aşure günü",
+    "whiteDays": "Eyyâm-ı bîd (13, 14 ve 15)",
+    "mondayThursday": "Pazartesi ve perşembe",
+    "friday": "Cuma günü"
+  },
+  "mosques": {
+    "privacy": "Konumunuz cihazınızda kalır; sunucumuza yalnızca çevresindeki kareler (yaklaşık 110 km) sorulur, mesafeler burada hesaplanır.",
+    "unavailable": "Camiler şu anda okunamıyor; lütfen biraz sonra tekrar deneyin.",
+    "none": "Bu yerin çevresinde OpenStreetMap'te işaretli cami yok.",
+    "unnamed": "Haritada adı olmayan cami",
+    "onOsm": "OpenStreetMap'te",
+    "mapped": "Camiler OpenStreetMap gönüllülerinin işaretlediği gibidir; bazıları eksik ya da farklı yerde olabilir.",
+    "dir": {
+      "n": "kuzey",
+      "ne": "kuzeydoğu",
+      "e": "doğu",
+      "se": "güneydoğu",
+      "s": "güney",
+      "sw": "güneybatı",
+      "w": "batı",
+      "nw": "kuzeybatı"
+    },
+    "firstTime": "Bir bölgedeki ilk arama bir iki dakika sürebilir; sonrası anında.",
+    "moreComing": "Komşu karelerin camileri geldikçe eklenir…"
   }
 }
