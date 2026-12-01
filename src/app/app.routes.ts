@@ -51,6 +51,8 @@ export const routes: Routes = [
       { path: 'misbaha', loadComponent: () => import('@component/misbaha/misbaha').then((m) => m.MisbahaComponent) },
       { path: 'mosques', loadComponent: () => import('@component/mosques/mosques').then((m) => m.MosquesComponent) },
       { path: 'settings', loadComponent: () => import('@component/settings/settings').then((m) => m.SettingsComponent) },
+      { path: 'sections', loadComponent: () => import('@component/sections/sections').then((m) => m.SectionsComponent) },
+      { path: 'sections/:id', loadComponent: () => import('@component/sections/section').then((m) => m.SectionComponent) },
       { path: 'privacy', loadComponent: () => import('@component/privacy/privacy').then((m) => m.PrivacyComponent) },
       { path: '**', component: NotFoundComponent },
     ],

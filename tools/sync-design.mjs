@@ -187,7 +187,22 @@ const FROM_DESIGN = {
   'settings.import': ['design3-screens', 'st_import'],
   'settings.fileNote': ['design3-screens', 'st_file_note'],
   'common.noRemind': ['design3-screens', 'g_noremind'],
+  // The home like design 3 and «كل الأقسام» (2026-12-01) — the design's own names of every section and group.
+  'sections.title': ['design3', 'd3_all'],
+  'sections.sub': ['design3', 'd3_all_sub'],
+  'sections.noUse': ['design3', 'd3_s_nouse'],
+  'nav.scholars': ['design3', 'd3_scholars'],
+  'nav.lives': ['lives', 'lv_group'],
+  'nav.prophets': ['lives', 'lv_prophets'],
+  'nav.companions': ['lives', 'lv_companions'],
+  'nav.caliphs': ['lives', 'lv_caliphs'],
 };
+for (let n = 1; n <= 51; n++) {
+  FROM_DESIGN[`feature.f${n}`] = ['design3', `f${n}`];
+}
+for (const g of ['quran', 'listen', 'hifz', 'prayer', 'dhikr', 'know', 'guides', 'app', 'lives']) {
+  FROM_DESIGN[`sections.group.${g}`] = ['design3', `d3_g_${g}`];
+}
 
 const tokens = read(join(docs, 'tokens-design-3.json'));
 const directionIds = Object.keys(tokens.directions);
@@ -293,7 +308,8 @@ writeFileSync(join(root, 'src', 'app', 'shared', 'constants', 'directions.ts'), 
 // 3. Icons, logo, landscapes
 // ---------------------------------------------------------------------------------------------------------------
 const ICONS = ['globe', 'down', 'search', 'sun', 'moon', 'home', 'book', 'ear', 'shadow', 'more',
-  'radio', 'tafsir', 'kaaba', 'ex-cal', 'sheet', 'next', 'prev', 'mark', 'pin', 'qalam', 'dots', 'd3-hifz', 'ex-misbaha'];
+  'radio', 'tafsir', 'kaaba', 'ex-cal', 'sheet', 'next', 'prev', 'mark', 'pin', 'qalam', 'dots', 'd3-hifz', 'ex-misbaha',
+  'madd', 'hand', 'ex-dua', 'd3-names', 'd3-pnames', 'd3-all', 'lv-prophets', 'lv-companions', 'lv-caliphs', 'd3-scholars'];
 const icons = {};
 for (const name of ICONS) {
   let svg = readFileSync(join(docs, 'elements', 'design-3', 'icons', `${name}.svg`), 'utf8').trim();

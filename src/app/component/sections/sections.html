@@ -1,0 +1,43 @@
+<h1 class="font-heading text-2xl font-bold text-ink">{{ 'sections.title' | translate }}</h1>
+<p class="mt-1 text-sm text-muted">{{ 'sections.sub' | translate: { n: count() } }} · {{ 'sections.tap' | translate }}</p>
+<p class="mt-1 text-xs text-muted">{{ 'sections.noUse' | translate }}</p>
+
+@for (g of groups; track g.id) {
+  <section class="mt-5">
+    <h2 class="font-heading text-lg font-bold text-ink">{{ 'sections.group.' + g.id | translate }}</h2>
+    <ul class="mt-2 grid gap-2 sm:grid-cols-2">
+      @for (s of g.sections; track s.id) {
+        <li>
+          @if (link(s); as to) {
+            <a [routerLink]="to" class="flex items-center gap-3 rounded-xl border border-border bg-surface p-3 hover:border-dot">
+              <ng-container *ngTemplateOutlet="row; context: { $implicit: s }" />
+            </a>
+          } @else {
+            <div class="flex items-center gap-3 rounded-xl border border-border bg-surface p-3">
+              <ng-container *ngTemplateOutlet="row; context: { $implicit: s }" />
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  </section>
+}
+
+<ng-template #row let-s>
+  <span class="w-10 shrink-0 text-xs text-muted" dir="ltr">{{ number(s) }}</span>
+  <span class="min-w-0 flex-1">
+    <span class="block text-sm font-semibold text-ink">{{ 'feature.' + s.id | translate }}</span>
+    @if (s.state === 'waiting') {
+      <span class="block text-xs text-muted">{{ 'sections.reason.' + s.reason | translate }}</span>
+    }
+  </span>
+  <span
+    class="shrink-0 rounded-full px-2 py-0.5 text-xs"
+    [class.bg-primary]="s.state === 'ready'"
+    [class.text-onprimary]="s.state === 'ready'"
+    [class.bg-dotsoft]="s.state !== 'ready'"
+    [class.text-ink]="s.state !== 'ready'"
+  >
+    {{ 'sections.' + s.state | translate }}
+  </span>
+</ng-template>

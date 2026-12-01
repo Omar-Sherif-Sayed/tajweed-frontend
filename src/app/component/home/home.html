@@ -29,7 +29,22 @@
   @for (tile of tiles; track tile.path) {
     <li>
       <a
-        [routerLink]="['/', lang(), tile.path]"
+        [routerLink]="'/' + lang() + '/' + tile.path"
+        class="flex h-full flex-col items-center gap-1.5 rounded-xl border border-border bg-surface p-3 text-center text-xs font-semibold text-ink hover:border-dot"
+      >
+        <tj-icon [name]="tile.icon" class="size-7 text-dot" />
+        <span>{{ tile.key | translate }}</span>
+      </a>
+    </li>
+  }
+</ul>
+
+<h2 class="mt-6 font-heading text-lg font-bold text-ink">{{ 'nav.lives' | translate }}</h2>
+<ul class="mt-2 grid grid-cols-4 gap-3">
+  @for (tile of lives; track tile.path) {
+    <li>
+      <a
+        [routerLink]="'/' + lang() + '/' + tile.path"
         class="flex h-full flex-col items-center gap-1.5 rounded-xl border border-border bg-surface p-3 text-center text-xs font-semibold text-ink hover:border-dot"
       >
         <tj-icon [name]="tile.icon" class="size-7 text-dot" />

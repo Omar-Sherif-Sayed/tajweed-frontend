@@ -11,20 +11,29 @@ import { ReadingService } from '@shared/service/reading.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber, surahName } from '@shared/utils/quran-text';
 
-/** The sections built so far, in design 3's order: the path under `/<lang>/`, the text key and the icon. */
+/**
+ * The home's sections in design 3's order: the path under `/<lang>/`, the text key and the icon. A section that is not
+ * ready yet opens the page that says why (`sections/f<n>`, the author's choice of 2026-12-01).
+ */
 const TILES = [
   { path: 'quran', key: 'nav.quran', icon: 'book' },
-  { path: 'search', key: 'nav.search', icon: 'search' },
   { path: 'recitation', key: 'nav.recitation', icon: 'ear' },
-  { path: 'radio', key: 'nav.radio', icon: 'radio' },
+  { path: 'sections/f6', key: 'feature.f6', icon: 'madd' },
   { path: 'prayer', key: 'nav.prayer', icon: 'shadow' },
   { path: 'qibla', key: 'nav.qibla', icon: 'kaaba' },
+  { path: 'sections/f12', key: 'feature.f12', icon: 'hand' },
+  { path: 'sections/f23', key: 'feature.f23', icon: 'ex-dua' },
+  { path: 'sections/f14', key: 'feature.f14', icon: 'sheet' },
+  { path: 'hadith', key: 'nav.hadith', icon: 'qalam' },
+  { path: 'radio', key: 'nav.radio', icon: 'radio' },
+  { path: 'search', key: 'nav.search', icon: 'search' },
   { path: 'mosques', key: 'nav.mosques', icon: 'pin' },
   { path: 'hijri', key: 'nav.hijri', icon: 'ex-cal' },
-  { path: 'hadith', key: 'nav.hadith', icon: 'qalam' },
   { path: 'virtues', key: 'nav.virtues', icon: 'mark' },
   { path: 'islamic-days', key: 'nav.islamicDays', icon: 'ex-cal' },
   { path: 'misbaha', key: 'nav.misbaha', icon: 'ex-misbaha' },
+  { path: 'sections/f39', key: 'feature.f39', icon: 'd3-names' },
+  { path: 'sections/f48', key: 'feature.f48', icon: 'd3-pnames' },
   { path: 'hifz', key: 'nav.hifz', icon: 'd3-hifz' },
   { path: 'khatma', key: 'nav.khatma', icon: 'book' },
   { path: 'notes', key: 'nav.notes', icon: 'mark' },
@@ -33,11 +42,20 @@ const TILES = [
   { path: 'zakat', key: 'nav.zakat', icon: 'sheet' },
   { path: 'sources', key: 'nav.sources', icon: 'sheet' },
   { path: 'settings', key: 'nav.settings', icon: 'dots' },
+  { path: 'sections', key: 'sections.title', icon: 'd3-all' },
+] as const;
+
+/** The Lives, last on the home as in design 3: the prophets, the Companions, the caliphs and the scholars (F20 – F22, F51). */
+const LIVES = [
+  { path: 'sections/f20', key: 'nav.prophets', icon: 'lv-prophets' },
+  { path: 'sections/f21', key: 'nav.companions', icon: 'lv-companions' },
+  { path: 'sections/f22', key: 'nav.caliphs', icon: 'lv-caliphs' },
+  { path: 'sections/f51', key: 'nav.scholars', icon: 'd3-scholars' },
 ] as const;
 
 /**
  * The home page: the Hijri date and the time at the top (F27 — the author, 2026-11-20), «continue reading» from the
- * position kept on the device, and the sections built so far; the others appear as their screens are built.
+ * position kept on the device, every section of design 3's home, and the Lives last.
  */
 @Component({
   selector: 'tj-home',
@@ -60,6 +78,9 @@ export class HomeComponent {
 
   /** The sections. */
   protected readonly tiles = TILES;
+
+  /** The Lives. */
+  protected readonly lives = LIVES;
 
   /** The current time — set in the browser only, so the server's clock and time zone are never shown. */
   protected readonly now = signal<Date | null>(null);
