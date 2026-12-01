@@ -87,3 +87,18 @@ const ISSUES = 'https://github.com/Omar-Sherif-Sayed/tajweed-docs/issues/new';
 export function reportLink(where: string): string {
   return `${ISSUES}?${new URLSearchParams({ title: `Mistake: ${where}` })}`;
 }
+
+/**
+ * A translation's text for reading: its footnote marks (`<sup foot_note=…>1</sup>`) and any other mark-up taken out;
+ * the words are left exactly as received.
+ *
+ * @param text the text as received
+ * @returns the plain text
+ */
+export function translationText(text: string): string {
+  return text
+    .replace(/<sup[^>]*>.*?<\/sup>/g, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+}

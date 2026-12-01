@@ -338,7 +338,12 @@
     "byPage": "Mushaf-Seiten",
     "bySurah": "Nach Suren",
     "previousPage": "Vorherige Seite",
-    "nextPage": "Nächste Seite"
+    "nextPage": "Nächste Seite",
+    "translation": "Übersetzung der Bedeutungen",
+    "translationNote": "Eine Übersetzung der Bedeutungen ist nicht der Koran; der Koran ist der arabische Text.",
+    "translationSource": "Quelle",
+    "reviewedOnQuranEnc": "Geprüft auf QuranEnc",
+    "noTranslation": "In dieser Sprache gibt es noch keine geprüfte Übersetzung der Bedeutungen; der Koran wird auf Arabisch gezeigt."
   },
   "tafsir": {
     "none": "Für diesen Vers ist noch kein Tafsir verfügbar."

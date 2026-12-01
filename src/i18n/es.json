@@ -338,7 +338,12 @@
     "byPage": "Páginas del mushaf",
     "bySurah": "Por sura",
     "previousPage": "Página anterior",
-    "nextPage": "Página siguiente"
+    "nextPage": "Página siguiente",
+    "translation": "Traducción de los significados",
+    "translationNote": "Una traducción de los significados no es el Corán; el Corán es el texto árabe.",
+    "translationSource": "Fuente",
+    "reviewedOnQuranEnc": "Revisada en QuranEnc",
+    "noTranslation": "Aún no hay una traducción revisada de los significados en este idioma; el Corán se muestra en árabe."
   },
   "tafsir": {
     "none": "Aún no hay tafsir para esta aleya."

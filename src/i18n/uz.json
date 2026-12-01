@@ -338,7 +338,12 @@
     "byPage": "Mushaf sahifalari",
     "bySurah": "Suralar bo‘yicha",
     "previousPage": "Oldingi sahifa",
-    "nextPage": "Keyingi sahifa"
+    "nextPage": "Keyingi sahifa",
+    "translation": "Маъноларнинг таржимаси",
+    "translationNote": "Маънолар таржимаси Қуръон эмас; Қуръон — арабча матндир.",
+    "translationSource": "Манба",
+    "reviewedOnQuranEnc": "QuranEnc'да кўриб чиқилган",
+    "noTranslation": "Бу тилда ҳали кўриб чиқилган маънолар таржимаси йўқ; Қуръон арабча кўрсатилади."
   },
   "tafsir": {
     "none": "Bu oyat tafsiri hozircha yo‘q."

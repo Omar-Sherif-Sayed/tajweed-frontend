@@ -338,7 +338,12 @@
     "byPage": "صفحه‌های مصحف",
     "bySurah": "به‌ترتیب سوره",
     "previousPage": "صفحهٔ قبلی",
-    "nextPage": "صفحهٔ بعدی"
+    "nextPage": "صفحهٔ بعدی",
+    "translation": "ترجمه معانی",
+    "translationNote": "ترجمه معانی قرآن نیست؛ قرآن همان متن عربی است.",
+    "translationSource": "منبع",
+    "reviewedOnQuranEnc": "بازبینی‌شده در QuranEnc",
+    "noTranslation": "هنوز ترجمه بازبینی‌شده‌ای از معانی به این زبان نیست؛ قرآن به عربی نمایش داده می‌شود."
   },
   "tafsir": {
     "none": "هنوز تفسیری برای این آیه نیست."

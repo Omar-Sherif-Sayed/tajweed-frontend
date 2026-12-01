@@ -338,7 +338,12 @@
     "byPage": "مصحف کے صفحات",
     "bySurah": "سورت کے لحاظ سے",
     "previousPage": "پچھلا صفحہ",
-    "nextPage": "اگلا صفحہ"
+    "nextPage": "اگلا صفحہ",
+    "translation": "معانی کا ترجمہ",
+    "translationNote": "معانی کا ترجمہ قرآن نہیں؛ قرآن عربی متن ہے۔",
+    "translationSource": "ماخذ",
+    "reviewedOnQuranEnc": "QuranEnc پر نظرثانی شدہ",
+    "noTranslation": "اس زبان میں ابھی معانی کا نظرثانی شدہ ترجمہ نہیں؛ قرآن عربی میں دکھایا گیا ہے۔"
   },
   "tafsir": {
     "none": "اس آیت کی تفسیر ابھی دستیاب نہیں۔"

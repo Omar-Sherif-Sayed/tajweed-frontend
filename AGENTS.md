@@ -171,9 +171,14 @@ public/landscapes/             GENERATED copies of design 3's 56 landscapes (day
   `/misbaha` — 33 / 100 / open, a short vibration, rounds and the day's total on the device; no dhikr words until
   «حصن المسلم»'s permission); nearby mosques (F46, `/mosques` — the place of the prayer times, the four half-degree
   squares around it asked of `/v1/mosques`, the visitor's own first; distances and directions measured in the browser,
-  `shared/utils/mosques.ts`; a list, no map tiles; «© OpenStreetMap contributors» and the ODbL). The home page has the
-  direction's landscape as its wallpaper — a band across the top that fades into the page (the author, 2026-11-29),
-  and the surah index shows the meaning of each name in the interface language (`nameMeaning`).
+  `shared/utils/mosques.ts`; a list, no map tiles; «© OpenStreetMap contributors» and the ODbL). The surah index shows
+  the meaning of each name in the interface language (`nameMeaning`). (A landscape band on the home page, 2026-11-29,
+  was removed on 2026-12-01 — the author did not like it; a new design later.)
+- **The translation of the meanings** (2026-12-01): in the surah reader, a «translation of the meanings» button (kept on
+  the device) shows each ayah's translation in the interface language under the Arabic text — never in its place —
+  from `/v1/surahs/{n}/translation`, its footnote marks taken out (`translationText`), and under it the source: the
+  name, the translator, its QuranEnc page and the Quran Foundation. Arabic has no button; a language without a
+  reviewed translation says so.
 - **Playback** (`shared/service/audio`): one `PlayerService` for recitations and radio — the rules of the client
   guide §5 and parent §8.3: sources in priority order (`FAILING` last, never dropped), the same source twice then the
   next, waits 1 s, 2 s, 4 s … capped at 30 s, without limit, at once on `online`; a surah file resumes at the last

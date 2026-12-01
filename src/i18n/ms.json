@@ -338,7 +338,12 @@
     "byPage": "Halaman mushaf",
     "bySurah": "Ikut surah",
     "previousPage": "Halaman sebelumnya",
-    "nextPage": "Halaman seterusnya"
+    "nextPage": "Halaman seterusnya",
+    "translation": "Terjemahan makna",
+    "translationNote": "Terjemahan makna bukan al-Quran; al-Quran ialah teks Arabnya.",
+    "translationSource": "Sumber",
+    "reviewedOnQuranEnc": "Disemak di QuranEnc",
+    "noTranslation": "Belum ada terjemahan makna yang disemak dalam bahasa ini; al-Quran dipaparkan dalam bahasa Arab."
   },
   "tafsir": {
     "none": "Tafsir ayat ini belum tersedia."

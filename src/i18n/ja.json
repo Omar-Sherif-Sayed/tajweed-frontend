@@ -338,7 +338,12 @@
     "byPage": "ムスハフのページ",
     "bySurah": "スーラごと",
     "previousPage": "前のページ",
-    "nextPage": "次のページ"
+    "nextPage": "次のページ",
+    "translation": "意味の翻訳",
+    "translationNote": "意味の翻訳はクルアーンではありません。クルアーンはアラビア語の本文です。",
+    "translationSource": "出典",
+    "reviewedOnQuranEnc": "QuranEnc で校閲済み",
+    "noTranslation": "この言語で校閲済みの意味の翻訳はまだありません。クルアーンはアラビア語で表示されます。"
   },
   "tafsir": {
     "none": "このアーヤのタフスィールはまだありません。"

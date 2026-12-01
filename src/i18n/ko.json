@@ -338,7 +338,12 @@
     "byPage": "무스하프 쪽",
     "bySurah": "수라별",
     "previousPage": "이전 쪽",
-    "nextPage": "다음 쪽"
+    "nextPage": "다음 쪽",
+    "translation": "의미 번역",
+    "translationNote": "의미 번역은 꾸란이 아닙니다. 꾸란은 아랍어 원문입니다.",
+    "translationSource": "출처",
+    "reviewedOnQuranEnc": "QuranEnc에서 검토됨",
+    "noTranslation": "이 언어로 검토된 의미 번역은 아직 없습니다. 꾸란은 아랍어로 표시됩니다."
   },
   "tafsir": {
     "none": "이 구절의 해설(타프시르)은 아직 없습니다."

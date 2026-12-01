@@ -10,7 +10,8 @@ import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
 import { ReadingService, TEXT_SIZES } from '@shared/service/reading.service';
 import { SettingsService } from '@shared/service/settings.service';
-import { localNumber, mushafNumber, reportLink, splitBasmala, surahName } from '@shared/utils/quran-text';
+import { LocalStore } from '@shared/service/local-store';
+import { localNumber, mushafNumber, reportLink, splitBasmala, surahName, translationText } from '@shared/utils/quran-text';
 import { AyahActionsComponent } from './ayah-actions';
 
 /** One ayah as the reader draws it. */
@@ -54,6 +55,9 @@ export class ReaderComponent {
 
   /** The position, text size and markers. */
   protected readonly reading = inject(ReadingService);
+
+  /** The device's storage, for the translation's choice. */
+  private readonly store = inject(LocalStore);
 
   /** The player, for the playing ayah. */
   protected readonly player = inject(PlayerService);
@@ -110,6 +114,17 @@ export class ReaderComponent {
     });
   });
 
+  /** Whether the translation of the meanings is shown under the text (kept on the device). */
+  protected readonly showTranslation = signal<boolean>(this.store.read('showTranslation', false));
+
+  /** The surah's translation in the interface language, when it is shown (none in Arabic). */
+  protected readonly translation = injectQuery(() => ({
+    queryKey: ['translation', this.number(), this.settings.preferences().lang],
+    queryFn: () => this.quran.getSurahTranslation(this.number()),
+    enabled: this.showTranslation() && this.settings.preferences().lang !== 'ar',
+    staleTime: 60 * 60 * 1000,
+  }));
+
   /** The ayah whose actions are open, or `null`. */
   protected readonly selected = signal<DtoAyah | null>(null);
 
@@ -127,6 +142,22 @@ export class ReaderComponent {
 
   /** The link that reports a mistake in this surah. */
   protected readonly report = computed(() => reportLink(`Quran ${this.number()}`));
+
+  /** Shows or hides the translation of the meanings, and remembers the choice. */
+  protected toggleTranslation(): void {
+    this.showTranslation.update((s) => !s);
+    this.store.write('showTranslation', this.showTranslation());
+  }
+
+  /**
+   * A translation's text for reading.
+   *
+   * @param text the text as received
+   * @returns the text without its footnote marks
+   */
+  protected plain(text: string): string {
+    return translationText(text);
+  }
 
   /** When the position was last saved, so scrolling saves it at most twice a second. */
   private lastSave = 0;

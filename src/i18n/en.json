@@ -338,7 +338,12 @@
     "byPage": "Mushaf pages",
     "bySurah": "By surah",
     "previousPage": "Previous page",
-    "nextPage": "Next page"
+    "nextPage": "Next page",
+    "translation": "Translation of the meanings",
+    "translationNote": "A translation of the meanings is not the Quran; the Quran is the Arabic text.",
+    "translationSource": "Source",
+    "reviewedOnQuranEnc": "Reviewed on QuranEnc",
+    "noTranslation": "No reviewed translation of the meanings in this language yet; the Quran is shown in Arabic."
   },
   "tafsir": {
     "none": "No tafsir is available for this ayah yet."

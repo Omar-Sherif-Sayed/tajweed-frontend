@@ -338,7 +338,12 @@
     "byPage": "Pagine del mushaf",
     "bySurah": "Per sura",
     "previousPage": "Pagina precedente",
-    "nextPage": "Pagina successiva"
+    "nextPage": "Pagina successiva",
+    "translation": "Traduzione dei significati",
+    "translationNote": "Una traduzione dei significati non è il Corano; il Corano è il testo arabo.",
+    "translationSource": "Fonte",
+    "reviewedOnQuranEnc": "Revisionata su QuranEnc",
+    "noTranslation": "Non c'è ancora una traduzione revisionata dei significati in questa lingua; il Corano è mostrato in arabo."
   },
   "tafsir": {
     "none": "Non c’è ancora un tafsir per questo versetto."

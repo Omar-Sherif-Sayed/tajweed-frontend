@@ -34,6 +34,18 @@
       >
         +
       </button>
+      @if (lang() !== 'ar') {
+        <button
+          type="button"
+          class="rounded-full border px-3 py-1.5 text-sm"
+          [class.border-primary]="showTranslation()"
+          [class.border-border]="!showTranslation()"
+          [attr.aria-pressed]="showTranslation()"
+          (click)="toggleTranslation()"
+        >
+          {{ 'reader.translation' | translate }}
+        </button>
+      }
       <button type="button" class="rounded-full bg-primary px-4 py-1.5 text-sm text-onprimary" (click)="listen()">
         {{ 'actions.listen' | translate }}
       </button>
@@ -68,6 +80,38 @@
       }
     </p>
   </article>
+
+  @if (showTranslation() && lang() !== 'ar') {
+    <section class="mt-4 rounded-2xl border border-border bg-surface px-4 py-4 sm:px-6" [attr.aria-label]="'reader.translation' | translate">
+      <h2 class="font-heading text-lg font-bold text-ink">{{ 'reader.translation' | translate }}</h2>
+      <p class="text-xs text-muted">{{ 'reader.translationNote' | translate }}</p>
+      @if (translation.isPending()) {
+        <p class="mt-3 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+      } @else if (translation.isError()) {
+        <p class="mt-3 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+      } @else if (translation.data(); as t) {
+        @if (t.source; as s) {
+          <ol class="mt-3 space-y-2" [attr.lang]="s.language">
+            @for (a of t.ayahs; track a.ayahNumber) {
+              <li class="flex gap-2 text-sm leading-relaxed text-ink">
+                <span class="shrink-0 font-quran text-dot" lang="ar">{{ mushaf(a.ayahNumber) }}</span>
+                <span>{{ plain(a.text) }}</span>
+              </li>
+            }
+          </ol>
+          <p class="mt-3 border-t border-border pt-2 text-xs text-muted">
+            {{ 'reader.translationSource' | translate }}: <bdi>{{ s.name }}</bdi> — <bdi>{{ s.translator }}</bdi>
+            @if (s.quranEncUrl) {
+              · <a [href]="s.quranEncUrl" target="_blank" rel="noopener" class="underline">{{ 'reader.reviewedOnQuranEnc' | translate }}</a>
+            }
+            · <a [href]="s.providerUrl" target="_blank" rel="noopener" class="underline">{{ s.provider }}</a>
+          </p>
+        } @else {
+          <p class="mt-3 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'reader.noTranslation' | translate }}</p>
+        }
+      }
+    </section>
+  }
 
   <nav class="mt-4 flex items-center justify-between gap-2 text-sm">
     @if (d.surah.number > 1) {

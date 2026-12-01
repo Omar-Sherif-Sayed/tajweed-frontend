@@ -338,7 +338,12 @@
     "byPage": "Mushaf sayfaları",
     "bySurah": "Sure sure",
     "previousPage": "Önceki sayfa",
-    "nextPage": "Sonraki sayfa"
+    "nextPage": "Sonraki sayfa",
+    "translation": "Meâl (anlamların tercümesi)",
+    "translationNote": "Anlamların tercümesi Kur'an değildir; Kur'an Arapça metindir.",
+    "translationSource": "Kaynak",
+    "reviewedOnQuranEnc": "QuranEnc'de gözden geçirilmiş",
+    "noTranslation": "Bu dilde henüz gözden geçirilmiş bir meâl yok; Kur'an Arapça gösterilir."
   },
   "tafsir": {
     "none": "Bu ayetin tefsiri henüz yok."

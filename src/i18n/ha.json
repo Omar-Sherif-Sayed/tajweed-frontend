@@ -338,7 +338,12 @@
     "byPage": "Shafukan mushafi",
     "bySurah": "Ta sura",
     "previousPage": "Shafin da ya gabata",
-    "nextPage": "Shafi na gaba"
+    "nextPage": "Shafi na gaba",
+    "translation": "Fassarar ma'anoni",
+    "translationNote": "Fassarar ma'anoni ba Alƙur'ani ba ce; Alƙur'ani shi ne rubutun Larabci.",
+    "translationSource": "Majiya",
+    "reviewedOnQuranEnc": "An duba a QuranEnc",
+    "noTranslation": "Babu fassarar ma'anoni da aka duba a wannan harshe tukuna; ana nuna Alƙur'ani da Larabci."
   },
   "tafsir": {
     "none": "Babu tafsirin wannan aya tukuna."

@@ -338,7 +338,12 @@
     "byPage": "মুসহাফের পৃষ্ঠা",
     "bySurah": "সূরা অনুযায়ী",
     "previousPage": "আগের পৃষ্ঠা",
-    "nextPage": "পরের পৃষ্ঠা"
+    "nextPage": "পরের পৃষ্ঠা",
+    "translation": "অর্থের অনুবাদ",
+    "translationNote": "অর্থের অনুবাদ কুরআন নয়; কুরআন হলো আরবি পাঠ।",
+    "translationSource": "উৎস",
+    "reviewedOnQuranEnc": "QuranEnc-এ পর্যালোচিত",
+    "noTranslation": "এই ভাষায় এখনো পর্যালোচিত অর্থানুবাদ নেই; কুরআন আরবিতে দেখানো হয়।"
   },
   "tafsir": {
     "none": "এই আয়াতের তাফসীর এখনো নেই।"

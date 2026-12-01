@@ -338,7 +338,12 @@
     "byPage": "Kurasa za msahafu",
     "bySurah": "Kwa sura",
     "previousPage": "Ukurasa uliotangulia",
-    "nextPage": "Ukurasa unaofuata"
+    "nextPage": "Ukurasa unaofuata",
+    "translation": "Tafsiri ya maana",
+    "translationNote": "Tafsiri ya maana si Qur'ani; Qur'ani ni maandishi ya Kiarabu.",
+    "translationSource": "Chanzo",
+    "reviewedOnQuranEnc": "Imepitiwa na QuranEnc",
+    "noTranslation": "Bado hakuna tafsiri ya maana iliyopitiwa katika lugha hii; Qur'ani inaonyeshwa kwa Kiarabu."
   },
   "tafsir": {
     "none": "Bado hakuna tafsiri ya aya hii."

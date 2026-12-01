@@ -338,7 +338,12 @@
     "byPage": "د مصحف پاڼې",
     "bySurah": "د سورت له مخې",
     "previousPage": "مخکینۍ پاڼه",
-    "nextPage": "بله پاڼه"
+    "nextPage": "بله پاڼه",
+    "translation": "د معناګانو ژباړه",
+    "translationNote": "د معناګانو ژباړه قرآن نه دی؛ قرآن عربي متن دی.",
+    "translationSource": "سرچینه",
+    "reviewedOnQuranEnc": "په QuranEnc کې کتل شوې",
+    "noTranslation": "په دې ژبه کې لا د معناګانو کتل شوې ژباړه نشته؛ قرآن په عربي ښودل کېږي."
   },
   "tafsir": {
     "none": "د دې آیت تفسیر لا نشته."
