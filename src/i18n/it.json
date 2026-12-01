@@ -119,7 +119,8 @@
     "loading": "Caricamento…",
     "retry": "Riprova",
     "search": "Cerca",
-    "remove": "Rimuovi"
+    "remove": "Rimuovi",
+    "noMatch": "Nessun risultato"
   },
   "player": {
     "choose": "Scegli un recitatore",
@@ -471,5 +472,8 @@
     },
     "firstTime": "La prima ricerca in una zona può richiedere un minuto o due; poi è immediata.",
     "moreComing": "Le moschee dei riquadri vicini si aggiungono man mano che arrivano…"
+  },
+  "reciters": {
+    "search": "Cerca per recitatore, mushaf o riwaya"
   }
 }

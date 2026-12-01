@@ -119,7 +119,8 @@
     "loading": "Wird geladen…",
     "retry": "Erneut versuchen",
     "search": "Suchen",
-    "remove": "Entfernen"
+    "remove": "Entfernen",
+    "noMatch": "Keine Treffer"
   },
   "player": {
     "choose": "Rezitator wählen",
@@ -471,5 +472,8 @@
     },
     "firstTime": "Die erste Suche in einer Gegend kann ein bis zwei Minuten dauern; danach geht es sofort.",
     "moreComing": "Die Moscheen der Nachbarquadrate kommen hinzu, sobald sie eintreffen…"
+  },
+  "reciters": {
+    "search": "Nach Rezitator, Mushaf oder Riwaya suchen"
   }
 }

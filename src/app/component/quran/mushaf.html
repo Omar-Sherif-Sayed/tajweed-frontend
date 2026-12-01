@@ -108,7 +108,7 @@
   <div class="band" [class.big]="opening">
     <span class="medal"><small>ترتيبها</small>{{ mushaf(n) }}</span>
     @if (fonts.names()) {
-      <span class="name qname" [attr.aria-label]="'سورة ' + (surah(n)?.nameAr ?? '')"><span aria-hidden="true">surah{{ nameCode(n) }}</span></span>
+      <span class="name qname" dir="rtl" [attr.aria-label]="'سورة ' + (surah(n)?.nameAr ?? '')"><span class="qpair" aria-hidden="true"><span>surah</span><span>{{ nameCode(n) }}</span></span></span>
     } @else {
       <span class="name">سورة {{ surah(n)?.nameAr }}</span>
     }

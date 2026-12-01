@@ -1,4 +1,5 @@
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { SelectComponent, SelectOption } from '@shared/component/general/select/select';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PlaceFormComponent } from '@shared/component/business/place-form/place-form';
 import { METHOD_IDS, methodSource, nextPrayer, prayerTimes, lastThirdOfNight, TIME_NAMES } from '@shared/service/prayer/prayer-calc';
@@ -14,7 +15,7 @@ import { localNumber } from '@shared/utils/quran-text';
  */
 @Component({
   selector: 'tj-prayer',
-  imports: [TranslatePipe, PlaceFormComponent],
+  imports: [TranslatePipe, PlaceFormComponent, SelectComponent],
   templateUrl: './prayer.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -27,6 +28,18 @@ export class PrayerComponent {
 
   /** The methods, for the picker. */
   protected readonly methods = METHOD_IDS;
+
+  /** The picker's choices: the country's default first (an empty value, marked ✓), then every method. */
+  protected readonly methodOptions = computed<SelectOption[]>(() => [
+    { value: '', label: 'prayer.method' + this.prayer.defaultMethod().id, suffix: ' ✓' },
+    ...METHOD_IDS.map((id) => ({ value: id, label: 'prayer.method' + id })),
+  ]);
+
+  /** The two times of Asr. */
+  protected readonly schoolOptions: readonly SelectOption[] = [
+    { value: 'standard', label: 'prayer.asrStandard' },
+    { value: 'hanafi', label: 'prayer.asrHanafi' },
+  ];
 
   /** The names of the times. */
   protected readonly names = TIME_NAMES;
@@ -109,7 +122,7 @@ export class PrayerComponent {
    *
    * @param value the picker's value
    */
-  protected chooseMethod(value: string): void {
-    this.prayer.chooseMethod(value === '' ? null : value);
+  protected chooseMethod(value: string | number): void {
+    this.prayer.chooseMethod(value === '' ? null : String(value));
   }
 }

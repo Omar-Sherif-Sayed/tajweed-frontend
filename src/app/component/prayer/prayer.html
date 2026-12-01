@@ -31,30 +31,28 @@
   }
 
   <section class="mt-4 grid gap-3 sm:grid-cols-2">
-    <label class="block text-sm">
+    <div class="block text-sm">
       <span class="font-bold">{{ 'prayer.method' | translate }}</span>
-      <select
-        class="mt-1 w-full rounded-lg border border-border bg-surface px-2 py-1.5"
+      <tj-select
+        class="mt-1 w-full"
+        [options]="methodOptions()"
         [value]="prayer.chosenMethod() ?? ''"
-        (change)="chooseMethod($any($event.target).value)"
-      >
-        <option value="">{{ 'prayer.method' + prayer.defaultMethod().id | translate }} ✓</option>
-        @for (id of methods; track id) {
-          <option [value]="id">{{ 'prayer.method' + id | translate }}</option>
-        }
-      </select>
-    </label>
-    <label class="block text-sm">
+        [label]="'prayer.method' | translate"
+        [translated]="true"
+        (valueChange)="chooseMethod($event)"
+      />
+    </div>
+    <div class="block text-sm">
       <span class="font-bold">{{ 'prayer.asrTime' | translate }}</span>
-      <select
-        class="mt-1 w-full rounded-lg border border-border bg-surface px-2 py-1.5"
+      <tj-select
+        class="mt-1 w-full"
+        [options]="schoolOptions"
         [value]="prayer.school()"
-        (change)="prayer.chooseSchool($any($event.target).value)"
-      >
-        <option value="standard">{{ 'prayer.asrStandard' | translate }}</option>
-        <option value="hanafi">{{ 'prayer.asrHanafi' | translate }}</option>
-      </select>
-    </label>
+        [label]="'prayer.asrTime' | translate"
+        [translated]="true"
+        (valueChange)="prayer.chooseSchool($any($event))"
+      />
+    </div>
   </section>
   @if (prayer.usingFallback()) {
     <p class="mt-2 rounded-xl bg-dotsoft p-3 text-sm">{{ 'prayer.methodDefault' | translate }}</p>

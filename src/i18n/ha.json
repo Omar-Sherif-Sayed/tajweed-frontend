@@ -119,7 +119,8 @@
     "loading": "Ana lodawa…",
     "retry": "Sake gwadawa",
     "search": "Nema",
-    "remove": "Cire"
+    "remove": "Cire",
+    "noMatch": "Babu wanda ya dace"
   },
   "player": {
     "choose": "Zaɓi makaranci",
@@ -471,5 +472,8 @@
     },
     "firstTime": "Binciken farko a wani yanki na iya ɗaukar minti ɗaya ko biyu; bayan haka nan take.",
     "moreComing": "Ana ƙara masallatan murabba'ai makwabta yayin da suke isowa…"
+  },
+  "reciters": {
+    "search": "Nemo da sunan mai karatu, mushafi ko riwaya"
   }
 }

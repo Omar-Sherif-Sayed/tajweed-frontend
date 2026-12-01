@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { SelectComponent, SelectOption } from '@shared/component/general/select/select';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { DtoRecitationSummary } from '@shared/schema/response/reciter';
 import { PlayerService } from '@shared/service/audio/player.service';
@@ -22,7 +23,7 @@ const LETTERS = ['ا', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز
  */
 @Component({
   selector: 'tj-kids',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, SelectComponent],
   templateUrl: './kids.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -73,6 +74,16 @@ export class KidsComponent {
         .map((x) => ({ id: x.id, name: this.lang() === 'ar' ? r.nameAr : r.nameEn })),
     ),
   );
+
+  /** The interface texts. */
+  private readonly texts = inject(TranslateService);
+
+  /** The muallim recitations for the list: «الحصري · المصحف المعلم». */
+  protected readonly muallimOptions = computed<SelectOption[]>(() => {
+    this.lang();
+    const style = String(this.texts.instant('player.MUALLIM'));
+    return this.muallim().map((m) => ({ value: m.id, label: `${m.name} · ${style}` }));
+  });
 
   /** The muallim recitation used: the visitor's choice, or the first. */
   protected readonly current = computed(() => this.chosen() ?? this.muallim()[0]?.id ?? null);

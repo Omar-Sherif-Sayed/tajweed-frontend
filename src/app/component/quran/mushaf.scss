@@ -236,6 +236,17 @@
   font-weight: 400;
 }
 
+// In this font «surah» draws «سورة» and «007» draws the name — two ligatures. Written together («surah007») the Latin
+// text runs left to right and puts «سورة» after the name («الأعراف سورة» — the author, 2026-12-01); as two isolated
+// pieces in a right-to-left box, «سورة» comes first, on the right, as printed.
+.band .name.qname .qpair {
+  white-space: nowrap;
+}
+
+.band .name.qname .qpair > span {
+  display: inline-block;
+}
+
 .band.big .name.qname {
   font-size: 10cqw;
 }

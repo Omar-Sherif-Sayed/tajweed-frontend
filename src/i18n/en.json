@@ -119,7 +119,8 @@
     "loading": "Loading…",
     "retry": "Try again",
     "search": "Search",
-    "remove": "Remove"
+    "remove": "Remove",
+    "noMatch": "Nothing matches"
   },
   "player": {
     "choose": "Choose a reciter",
@@ -471,5 +472,8 @@
     },
     "firstTime": "The first search of an area can take a minute or two; after that it is instant.",
     "moreComing": "The mosques of the neighbouring squares are added as they arrive…"
+  },
+  "reciters": {
+    "search": "Search by reciter, mushaf or riwayah"
   }
 }

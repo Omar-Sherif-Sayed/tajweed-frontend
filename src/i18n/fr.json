@@ -119,7 +119,8 @@
     "loading": "Chargement…",
     "retry": "Réessayer",
     "search": "Rechercher",
-    "remove": "Supprimer"
+    "remove": "Supprimer",
+    "noMatch": "Aucun résultat"
   },
   "player": {
     "choose": "Choisir un récitateur",
@@ -471,5 +472,8 @@
     },
     "firstTime": "La première recherche dans une zone peut prendre une ou deux minutes ; ensuite, elle est immédiate.",
     "moreComing": "Les mosquées des carrés voisins s'ajoutent à mesure qu'elles arrivent…"
+  },
+  "reciters": {
+    "search": "Rechercher par récitateur, moushaf ou riwaya"
   }
 }

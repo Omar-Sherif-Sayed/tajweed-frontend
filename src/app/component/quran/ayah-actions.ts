@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { SelectComponent, SelectOption } from '@shared/component/general/select/select';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { DtoAyah, DtoSurah } from '@shared/schema/response/quran';
 import { PlayerService } from '@shared/service/audio/player.service';
@@ -21,7 +22,7 @@ import { localNumber, reportLink, surahName } from '@shared/utils/quran-text';
  */
 @Component({
   selector: 'tj-ayah-actions',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, SelectComponent],
   templateUrl: './ayah-actions.html',
   host: { '(document:keydown.escape)': 'closed.emit()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -98,6 +99,16 @@ export class AyahActionsComponent {
   /** The ayah numbers after this one, for «to ayah». */
   protected readonly following = computed(() =>
     Array.from({ length: this.surah().ayahCount - this.ayah().number + 1 }, (_, i) => this.ayah().number + i),
+  );
+
+  /** «To ayah» for the list. */
+  protected readonly followingOptions = computed<SelectOption[]>(() =>
+    this.following().map((n) => ({ value: n, label: this.num(n) })),
+  );
+
+  /** How many times the range is heard. */
+  protected readonly repeatOptions = computed<SelectOption[]>(() =>
+    [1, 2, 3, 5, 7, 10].map((n) => ({ value: n, label: 'actions.repeat', params: { n: this.num(n) } })),
   );
 
   /** The visitor's notes. */

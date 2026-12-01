@@ -119,7 +119,8 @@
     "loading": "Yuklanmoqda…",
     "retry": "Qayta urinish",
     "search": "Qidirish",
-    "remove": "Oʻchirish"
+    "remove": "Oʻchirish",
+    "noMatch": "Hech narsa topilmadi"
   },
   "player": {
     "choose": "Qorini tanlang",
@@ -471,5 +472,8 @@
     },
     "firstTime": "Hududdagi birinchi qidiruv bir-ikki daqiqa olishi mumkin; keyin darhol.",
     "moreComing": "Qo‘shni kvadratlar masjidlari kelishi bilan qo‘shiladi…"
+  },
+  "reciters": {
+    "search": "Qori, mushaf yoki rivoyat boʻyicha qidirish"
   }
 }

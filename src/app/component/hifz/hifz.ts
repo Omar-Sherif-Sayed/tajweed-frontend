@@ -1,5 +1,6 @@
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { SelectComponent, SelectOption } from '@shared/component/general/select/select';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { DtoAyah } from '@shared/schema/response/quran';
 import { PlayerService } from '@shared/service/audio/player.service';
@@ -28,7 +29,7 @@ interface DrawnAyah {
  */
 @Component({
   selector: 'tj-hifz',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, SelectComponent],
   templateUrl: './hifz.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -110,12 +111,22 @@ export class HifzComponent {
     afterNextRender(() => this.today.set(dayKey(new Date())));
   }
 
+  /** The surahs for the list: «٢ · البقرة». */
+  protected readonly surahOptions = computed<SelectOption[]>(() =>
+    (this.surahs.data() ?? []).map((s) => ({ value: s.number, label: `${this.num(s.number)} · ${this.nameOf(s.number)}` })),
+  );
+
+  /** How many times the range is heard. */
+  protected readonly repeatOptions = computed<SelectOption[]>(() =>
+    [1, 3, 5, 10, 20].map((n) => ({ value: n, label: `× ${this.num(n)}` })),
+  );
+
   /**
    * Chooses the surah; the range becomes its first five ayahs.
    *
    * @param value the surah's number, from the list
    */
-  protected chooseSurah(value: string): void {
+  protected chooseSurah(value: string | number): void {
     this.surah.set(Number(value));
     this.from.set(1);
     this.to.set(Math.min(5, this.surahs.data()?.find((s) => s.number === Number(value))?.ayahCount ?? 5));

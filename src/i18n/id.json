@@ -119,7 +119,8 @@
     "loading": "Memuat…",
     "retry": "Coba lagi",
     "search": "Cari",
-    "remove": "Hapus"
+    "remove": "Hapus",
+    "noMatch": "Tidak ada yang cocok"
   },
   "player": {
     "choose": "Pilih qari",
@@ -471,5 +472,8 @@
     },
     "firstTime": "Pencarian pertama di suatu area bisa memakan satu-dua menit; setelah itu langsung.",
     "moreComing": "Masjid dari kotak-kotak sebelah ditambahkan begitu tiba…"
+  },
+  "reciters": {
+    "search": "Cari berdasarkan qari, mushaf, atau riwayat"
   }
 }

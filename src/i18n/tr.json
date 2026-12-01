@@ -119,7 +119,8 @@
     "loading": "Yükleniyor…",
     "retry": "Tekrar dene",
     "search": "Ara",
-    "remove": "Kaldır"
+    "remove": "Kaldır",
+    "noMatch": "Eşleşen sonuç yok"
   },
   "player": {
     "choose": "Kâri seçin",
@@ -471,5 +472,8 @@
     },
     "firstTime": "Bir bölgedeki ilk arama bir iki dakika sürebilir; sonrası anında.",
     "moreComing": "Komşu karelerin camileri geldikçe eklenir…"
+  },
+  "reciters": {
+    "search": "Kârî, mushaf veya rivayete göre ara"
   }
 }

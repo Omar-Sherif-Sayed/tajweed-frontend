@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { SelectComponent, SelectOption } from '@shared/component/general/select/select';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { DtoRecitationSummary } from '@shared/schema/response/reciter';
 import { PlayerService, RecitationMode } from '@shared/service/audio/player.service';
@@ -8,6 +9,7 @@ import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber, surahName } from '@shared/utils/quran-text';
+import { filterReciters } from '@shared/utils/reciter-search';
 
 /** The languages that show the reciters' Arabic names (the others show their English names). */
 const ARABIC_NAMES = ['ar', 'ur', 'fa', 'ps'];
@@ -20,7 +22,7 @@ const ARABIC_NAMES = ['ar', 'ur', 'fa', 'ps'];
  */
 @Component({
   selector: 'tj-recitation',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, SelectComponent],
   templateUrl: './recitation.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -46,6 +48,17 @@ export class RecitationComponent {
     queryFn: () => this.reciters.getReciters(),
     staleTime: 60 * 60 * 1000,
   }));
+
+  /** The interface texts, for searching the styles by their names. */
+  private readonly texts = inject(TranslateService);
+
+  /** What the visitor typed in the reciters' search. */
+  protected readonly query = signal('');
+
+  /** The reciters that match the search — by the sheikh, the mushaf or the riwayah (the author, 2026-12-01). */
+  protected readonly shown = computed(() =>
+    filterReciters(this.list.data() ?? [], this.query(), (s) => String(this.texts.instant(`player.${s}`))),
+  );
 
   /** The chosen recitation, with its surahs and sources. */
   protected readonly recitation = injectQuery(() => ({
@@ -90,6 +103,26 @@ export class RecitationComponent {
 
   /** The ayah numbers of the chosen surah. */
   protected readonly ayahNumbers = computed(() => Array.from({ length: this.ayahCount() }, (_, i) => i + 1));
+
+  /** The recitation's surahs for the list: «٢. البقرة». */
+  protected readonly surahOptions = computed<SelectOption[]>(() =>
+    (this.recitation.data()?.surahs ?? []).map((n) => ({ value: n, label: `${this.num(n)}. ${this.nameOf(n)}` })),
+  );
+
+  /** «From ayah» for the list. */
+  protected readonly fromOptions = computed<SelectOption[]>(() =>
+    this.ayahNumbers().map((n) => ({ value: n, label: this.num(n) })),
+  );
+
+  /** «To ayah» for the list: from the first ayah chosen. */
+  protected readonly toOptions = computed<SelectOption[]>(() =>
+    this.ayahNumbers().filter((n) => n >= this.from()).map((n) => ({ value: n, label: this.num(n) })),
+  );
+
+  /** How many times the surah or the range is heard. */
+  protected readonly repeatOptions = computed<SelectOption[]>(() =>
+    [1, 2, 3, 5, 7, 10].map((n) => ({ value: n, label: 'actions.repeat', params: { n: this.num(n) } })),
+  );
 
   /**
    * The label of a recitation: its style when known, otherwise its own label (client guide §5 rule 2).

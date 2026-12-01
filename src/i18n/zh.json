@@ -119,7 +119,8 @@
     "loading": "加载中…",
     "retry": "重试",
     "search": "搜索",
-    "remove": "删除"
+    "remove": "删除",
+    "noMatch": "没有匹配项"
   },
   "player": {
     "choose": "选择诵读者",
@@ -471,5 +472,8 @@
     },
     "firstTime": "某个地区的首次搜索可能需要一两分钟，之后即时显示。",
     "moreComing": "相邻方格的清真寺到达后即加入…"
+  },
+  "reciters": {
+    "search": "按诵读者、经本或传本搜索"
   }
 }

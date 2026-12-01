@@ -17,14 +17,10 @@
     }
 
     <div class="mt-3 flex flex-wrap items-center gap-3 text-sm">
-      <label class="flex items-center gap-1.5">
+      <div class="flex items-center gap-1.5">
         {{ 'player.surah' | translate }}
-        <select class="rounded-lg border border-border bg-surface px-2 py-1" [value]="surah()" (change)="chooseSurah(+$any($event.target).value)">
-          @for (n of r.surahs; track n) {
-            <option [value]="n">{{ num(n) }}. {{ nameOf(n) }}</option>
-          }
-        </select>
-      </label>
+        <tj-select [options]="surahOptions()" [value]="surah()" [label]="'player.surah' | translate" (valueChange)="chooseSurah(+$event)" />
+      </div>
       <div class="flex flex-wrap rounded-full border border-border p-0.5" role="radiogroup">
         @for (m of ['surah', 'range', 'endless']; track m) {
           @if (m !== 'range' || canRange()) {
@@ -46,25 +42,15 @@
 
     @if (canRange() && mode() !== 'surah') {
       <div class="mt-3 flex flex-wrap items-center gap-3 text-sm">
-        <label class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1.5">
           {{ 'player.from' | translate }}
-          <select class="rounded-lg border border-border bg-surface px-2 py-1" [value]="from()" (change)="from.set(+$any($event.target).value)">
-            @for (n of ayahNumbers(); track n) {
-              <option [value]="n">{{ num(n) }}</option>
-            }
-          </select>
-        </label>
+          <tj-select [options]="fromOptions()" [value]="from()" [label]="'player.from' | translate" (valueChange)="from.set(+$event)" />
+        </div>
         @if (mode() === 'range') {
-          <label class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5">
             {{ 'actions.to' | translate }}
-            <select class="rounded-lg border border-border bg-surface px-2 py-1" [value]="to() ?? ayahCount()" (change)="to.set(+$any($event.target).value)">
-              @for (n of ayahNumbers(); track n) {
-                @if (n >= from()) {
-                  <option [value]="n">{{ num(n) }}</option>
-                }
-              }
-            </select>
-          </label>
+            <tj-select [options]="toOptions()" [value]="to() ?? ayahCount()" [label]="'actions.to' | translate" (valueChange)="to.set(+$event)" />
+          </div>
         }
       </div>
     }
@@ -74,11 +60,7 @@
 
     <div class="mt-3 flex flex-wrap items-center gap-3 text-sm">
       @if (mode() !== 'endless') {
-        <select class="rounded-lg border border-border bg-surface px-2 py-1" [value]="repeat()" (change)="repeat.set(+$any($event.target).value)">
-          @for (n of [1, 2, 3, 5, 7, 10]; track n) {
-            <option [value]="n">{{ 'actions.repeat' | translate: { n: num(n) } }}</option>
-          }
-        </select>
+        <tj-select [options]="repeatOptions()" [value]="repeat()" [translated]="true" (valueChange)="repeat.set(+$event)" />
       }
       <button type="button" class="rounded-full bg-primary px-5 py-1.5 text-onprimary" (click)="play()">{{ 'common.play' | translate }}</button>
     </div>
@@ -92,8 +74,21 @@
 } @else if (list.isError()) {
   <p class="mt-2 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
 }
+@if (list.data()) {
+  <input
+    type="search"
+    class="mt-2 w-full rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-ink"
+    [placeholder]="'reciters.search' | translate"
+    [attr.aria-label]="'reciters.search' | translate"
+    [value]="query()"
+    (input)="query.set($any($event.target).value)"
+  />
+  @if (!shown().length) {
+    <p class="mt-2 text-sm text-muted" role="status">{{ 'common.noMatch' | translate }}</p>
+  }
+}
 <ul class="mt-2 space-y-3">
-  @for (reciter of list.data() ?? []; track reciter.id) {
+  @for (reciter of shown(); track reciter.id) {
     <li class="rounded-xl border border-border bg-surface p-3">
       <p class="font-bold text-ink">{{ arabic() ? reciter.nameAr : reciter.nameEn }}</p>
       <ul class="mt-2 flex flex-wrap gap-2">

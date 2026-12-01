@@ -186,6 +186,16 @@ public/landscapes/             GENERATED copies of design 3's 56 landscapes (day
   ready yet opens `/sections/f<n>` (its name, that it is not ready, what it waits for — no content made up), and
   `/sections` lists them all by design 3's groups. Names from the design (`feature.f<n>`, `sections.group.*`); a test
   checks F1 – F51 once each and every link against the routes.
+- **Drop-down lists** (2026-12-01, the author: every list searchable): pages never use a native `<select>`; they use
+  `tj-select` (`shared/component/general/select`) with `SelectOption`s — a button with the current choice that opens a
+  list with a search box (↓ ↑ Enter Escape; `combobox` + `listbox` for screen readers), placed with `position: fixed`
+  inside the screen. Labels may be text keys (`[translated]="true"`, with `params` and an untranslated `suffix`). The
+  search of every list and of the reciters goes through `shared/utils/search-key.ts` (`matchesSearch`: tashkeel, alef
+  forms, ى / ي, ة / ه and the digits' script ignored; every word typed, in any order). The reciters' page searches the
+  sheikh, the mushaf and the riwayah (`shared/utils/reciter-search.ts`).
+- **The surah band's name** (2026-12-01): the surah-names font draws «سورة» from `surah` and the name from `007` — two
+  ligatures; they are written as two isolated pieces in a `dir="rtl"` box (`.qpair`), never as `surah007`, which the
+  browser lays out left to right («الأعراف سورة»).
 - **Playback** (`shared/service/audio`): one `PlayerService` for recitations and radio — the rules of the client
   guide §5 and parent §8.3: sources in priority order (`FAILING` last, never dropped), the same source twice then the
   next, waits 1 s, 2 s, 4 s … capped at 30 s, without limit, at once on `online`; a surah file resumes at the last

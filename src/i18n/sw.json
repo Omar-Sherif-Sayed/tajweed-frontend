@@ -119,7 +119,8 @@
     "loading": "Inapakia…",
     "retry": "Jaribu tena",
     "search": "Tafuta",
-    "remove": "Ondoa"
+    "remove": "Ondoa",
+    "noMatch": "Hakuna kinacholingana"
   },
   "player": {
     "choose": "Chagua msomaji",
@@ -471,5 +472,8 @@
     },
     "firstTime": "Utafutaji wa kwanza katika eneo unaweza kuchukua dakika moja au mbili; baada ya hapo ni papo hapo.",
     "moreComing": "Misikiti ya miraba jirani huongezwa inapofika…"
+  },
+  "reciters": {
+    "search": "Tafuta kwa msomaji, msahafu au riwaya"
   }
 }

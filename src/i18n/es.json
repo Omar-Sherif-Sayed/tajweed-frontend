@@ -119,7 +119,8 @@
     "loading": "Cargando…",
     "retry": "Reintentar",
     "search": "Buscar",
-    "remove": "Quitar"
+    "remove": "Quitar",
+    "noMatch": "No hay coincidencias"
   },
   "player": {
     "choose": "Elige un recitador",
@@ -471,5 +472,8 @@
     },
     "firstTime": "La primera búsqueda en una zona puede tardar uno o dos minutos; después es inmediata.",
     "moreComing": "Las mezquitas de los cuadros vecinos se añaden a medida que llegan…"
+  },
+  "reciters": {
+    "search": "Buscar por recitador, mushaf o riwaya"
   }
 }

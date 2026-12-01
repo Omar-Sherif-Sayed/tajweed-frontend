@@ -36,25 +36,13 @@
   <h3 class="mt-4 text-sm font-bold">{{ 'actions.listen' | translate }}</h3>
   @if (canRange()) {
     <div class="mt-2 flex flex-wrap items-center gap-3 text-sm">
-      <label class="flex items-center gap-1.5">
+      <div class="flex items-center gap-1.5">
         {{ 'actions.to' | translate }}
-        <select
-          class="rounded-lg border border-border bg-surface px-2 py-1"
-          [value]="last()"
-          (change)="to.set(+$any($event.target).value)"
-        >
-          @for (n of following(); track n) {
-            <option [value]="n">{{ num(n) }}</option>
-          }
-        </select>
-      </label>
-      <label class="flex items-center gap-1.5">
-        <select class="rounded-lg border border-border bg-surface px-2 py-1" [value]="repeat()" (change)="repeat.set(+$any($event.target).value)">
-          @for (n of [1, 2, 3, 5, 7, 10]; track n) {
-            <option [value]="n">{{ 'actions.repeat' | translate: { n: num(n) } }}</option>
-          }
-        </select>
-      </label>
+        <tj-select [options]="followingOptions()" [value]="last()" [label]="'actions.to' | translate" (valueChange)="to.set(+$event)" />
+      </div>
+      <div class="flex items-center gap-1.5">
+        <tj-select [options]="repeatOptions()" [value]="repeat()" [translated]="true" (valueChange)="repeat.set(+$event)" />
+      </div>
       <span class="text-muted">{{ 'actions.range' | translate: { a: num(ayah().number), b: num(last()) } }}</span>
     </div>
   } @else {
