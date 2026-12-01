@@ -33,7 +33,7 @@
         @for (s of juzSurahs(); track s.number) {
           <li>
             <a
-              [routerLink]="['/', lang(), 'quran', 'page', s.startPage]"
+              [routerLink]="['/', lang(), 'quran', 'page', s.page]"
               class="flex items-center justify-between border-b border-border px-0.5 py-1.5"
               [class.font-bold]="s.number === currentSurah()"
               [class.text-ink]="s.number === currentSurah()"
@@ -43,8 +43,11 @@
                   <span class="me-1.5 inline-block size-1.5 rounded-full bg-dot align-middle"></span>
                 }
                 {{ num(s.number) }} · {{ nameOf(s.number) }}
+                @if (s.fromAyah) {
+                  <span class="text-xs text-muted">· {{ 'player.from' | translate }} {{ num(s.fromAyah) }}</span>
+                }
               </span>
-              <span class="text-muted">{{ num(s.startPage) }}</span>
+              <span class="text-muted">{{ num(s.page) }}</span>
             </a>
           </li>
         }

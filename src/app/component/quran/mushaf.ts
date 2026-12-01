@@ -43,6 +43,16 @@ interface OpenAyah {
   readonly surah: DtoSurah;
 }
 
+/** A surah in the list beside the pages: where it is read from in this juz. */
+interface JuzSurah {
+  /** The surah. */
+  readonly number: number;
+  /** The page it is read from in this juz. */
+  readonly page: number;
+  /** The ayah the juz begins at, when the juz begins inside this surah. */
+  readonly fromAyah: number | null;
+}
+
 /**
  * The mushaf as printed (F2, design 3 «8 · Web — the reader on a computer, two pages like an open mushaf»): the
  * Madinah mushaf of 1405H page by page — the same 15 lines, the same words on every line, the surah bands with
@@ -157,17 +167,31 @@ export class MushafComponent {
     return p?.ayahs[0]?.juz ?? null;
   });
 
-  /** The surahs that start in the juz, with their first pages — the list beside the pages. */
-  protected readonly juzSurahs = computed(() => {
+  /**
+   * Every surah read in the juz, with the page it is read from — the list beside the pages. A juz that begins inside a
+   * surah (juz 13 begins at Yusuf 53) lists that surah first, from the juz's first page and ayah (the author,
+   * 2026-12-01: Yusuf was missing from juz 13); then the surahs that start in the juz.
+   */
+  protected readonly juzSurahs = computed<JuzSurah[]>(() => {
     const juz = this.juz();
     const juzs = this.juzs.data();
     const surahs = this.surahs.data();
     if (!juz || !juzs || !surahs) {
       return [];
     }
-    const from = juzs[juz - 1].startPage;
+    const start = juzs[juz - 1];
     const to = juz < 30 ? juzs[juz].startPage : 605;
-    return surahs.filter((s) => s.startPage >= from && s.startPage < to);
+    const out: JuzSurah[] = [];
+    if (start.startAyahNumber > 1) {
+      out.push({ number: start.startSurahNumber, page: start.startPage, fromAyah: start.startAyahNumber });
+    }
+    for (const s of surahs) {
+      const continued = s.number === start.startSurahNumber && start.startAyahNumber > 1;
+      if (!continued && s.startPage >= start.startPage && s.startPage < to) {
+        out.push({ number: s.number, page: s.startPage, fromAyah: null });
+      }
+    }
+    return out;
   });
 
   /** The surah being read: the one the current page's first ayah belongs to. */
