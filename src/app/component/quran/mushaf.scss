@@ -191,13 +191,10 @@
   display: inline-block;
 }
 
+// The hovered ayah is tinted whole, on all its lines, by `background()` — not by `:hover`, which tints one line only.
 .ayah {
   cursor: pointer;
   border-radius: 4px;
-
-  &:hover {
-    background-color: var(--t-dotsoft);
-  }
 
   &:focus-visible {
     outline: 2px solid var(--t-dot);
@@ -227,12 +224,15 @@
   border-radius: 999px;
 }
 
-// The surah's name in the surah-names font (its ligature draws «سورة» and the name).
+// The surah's name in the surah-names font (its ligature draws «سورة» and the name), in a cartouche in the middle of the
+// band with room around it — as printed, the name never touches its frame (the author, 2026-12-01).
 .band .name.qname {
+  flex: 0 1 50%;
+  margin: 0.8cqw auto;
+  padding-inline: 3cqw;
   font-family: 'qcf-names', 'Amiri', serif;
-  font-size: 8cqw;
-  line-height: 0.8;
-  overflow: hidden;
+  font-size: 6.2cqw;
+  line-height: 1;
   font-weight: 400;
 }
 
@@ -241,6 +241,8 @@
 // pieces in a right-to-left box, «سورة» comes first, on the right, as printed.
 .band .name.qname .qpair {
   white-space: nowrap;
+  // The font's glyphs sit low in their line box: raised to the cartouche's middle.
+  transform: translateY(-0.5cqw);
 }
 
 .band .name.qname .qpair > span {
@@ -248,7 +250,7 @@
 }
 
 .band.big .name.qname {
-  font-size: 10cqw;
+  font-size: 7.6cqw;
 }
 
 // The ayah's number in a ring with a dotted edge, as the printed rosette.

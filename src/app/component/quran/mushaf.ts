@@ -167,6 +167,9 @@ export class MushafComponent {
   /** The ayah whose actions are open, with its surah. */
   protected readonly selected = signal<OpenAyah | null>(null);
 
+  /** The ayah under the pointer, as `surah:ayah` — highlighted whole, across its lines and pages. */
+  protected readonly hovered = signal<string | null>(null);
+
   /** The playing ayah, when the player follows the text (Hafs only). */
   protected readonly playing = computed(() => {
     const now = this.player.now();
@@ -287,14 +290,19 @@ export class MushafComponent {
   }
 
   /**
-   * The tint of an ayah's marker (F25), or the playing ayah's highlight.
+   * The tint of an ayah's marker (F25), the playing ayah's highlight, or the hovered ayah's — the whole ayah on every
+   * line it takes, its number too (the author, 2026-12-01: not only the line under the pointer).
    *
    * @param a the ayah
    * @returns the CSS colour, or `null`
    */
   protected background(a: DtoAyah): string | null {
-    if (this.playing() === `${a.surahNumber}:${a.number}`) {
+    const key = `${a.surahNumber}:${a.number}`;
+    if (this.playing() === key) {
       return 'var(--t-secondsoft)';
+    }
+    if (this.hovered() === key) {
+      return 'var(--t-dotsoft)';
     }
     const colour = this.reading.markerColour(a.surahNumber, a.number);
     return colour ? `${colour}26` : null;
@@ -308,6 +316,15 @@ export class MushafComponent {
    */
   protected numberColour(a: DtoAyah): string | null {
     return this.reading.markerColour(a.surahNumber, a.number) ?? null;
+  }
+
+  /**
+   * Marks the ayah under the pointer, or none.
+   *
+   * @param a the ayah, or `null` when the pointer leaves it
+   */
+  protected hover(a: DtoAyah | null): void {
+    this.hovered.set(a ? `${a.surahNumber}:${a.number}` : null);
   }
 
   /**
