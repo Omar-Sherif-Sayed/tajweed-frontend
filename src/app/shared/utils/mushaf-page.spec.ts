@@ -1,5 +1,5 @@
-import { DtoAyah, DtoPage } from '@shared/schema/response/quran';
-import { hizbLabel, juzName, layoutPage, quarterLabel, spreadStart } from './mushaf-page';
+import { DtoAyah, DtoJuz, DtoPage, DtoSurah } from '@shared/schema/response/quran';
+import { hizbLabel, juzName, juzSurahs, layoutPage, quarterLabel, spreadStart } from './mushaf-page';
 
 /**
  * An ayah for the tests.
@@ -124,5 +124,43 @@ describe('mushaf page layout', () => {
     expect(spreadStart(545)).toBe(545);
     expect(spreadStart(546)).toBe(545);
     expect(spreadStart(1)).toBe(1);
+  });
+});
+
+describe('juzSurahs', () => {
+  /**
+   * A surah for the tests: only its number and first page matter.
+   *
+   * @param number - the surah
+   * @param startPage - its first page
+   * @returns the surah
+   */
+  const surah = (number: number, startPage: number): DtoSurah => ({ number, startPage }) as unknown as DtoSurah;
+  const surahs = [surah(1, 1), surah(2, 2), surah(3, 50), surah(11, 221), surah(12, 235), surah(13, 249), surah(14, 255), surah(15, 262)];
+  const juzs: DtoJuz[] = [
+    { number: 1, startSurahNumber: 1, startAyahNumber: 1, startPage: 1 },
+    { number: 2, startSurahNumber: 2, startAyahNumber: 142, startPage: 22 },
+    ...Array.from({ length: 10 }, (_, i) => ({ number: i + 3, startSurahNumber: 2, startAyahNumber: 253, startPage: 42 + i })),
+    { number: 13, startSurahNumber: 12, startAyahNumber: 53, startPage: 242 },
+    { number: 14, startSurahNumber: 15, startAyahNumber: 1, startPage: 262 },
+  ];
+
+  it('lists first the surah a juz begins inside, from its ayah (juz 13: Yusuf from 53)', () => {
+    expect(juzSurahs(13, juzs, surahs)).toEqual([
+      { number: 12, page: 242, fromAyah: 53 },
+      { number: 13, page: 249, fromAyah: null },
+      { number: 14, page: 255, fromAyah: null },
+    ]);
+  });
+
+  it('lists a juz that begins with a surah as the surahs that start in it', () => {
+    expect(juzSurahs(1, juzs, surahs)).toEqual([
+      { number: 1, page: 1, fromAyah: null },
+      { number: 2, page: 2, fromAyah: null },
+    ]);
+  });
+
+  it('gives nothing for an unknown juz', () => {
+    expect(juzSurahs(31, juzs, surahs)).toEqual([]);
   });
 });

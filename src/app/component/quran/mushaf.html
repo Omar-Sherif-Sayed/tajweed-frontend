@@ -26,33 +26,7 @@
 
 <div class="mt-4 grid gap-5 lg:grid-cols-[14rem_1fr]">
   <aside class="hidden lg:block">
-    <img [src]="landscape()" alt="" class="aspect-[3/1] w-full rounded-xl object-cover" />
-    @if (juz(); as j) {
-      <h2 class="mt-4 font-heading text-base font-bold text-ink">{{ 'quran.juz' | translate: { n: num(j) } }}</h2>
-      <ul class="mt-1 text-sm">
-        @for (s of juzSurahs(); track s.number) {
-          <li>
-            <a
-              [routerLink]="['/', lang(), 'quran', 'page', s.page]"
-              class="flex items-center justify-between border-b border-border px-0.5 py-1.5"
-              [class.font-bold]="s.number === currentSurah()"
-              [class.text-ink]="s.number === currentSurah()"
-            >
-              <span>
-                @if (s.number === currentSurah()) {
-                  <span class="me-1.5 inline-block size-1.5 rounded-full bg-dot align-middle"></span>
-                }
-                {{ num(s.number) }} · {{ nameOf(s.number) }}
-                @if (s.fromAyah) {
-                  <span class="text-xs text-muted">· {{ 'player.from' | translate }} {{ num(s.fromAyah) }}</span>
-                }
-              </span>
-              <span class="text-muted">{{ num(s.page) }}</span>
-            </a>
-          </li>
-        }
-      </ul>
-    }
+    <tj-mushaf-juz-list [juz]="juz()" [juzs]="juzs.data()" [surahs]="surahs.data()" [current]="currentSurah()" />
   </aside>
 
   <div #spread class="spread" dir="rtl">

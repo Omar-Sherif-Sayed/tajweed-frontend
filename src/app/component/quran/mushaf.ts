@@ -22,8 +22,9 @@ import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { ReadingService } from '@shared/service/reading.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { juzName, layoutPage, PageLine, quarterLabel, QuarterLabel, spreadStart } from '@shared/utils/mushaf-page';
-import { localNumber, mushafNumber, reportLink, surahName } from '@shared/utils/quran-text';
+import { localNumber, mushafNumber, reportLink } from '@shared/utils/quran-text';
 import { AyahActionsComponent } from './ayah-actions';
+import { MushafJuzListComponent } from './mushaf-juz-list';
 
 /** One page of the spread, ready to draw. */
 interface DrawnPage {
@@ -43,16 +44,6 @@ interface OpenAyah {
   readonly surah: DtoSurah;
 }
 
-/** A surah in the list beside the pages: where it is read from in this juz. */
-interface JuzSurah {
-  /** The surah. */
-  readonly number: number;
-  /** The page it is read from in this juz. */
-  readonly page: number;
-  /** The ayah the juz begins at, when the juz begins inside this surah. */
-  readonly fromAyah: number | null;
-}
-
 /**
  * The mushaf as printed (F2, design 3 «8 · Web — the reader on a computer, two pages like an open mushaf»): the
  * Madinah mushaf of 1405H page by page — the same 15 lines, the same words on every line, the surah bands with
@@ -66,7 +57,7 @@ interface JuzSurah {
  */
 @Component({
   selector: 'tj-mushaf',
-  imports: [TranslatePipe, RouterLink, AyahActionsComponent, NgTemplateOutlet],
+  imports: [TranslatePipe, RouterLink, AyahActionsComponent, NgTemplateOutlet, MushafJuzListComponent],
   templateUrl: './mushaf.html',
   styleUrl: './mushaf.scss',
   host: { '(document:keydown)': 'onKey($event)' },
@@ -135,7 +126,7 @@ export class MushafComponent {
   }));
 
   /** Where the juz start. */
-  private readonly juzs = injectQuery(() => ({
+  protected readonly juzs = injectQuery(() => ({
     queryKey: ['juzs'],
     queryFn: () => this.quran.getJuzs(),
     staleTime: Infinity,
@@ -167,33 +158,6 @@ export class MushafComponent {
     return p?.ayahs[0]?.juz ?? null;
   });
 
-  /**
-   * Every surah read in the juz, with the page it is read from — the list beside the pages. A juz that begins inside a
-   * surah (juz 13 begins at Yusuf 53) lists that surah first, from the juz's first page and ayah (the author,
-   * 2026-12-01: Yusuf was missing from juz 13); then the surahs that start in the juz.
-   */
-  protected readonly juzSurahs = computed<JuzSurah[]>(() => {
-    const juz = this.juz();
-    const juzs = this.juzs.data();
-    const surahs = this.surahs.data();
-    if (!juz || !juzs || !surahs) {
-      return [];
-    }
-    const start = juzs[juz - 1];
-    const to = juz < 30 ? juzs[juz].startPage : 605;
-    const out: JuzSurah[] = [];
-    if (start.startAyahNumber > 1) {
-      out.push({ number: start.startSurahNumber, page: start.startPage, fromAyah: start.startAyahNumber });
-    }
-    for (const s of surahs) {
-      const continued = s.number === start.startSurahNumber && start.startAyahNumber > 1;
-      if (!continued && s.startPage >= start.startPage && s.startPage < to) {
-        out.push({ number: s.number, page: s.startPage, fromAyah: null });
-      }
-    }
-    return out;
-  });
-
   /** The surah being read: the one the current page's first ayah belongs to. */
   protected readonly currentSurah = computed(() => {
     const p = this.pages().find((x) => x.page === this.current())?.data;
@@ -202,12 +166,6 @@ export class MushafComponent {
 
   /** The ayah whose actions are open, with its surah. */
   protected readonly selected = signal<OpenAyah | null>(null);
-
-  /** The landscape of the colour direction, beside the pages (design 3). */
-  protected readonly landscape = computed(() => {
-    const p = this.settings.preferences();
-    return `/landscapes/${p.direction}-${p.night ? 'night' : 'day'}.svg`;
-  });
 
   /** The playing ayah, when the player follows the text (Hafs only). */
   protected readonly playing = computed(() => {
@@ -275,17 +233,6 @@ export class MushafComponent {
    */
   protected surah(n: number): DtoSurah | undefined {
     return this.surahs.data()?.find((s) => s.number === n);
-  }
-
-  /**
-   * A surah's name in the interface language (the side list).
-   *
-   * @param n the surah
-   * @returns its name
-   */
-  protected nameOf(n: number): string {
-    const s = this.surah(n);
-    return s ? surahName(s, this.lang()) : localNumber(n, this.lang());
   }
 
   /**

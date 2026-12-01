@@ -1,4 +1,4 @@
-import { DtoAyah, DtoPage } from '@shared/schema/response/quran';
+import { DtoAyah, DtoJuz, DtoPage, DtoSurah } from '@shared/schema/response/quran';
 
 /** A run of one ayah's glyphs on a line, in the page's QCF V1 font. */
 export interface GlyphRun {
@@ -261,4 +261,43 @@ export function quarterLabel(hizbQuarter: number): QuarterLabel {
  */
 export function spreadStart(page: number): number {
   return page % 2 === 1 ? page : page - 1;
+}
+
+/** A surah in the list beside the pages: where it is read from in a juz. */
+export interface JuzSurah {
+  /** The surah. */
+  readonly number: number;
+  /** The page it is read from in this juz. */
+  readonly page: number;
+  /** The ayah the juz begins at, when the juz begins inside this surah. */
+  readonly fromAyah: number | null;
+}
+
+/**
+ * Every surah read in a juz, with the page it is read from. A juz that begins inside a surah (juz 13 begins at Yusuf 53)
+ * lists that surah first, from the juz's first page and ayah (the author, 2026-12-01: Yusuf was missing from juz 13);
+ * then the surahs that start in the juz.
+ *
+ * @param juz - the juz, 1 – 30
+ * @param juzs - the 30 juz, in order
+ * @param surahs - the 114 surahs, in order
+ * @returns the surahs of the juz, in order
+ */
+export function juzSurahs(juz: number, juzs: readonly DtoJuz[], surahs: readonly DtoSurah[]): JuzSurah[] {
+  const start = juzs[juz - 1];
+  if (!start) {
+    return [];
+  }
+  const to = juz < juzs.length ? juzs[juz].startPage : 605;
+  const out: JuzSurah[] = [];
+  if (start.startAyahNumber > 1) {
+    out.push({ number: start.startSurahNumber, page: start.startPage, fromAyah: start.startAyahNumber });
+  }
+  for (const s of surahs) {
+    const continued = s.number === start.startSurahNumber && start.startAyahNumber > 1;
+    if (!continued && s.startPage >= start.startPage && s.startPage < to) {
+      out.push({ number: s.number, page: s.startPage, fromAyah: null });
+    }
+  }
+  return out;
 }

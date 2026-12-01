@@ -198,7 +198,12 @@ public/landscapes/             GENERATED copies of design 3's 56 landscapes (day
 - **The surah band's name** (2026-12-01): the surah-names font draws «سورة» from `surah` and the name from `007` — two
   ligatures; they are written as two isolated pieces in a `dir="rtl"` box (`.qpair`), never as `surah007`, which the
   browser lays out left to right («الأعراف سورة»).
-- **Playback** (`shared/service/audio`): one `PlayerService` for recitations and radio — the rules of the client
+- **End-to-end tests** (2026-12-01): `npm run e2e` — Playwright in the installed Chrome (`channel: 'chrome'`, no
+  browser downloaded) against the running site (`E2E_BASE_URL`, default `http://localhost:4201`, with the backend):
+  the home and «كل الأقسام», a printed page's 15 lines and its surah band, the juz list, search, a searchable list,
+  the reciters' search, playback through a broken source (F11) and prayer times. Not in CI yet (it needs the backend).
+- **Playback** (`shared/service/audio`): one `PlayerService` for recitations and radio — the rules of the client Since 2026-12-01 the rule of retrying is `SourceFailover` (with its own tests), the lock
+  screen `media-session.ts`, the types `player-types.ts`; the mushaf's side list is `MushafJuzListComponent`.
   guide §5 and parent §8.3: sources in priority order (`FAILING` last, never dropped), the same source twice then the
   next, waits 1 s, 2 s, 4 s … capped at 30 s, without limit, at once on `online`; a surah file resumes at the last
   position, an ayah file at the ayah; ranges and repeats from the timings or the ayah files; endless crosses 114 → 1;
