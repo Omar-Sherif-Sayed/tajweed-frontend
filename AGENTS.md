@@ -179,6 +179,13 @@ public/landscapes/             GENERATED copies of design 3's 56 landscapes (day
   from `/v1/surahs/{n}/translation`, its footnote marks taken out (`translationText`), and under it the source: the
   name, the translator, its QuranEnc page and the Quran Foundation. Arabic has no button; a language without a
   reviewed translation says so.
+- **The home as design 3 and «كل الأقسام»** (2026-12-01, the author's choice): the home shows every tile of design
+  3's home (tajweed, adhkar, duas, the library, the Names of Allah, the names of the Prophet ﷺ …) and the Lives row
+  last (prophets, Companions, caliphs, scholars). Where every section F1 – F51 stands on the web is one table,
+  `shared/constants/sections.ts` (ready, inside another page, waiting with its reason, phones only); a section not
+  ready yet opens `/sections/f<n>` (its name, that it is not ready, what it waits for — no content made up), and
+  `/sections` lists them all by design 3's groups. Names from the design (`feature.f<n>`, `sections.group.*`); a test
+  checks F1 – F51 once each and every link against the routes.
 - **Playback** (`shared/service/audio`): one `PlayerService` for recitations and radio — the rules of the client
   guide §5 and parent §8.3: sources in priority order (`FAILING` last, never dropped), the same source twice then the
   next, waits 1 s, 2 s, 4 s … capped at 30 s, without limit, at once on `online`; a surah file resumes at the last
