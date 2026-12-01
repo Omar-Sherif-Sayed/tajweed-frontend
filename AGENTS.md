@@ -193,6 +193,8 @@ public/landscapes/             GENERATED copies of design 3's 56 landscapes (day
   search of every list and of the reciters goes through `shared/utils/search-key.ts` (`matchesSearch`: tashkeel, alef
   forms, ى / ي, ة / ه and the digits' script ignored; every word typed, in any order). The reciters' page searches the
   sheikh, the mushaf and the riwayah (`shared/utils/reciter-search.ts`).
+- **The juz list beside the pages** (2026-12-01): every surah read in the juz — a juz that begins inside a surah lists
+  it first, from the juz's first page, with «من الآية …» (juz 13: Yusuf from 53).
 - **The surah band's name** (2026-12-01): the surah-names font draws «سورة» from `surah` and the name from `007` — two
   ligatures; they are written as two isolated pieces in a `dir="rtl"` box (`.qpair`), never as `surah007`, which the
   browser lays out left to right («الأعراف سورة»).
