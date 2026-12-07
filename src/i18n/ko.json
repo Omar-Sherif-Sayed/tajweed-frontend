@@ -258,7 +258,11 @@
   },
   "virtues": {
     "only": "진정한 하디스만, 원문 그대로 등급과 함께; 약한 전승은 제외합니다.",
-    "leftOut": "출처가 사히흐나 하산으로 평가하지 않은 {{n}}개 — 제외됨"
+    "leftOut": "출처가 사히흐나 하산으로 평가하지 않은 {{n}}개 — 제외됨",
+    "hadeethEnc": "예언자 하디스 백과에서",
+    "hisn": "«히스눌 무슬림»에서",
+    "hisnNote": "책이 전하는 디크르의 덕, 책의 문장과 타크리즈 그대로.",
+    "openDhikr": "디크르 열기"
   },
   "misbaha": {
     "tap": "원을 눌러 세기",
@@ -268,9 +272,32 @@
     "rounds": "회차 {{n}}",
     "reset": "초기화",
     "vibrate": "한 회차가 끝날 때마다 짧은 진동.",
-    "wordsNote": "아즈카르의 말과 횟수는 「히스눌 무슬림」의 허락이 오면 넣습니다. 그동안은 HadeethEnc의 디크르 하디스:",
+    "wordsNote": "아드카르의 문구와 횟수는 «히스눌 무슬림»의 아드카르 항목에, 디크르에 관한 하디스는 예언자 하디스 백과에 있습니다:",
     "virtueOfDhikr": "디크르의 공덕",
     "generalAdhkar": "언제든 하는 아즈카르"
+  },
+  "adhkar": {
+    "search": "장 검색",
+    "items": "아드카르 {{n}}",
+    "preface": "저자 서문",
+    "sourcesTitle": "두 출처",
+    "bookSite": "저자 공식 사이트의 책",
+    "sunnahCom": "sunnah.com의 책",
+    "notice": "알라를 위한 와크프: 저자(알라께서 그에게 자비를 베푸시길)는 삭제·추가·변경 없이 이 책을 무료로 인쇄하고 배포하는 것을 허락했습니다. 본문은 공식판 그대로이며, 아야는 무스하프 본문(Tanzil)에서 가져왔습니다.",
+    "virtues": "책에 나오는 디크르의 덕",
+    "dhikrOf": "디크르 {{k}} / {{n}}",
+    "number": "책의 {{n}}번",
+    "repeat": "책에 나온 횟수",
+    "page": "저자판 {{n}}쪽",
+    "onSunnah": "sunnah.com의 이 디크르",
+    "english": "sunnah.com 영어 번역",
+    "tap": "눌러서 세기",
+    "chapterDone": "이 장의 아드카르를 마쳤습니다.",
+    "next": "다음 디크르",
+    "previous": "이전 디크르",
+    "nextChapter": "다음 장",
+    "previousChapter": "이전 장",
+    "all": "모든 장"
   },
   "zakat": {
     "money": "현금과 저축",

@@ -258,7 +258,11 @@
   },
   "virtues": {
     "only": "只用正确圣训，逐字并附等级；不列软弱的传述。",
-    "leftOut": "{{n}}条未被来源评为正确或良好——未列出"
+    "leftOut": "{{n}}条未被来源评为正确或良好——未列出",
+    "hadeethEnc": "出自《圣训百科》",
+    "hisn": "出自《穆斯林的堡垒》",
+    "hisnNote": "书中所述记念的贵重，按其原文并附出处。",
+    "openDhikr": "打开此条"
   },
   "misbaha": {
     "tap": "点按圆圈计数",
@@ -268,9 +272,32 @@
     "rounds": "轮数 {{n}}",
     "reset": "清零",
     "vibrate": "每一轮结束时轻微振动。",
-    "wordsNote": "赞念词的文字和次数将在获得《穆斯林堡垒》许可后加入。在此之前，请看 HadeethEnc 中关于赞念的圣训：",
+    "wordsNote": "记念词的原文与次数见「记念词」部分（出自《穆斯林的堡垒》）；关于记念的圣训见《圣训百科》：",
     "virtueOfDhikr": "赞念的贵重",
     "generalAdhkar": "随时的赞念"
+  },
+  "adhkar": {
+    "search": "搜索章节",
+    "items": "记念词 {{n}}",
+    "preface": "作者序言",
+    "sourcesTitle": "两个来源",
+    "bookSite": "作者官方网站上的书",
+    "sunnahCom": "sunnah.com 上的书",
+    "notice": "为真主而设的瓦格夫：作者（愿真主慈悯他）允许免费印刷和传播本书，不得删减、增添或改动。此处正文与其官方版本一致；经文取自经本文本（Tanzil）。",
+    "virtues": "书中所载记念的贵重",
+    "dhikrOf": "记念词 {{k}}／{{n}}",
+    "number": "书中第 {{n}} 条",
+    "repeat": "书中的次数",
+    "page": "作者版本第 {{n}} 页",
+    "onSunnah": "此条在 sunnah.com",
+    "english": "sunnah.com 英文译文",
+    "tap": "点按计数",
+    "chapterDone": "本章记念词已完成。",
+    "next": "下一条",
+    "previous": "上一条",
+    "nextChapter": "下一章",
+    "previousChapter": "上一章",
+    "all": "全部章节"
   },
   "zakat": {
     "money": "现金与存款",

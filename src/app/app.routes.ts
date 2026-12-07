@@ -60,6 +60,11 @@ export const routes: Routes = [
       { path: 'zakat', loadComponent: () => import('@component/zakat/zakat').then((m) => m.ZakatComponent) },
       { path: 'virtues', loadComponent: () => import('@component/virtues/virtues').then((m) => m.VirtuesComponent) },
       { path: 'islamic-days', loadComponent: () => import('@component/islamic-days/islamic-days').then((m) => m.IslamicDaysComponent) },
+      { path: 'adhkar', loadComponent: () => import('@component/adhkar/adhkar-index').then((m) => m.AdhkarIndexComponent) },
+      {
+        path: 'adhkar/:chapter',
+        loadComponent: () => import('@component/adhkar/adhkar-chapter').then((m) => m.AdhkarChapterComponent),
+      },
       { path: 'misbaha', loadComponent: () => import('@component/misbaha/misbaha').then((m) => m.MisbahaComponent) },
       { path: 'mosques', loadComponent: () => import('@component/mosques/mosques').then((m) => m.MosquesComponent) },
       { path: 'settings', loadComponent: () => import('@component/settings/settings').then((m) => m.SettingsComponent) },

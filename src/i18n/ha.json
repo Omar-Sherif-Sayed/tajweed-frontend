@@ -258,7 +258,11 @@
   },
   "virtues": {
     "only": "Ingantattun hadisai kawai, kalma da kalma tare da darajarsu; ba a kawo raunannun ruwayoyi.",
-    "leftOut": "{{n}} da majiyar ba ta ce sahihi ko hasan ba — an bar su"
+    "leftOut": "{{n}} da majiyar ba ta ce sahihi ko hasan ba — an bar su",
+    "hadeethEnc": "Daga Kundin Hadisan Annabi",
+    "hisn": "Daga «Hisnul Muslim»",
+    "hisnNote": "Falalolin zikiri da littafin ya ambata, da kalmominsa da takhrijinsa.",
+    "openDhikr": "Buɗe zikirin"
   },
   "misbaha": {
     "tap": "Taɓa da'irar don ƙirga",
@@ -268,9 +272,32 @@
     "rounds": "Zagaye {{n}}",
     "reset": "Sake farawa",
     "vibrate": "Ɗan girgiza a ƙarshen kowane zagaye.",
-    "wordsNote": "Kalmomin azkar da adadinsu za su zo daga «Hisn al-Muslim» idan izininsa ya iso. Kafin nan, hadisan zikiri a HadeethEnc:",
+    "wordsNote": "Kalmomin azkar da adadinsu suna sashen azkar daga «Hisnul Muslim»; hadisan zikiri a Kundin Hadisan Annabi:",
     "virtueOfDhikr": "Falalar zikiri",
     "generalAdhkar": "Azkar na kowane lokaci"
+  },
+  "adhkar": {
+    "search": "Nemo babi",
+    "items": "Azkar: {{n}}",
+    "preface": "Gabatarwar marubuci",
+    "sourcesTitle": "Majiyoyi biyu",
+    "bookSite": "Littafin a shafin marubuci na hukuma",
+    "sunnahCom": "Littafin a sunnah.com",
+    "notice": "Wakafi saboda Allah: marubucin, Allah Ya jikansa, ya yarda a buga littafin a kuma yada shi kyauta ba tare da ragi, kari ko canji ba. Rubutun nan kamar yadda yake a bugunsa na hukuma; ayoyin daga rubutun Mushafi (Tanzil).",
+    "virtues": "Falalar zikiri daga littafin",
+    "dhikrOf": "Zikiri {{k}} cikin {{n}}",
+    "number": "Lamba {{n}} a littafin",
+    "repeat": "Adadi a littafin",
+    "page": "Shafi na {{n}} na bugun marubuci",
+    "onSunnah": "Wannan zikirin a sunnah.com",
+    "english": "Fassarar Turanci ta sunnah.com",
+    "tap": "Taba don ƙirgawa",
+    "chapterDone": "Azkar na wannan babin sun kammala.",
+    "next": "Zikiri na gaba",
+    "previous": "Zikiri na baya",
+    "nextChapter": "Babi na gaba",
+    "previousChapter": "Babi na baya",
+    "all": "Duk babuka"
   },
   "zakat": {
     "money": "Kuɗi da ajiya",

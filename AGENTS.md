@@ -173,12 +173,23 @@ public/landscapes/             GENERATED copies of design 3's 56 landscapes (day
   `shared/utils/virtues.ts`; each hadith with HadeethEnc's Arabic grade, only sahih and hasan listed); the blessed days
   (F35, `/islamic-days` — the next date of each in the Umm al-Qura calendar with the visitor's adjustment, linked to
   HadeethEnc's categories, `shared/utils/islamic-days.ts`; the platform's relative-time wording); the misbaha (F24,
-  `/misbaha` — 33 / 100 / open, a short vibration, rounds and the day's total on the device; no dhikr words until
-  «حصن المسلم»'s permission); nearby mosques (F46, `/mosques` — the place of the prayer times, the four half-degree
+  `/misbaha` — 33 / 100 / open, a short vibration, rounds and the day's total on the device; it links to the adhkar
+  for their words and counts); nearby mosques (F46, `/mosques` — the place of the prayer times, the four half-degree
   squares around it asked of `/v1/mosques`, the visitor's own first; distances and directions measured in the browser,
   `shared/utils/mosques.ts`; a list, no map tiles; «© OpenStreetMap contributors» and the ODbL). The surah index shows
   the meaning of each name in the interface language (`nameMeaning`). (A landscape band on the home page, 2026-11-29,
   was removed on 2026-12-01 — the author did not like it; a new design later.)
+- **The adhkar — «حصن المسلم»** (F12, `/adhkar`, `/adhkar/:chapter?d=<number>`, 2026-12-08 — the author: both
+  sources, the book's tashkeel): the book's parts as one searchable list (the preface, «فضل الذكر», the 132 chapters,
+  each with its number of adhkar); a chapter shows its own text, then one dhikr at a time with its number in the book,
+  its takhrij (the footnotes), the book's words for its count, its page on the author's site, its link on sunnah.com and,
+  in an interface other than Arabic, sunnah.com's English when synced. The counter is a round button at the bottom
+  start: it counts down the dhikr's count with a short vibration and opens the next dhikr by itself. A text from the API
+  is drawn only by `tj-adhkar-text` (`shared/component/business/adhkar-text`), through `adhkarSegments`
+  (`shared/utils/adhkar-text.ts`): a mark `⟦page:marker⟧` becomes its footnote's number, the n-th ﴿ ﴾ the n-th Quran
+  passage — **the ayahs from Tanzil in the Quran font, never the book's letters**. The virtues page (F29) adds a section
+  «من «حصن المسلم»» — the book's 52 virtues, each linked to its dhikr. Both sources (the Sheikh's site and sunnah.com)
+  are named on every adhkar page and on the Sources page.
 - **The translation of the meanings** (2026-12-01): in the surah reader, a «translation of the meanings» button (kept on
   the device) shows each ayah's translation in the interface language under the Arabic text — never in its place —
   from `/v1/surahs/{n}/translation`, its footnote marks taken out (`translationText`), and under it the source: the

@@ -258,7 +258,11 @@
   },
   "virtues": {
     "only": "Seulement des hadiths authentiques, mot pour mot avec leur degré ; les récits faibles sont écartés.",
-    "leftOut": "{{n}} non classés sahih ou hasan par la source — écartés"
+    "leftOut": "{{n}} non classés sahih ou hasan par la source — écartés",
+    "hadeethEnc": "De l'Encyclopédie des hadiths prophétiques",
+    "hisn": "De « Hisn al-Muslim »",
+    "hisnNote": "Les mérites du dhikr que mentionne le livre, dans ses mots, avec leur takhrij.",
+    "openDhikr": "Ouvrir le dhikr"
   },
   "misbaha": {
     "tap": "Touchez le cercle pour compter",
@@ -268,9 +272,32 @@
     "rounds": "Tours {{n}}",
     "reset": "Remettre à zéro",
     "vibrate": "Une courte vibration à la fin de chaque tour.",
-    "wordsNote": "Les paroles et les nombres des adhkar viendront de «Hisn al-Muslim» dès son autorisation. En attendant, les hadiths sur le dhikr sur HadeethEnc :",
+    "wordsNote": "Les paroles des adhkar et leur nombre sont dans la section adhkar, tirée de « Hisn al-Muslim » ; les hadiths sur le dhikr dans l'Encyclopédie des hadiths prophétiques :",
     "virtueOfDhikr": "Les mérites du dhikr",
     "generalAdhkar": "Adhkar à tout moment"
+  },
+  "adhkar": {
+    "search": "Chercher un chapitre",
+    "items": "Adhkar : {{n}}",
+    "preface": "Préface de l'auteur",
+    "sourcesTitle": "Les deux sources",
+    "bookSite": "Le livre sur le site officiel de l'auteur",
+    "sunnahCom": "Le livre sur sunnah.com",
+    "notice": "Waqf pour Allah : l'auteur, qu'Allah lui fasse miséricorde, a permis d'imprimer et de diffuser le livre gratuitement, sans suppression, ajout ni modification. Le texte est celui de son édition officielle ; les versets sont tirés du texte du mushaf (Tanzil).",
+    "virtues": "Mérites du dhikr selon le livre",
+    "dhikrOf": "Dhikr {{k}} sur {{n}}",
+    "number": "N° {{n}} dans le livre",
+    "repeat": "Nombre de fois selon le livre",
+    "page": "Page {{n}} de l'édition de l'auteur",
+    "onSunnah": "Ce dhikr sur sunnah.com",
+    "english": "Traduction anglaise de sunnah.com",
+    "tap": "Touchez pour compter",
+    "chapterDone": "Les adhkar de ce chapitre sont terminés.",
+    "next": "Dhikr suivant",
+    "previous": "Dhikr précédent",
+    "nextChapter": "Chapitre suivant",
+    "previousChapter": "Chapitre précédent",
+    "all": "Tous les chapitres"
   },
   "zakat": {
     "money": "Argent et épargne",

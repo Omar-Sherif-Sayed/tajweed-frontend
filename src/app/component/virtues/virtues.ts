@@ -2,7 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { AdhkarTextComponent } from '@shared/component/business/adhkar-text/adhkar-text';
 import { DtoHadithCategory } from '@shared/schema/response/hadith';
+import { AdhkarService } from '@shared/service/integration/adhkar/adhkar.service';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
@@ -15,17 +17,22 @@ const PAGE_SIZE = 100;
  * The virtues (F29, design 3) — the virtue of the Quran and its surahs, of prayer, fasting, Zakat, Hajj, dhikr and good
  * deeds, from HadeethEnc's own categories (its permission of 2026-11-22). Each hadith is listed with its grade as
  * HadeethEnc states it, and only those graded sahih or hasan (AGENTS.md F29); the hadith opens in full on the hadith
- * screen, with its explanation and HadeethEnc's credit.
+ * screen, with its explanation and HadeethEnc's credit. Then the virtues «حصن المسلم» states (the author, 2026-12-07:
+ * «لو لقيت أي فضل فيه حطه في قسم الفضائل») — «فضل الذكر» piece by piece with its takhrij, the chapters on a virtue,
+ * and the footnotes that state a dhikr's virtue — each in the book's words, with a link to its dhikr.
  */
 @Component({
   selector: 'tj-virtues',
-  imports: [TranslatePipe, RouterLink],
+  imports: [TranslatePipe, RouterLink, AdhkarTextComponent],
   templateUrl: './virtues.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VirtuesComponent {
   /** The hadiths. */
   private readonly hadith = inject(HadithService);
+
+  /** «حصن المسلم». */
+  private readonly adhkar = inject(AdhkarService);
 
   /** The interface language. */
   private readonly settings = inject(SettingsService);
@@ -38,6 +45,13 @@ export class VirtuesComponent {
     queryKey: ['hadith-categories', this.settings.preferences().lang],
     queryFn: () => this.hadith.getCategories(),
     staleTime: 60 * 60 * 1000,
+  }));
+
+  /** The virtues «حصن المسلم» states. */
+  protected readonly hisn = injectQuery(() => ({
+    queryKey: ['adhkar-virtues'],
+    queryFn: () => this.adhkar.getVirtues(),
+    staleTime: 24 * 60 * 60 * 1000,
   }));
 
   /** The virtue categories, in their order, as HadeethEnc names them. */

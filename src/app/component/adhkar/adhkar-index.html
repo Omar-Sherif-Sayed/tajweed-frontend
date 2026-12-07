@@ -1,0 +1,47 @@
+<h1 class="font-heading text-2xl font-bold text-ink">{{ 'feature.f12' | translate }}</h1>
+
+@if (chapters.isPending()) {
+  <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (chapters.isError()) {
+  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (chapters.data(); as d) {
+  <p class="mt-1 text-sm text-muted" lang="ar" dir="rtl">«{{ d.source.title }}» — {{ d.source.author }}</p>
+
+  <div class="mt-4 flex flex-wrap items-center gap-2">
+    <input
+      type="search"
+      class="min-w-0 flex-1 rounded-xl border border-border bg-surface px-3 py-2 text-sm"
+      [attr.aria-label]="'adhkar.search' | translate"
+      [placeholder]="'adhkar.search' | translate"
+      [value]="query()"
+      (input)="query.set($any($event.target).value)"
+    />
+    <a [routerLink]="['/', lang(), 'virtues']" class="rounded-full border border-border px-3 py-1.5 text-sm hover:border-dot">{{ 'adhkar.virtues' | translate }}</a>
+  </div>
+
+  <ul class="mt-4 space-y-2">
+    @for (c of shown(); track c.number) {
+      <li>
+        <a [routerLink]="['/', lang(), 'adhkar', c.number]" class="flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5 hover:border-dot">
+          <span class="grid size-8 shrink-0 place-items-center rounded-full bg-dotsoft text-xs font-semibold">{{ c.number === 0 ? '•' : num(c.number) }}</span>
+          <span class="flex-1 font-semibold text-ink" lang="ar" dir="rtl">{{ c.title }}</span>
+          @if (c.itemCount > 0) {
+            <span class="text-xs text-muted">{{ 'adhkar.items' | translate: { n: num(c.itemCount) } }}</span>
+          }
+        </a>
+      </li>
+    } @empty {
+      <li class="text-sm text-muted">{{ 'common.noMatch' | translate }}</li>
+    }
+  </ul>
+
+  <section class="mt-6 rounded-2xl border border-border bg-surface p-4 text-sm">
+    <h2 class="font-semibold text-ink">{{ 'adhkar.sourcesTitle' | translate }}</h2>
+    <ul class="mt-2 space-y-1">
+      <li><a [href]="d.source.bookUrl" rel="noopener" target="_blank" class="underline">{{ 'adhkar.bookSite' | translate }}</a></li>
+      <li><a [href]="d.source.sunnahComUrl" rel="noopener" target="_blank" class="underline">{{ 'adhkar.sunnahCom' | translate }}</a></li>
+      <li><a [routerLink]="['/', lang(), 'adhkar', -1]" class="underline">{{ 'adhkar.preface' | translate }}</a></li>
+    </ul>
+    <p class="mt-3 text-xs text-muted">{{ 'adhkar.notice' | translate }}</p>
+  </section>
+}

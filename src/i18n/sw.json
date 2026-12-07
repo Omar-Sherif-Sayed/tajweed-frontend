@@ -258,7 +258,11 @@
   },
   "virtues": {
     "only": "Hadithi sahihi tu, neno kwa neno pamoja na daraja; riwaya dhaifu haziwekwi.",
-    "leftOut": "{{n}} hazikupewa daraja ya sahih au hasan na chanzo — zimeachwa"
+    "leftOut": "{{n}} hazikupewa daraja ya sahih au hasan na chanzo — zimeachwa",
+    "hadeethEnc": "Kutoka Ensaiklopidia ya Hadithi za Mtume",
+    "hisn": "Kutoka «Hisnul Muslim»",
+    "hisnNote": "Fadhila za dhikr zilizotajwa na kitabu, kwa maneno yake na takhrij yake.",
+    "openDhikr": "Fungua dhikr"
   },
   "misbaha": {
     "tap": "Gusa duara kuhesabu",
@@ -268,9 +272,32 @@
     "rounds": "Mizunguko {{n}}",
     "reset": "Anza upya",
     "vibrate": "Mtetemo mfupi mwishoni mwa kila mzunguko.",
-    "wordsNote": "Maneno na idadi ya adhkar yatatoka kwenye «Hisn al-Muslim» ruhusa yake ikifika. Kwa sasa, hadithi za dhikr katika HadeethEnc:",
+    "wordsNote": "Maneno ya adhkar na idadi zake yako katika sehemu ya adhkar kutoka «Hisnul Muslim»; hadithi za dhikr katika Ensaiklopidia ya Hadithi za Mtume:",
     "virtueOfDhikr": "Fadhila za dhikr",
     "generalAdhkar": "Adhkar za wakati wowote"
+  },
+  "adhkar": {
+    "search": "Tafuta milango",
+    "items": "Adhkar: {{n}}",
+    "preface": "Utangulizi wa mwandishi",
+    "sourcesTitle": "Vyanzo viwili",
+    "bookSite": "Kitabu kwenye tovuti rasmi ya mwandishi",
+    "sunnahCom": "Kitabu kwenye sunnah.com",
+    "notice": "Wakfu kwa ajili ya Allah: mwandishi, Allah amrehemu, aliruhusu kitabu kichapishwe na kusambazwa bure bila kupunguza, kuongeza wala kubadilisha. Maandishi hapa ni kama ya nakala yake rasmi; aya ni kutoka maandishi ya msahafu (Tanzil).",
+    "virtues": "Fadhila za dhikr kutoka kitabu",
+    "dhikrOf": "Dhikr {{k}} kati ya {{n}}",
+    "number": "Na. {{n}} katika kitabu",
+    "repeat": "Idadi katika kitabu",
+    "page": "Ukurasa {{n}} wa nakala ya mwandishi",
+    "onSunnah": "Dhikr hii kwenye sunnah.com",
+    "english": "Tafsiri ya Kiingereza ya sunnah.com",
+    "tap": "Gusa kuhesabu",
+    "chapterDone": "Adhkar za mlango huu zimekamilika.",
+    "next": "Dhikr inayofuata",
+    "previous": "Dhikr iliyotangulia",
+    "nextChapter": "Mlango unaofuata",
+    "previousChapter": "Mlango uliotangulia",
+    "all": "Milango yote"
   },
   "zakat": {
     "money": "Fedha na akiba",

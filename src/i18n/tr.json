@@ -258,7 +258,11 @@
   },
   "virtues": {
     "only": "Yalnızca sahih hadisler, kelimesi kelimesine ve dereceleriyle; zayıf rivayetler alınmaz.",
-    "leftOut": "Kaynakça sahih veya hasen sayılmayan {{n}} hadis — çıkarıldı"
+    "leftOut": "Kaynakça sahih veya hasen sayılmayan {{n}} hadis — çıkarıldı",
+    "hadeethEnc": "Nebevî Hadisler Ansiklopedisi’nden",
+    "hisn": "«Hısnu’l-Müslim»den",
+    "hisnNote": "Kitabın bildirdiği zikir faziletleri, kendi sözleri ve tahriciyle.",
+    "openDhikr": "Zikri aç"
   },
   "misbaha": {
     "tap": "Saymak için halkaya dokunun",
@@ -268,9 +272,32 @@
     "rounds": "Tur {{n}}",
     "reset": "Sıfırla",
     "vibrate": "Her tur bitince kısa bir titreşim.",
-    "wordsNote": "Zikirlerin lafızları ve sayıları «Hısnu'l-Müslim»in izni gelince eklenecek. O zamana kadar HadeethEnc'deki zikir hadisleri:",
+    "wordsNote": "Zikirlerin lafızları ve sayıları «Hısnu’l-Müslim»den alınan zikirler bölümünde; zikirle ilgili hadisler Nebevî Hadisler Ansiklopedisi’nde:",
     "virtueOfDhikr": "Zikrin faziletleri",
     "generalAdhkar": "Her zaman okunan zikirler"
+  },
+  "adhkar": {
+    "search": "Bölümlerde ara",
+    "items": "Zikirler: {{n}}",
+    "preface": "Yazarın önsözü",
+    "sourcesTitle": "İki kaynak",
+    "bookSite": "Kitap, yazarın resmî sitesinde",
+    "sunnahCom": "Kitap sunnah.com'da",
+    "notice": "Allah için vakıf: Yazar (Allah ona rahmet etsin) kitabın hiçbir şey çıkarılmadan, eklenmeden ve değiştirilmeden ücretsiz basılıp dağıtılmasına izin verdi. Metin onun resmî nüshasındaki gibidir; ayetler mushaf metninden (Tanzil) alınmıştır.",
+    "virtues": "Kitaptan zikrin faziletleri",
+    "dhikrOf": "Zikir {{k}} / {{n}}",
+    "number": "Kitapta {{n}} numara",
+    "repeat": "Kitaptaki sayı",
+    "page": "Yazarın nüshasında {{n}}. sayfa",
+    "onSunnah": "Bu zikir sunnah.com'da",
+    "english": "sunnah.com'un İngilizce çevirisi",
+    "tap": "Saymak için dokunun",
+    "chapterDone": "Bu bölümün zikirleri tamamlandı.",
+    "next": "Sonraki zikir",
+    "previous": "Önceki zikir",
+    "nextChapter": "Sonraki bölüm",
+    "previousChapter": "Önceki bölüm",
+    "all": "Tüm bölümler"
   },
   "zakat": {
     "money": "Nakit ve birikim",

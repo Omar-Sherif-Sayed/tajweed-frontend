@@ -58,6 +58,7 @@
 <section class="mt-6 rounded-2xl border border-border bg-surface p-4 text-sm">
   <p class="text-muted">{{ 'misbaha.wordsNote' | translate }}</p>
   <ul class="mt-2 flex flex-wrap gap-2">
+    <li><a [routerLink]="['/', lang(), 'adhkar']" class="inline-block rounded-full border border-border px-3 py-1 text-xs hover:border-dot">{{ 'feature.f12' | translate }}</a></li>
     <li><a [routerLink]="['/', lang(), 'hadith']" [queryParams]="{ category: 278 }" class="inline-block rounded-full border border-border px-3 py-1 text-xs hover:border-dot">{{ 'misbaha.virtueOfDhikr' | translate }}</a></li>
     <li><a [routerLink]="['/', lang(), 'hadith']" [queryParams]="{ category: 302 }" class="inline-block rounded-full border border-border px-3 py-1 text-xs hover:border-dot">{{ 'misbaha.generalAdhkar' | translate }}</a></li>
   </ul>

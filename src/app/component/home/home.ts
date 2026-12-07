@@ -21,7 +21,7 @@ const TILES = [
   { path: 'sections/f6', key: 'feature.f6', icon: 'madd' },
   { path: 'prayer', key: 'nav.prayer', icon: 'shadow' },
   { path: 'qibla', key: 'nav.qibla', icon: 'kaaba' },
-  { path: 'sections/f12', key: 'feature.f12', icon: 'hand' },
+  { path: 'adhkar', key: 'feature.f12', icon: 'hand' },
   { path: 'sections/f23', key: 'feature.f23', icon: 'ex-dua' },
   { path: 'sections/f14', key: 'feature.f14', icon: 'sheet' },
   { path: 'hadith', key: 'nav.hadith', icon: 'qalam' },

@@ -258,7 +258,11 @@
   },
   "virtues": {
     "only": "Solo hadith autentici, parola per parola con il loro grado; le narrazioni deboli sono escluse.",
-    "leftOut": "{{n}} non classificati sahih o hasan dalla fonte — esclusi"
+    "leftOut": "{{n}} non classificati sahih o hasan dalla fonte — esclusi",
+    "hadeethEnc": "Dall'Enciclopedia degli hadith profetici",
+    "hisn": "Da «Hisn al-Muslim»",
+    "hisnNote": "I meriti del dhikr che il libro riporta, con le sue parole e il suo takhrij.",
+    "openDhikr": "Apri il dhikr"
   },
   "misbaha": {
     "tap": "Tocca il cerchio per contare",
@@ -268,9 +272,32 @@
     "rounds": "Giri {{n}}",
     "reset": "Azzera",
     "vibrate": "Una breve vibrazione alla fine di ogni giro.",
-    "wordsNote": "Le parole e i numeri degli adhkar verranno da «Hisn al-Muslim» quando arriverà il suo permesso. Nel frattempo, gli hadith sul dhikr su HadeethEnc:",
+    "wordsNote": "Le parole degli adhkar e i loro numeri sono nella sezione adhkar, da «Hisn al-Muslim»; gli hadith sul dhikr nell'Enciclopedia degli hadith profetici:",
     "virtueOfDhikr": "I meriti del dhikr",
     "generalAdhkar": "Adhkar in ogni momento"
+  },
+  "adhkar": {
+    "search": "Cerca nei capitoli",
+    "items": "Adhkar: {{n}}",
+    "preface": "Prefazione dell'autore",
+    "sourcesTitle": "Le due fonti",
+    "bookSite": "Il libro sul sito ufficiale dell'autore",
+    "sunnahCom": "Il libro su sunnah.com",
+    "notice": "Waqf per Allah: l'autore, che Allah abbia misericordia di lui, ha permesso di stampare e diffondere il libro gratuitamente, senza togliere, aggiungere o cambiare nulla. Il testo è quello della sua edizione ufficiale; i versetti sono dal testo del mushaf (Tanzil).",
+    "virtues": "Meriti del dhikr dal libro",
+    "dhikrOf": "Dhikr {{k}} di {{n}}",
+    "number": "N. {{n}} nel libro",
+    "repeat": "Numero di volte nel libro",
+    "page": "Pagina {{n}} dell'edizione dell'autore",
+    "onSunnah": "Questo dhikr su sunnah.com",
+    "english": "Traduzione inglese di sunnah.com",
+    "tap": "Tocca per contare",
+    "chapterDone": "Gli adhkar di questo capitolo sono completati.",
+    "next": "Dhikr successivo",
+    "previous": "Dhikr precedente",
+    "nextChapter": "Capitolo successivo",
+    "previousChapter": "Capitolo precedente",
+    "all": "Tutti i capitoli"
   },
   "zakat": {
     "money": "Denaro e risparmi",

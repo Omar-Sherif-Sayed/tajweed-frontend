@@ -49,7 +49,8 @@ describe('sections', () => {
   });
 
   it('links a waiting section to the page that says why, and a phone feature to nothing', () => {
-    expect(sectionLink('ar', findSection('f12')!)).toEqual(['/', 'ar', 'sections', 'f12']);
+    expect(sectionLink('ar', findSection('f23')!)).toEqual(['/', 'ar', 'sections', 'f23']);
+    expect(sectionLink('ar', findSection('f12')!)).toEqual(['/', 'ar', 'adhkar']);
     expect(sectionLink('en', findSection('f2')!)).toEqual(['/', 'en', 'quran']);
     expect(sectionLink('ar', findSection('f44')!)).toBeNull();
     expect(findSection('f99')).toBeUndefined();

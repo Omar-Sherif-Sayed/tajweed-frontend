@@ -258,7 +258,11 @@
   },
   "virtues": {
     "only": "Hanya hadis sahih, kata demi kata dengan derajatnya; riwayat lemah tidak dicantumkan.",
-    "leftOut": "{{n}} tidak dinilai sahih atau hasan oleh sumber — tidak ditampilkan"
+    "leftOut": "{{n}} tidak dinilai sahih atau hasan oleh sumber — tidak ditampilkan",
+    "hadeethEnc": "Dari Ensiklopedia Hadis Nabi",
+    "hisn": "Dari «Hisnul Muslim»",
+    "hisnNote": "Keutamaan zikir yang disebut buku ini, dengan lafaz dan takhrijnya.",
+    "openDhikr": "Buka zikir"
   },
   "misbaha": {
     "tap": "Ketuk lingkaran untuk menghitung",
@@ -268,9 +272,32 @@
     "rounds": "Putaran {{n}}",
     "reset": "Atur ulang",
     "vibrate": "Getaran singkat di akhir setiap putaran.",
-    "wordsNote": "Lafaz dan jumlah zikir akan diambil dari «Hisnul Muslim» setelah izinnya datang. Sementara itu, hadis-hadis tentang zikir di HadeethEnc:",
+    "wordsNote": "Lafaz zikir dan jumlahnya ada di bagian zikir dari «Hisnul Muslim»; hadis tentang zikir di Ensiklopedia Hadis Nabi:",
     "virtueOfDhikr": "Keutamaan zikir",
     "generalAdhkar": "Zikir kapan saja"
+  },
+  "adhkar": {
+    "search": "Cari bab",
+    "items": "Zikir: {{n}}",
+    "preface": "Mukadimah penulis",
+    "sourcesTitle": "Dua sumber",
+    "bookSite": "Buku di situs resmi penulis",
+    "sunnahCom": "Buku di sunnah.com",
+    "notice": "Wakaf karena Allah: penulis, semoga Allah merahmatinya, mengizinkan buku ini dicetak dan disebarkan secara gratis tanpa pengurangan, penambahan, atau perubahan. Teks di sini sesuai edisi resminya; ayat-ayat dari teks mushaf (Tanzil).",
+    "virtues": "Keutamaan zikir dari buku",
+    "dhikrOf": "Zikir {{k}} dari {{n}}",
+    "number": "No. {{n}} dalam buku",
+    "repeat": "Jumlah dalam buku",
+    "page": "Halaman {{n}} edisi penulis",
+    "onSunnah": "Zikir ini di sunnah.com",
+    "english": "Terjemahan Inggris sunnah.com",
+    "tap": "Ketuk untuk menghitung",
+    "chapterDone": "Zikir bab ini telah selesai.",
+    "next": "Zikir berikutnya",
+    "previous": "Zikir sebelumnya",
+    "nextChapter": "Bab berikutnya",
+    "previousChapter": "Bab sebelumnya",
+    "all": "Semua bab"
   },
   "zakat": {
     "money": "Uang dan tabungan",

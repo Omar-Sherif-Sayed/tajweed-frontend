@@ -258,7 +258,11 @@
   },
   "virtues": {
     "only": "Faqat sahih hadislar, soʻzma-soʻz va darajasi bilan; zaif rivoyatlar keltirilmaydi.",
-    "leftOut": "Manbada sahih yoki hasan deb baholanmagan {{n}} ta — chiqarib tashlandi"
+    "leftOut": "Manbada sahih yoki hasan deb baholanmagan {{n}} ta — chiqarib tashlandi",
+    "hadeethEnc": "Nabaviy hadislar ensiklopediyasidan",
+    "hisn": "«Hisnul muslim»dan",
+    "hisnNote": "Kitob zikr qilgan zikr fazilatlari, o‘z lafzi va taxriji bilan.",
+    "openDhikr": "Zikrni ochish"
   },
   "misbaha": {
     "tap": "Sanash uchun doirani bosing",
@@ -268,9 +272,32 @@
     "rounds": "Aylanishlar {{n}}",
     "reset": "Nolga qaytarish",
     "vibrate": "Har aylanish oxirida qisqa tebranish.",
-    "wordsNote": "Zikrlarning lafzlari va sanoqlari «Hisnul Muslim» ruxsati kelgach qo‘shiladi. Hozircha HadeethEnc'dagi zikr haqidagi hadislar:",
+    "wordsNote": "Zikrlarning lafzlari va sonlari «Hisnul muslim»dan olingan zikrlar bo‘limida; zikr haqidagi hadislar Nabaviy hadislar ensiklopediyasida:",
     "virtueOfDhikr": "Zikrning fazilatlari",
     "generalAdhkar": "Istalgan vaqtdagi zikrlar"
+  },
+  "adhkar": {
+    "search": "Boblardan qidirish",
+    "items": "Zikrlar: {{n}}",
+    "preface": "Muallif muqaddimasi",
+    "sourcesTitle": "Ikki manba",
+    "bookSite": "Kitob muallifning rasmiy saytida",
+    "sunnahCom": "Kitob sunnah.com saytida",
+    "notice": "Alloh uchun vaqf: muallif, Alloh uni rahmat qilsin, kitobni hech narsa qisqartirmay, qo‘shmay va o‘zgartirmay bepul chop etish va tarqatishga ruxsat bergan. Bu yerdagi matn uning rasmiy nusxasidagidek; oyatlar mushaf matnidan (Tanzil).",
+    "virtues": "Kitobdan zikr fazilatlari",
+    "dhikrOf": "Zikr {{k}} / {{n}}",
+    "number": "Kitobda {{n}}-raqam",
+    "repeat": "Kitobdagi soni",
+    "page": "Muallif nusxasining {{n}}-sahifasi",
+    "onSunnah": "Bu zikr sunnah.com saytida",
+    "english": "sunnah.com inglizcha tarjimasi",
+    "tap": "Sanash uchun bosing",
+    "chapterDone": "Bu bob zikrlari tugadi.",
+    "next": "Keyingi zikr",
+    "previous": "Oldingi zikr",
+    "nextChapter": "Keyingi bob",
+    "previousChapter": "Oldingi bob",
+    "all": "Barcha boblar"
   },
   "zakat": {
     "money": "Naqd pul va jamgʻarma",

@@ -19,9 +19,9 @@ const TARGETS = [33, 100, 0] as const;
 
 /**
  * The misbaha (F24, design 3): tap the ring to count, a round of 33 or 100 or an open count, a short vibration at the end
- * of each round, the rounds and the day's total — on the device only. It shows no dhikr words of its own: the words of
- * each dhikr come from «حصن المسلم» once its permission arrives (AGENTS.md §6.10); meanwhile it links to HadeethEnc's
- * hadiths on dhikr. No reminder.
+ * of each round, the rounds and the day's total — on the device only. It shows no dhikr words of its own (AGENTS.md
+ * §6.10): it links to the adhkar of «حصن المسلم», each with its count and its own counter, and to HadeethEnc's hadiths
+ * on dhikr. No reminder.
  */
 @Component({
   selector: 'tj-misbaha',

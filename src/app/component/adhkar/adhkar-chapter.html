@@ -1,0 +1,77 @@
+<nav class="text-sm"><a [routerLink]="['/', lang(), 'adhkar']" class="text-muted underline">{{ 'adhkar.all' | translate }}</a></nav>
+
+@if (data.isPending()) {
+  <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (data.isError()) {
+  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (data.data(); as c) {
+  <h1 class="mt-2 font-heading text-2xl font-bold text-ink" lang="ar" dir="rtl">{{ c.title }}</h1>
+
+  @if (c.intro; as intro) {
+    <section class="mt-4 rounded-2xl border border-border bg-surface p-4">
+      <tj-adhkar-text [body]="intro" />
+    </section>
+  }
+
+  @if (dhikr(); as x) {
+    <section class="relative mt-4 rounded-2xl border border-border bg-surface p-4 pb-24" [attr.aria-label]="'adhkar.dhikrOf' | translate: { k: num(index() + 1), n: num(c.items.length) }">
+      <p class="flex flex-wrap items-center gap-x-3 text-xs text-muted">
+        <span>{{ 'adhkar.dhikrOf' | translate: { k: num(index() + 1), n: num(c.items.length) } }}</span>
+        <span>{{ 'adhkar.number' | translate: { n: num(x.number) } }}</span>
+      </p>
+
+      <div class="mt-3"><tj-adhkar-text [body]="x.body" /></div>
+
+      @if (x.repeatText) {
+        <p class="mt-3 text-sm"><span class="text-muted">{{ 'adhkar.repeat' | translate }}:</span> <span class="font-semibold" lang="ar">«{{ x.repeatText }}»</span></p>
+      }
+
+      <ul class="mt-3 flex flex-wrap gap-2 text-xs">
+        <li><a [href]="c.source.bookUrl" rel="noopener" target="_blank" class="inline-block rounded-full border border-border px-3 py-1 hover:border-dot">{{ 'adhkar.page' | translate: { n: num(x.page) } }}</a></li>
+        @if (x.sunnah; as s) {
+          <li><a [href]="s.url" rel="noopener" target="_blank" class="inline-block rounded-full border border-border px-3 py-1 hover:border-dot">{{ 'adhkar.onSunnah' | translate }}</a></li>
+        }
+      </ul>
+
+      @if (lang() !== 'ar' && x.sunnah?.english; as english) {
+        <details class="mt-3 text-sm">
+          <summary class="cursor-pointer text-muted">{{ 'adhkar.english' | translate }}</summary>
+          <div class="mt-2 leading-7 text-ink" lang="en" dir="ltr" [innerHTML]="english"></div>
+        </details>
+      }
+
+      <button
+        type="button"
+        class="absolute bottom-4 start-4 grid size-16 place-items-center rounded-full bg-primary text-onprimary shadow-sm select-none active:scale-95"
+        [attr.aria-label]="'adhkar.tap' | translate"
+        (click)="tap()"
+      >
+        <span class="font-heading text-2xl font-bold" aria-live="polite">{{ left() > 0 ? num(left()) : '✓' }}</span>
+      </button>
+
+      <div class="absolute bottom-4 end-4 flex gap-2">
+        <button type="button" class="rounded-full border border-border px-3 py-1.5 text-sm disabled:opacity-40" [disabled]="index() === 0" (click)="open(index() - 1)">{{ 'adhkar.previous' | translate }}</button>
+        <button type="button" class="rounded-full border border-border px-3 py-1.5 text-sm disabled:opacity-40" [disabled]="index() + 1 >= c.items.length" (click)="open(index() + 1)">{{ 'adhkar.next' | translate }}</button>
+      </div>
+    </section>
+
+    @if (finished()) {
+      <p class="mt-3 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'adhkar.chapterDone' | translate }}</p>
+    }
+  }
+
+  <nav class="mt-6 flex flex-wrap justify-between gap-2 text-sm">
+    @if (c.previous !== null) {
+      <a [routerLink]="['/', lang(), 'adhkar', c.previous]" class="rounded-full border border-border px-3 py-1.5 hover:border-dot">{{ 'adhkar.previousChapter' | translate }}</a>
+    } @else {
+      <span></span>
+    }
+    @if (c.next !== null) {
+      <a [routerLink]="['/', lang(), 'adhkar', c.next]" class="rounded-full border border-border px-3 py-1.5 hover:border-dot">{{ 'adhkar.nextChapter' | translate }}</a>
+    }
+  </nav>
+  <p class="mt-4 text-xs text-muted">
+    <a [href]="c.source.bookUrl" rel="noopener" target="_blank" class="underline" lang="ar">«{{ c.source.title }}» — {{ c.source.author }}</a> ·
+    <a [href]="c.source.sunnahComUrl" rel="noopener" target="_blank" class="underline">sunnah.com</a>
+  </p>
+}

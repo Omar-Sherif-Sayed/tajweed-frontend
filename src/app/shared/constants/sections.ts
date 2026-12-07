@@ -32,7 +32,7 @@ export interface SectionGroup {
 
 /**
  * The sections by group, in design 3's order (`tools/build_design3.py`, FEATURE_GROUPS). Waiting: tajweed (the King
- * Fahd Complex's «التجويد الميسر», letter 01d), adhkar and duas (Hisn al-Muslim, letter 12), offline listening
+ * Fahd Complex's «التجويد الميسر», letter 01d), the duas (a named book's chapters), offline listening
  * (EveryAyah), the Names of Allah (letters 03, 05), the guides (letter 13), ethics and manners (Dorar's key), the adhan
  * (recordings, letter 14); the books, the Lives, ruqyah, word meanings and the names of the Prophet ﷺ wait for their
  * editions; «Why this design?» for a reviewer.
@@ -85,7 +85,7 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
   {
     id: 'dhikr',
     sections: [
-      { id: 'f12', state: 'waiting', reason: 'permission' },
+      { id: 'f12', state: 'ready', path: 'adhkar' },
       { id: 'f24', state: 'ready', path: 'misbaha' },
       { id: 'f23', state: 'waiting', reason: 'permission' },
       { id: 'f38', state: 'waiting', reason: 'edition' },
