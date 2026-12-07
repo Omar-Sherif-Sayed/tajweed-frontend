@@ -171,7 +171,8 @@
     "quranFont": "古兰经字体",
     "uiFonts": "界面字体",
     "content": "内容",
-    "web": "网站的字体与软件"
+    "web": "网站的字体与软件",
+    "sites": "内容来源网站"
   },
   "prayer": {
     "fajr": "晨礼",

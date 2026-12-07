@@ -171,7 +171,8 @@
     "quranFont": "Kur'an yazı tipi",
     "uiFonts": "Arayüz yazı tipleri",
     "content": "İçerik",
-    "web": "Sitenin yazı tipleri ve yazılımları"
+    "web": "Sitenin yazı tipleri ve yazılımları",
+    "sites": "İçeriğin alındığı siteler"
   },
   "prayer": {
     "fajr": "Sabah",

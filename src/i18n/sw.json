@@ -171,7 +171,8 @@
     "quranFont": "Fonti ya Qur'ani",
     "uiFonts": "Fonti za kiolesura",
     "content": "Maudhui",
-    "web": "Fonti na programu za tovuti"
+    "web": "Fonti na programu za tovuti",
+    "sites": "Tovuti ambazo maudhui yametoka"
   },
   "prayer": {
     "fajr": "Alfajiri",

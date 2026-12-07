@@ -1,13 +1,14 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
-import { WEB_FONTS, WEB_LIBRARIES } from '@shared/constants/web-credits';
+import { CONTENT_SITES, WEB_FONTS, WEB_LIBRARIES } from '@shared/constants/web-credits';
 import { AppInfoService } from '@shared/service/integration/appinfo/appinfo.service';
 import { SettingsService } from '@shared/service/settings.service';
 
 /**
  * Sources (F17): every content source the backend serves, with its licence, link, checksum and date
- * (`/v1/content-version`), then the website's own fonts and software libraries with their licences. The audio
+ * (`/v1/content-version`), the sites whose content the application shows (Hisn al-Muslim's official site and
+ * sunnah.com among them), then the website's own fonts and software libraries with their licences. The audio
  * sources are credited on the player, HadeethEnc and the Quran Foundation on their screens.
  */
 @Component({
@@ -28,6 +29,9 @@ export class SourcesComponent {
     queryKey: ['content-version', this.settings.preferences().lang],
     queryFn: () => this.appInfo.getContentVersion(),
   }));
+
+  /** The sites the content comes from. */
+  protected readonly sites = CONTENT_SITES;
 
   /** The website's fonts. */
   protected readonly fonts = WEB_FONTS;

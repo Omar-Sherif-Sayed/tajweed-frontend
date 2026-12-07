@@ -171,7 +171,8 @@
     "quranFont": "Qur'on shrifti",
     "uiFonts": "Interfeys shriftlari",
     "content": "Mazmun",
-    "web": "Saytning shriftlari va dasturlari"
+    "web": "Saytning shriftlari va dasturlari",
+    "sites": "Mazmun olingan saytlar"
   },
   "prayer": {
     "fajr": "Bomdod",

@@ -171,7 +171,8 @@
     "quranFont": "Police du Coran",
     "uiFonts": "Polices de l'interface",
     "content": "Contenu",
-    "web": "Polices et logiciels du site"
+    "web": "Polices et logiciels du site",
+    "sites": "Sites dont provient le contenu"
   },
   "prayer": {
     "fajr": "Fajr",

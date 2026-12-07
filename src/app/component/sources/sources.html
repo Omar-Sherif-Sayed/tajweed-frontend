@@ -18,6 +18,16 @@
   </ul>
 }
 
+<h2 class="mt-5 text-sm font-bold">{{ 'sources.sites' | translate }}</h2>
+<ul class="mt-2 divide-y divide-border rounded-xl border border-border bg-surface text-sm" dir="ltr">
+  @for (s of sites; track s.name) {
+    <li class="px-3 py-2">
+      <a [href]="s.url" class="font-semibold underline" rel="noopener">{{ s.name }}</a>
+      <span class="block text-xs text-muted">{{ s.use }} · {{ s.licence }}</span>
+    </li>
+  }
+</ul>
+
 <h2 class="mt-5 text-sm font-bold">{{ 'sources.web' | translate }}</h2>
 <ul class="mt-2 divide-y divide-border rounded-xl border border-border bg-surface text-sm" dir="ltr">
   @for (f of fonts; track f.name) {

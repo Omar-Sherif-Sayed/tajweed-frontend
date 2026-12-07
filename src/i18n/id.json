@@ -171,7 +171,8 @@
     "quranFont": "Fon Al-Qur'an",
     "uiFonts": "Fon antarmuka",
     "content": "Konten",
-    "web": "Fon dan perangkat lunak situs"
+    "web": "Fon dan perangkat lunak situs",
+    "sites": "Situs asal konten"
   },
   "prayer": {
     "fajr": "Subuh",

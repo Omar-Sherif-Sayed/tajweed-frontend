@@ -171,7 +171,8 @@
     "quranFont": "Fonte do Alcorão",
     "uiFonts": "Fontes da interface",
     "content": "Conteúdo",
-    "web": "Fontes e software do site"
+    "web": "Fontes e software do site",
+    "sites": "Sites de onde vem o conteúdo"
   },
   "prayer": {
     "fajr": "Fajr",

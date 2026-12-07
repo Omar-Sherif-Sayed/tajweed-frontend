@@ -96,7 +96,7 @@ src/
                                numbers, ۞, the header's hizb, the two-page spread
       schema/response/         Dto* interfaces mirroring the backend
       constants/               languages (the 22, as data), directions (GENERATED), prayer-methods.json (GENERATED copy
-                               of tajweed-docs/docs/data-sources/prayer-methods.json), web-credits (fonts, libraries)
+                               of tajweed-docs/docs/data-sources/prayer-methods.json), web-credits (fonts, libraries, the content sites)
 tools/sync-design.mjs          copies the design from ../tajweed-docs: texts, tokens, icons, logo, landscapes
 tools/extra-texts.json         the interface texts the design does not have, in the 22 languages
 public/landscapes/             GENERATED copies of design 3's 56 landscapes (day and night)

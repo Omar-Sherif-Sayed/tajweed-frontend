@@ -43,3 +43,39 @@ export const WEB_LIBRARIES: readonly WebCredit[] = [
   { name: 'Adhan (Batoul Apps)', use: 'prayer times, calculated on your device', licence: 'MIT', url: 'https://github.com/batoulapps/adhan-js' },
   { name: 'Express', use: 'the web server', licence: 'MIT', url: 'https://expressjs.com' },
 ];
+
+/**
+ * The sites whose content the application shows, each with the terms it is shown under (F17). The Quran text and the
+ * files the backend imports are listed above them from `/v1/content-version`; these are the content fetched from a
+ * site's API or taken from its published book. Hisn al-Muslim names both of its sources (the author, 2026-12-07): the
+ * Sheikh's official site and sunnah.com.
+ */
+export const CONTENT_SITES: readonly WebCredit[] = [
+  {
+    name: 'Hisn al-Muslim — Sa\u2019id ibn Ali ibn Wahf al-Qahtani (official site)',
+    use: 'adhkar and their virtues — the text and tashkeel of the book',
+    licence: 'the author\u2019s printed notice: free to print and distribute, unchanged',
+    url: 'https://binwahaf.com/ar/book/854/',
+  },
+  {
+    name: 'sunnah.com',
+    use: 'the hadith collections; Hisn al-Muslim compared and linked',
+    licence: 'sunnah.com API terms',
+    url: 'https://sunnah.com/hisn',
+  },
+  {
+    name: 'HadeethEnc.com',
+    use: 'hadiths, their grades, explanations and translations',
+    licence: 'written permission, 2026-11-22',
+    url: 'https://hadeethenc.com',
+  },
+  {
+    name: 'Quran Foundation',
+    use: 'tafsirs, translations of the meanings, the mushaf page glyphs',
+    licence: 'Quran Foundation developer terms',
+    url: 'https://quran.foundation',
+  },
+  { name: 'mp3quran.net', use: 'recitations, ayah timings, radio', licence: 'mp3quran.net terms', url: 'https://mp3quran.net' },
+  { name: 'EveryAyah.com', use: 'recitations, ayah by ayah (streaming)', licence: 'credited; permission requested', url: 'https://everyayah.com' },
+  { name: 'OpenStreetMap', use: 'nearby mosques', licence: 'ODbL 1.0', url: 'https://www.openstreetmap.org/copyright' },
+];

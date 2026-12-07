@@ -171,7 +171,8 @@
     "quranFont": "Koranschrift",
     "uiFonts": "Schriften der Oberfläche",
     "content": "Inhalte",
-    "web": "Schriften und Software der Website"
+    "web": "Schriften und Software der Website",
+    "sites": "Websites, von denen die Inhalte stammen"
   },
   "prayer": {
     "fajr": "Fadschr",
