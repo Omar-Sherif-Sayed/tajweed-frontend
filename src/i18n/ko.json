@@ -158,7 +158,13 @@
     "reference": "출처",
     "benefits": "하디스의 교훈",
     "arabicOnly": "이 언어로 출판된 번역이 없어 아랍어로 표시합니다.",
-    "notLoaded": "하디스가 아직 서버에 불러와지지 않았습니다."
+    "notLoaded": "하디스가 아직 서버에 불러와지지 않았습니다.",
+    "tabEncyclopedia": "하디스 백과",
+    "tabCollections": "하디스 모음집",
+    "collectionsNotLoaded": "하디스 모음집이 아직 서버에 불러와지지 않았습니다.",
+    "books": "권",
+    "number": "하디스 {{n}}",
+    "onSunnahCom": "sunnah.com의 해당 페이지"
   },
   "sources": {
     "sub": "앱이 사용하는 모든 것과 그 출처",

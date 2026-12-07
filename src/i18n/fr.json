@@ -158,7 +158,13 @@
     "reference": "Référence",
     "benefits": "Enseignements du hadith",
     "arabicOnly": "Aucune traduction publiée dans cette langue : affiché en arabe.",
-    "notLoaded": "Les hadiths ne sont pas encore chargés sur le serveur."
+    "notLoaded": "Les hadiths ne sont pas encore chargés sur le serveur.",
+    "tabEncyclopedia": "Encyclopédie des hadiths",
+    "tabCollections": "Recueils de hadiths",
+    "collectionsNotLoaded": "Les recueils de hadiths ne sont pas encore chargés sur le serveur.",
+    "books": "Livres",
+    "number": "Hadith {{n}}",
+    "onSunnahCom": "Sa page sur sunnah.com"
   },
   "sources": {
     "sub": "Tout ce que l'application utilise, et d'où cela vient",

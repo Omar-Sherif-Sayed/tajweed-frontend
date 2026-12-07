@@ -158,7 +158,13 @@
     "reference": "Quelle",
     "benefits": "Lehren des Hadith",
     "arabicOnly": "Keine veröffentlichte Übersetzung in dieser Sprache – auf Arabisch angezeigt.",
-    "notLoaded": "Die Hadithe sind auf dem Server noch nicht geladen."
+    "notLoaded": "Die Hadithe sind auf dem Server noch nicht geladen.",
+    "tabEncyclopedia": "Hadith-Enzyklopädie",
+    "tabCollections": "Hadith-Sammlungen",
+    "collectionsNotLoaded": "Die Hadith-Sammlungen sind noch nicht auf dem Server geladen.",
+    "books": "Bücher",
+    "number": "Hadith {{n}}",
+    "onSunnahCom": "Seine Seite auf sunnah.com"
   },
   "sources": {
     "sub": "Alles, was die App verwendet, und woher es stammt",

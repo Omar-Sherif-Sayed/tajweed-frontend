@@ -158,7 +158,13 @@
     "reference": "Kaynak",
     "benefits": "Hadisin faydaları",
     "arabicOnly": "Bu dilde yayımlanmış çeviri yok: Arapça gösteriliyor.",
-    "notLoaded": "Hadisler henüz sunucuya yüklenmedi."
+    "notLoaded": "Hadisler henüz sunucuya yüklenmedi.",
+    "tabEncyclopedia": "Hadis ansiklopedisi",
+    "tabCollections": "Hadis kitapları",
+    "collectionsNotLoaded": "Hadis kitapları henüz sunucuya yüklenmedi.",
+    "books": "Kitaplar",
+    "number": "Hadis {{n}}",
+    "onSunnahCom": "sunnah.com'daki sayfası"
   },
   "sources": {
     "sub": "Uygulamanın kullandığı her şey ve nereden geldiği",

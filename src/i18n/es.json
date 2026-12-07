@@ -158,7 +158,13 @@
     "reference": "Referencia",
     "benefits": "Beneficios del hadiz",
     "arabicOnly": "No hay traducción publicada en este idioma: se muestra en árabe.",
-    "notLoaded": "Los hadices aún no se han cargado en el servidor."
+    "notLoaded": "Los hadices aún no se han cargado en el servidor.",
+    "tabEncyclopedia": "Enciclopedia de hadices",
+    "tabCollections": "Colecciones de hadices",
+    "collectionsNotLoaded": "Las colecciones de hadices aún no se han cargado en el servidor.",
+    "books": "Libros",
+    "number": "Hadiz {{n}}",
+    "onSunnahCom": "Su página en sunnah.com"
   },
   "sources": {
     "sub": "Todo lo que usa la aplicación y de dónde procede",

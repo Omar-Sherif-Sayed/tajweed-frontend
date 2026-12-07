@@ -158,7 +158,13 @@
     "reference": "Reference",
     "benefits": "Benefits of the hadith",
     "arabicOnly": "No published translation in this language: shown in Arabic.",
-    "notLoaded": "The hadiths have not been loaded on the server yet."
+    "notLoaded": "The hadiths have not been loaded on the server yet.",
+    "tabEncyclopedia": "Encyclopedia of hadith",
+    "tabCollections": "Books of hadith",
+    "collectionsNotLoaded": "The books of hadith have not been loaded on the server yet.",
+    "books": "Books",
+    "number": "Hadith {{n}}",
+    "onSunnahCom": "Its page on sunnah.com"
   },
   "sources": {
     "sub": "Everything the app uses, and where it comes from",

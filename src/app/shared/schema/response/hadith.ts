@@ -97,3 +97,109 @@ export interface DtoHadithPage {
   /** The credit. */
   readonly credit: DtoCredit;
 }
+
+/** One of sunnah.com's hadith collections (`DtoHadithCollection`). */
+export interface DtoHadithCollection {
+  /** sunnah.com's name of it (`bukhari`), used in the paths. */
+  readonly name: string;
+  /** Its Arabic title, or null. */
+  readonly titleAr: string | null;
+  /** Its English title, or null. */
+  readonly titleEn: string | null;
+  /** sunnah.com's short English introduction (HTML), or null. */
+  readonly shortIntroEn: string | null;
+  /** Whether its books have chapters. */
+  readonly hasChapters: boolean;
+  /** The hadiths stored. */
+  readonly hadithCount: number;
+  /** The hadiths sunnah.com says it has, or null. */
+  readonly totalHadith: number | null;
+}
+
+/** The collections (`GET /v1/hadith-collections` — `DtoHadithCollections`). */
+export interface DtoHadithCollections {
+  /** The collections that have hadiths stored, in sunnah.com's order. */
+  readonly collections: readonly DtoHadithCollection[];
+  /** sunnah.com's credit. */
+  readonly credit: DtoCredit;
+}
+
+/** A book of a collection (`DtoHadithBook`). */
+export interface DtoHadithBook {
+  /** sunnah.com's number of it (a text). */
+  readonly number: string;
+  /** Its Arabic name, or null. */
+  readonly nameAr: string | null;
+  /** Its English name, or null. */
+  readonly nameEn: string | null;
+  /** The first hadith's number, or null. */
+  readonly hadithStartNumber: number | null;
+  /** The last hadith's number, or null. */
+  readonly hadithEndNumber: number | null;
+  /** The hadiths stored. */
+  readonly hadithCount: number;
+}
+
+/** The books of a collection (`GET /v1/hadith-collections/{name}/books` — `DtoHadithBooks`). */
+export interface DtoHadithBooks {
+  /** The collection. */
+  readonly collection: DtoHadithCollection;
+  /** Its books, in sunnah.com's order. */
+  readonly books: readonly DtoHadithBook[];
+  /** sunnah.com's credit. */
+  readonly credit: DtoCredit;
+}
+
+/** A grade and the scholar who gave it, as sunnah.com states it (`DtoHadithGrade`). */
+export interface DtoHadithGrade {
+  /** The scholar, or null. */
+  readonly gradedBy: string | null;
+  /** The grade. */
+  readonly grade: string;
+}
+
+/** A hadith of a collection in one language (`DtoCollectionHadithText`). */
+export interface DtoCollectionHadithText {
+  /** The language code. */
+  readonly language: string;
+  /** The chapter's number, or null. */
+  readonly chapterNumber: string | null;
+  /** The chapter's title, or null. */
+  readonly chapterTitle: string | null;
+  /** The text (HTML as received). */
+  readonly body: string;
+  /** Every grade, in sunnah.com's order. */
+  readonly grades: readonly DtoHadithGrade[];
+  /** sunnah.com's id of this text, or null. */
+  readonly urn: number | null;
+}
+
+/** A hadith of a collection (`DtoCollectionHadith`). */
+export interface DtoCollectionHadith {
+  /** Its number in the collection (a text: `1`, `8a`). */
+  readonly number: string;
+  /** Its chapter's id, or null. */
+  readonly chapterKey: string | null;
+  /** Its texts, Arabic first. */
+  readonly texts: readonly DtoCollectionHadithText[];
+  /** Its page on sunnah.com. */
+  readonly sourceUrl: string;
+}
+
+/** One page of the hadiths of a book (`GET …/books/{book}/hadiths` — `DtoCollectionHadithPage`). */
+export interface DtoCollectionHadithPage {
+  /** The collection. */
+  readonly collection: DtoHadithCollection;
+  /** The book. */
+  readonly book: DtoHadithBook;
+  /** The hadiths of the page. */
+  readonly hadiths: readonly DtoCollectionHadith[];
+  /** The page, from 0. */
+  readonly page: number;
+  /** The page's size. */
+  readonly size: number;
+  /** The hadiths of the book. */
+  readonly total: number;
+  /** sunnah.com's credit. */
+  readonly credit: DtoCredit;
+}

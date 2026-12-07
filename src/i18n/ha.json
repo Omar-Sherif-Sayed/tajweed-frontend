@@ -158,7 +158,13 @@
     "reference": "Madogara",
     "benefits": "Fa’idojin hadisi",
     "arabicOnly": "Babu fassarar da aka buga a wannan harshe: an nuna da Larabci.",
-    "notLoaded": "Ba a riga an loda hadisai a sabar ba."
+    "notLoaded": "Ba a riga an loda hadisai a sabar ba.",
+    "tabEncyclopedia": "Kundin hadisai",
+    "tabCollections": "Littattafan hadisi",
+    "collectionsNotLoaded": "Ba a ɗora littattafan hadisi a sabar ba tukuna.",
+    "books": "Littattafai",
+    "number": "Hadisi {{n}}",
+    "onSunnahCom": "Shafinsa a sunnah.com"
   },
   "sources": {
     "sub": "Duk abin da manhajar ke amfani da shi, da inda ya fito",

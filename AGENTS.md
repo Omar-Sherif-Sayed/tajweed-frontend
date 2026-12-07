@@ -71,11 +71,11 @@ src/
     app.config.server.ts       + server rendering;  app.routes.server.ts: every route rendered per request
     app.routes.ts              `/` first launch · `/:lang` (one of 22) → layout → '' home, quran, quran/page/:page (the
                                printed pages), quran/:surah (?ayah=),
-                               search (?q=), recitation, radio, hadith (?category=), hadith/:id, prayer, qibla, hijri,
+                               search (?q=), recitation, radio, hadith (?category=), hadith/collections(/:name(/:book)), hadith/:id, prayer, qibla, hijri,
                                sources, about · 404
     component/<module>/        pages: onboarding/first-launch, home, quran (index, mushaf — the printed pages, reader —
                                by surah, ayah-actions), search,
-                               recitation, radio, hadith (categories, detail), prayer, qibla, hijri, sources, about,
+                               recitation, radio, hadith (categories, collections, detail), prayer, qibla, hijri, sources, about,
                                not-found
     shared/
       component/general/       our wrappers: button (Material), icon and logo-mark (design 3's SVGs, GENERATED icons.ts,
@@ -164,6 +164,11 @@ public/landscapes/             GENERATED copies of design 3's 56 landscapes (day
   side, the app never choosing — the measures in `shared/utils/zakat.ts` (with its spec), the bodies and their fatwas
   (linked, never copied — their sites reserve their rights) in `shared/constants/zakat-bodies.ts`; no inheritance
   calculator.
+- **The hadith collections** (F13, `/hadith/collections`, 2026-12-07 — the author: every collection, every language
+  sunnah.com gives): two tabs on the hadith pages (HadeethEnc's encyclopedia, the collections); a collection's books,
+  a book's hadiths 20 at a time (`injectInfiniteQuery`); each text as received, its body as HTML (sunnah.com's own
+  markup, never edited), every grade with who gave it, a link to the hadith on sunnah.com and the credit. An Arabic
+  interface shows the Arabic text, any other shows every language received (`component/hadith/hadith-collections.ts`).
 - **Worship and the area around** (2026-11-29): the virtues (F29, `/virtues` — HadeethEnc's own virtue categories,
   `shared/utils/virtues.ts`; each hadith with HadeethEnc's Arabic grade, only sahih and hasan listed); the blessed days
   (F35, `/islamic-days` — the next date of each in the Umm al-Qura calendar with the visitor's adjustment, linked to

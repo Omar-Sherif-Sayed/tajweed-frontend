@@ -158,7 +158,13 @@
     "reference": "Manba",
     "benefits": "Hadis foydalari",
     "arabicOnly": "Bu tilda nashr etilgan tarjima yo‘q: arabcha ko‘rsatilmoqda.",
-    "notLoaded": "Hadislar hali serverga yuklanmagan."
+    "notLoaded": "Hadislar hali serverga yuklanmagan.",
+    "tabEncyclopedia": "Hadislar ensiklopediyasi",
+    "tabCollections": "Hadis to‘plamlari",
+    "collectionsNotLoaded": "Hadis to‘plamlari hali serverga yuklanmagan.",
+    "books": "Kitoblar",
+    "number": "Hadis {{n}}",
+    "onSunnahCom": "Uning sunnah.com dagi sahifasi"
   },
   "sources": {
     "sub": "Ilova foydalanadigan hamma narsa va uning qayerdan olingani",

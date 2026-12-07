@@ -33,6 +33,18 @@ export const routes: Routes = [
         loadComponent: () => import('@component/hadith/hadith-categories').then((m) => m.HadithCategoriesComponent),
       },
       {
+        path: 'hadith/collections',
+        loadComponent: () => import('@component/hadith/hadith-collections').then((m) => m.HadithCollectionsComponent),
+      },
+      {
+        path: 'hadith/collections/:name',
+        loadComponent: () => import('@component/hadith/hadith-collections').then((m) => m.HadithCollectionsComponent),
+      },
+      {
+        path: 'hadith/collections/:name/:book',
+        loadComponent: () => import('@component/hadith/hadith-collections').then((m) => m.HadithCollectionsComponent),
+      },
+      {
         path: 'hadith/:id',
         loadComponent: () => import('@component/hadith/hadith-detail').then((m) => m.HadithDetailComponent),
       },

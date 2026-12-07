@@ -158,7 +158,13 @@
     "reference": "出典",
     "benefits": "ハディースの教訓",
     "arabicOnly": "この言語の公刊訳がないため、アラビア語で表示しています。",
-    "notLoaded": "ハディースはまだサーバーに読み込まれていません。"
+    "notLoaded": "ハディースはまだサーバーに読み込まれていません。",
+    "tabEncyclopedia": "ハディース百科",
+    "tabCollections": "ハディース集",
+    "collectionsNotLoaded": "ハディース集はまだサーバーに読み込まれていません。",
+    "books": "巻",
+    "number": "ハディース {{n}}",
+    "onSunnahCom": "sunnah.com のページ"
   },
   "sources": {
     "sub": "アプリが使うすべてのものと、その出どころ",

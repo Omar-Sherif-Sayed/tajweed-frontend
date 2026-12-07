@@ -158,7 +158,13 @@
     "reference": "Marejeo",
     "benefits": "Mafunzo ya hadithi",
     "arabicOnly": "Hakuna tafsiri iliyochapishwa kwa lugha hii: inaonyeshwa kwa Kiarabu.",
-    "notLoaded": "Hadithi bado hazijapakiwa kwenye seva."
+    "notLoaded": "Hadithi bado hazijapakiwa kwenye seva.",
+    "tabEncyclopedia": "Ensaiklopidia ya hadithi",
+    "tabCollections": "Vitabu vya hadithi",
+    "collectionsNotLoaded": "Vitabu vya hadithi bado havijapakiwa kwenye seva.",
+    "books": "Vitabu",
+    "number": "Hadithi {{n}}",
+    "onSunnahCom": "Ukurasa wake kwenye sunnah.com"
   },
   "sources": {
     "sub": "Kila kitu ambacho programu inatumia, na kinakotoka",

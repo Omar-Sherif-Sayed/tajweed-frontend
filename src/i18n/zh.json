@@ -158,7 +158,13 @@
     "reference": "出处",
     "benefits": "圣训的益处",
     "arabicOnly": "此语言尚无已出版的译文：以阿拉伯语显示。",
-    "notLoaded": "圣训尚未载入服务器。"
+    "notLoaded": "圣训尚未载入服务器。",
+    "tabEncyclopedia": "圣训百科",
+    "tabCollections": "圣训集",
+    "collectionsNotLoaded": "圣训集尚未载入服务器。",
+    "books": "卷",
+    "number": "圣训 {{n}}",
+    "onSunnahCom": "其在 sunnah.com 上的页面"
   },
   "sources": {
     "sub": "应用使用的一切及其来源",

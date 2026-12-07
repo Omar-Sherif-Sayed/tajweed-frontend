@@ -1,3 +1,10 @@
+<nav class="mb-3 flex flex-wrap gap-2 text-sm" [attr.aria-label]="'nav.hadith' | translate">
+  <a [routerLink]="['/', lang(), 'hadith']" class="rounded-full border border-dot bg-dotsoft px-3 py-1 font-semibold" aria-current="page">{{
+    'hadith.tabEncyclopedia' | translate
+  }}</a>
+  <a [routerLink]="['/', lang(), 'hadith', 'collections']" class="rounded-full border border-border px-3 py-1">{{ 'hadith.tabCollections' | translate }}</a>
+</nav>
+
 <h1 class="font-heading text-2xl font-bold text-ink">
   <a [routerLink]="['/', lang(), 'hadith']">{{ 'nav.hadith' | translate }}</a>
   @if (open(); as c) {

@@ -1,8 +1,18 @@
 import { inject, Injectable } from '@angular/core';
-import { DtoHadith, DtoHadithCategories, DtoHadithPage } from '@shared/schema/response/hadith';
+import {
+  DtoCollectionHadithPage,
+  DtoHadith,
+  DtoHadithBooks,
+  DtoHadithCategories,
+  DtoHadithCollections,
+  DtoHadithPage,
+} from '@shared/schema/response/hadith';
 import { ApiClient } from '../api';
 
-/** The backend's `hadith` area (F13): HadeethEnc's encyclopedia, used with its written permission of 2026-11-22. */
+/**
+ * The backend's `hadith` area (F13): HadeethEnc's encyclopedia, used with its written permission of 2026-11-22, and
+ * sunnah.com's collections, copied under its terms of 2026-12-07.
+ */
 @Injectable({ providedIn: 'root' })
 export class HadithService {
   /** The backend. */
@@ -37,5 +47,39 @@ export class HadithService {
    */
   getHadith(id: number): Promise<DtoHadith> {
     return this.api.get<DtoHadith>(`/v1/hadiths/${id}`);
+  }
+
+  /**
+   * sunnah.com's collections that have hadiths stored.
+   *
+   * @returns the collections and the credit
+   */
+  getCollections(): Promise<DtoHadithCollections> {
+    return this.api.get<DtoHadithCollections>('/v1/hadith-collections');
+  }
+
+  /**
+   * The books of a collection.
+   *
+   * @param name the collection's name
+   * @returns the collection and its books
+   */
+  getCollectionBooks(name: string): Promise<DtoHadithBooks> {
+    return this.api.get<DtoHadithBooks>(`/v1/hadith-collections/${encodeURIComponent(name)}/books`);
+  }
+
+  /**
+   * One page of the hadiths of a book of a collection.
+   *
+   * @param name the collection's name
+   * @param book the book's number
+   * @param page the page, from 0
+   * @param size the page size
+   * @returns the page
+   */
+  getCollectionHadiths(name: string, book: string, page = 0, size = 20): Promise<DtoCollectionHadithPage> {
+    return this.api.get<DtoCollectionHadithPage>(
+      `/v1/hadith-collections/${encodeURIComponent(name)}/books/${encodeURIComponent(book)}/hadiths?page=${page}&size=${size}`,
+    );
   }
 }

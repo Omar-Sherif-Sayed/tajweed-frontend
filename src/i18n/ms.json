@@ -158,7 +158,13 @@
     "reference": "Rujukan",
     "benefits": "Faedah hadis",
     "arabicOnly": "Tiada terjemahan diterbitkan dalam bahasa ini: dipaparkan dalam bahasa Arab.",
-    "notLoaded": "Hadis belum dimuatkan di pelayan."
+    "notLoaded": "Hadis belum dimuatkan di pelayan.",
+    "tabEncyclopedia": "Ensiklopedia hadis",
+    "tabCollections": "Kitab-kitab hadis",
+    "collectionsNotLoaded": "Kitab-kitab hadis belum dimuatkan di pelayan.",
+    "books": "Kitab",
+    "number": "Hadis {{n}}",
+    "onSunnahCom": "Halamannya di sunnah.com"
   },
   "sources": {
     "sub": "Semua yang digunakan aplikasi, dan dari mana asalnya",

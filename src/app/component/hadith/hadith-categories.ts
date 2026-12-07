@@ -8,8 +8,8 @@ import { localNumber } from '@shared/utils/quran-text';
 
 /**
  * Hadith (F13) — HadeethEnc's categories as a tree, and the hadiths of a category (`/hadith?category=`). Every screen
- * names HadeethEnc and links to it (their condition of 2026-11-22). The full collections and every scholar's ruling
- * come later (sunnah.com, Dorar — waiting for their keys).
+ * names HadeethEnc and links to it (their condition of 2026-11-22). A second tab opens sunnah.com's collections
+ * (`HadithCollectionsComponent`); every scholar's ruling from Dorar comes later (waiting for its key).
  */
 @Component({
   selector: 'tj-hadith-categories',
