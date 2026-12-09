@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
 import { DtoAdhkarQuran, DtoAdhkarText } from '@shared/schema/response/adhkar';
 import { adhkarSegments } from '@shared/utils/adhkar-text';
@@ -7,11 +8,12 @@ import { mushafNumber } from '@shared/utils/quran-text';
 /**
  * A text of «حصن المسلم» as printed: its words in Arabic, each Quran passage from the Tanzil text in the Quran font
  * with the ayah numbers, each footnote mark as a small number, and the footnotes — the book's takhrij — under it.
- * Without tashkeel when the visitor hides it: the book's words and footnotes only, never a Quran passage.
+ * Without tashkeel when the visitor hides it: the book's words and footnotes only, never a Quran passage — and never a
+ * text the backend flags as holding the Quran's words outside ﴿ ﴾ (the author, 2026-12-09: when unsure, keep it).
  */
 @Component({
   selector: 'tj-adhkar-text',
-  imports: [TashkeelPipe],
+  imports: [TashkeelPipe, TranslatePipe],
   templateUrl: './adhkar-text.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -27,6 +29,12 @@ export class AdhkarTextComponent {
 
   /** The text's size: `lg` for a dhikr on its own page, `base` in a list. */
   readonly size = input<'lg' | 'base'>('lg');
+
+  /** Whether the text holds words of the Quran outside ﴿ ﴾ — a missing flag (an older backend) counts as yes. */
+  protected readonly quranWording = computed(() => this.body().quranWording !== false);
+
+  /** Whether the tashkeel is drawn: asked for, or kept because the text holds words of the Quran. */
+  protected readonly vocalised = computed(() => this.tashkeel() || this.quranWording());
 
   /** The pieces, in reading order. */
   protected readonly segments = computed(() => adhkarSegments(this.body()));

@@ -235,7 +235,11 @@ public/landscapes/             GENERATED copies of design 3's 56 landscapes (day
   wrappers (rule 6).
 - **Tashkeel and the text tools** (2026-12-09, the author — like HadeethEnc's hadith card): a religious text can be read
   without its tashkeel **only where every Quran passage in it is marked** — today the adhkar and the virtues of «حصن
-  المسلم» (`SWITCHABLE` in `TextDisplayService`). The hadith (HadeethEnc, sunnah.com) and the tafsirs have the toolbar
+  المسلم» (`SWITCHABLE` in `TextDisplayService`), and even there **a dhikr said in the Quran's own words keeps its
+  tashkeel** (the author, 2026-12-09: «لو في شيء مش متأكد فيه تشكل أو لا سيبه بالتشكيل»): the backend's
+  `quranWording` flag (four Quran words in a row outside ﴿ ﴾ — 62 of the 267 adhkar, e.g. «لا إله إلا أنت سبحانك إني
+  كنت من الظالمين») makes `tj-adhkar-text` keep every mark and say why (`text.keptQuran`); a missing flag (an older
+  backend) counts as yes. The hadith (HadeethEnc, sunnah.com) and the tafsirs have the toolbar
   without the switch: checked on 2026-12-09, both hadith sources quote ayahs inside a hadith with no bracket (about 23
   HadeethEnc texts and 491 of sunnah.com with six or more words of the Quran in a row) and al-Tabari writes ayahs fully
   vocalised with no mark — they get the switch when the backend marks the Quran in them. `TextDisplayService` keeps on

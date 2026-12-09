@@ -56,6 +56,11 @@ export interface DtoAdhkarText {
   readonly footnotes: readonly DtoAdhkarFootnote[];
   /** Its Quran passages, in order. */
   readonly quran: readonly DtoAdhkarQuran[];
+  /**
+   * Whether the text or a footnote holds words of the Quran outside ﴿ ﴾ (four in a row of one ayah): its tashkeel is
+   * then never hidden. Missing from a backend older than this field — read as `true`.
+   */
+  readonly quranWording?: boolean;
 }
 
 /** The same dhikr on sunnah.com (`DtoDhikrSunnah`). */

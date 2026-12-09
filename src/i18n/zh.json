@@ -515,6 +515,7 @@
   },
   "text": {
     "tashkeel": "元音符号",
+    "keptQuran": "保留元音符号：其中含有《古兰经》的词句。",
     "size": "字号",
     "smaller": "缩小字号",
     "larger": "放大字号",

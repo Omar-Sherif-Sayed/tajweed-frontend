@@ -515,6 +515,7 @@
   },
   "text": {
     "tashkeel": "Voyelles (tashkil)",
+    "keptQuran": "Voyelles conservées : ce texte contient des mots du Coran.",
     "size": "Taille du texte",
     "smaller": "Texte plus petit",
     "larger": "Texte plus grand",

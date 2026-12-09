@@ -515,6 +515,7 @@
   },
   "text": {
     "tashkeel": "Tashkeel",
+    "keptQuran": "Kept with its tashkeel: it contains words of the Quran.",
     "size": "Text size",
     "smaller": "Smaller text",
     "larger": "Larger text",
