@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { SelectComponent, SelectOption } from '@shared/component/general/select/select';
+import { TashkeelHtmlPipe } from '@shared/pipes/tashkeel.pipe';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { DtoAyah, DtoSurah } from '@shared/schema/response/quran';
 import { PlayerService } from '@shared/service/audio/player.service';
@@ -10,6 +12,7 @@ import { TafsirService } from '@shared/service/integration/tafsir/tafsir.service
 import { MARKER_COLOURS, ReadingService } from '@shared/service/reading.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { StudyService } from '@shared/service/study.service';
+import { TextDisplayService } from '@shared/service/text-display.service';
 import { localNumber, reportLink, surahName } from '@shared/utils/quran-text';
 
 /**
@@ -18,11 +21,12 @@ import { localNumber, reportLink, surahName } from '@shared/utils/quran-text';
  * («from … to», with repeat) in the chosen recitation, and read all its tafsirs (F5) as the backend has synced them,
  * with the Quran Foundation's credit; a private note on the ayah (F32); share it as text (F33 — the text exactly as
  * received with its reference; as an image it waits for the font's permission). The virtue (F29) waits for its
- * hadith edition.
+ * hadith edition. Each tafsir has the text tools (size, copy, share, print); its tashkeel switch waits for the
+ * ayahs it quotes to be marked (al-Tabari writes some with no mark around them).
  */
 @Component({
   selector: 'tj-ayah-actions',
-  imports: [TranslatePipe, SelectComponent],
+  imports: [TranslatePipe, SelectComponent, TextToolbarComponent, TashkeelHtmlPipe],
   templateUrl: './ayah-actions.html',
   host: { '(document:keydown.escape)': 'closed.emit()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -196,4 +200,10 @@ export class AyahActionsComponent {
     }
     this.closed.emit();
   }
+
+  /** How the visitor reads the texts: the tashkeel and the size. */
+  protected readonly display = inject(TextDisplayService);
+
+  /** Whether the tafsirs show their tashkeel. */
+  protected readonly tafsirMarks = computed(() => this.display.shown('tafsir'));
 }

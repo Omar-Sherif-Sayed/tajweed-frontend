@@ -276,29 +276,6 @@
     "virtueOfDhikr": "I meriti del dhikr",
     "generalAdhkar": "Adhkar in ogni momento"
   },
-  "adhkar": {
-    "search": "Cerca nei capitoli",
-    "items": "Adhkar: {{n}}",
-    "preface": "Prefazione dell'autore",
-    "sourcesTitle": "Le due fonti",
-    "bookSite": "Il libro sul sito ufficiale dell'autore",
-    "sunnahCom": "Il libro su sunnah.com",
-    "notice": "Waqf per Allah: l'autore, che Allah abbia misericordia di lui, ha permesso di stampare e diffondere il libro gratuitamente, senza togliere, aggiungere o cambiare nulla. Il testo è quello della sua edizione ufficiale; i versetti sono dal testo del mushaf (Tanzil).",
-    "virtues": "Meriti del dhikr dal libro",
-    "dhikrOf": "Dhikr {{k}} di {{n}}",
-    "number": "N. {{n}} nel libro",
-    "repeat": "Numero di volte nel libro",
-    "page": "Pagina {{n}} dell'edizione dell'autore",
-    "onSunnah": "Questo dhikr su sunnah.com",
-    "english": "Traduzione inglese di sunnah.com",
-    "tap": "Tocca per contare",
-    "chapterDone": "Gli adhkar di questo capitolo sono completati.",
-    "next": "Dhikr successivo",
-    "previous": "Dhikr precedente",
-    "nextChapter": "Capitolo successivo",
-    "previousChapter": "Capitolo precedente",
-    "all": "Tutti i capitoli"
-  },
   "zakat": {
     "money": "Denaro e risparmi",
     "due": "Zakat dovuta",
@@ -328,7 +305,10 @@
     "export": "Salva in un file",
     "import": "Carica da un file",
     "fileNote": "Impostazioni, segni, note e progressi — non ci sono account.",
-    "badFile": "Questo non è un file di impostazioni di Tajweed."
+    "badFile": "Questo non è un file di impostazioni di Tajweed.",
+    "texts": "Testi",
+    "tashkeel": "Mostra le vocali",
+    "tashkeelNote": "Vale per gli adhkar e le virtù, e ogni sezione ha anche il suo interruttore. Hadith e tafsir mantengono le vocali finché i versetti citati non saranno segnati; il Nobile Corano è sempre mostrato con tutte le vocali."
   },
   "sections": {
     "title": "Tutte le sezioni",
@@ -509,5 +489,40 @@
   },
   "reciters": {
     "search": "Cerca per recitatore, mushaf o riwaya"
+  },
+  "adhkar": {
+    "search": "Cerca nei capitoli",
+    "items": "Adhkar: {{n}}",
+    "preface": "Prefazione dell'autore",
+    "sourcesTitle": "Le due fonti",
+    "bookSite": "Il libro sul sito ufficiale dell'autore",
+    "sunnahCom": "Il libro su sunnah.com",
+    "notice": "Waqf per Allah: l'autore, che Allah abbia misericordia di lui, ha permesso di stampare e diffondere il libro gratuitamente, senza togliere, aggiungere o cambiare nulla. Il testo è quello della sua edizione ufficiale; i versetti sono dal testo del mushaf (Tanzil).",
+    "virtues": "Meriti del dhikr dal libro",
+    "dhikrOf": "Dhikr {{k}} di {{n}}",
+    "number": "N. {{n}} nel libro",
+    "repeat": "Numero di volte nel libro",
+    "page": "Pagina {{n}} dell'edizione dell'autore",
+    "onSunnah": "Questo dhikr su sunnah.com",
+    "english": "Traduzione inglese di sunnah.com",
+    "tap": "Tocca per contare",
+    "chapterDone": "Gli adhkar di questo capitolo sono completati.",
+    "next": "Dhikr successivo",
+    "previous": "Dhikr precedente",
+    "nextChapter": "Capitolo successivo",
+    "previousChapter": "Capitolo precedente",
+    "all": "Tutti i capitoli"
+  },
+  "text": {
+    "tashkeel": "Vocali (tashkil)",
+    "size": "Dimensione del testo",
+    "smaller": "Testo più piccolo",
+    "larger": "Testo più grande",
+    "letter": "A",
+    "copy": "Copia",
+    "share": "Condividi",
+    "print": "Stampa",
+    "copied": "Copiato",
+    "copyFailed": "Impossibile copiare"
   }
 }

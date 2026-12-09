@@ -2,20 +2,24 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectInfiniteQuery, injectQuery } from '@tanstack/angular-query-experimental';
+import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
+import { TashkeelHtmlPipe, TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
 import { DtoCollectionHadith, DtoCollectionHadithText } from '@shared/schema/response/hadith';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
 import { SettingsService } from '@shared/service/settings.service';
+import { TextDisplayService } from '@shared/service/text-display.service';
 import { localNumber } from '@shared/utils/quran-text';
 
 /**
  * The books of hadith (F13) from sunnah.com: the collections (`/hadith/collections`), the books of one
  * (`…/:name`), and the hadiths of a book (`…/:name/:book`). Every hadith is shown as sunnah.com gives it — the Arabic,
  * and for an interface in another language the English beside it — with every grade and the scholar who gave it, and
- * a link to its page on sunnah.com. Every screen names sunnah.com.
+ * a link to its page on sunnah.com. Every screen names sunnah.com. Each hadith has the text tools; its Arabic can be
+ * shown without sunnah.com's `[quran]` markup tags; the tashkeel switch waits for the Quran in them to be marked.
  */
 @Component({
   selector: 'tj-hadith-collections',
-  imports: [TranslatePipe, RouterLink],
+  imports: [TranslatePipe, RouterLink, TextToolbarComponent, TashkeelHtmlPipe, TashkeelPipe],
   templateUrl: './hadith-collections.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -104,5 +108,45 @@ export class HadithCollectionsComponent {
    */
   protected num(n: number): string {
     return localNumber(n, this.lang());
+  }
+
+  /** How the visitor reads the texts: the tashkeel and the size. */
+  protected readonly display = inject(TextDisplayService);
+
+  /**
+   * Whether a text keeps its tashkeel: the English always; the Arabic follows the hadith section's switch.
+   *
+   * @param language the text's language
+   * @returns whether the marks are shown
+   */
+  protected marks(language: string): boolean {
+    return language !== 'ar' || this.display.shown('hadith');
+  }
+
+  /**
+   * A hadith as copied or shared: its texts as sunnah.com gives them, the Arabic first.
+   *
+   * @param h the hadith
+   * @returns the texts, one after the other
+   */
+  protected copyText(h: DtoCollectionHadith): string {
+    return this.texts(h)
+      .map((t) => t.body)
+      .join('<p></p>');
+  }
+
+  /**
+   * The source under a copied hadith: the collection, the book, the number, its grades and its page on sunnah.com.
+   *
+   * @param h the hadith
+   * @returns the source lines
+   */
+  protected copySource(h: DtoCollectionHadith): string {
+    const first = this.bookPage();
+    const where = first ? `${this.title(first.collection.titleAr, first.collection.titleEn)} · ${this.title(first.book.nameAr, first.book.nameEn)} · ${h.number}` : h.number;
+    const grades = this.texts(h)
+      .flatMap((t) => t.grades)
+      .map((g) => (g.gradedBy ? `${g.grade} — ${g.gradedBy}` : g.grade));
+    return [where, ...grades, h.sourceUrl].join('\n');
   }
 }

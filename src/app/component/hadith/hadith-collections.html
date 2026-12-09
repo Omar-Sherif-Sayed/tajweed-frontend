@@ -73,15 +73,16 @@
     <ol class="mt-4 space-y-4">
       @for (page of hadiths.data()?.pages ?? []; track page.page) {
         @for (h of page.hadiths; track h.number) {
-          <li class="rounded-2xl border border-rule bg-page p-4">
+          <li data-print-card class="rounded-2xl border border-rule bg-page p-4">
+            <tj-text-toolbar class="mb-3 border-b border-border pb-2" section="hadith" [text]="copyText(h)" [source]="copySource(h)" />
             <p class="text-xs font-bold text-muted">{{ 'hadith.number' | translate: { n: h.number } }}</p>
-            <div class="mt-2 grid gap-4" [class.lg:grid-cols-2]="texts(h).length > 1">
+            <div class="mt-2 grid gap-4" [class.lg:grid-cols-2]="texts(h).length > 1" [style.zoom]="display.scale()">
               @for (t of texts(h); track t.language) {
                 <article [attr.lang]="t.language" [attr.dir]="t.language === 'ar' ? 'rtl' : 'ltr'">
                   @if (t.chapterTitle) {
-                    <h2 class="text-sm font-bold text-ink">{{ t.chapterTitle }}</h2>
+                    <h2 class="text-sm font-bold text-ink">{{ t.chapterTitle | tashkeel: marks(t.language) }}</h2>
                   }
-                  <div class="mt-1 leading-8 text-ink" [class.text-lg]="t.language === 'ar'" [innerHTML]="t.body"></div>
+                  <div class="mt-1 leading-8 text-ink" [class.text-lg]="t.language === 'ar'" [innerHTML]="t.body | tashkeelHtml: marks(t.language)"></div>
                   @if (t.grades.length) {
                     <dl class="mt-2 space-y-0.5 text-sm">
                       @for (g of t.grades; track $index) {

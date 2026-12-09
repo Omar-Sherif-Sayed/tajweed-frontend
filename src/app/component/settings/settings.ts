@@ -3,30 +3,36 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguagePickerComponent } from '@shared/component/business/language-picker/language-picker';
+import { SwitchComponent } from '@shared/component/general/switch/switch';
 import { DIRECTIONS } from '@shared/constants/directions';
 import { languageOf } from '@shared/constants/languages';
 import { LocalStore } from '@shared/service/local-store';
 import { Preferences } from '@shared/service/preferences';
 import { SettingsService } from '@shared/service/settings.service';
+import { TextDisplayService } from '@shared/service/text-display.service';
 import { dayKey, parseSettingsFile, SettingsFile } from '@shared/utils/study';
 
 /** The key, inside a settings file, of the language and appearance (kept in a cookie, not in the browser's storage). */
 const PREFERENCES_KEY = '_preferences';
 
 /**
- * Settings (design 3): the language, the colour direction with day or night, links to the prayer-time method and the
+ * Settings (design 3): the language, the colour direction with day or night, the tashkeel of every text but the
+ * Quran (shown by default; each section's own switch can change it for itself), links to the prayer-time method and the
  * Hijri adjustment, and the settings file (F47) — save everything the device keeps (settings, markers, notes, progress)
  * to a file and load it on another device; there are no accounts. The file never leaves the visitor's hands.
  */
 @Component({
   selector: 'tj-settings',
-  imports: [TranslatePipe, RouterLink, LanguagePickerComponent],
+  imports: [TranslatePipe, RouterLink, LanguagePickerComponent, SwitchComponent],
   templateUrl: './settings.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SettingsComponent {
   /** The language and appearance. */
   protected readonly settings = inject(SettingsService);
+
+  /** How the visitor reads the texts. */
+  protected readonly text = inject(TextDisplayService);
 
   /** The browser's storage. */
   private readonly store = inject(LocalStore);

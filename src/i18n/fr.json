@@ -276,29 +276,6 @@
     "virtueOfDhikr": "Les mérites du dhikr",
     "generalAdhkar": "Adhkar à tout moment"
   },
-  "adhkar": {
-    "search": "Chercher un chapitre",
-    "items": "Adhkar : {{n}}",
-    "preface": "Préface de l'auteur",
-    "sourcesTitle": "Les deux sources",
-    "bookSite": "Le livre sur le site officiel de l'auteur",
-    "sunnahCom": "Le livre sur sunnah.com",
-    "notice": "Waqf pour Allah : l'auteur, qu'Allah lui fasse miséricorde, a permis d'imprimer et de diffuser le livre gratuitement, sans suppression, ajout ni modification. Le texte est celui de son édition officielle ; les versets sont tirés du texte du mushaf (Tanzil).",
-    "virtues": "Mérites du dhikr selon le livre",
-    "dhikrOf": "Dhikr {{k}} sur {{n}}",
-    "number": "N° {{n}} dans le livre",
-    "repeat": "Nombre de fois selon le livre",
-    "page": "Page {{n}} de l'édition de l'auteur",
-    "onSunnah": "Ce dhikr sur sunnah.com",
-    "english": "Traduction anglaise de sunnah.com",
-    "tap": "Touchez pour compter",
-    "chapterDone": "Les adhkar de ce chapitre sont terminés.",
-    "next": "Dhikr suivant",
-    "previous": "Dhikr précédent",
-    "nextChapter": "Chapitre suivant",
-    "previousChapter": "Chapitre précédent",
-    "all": "Tous les chapitres"
-  },
   "zakat": {
     "money": "Argent et épargne",
     "due": "Zakat due",
@@ -328,7 +305,10 @@
     "export": "Enregistrer dans un fichier",
     "import": "Charger depuis un fichier",
     "fileNote": "Réglages, marqueurs, notes et progression — il n'y a pas de comptes.",
-    "badFile": "Ce n'est pas un fichier de réglages Tajweed."
+    "badFile": "Ce n'est pas un fichier de réglages Tajweed.",
+    "texts": "Textes",
+    "tashkeel": "Afficher les voyelles",
+    "tashkeelNote": "S’applique aux adhkar et aux vertus, et chaque section a aussi son propre interrupteur. Le hadith et le tafsir gardent leurs voyelles tant que les versets qu’ils citent ne sont pas repérés ; le Noble Coran est toujours affiché avec toutes ses voyelles."
   },
   "sections": {
     "title": "Toutes les sections",
@@ -509,5 +489,40 @@
   },
   "reciters": {
     "search": "Rechercher par récitateur, moushaf ou riwaya"
+  },
+  "adhkar": {
+    "search": "Chercher un chapitre",
+    "items": "Adhkar : {{n}}",
+    "preface": "Préface de l'auteur",
+    "sourcesTitle": "Les deux sources",
+    "bookSite": "Le livre sur le site officiel de l'auteur",
+    "sunnahCom": "Le livre sur sunnah.com",
+    "notice": "Waqf pour Allah : l'auteur, qu'Allah lui fasse miséricorde, a permis d'imprimer et de diffuser le livre gratuitement, sans suppression, ajout ni modification. Le texte est celui de son édition officielle ; les versets sont tirés du texte du mushaf (Tanzil).",
+    "virtues": "Mérites du dhikr selon le livre",
+    "dhikrOf": "Dhikr {{k}} sur {{n}}",
+    "number": "N° {{n}} dans le livre",
+    "repeat": "Nombre de fois selon le livre",
+    "page": "Page {{n}} de l'édition de l'auteur",
+    "onSunnah": "Ce dhikr sur sunnah.com",
+    "english": "Traduction anglaise de sunnah.com",
+    "tap": "Touchez pour compter",
+    "chapterDone": "Les adhkar de ce chapitre sont terminés.",
+    "next": "Dhikr suivant",
+    "previous": "Dhikr précédent",
+    "nextChapter": "Chapitre suivant",
+    "previousChapter": "Chapitre précédent",
+    "all": "Tous les chapitres"
+  },
+  "text": {
+    "tashkeel": "Voyelles (tashkil)",
+    "size": "Taille du texte",
+    "smaller": "Texte plus petit",
+    "larger": "Texte plus grand",
+    "letter": "A",
+    "copy": "Copier",
+    "share": "Partager",
+    "print": "Imprimer",
+    "copied": "Copié",
+    "copyFailed": "Copie impossible"
   }
 }

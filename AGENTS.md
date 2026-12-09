@@ -26,7 +26,9 @@ conventions). The plan this scaffold follows, with the author's answers: `docs/p
    property and exported constant has a comment saying what it is for. **The lint enforces it** (`eslint-plugin-jsdoc`,
    `jsdoc/require-jsdoc`); lint stays at 0 errors.
 3. **No user-facing text in code**: every text is a key in `src/i18n/<code>.json` for all 22 languages (the test
-   `src/i18n/i18n.spec.ts` fails otherwise). Religious content is never translated by us (parent §6.10).
+   `src/i18n/i18n.spec.ts` fails otherwise). **Those files are GENERATED**: a new key goes into `tools/extra-texts.json`
+   (22 values, parameters written `{n}`) and `node tools/sync-design.mjs` writes it — a key typed only into
+   `src/i18n` is wiped by the next sync (it happened once, 2026-12-09). Religious content is never translated by us (parent §6.10).
 4. **No third-party request**: no Google Fonts, no CDN, no analytics, no ads. Fonts and icons are self-hosted.
 5. **The Quran text is shown exactly as the backend sends it** — never trimmed, joined, re-encoded or changed (§6.1);
    ayah numbers and highlights are display elements beside it.
@@ -78,8 +80,8 @@ src/
                                recitation, radio, hadith (categories, collections, detail), prayer, qibla, hijri, sources, about,
                                not-found
     shared/
-      component/general/       our wrappers: button (Material), icon and logo-mark (design 3's SVGs, GENERATED icons.ts,
-                               logo.ts)
+      component/general/       our wrappers: button, icon-button (+ tooltip), switch (slide toggle) — Material;
+                               select (searchable list); icon and logo-mark (design 3's SVGs, GENERATED icons.ts, logo.ts)
       component/business/      language-picker (the searchable list of 22), player-bar (the one player, on every page),
                                place-form (the place for prayer times and the Qibla)
       layout/main-layout       brand, search, language button, the sections, the player bar
@@ -227,6 +229,25 @@ public/landscapes/             GENERATED copies of design 3's 56 landscapes (day
 - **Prayer times** (`shared/service/prayer`): every method built from `prayer-methods.json` (not the library's presets);
   the default from the device's time zone, the Muslim World League otherwise — and the screen says so; the place is
   typed or read from the browser, kept on the device.
+- **Material, themed by design 3** (2026-12-09, the author kept Material over PrimeNG 22's licence): `styles.scss`
+  maps every `--mat-sys-*` role Material reads (surfaces, containers, primary, secondary, tertiary, inverse …) onto the
+  tokens `--t-*`, so a wrapper follows the 28 directions, day and night, with nothing else to change. Pages use only the
+  wrappers (rule 6).
+- **Tashkeel and the text tools** (2026-12-09, the author — like HadeethEnc's hadith card): a religious text can be read
+  without its tashkeel **only where every Quran passage in it is marked** — today the adhkar and the virtues of «حصن
+  المسلم» (`SWITCHABLE` in `TextDisplayService`). The hadith (HadeethEnc, sunnah.com) and the tafsirs have the toolbar
+  without the switch: checked on 2026-12-09, both hadith sources quote ayahs inside a hadith with no bracket (about 23
+  HadeethEnc texts and 491 of sunnah.com with six or more words of the Quran in a row) and al-Tabari writes ayahs fully
+  vocalised with no mark — they get the switch when the backend marks the Quran in them. `TextDisplayService` keeps on
+  the device a general choice (Settings → «النصوص», **shown by default**) and one per section; choosing the general one
+  clears the sections' own. `shared/utils/tashkeel.ts` is **a display layer only** (`TashkeelPipe`,
+  `TashkeelHtmlPipe`): it hides U+064B – U+0652 and U+0670 (the shadda too — the author), never the hamza seats or a
+  letter; it never touches the Quran — passages in ( ), { } or ﴿ ﴾, the Quran Foundation's `qpc-hafs` spans,
+  `data-quran` elements and `tj-adhkar-text`'s Tanzil passages keep every mark. It also removes sunnah.com's
+  `[quran …]` markup tags, which were shown raw before. Each text has `tj-text-toolbar`
+  (`shared/component/business/text-toolbar`): the switch, the size (`zoom`, 0.75 – 1.5, kept on the device), copy and
+  share (**the text as received, with its source** — never the shown text without marks) and print (only that card:
+  `data-print-card`).
 - **Icons**: `<tj-icon name="globe" />` — design 3's SVGs, drawn in `currentColor`, decorative (`aria-hidden`).
 - **Accessibility**: the templates pass angular-eslint's accessibility rules; dialogs have `role="dialog"`,
   `aria-modal`, a label and close on Escape; switches use `role="switch"` and `aria-checked`.

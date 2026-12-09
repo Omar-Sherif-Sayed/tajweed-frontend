@@ -309,7 +309,8 @@ writeFileSync(join(root, 'src', 'app', 'shared', 'constants', 'directions.ts'), 
 // ---------------------------------------------------------------------------------------------------------------
 const ICONS = ['globe', 'down', 'search', 'sun', 'moon', 'home', 'book', 'ear', 'shadow', 'more',
   'radio', 'tafsir', 'kaaba', 'ex-cal', 'sheet', 'next', 'prev', 'mark', 'pin', 'qalam', 'dots', 'd3-hifz', 'ex-misbaha',
-  'madd', 'hand', 'ex-dua', 'd3-names', 'd3-pnames', 'd3-all', 'lv-prophets', 'lv-companions', 'lv-caliphs', 'd3-scholars'];
+  'madd', 'hand', 'ex-dua', 'd3-names', 'd3-pnames', 'd3-all', 'lv-prophets', 'lv-companions', 'lv-caliphs', 'd3-scholars',
+  'copy', 'share', 'print'];
 const icons = {};
 for (const name of ICONS) {
   let svg = readFileSync(join(docs, 'elements', 'design-3', 'icons', `${name}.svg`), 'utf8').trim();

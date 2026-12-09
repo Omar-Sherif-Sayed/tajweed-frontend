@@ -30,6 +30,18 @@ html {
   --mat-sys-surface-container-high: var(--t-surface2);
   --mat-sys-outline: var(--t-border);
   --mat-sys-outline-variant: var(--t-border);
+  --mat-sys-surface-container-lowest: var(--t-page);
+  --mat-sys-surface-container-low: var(--t-surface);
+  --mat-sys-surface-container-highest: var(--t-surface2);
+  --mat-sys-surface-variant: var(--t-surface2);
+  --mat-sys-primary-container: var(--t-dotsoft);
+  --mat-sys-on-primary-container: var(--t-ink);
+  --mat-sys-secondary: var(--t-second);
+  --mat-sys-secondary-container: var(--t-secondsoft);
+  --mat-sys-on-secondary-container: var(--t-ink);
+  --mat-sys-tertiary: var(--t-dot);
+  --mat-sys-inverse-surface: var(--t-ink);
+  --mat-sys-inverse-on-surface: var(--t-surface);
   color-scheme: light;
 
   &[data-night='true'] {
@@ -80,5 +92,24 @@ body {
 
   &:focus-visible {
     outline: 2px solid var(--t-dot);
+  }
+}
+
+// Printing one card (`tj-text-toolbar`): only the card is printed, from the top of the page.
+@media print {
+  body.tj-printing * {
+    visibility: hidden;
+  }
+
+  body.tj-printing .tj-printing,
+  body.tj-printing .tj-printing * {
+    visibility: visible;
+  }
+
+  body.tj-printing .tj-printing {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    border: 0;
   }
 }

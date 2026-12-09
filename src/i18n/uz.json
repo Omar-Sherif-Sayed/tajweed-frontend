@@ -276,29 +276,6 @@
     "virtueOfDhikr": "Zikrning fazilatlari",
     "generalAdhkar": "Istalgan vaqtdagi zikrlar"
   },
-  "adhkar": {
-    "search": "Boblardan qidirish",
-    "items": "Zikrlar: {{n}}",
-    "preface": "Muallif muqaddimasi",
-    "sourcesTitle": "Ikki manba",
-    "bookSite": "Kitob muallifning rasmiy saytida",
-    "sunnahCom": "Kitob sunnah.com saytida",
-    "notice": "Alloh uchun vaqf: muallif, Alloh uni rahmat qilsin, kitobni hech narsa qisqartirmay, qo‘shmay va o‘zgartirmay bepul chop etish va tarqatishga ruxsat bergan. Bu yerdagi matn uning rasmiy nusxasidagidek; oyatlar mushaf matnidan (Tanzil).",
-    "virtues": "Kitobdan zikr fazilatlari",
-    "dhikrOf": "Zikr {{k}} / {{n}}",
-    "number": "Kitobda {{n}}-raqam",
-    "repeat": "Kitobdagi soni",
-    "page": "Muallif nusxasining {{n}}-sahifasi",
-    "onSunnah": "Bu zikr sunnah.com saytida",
-    "english": "sunnah.com inglizcha tarjimasi",
-    "tap": "Sanash uchun bosing",
-    "chapterDone": "Bu bob zikrlari tugadi.",
-    "next": "Keyingi zikr",
-    "previous": "Oldingi zikr",
-    "nextChapter": "Keyingi bob",
-    "previousChapter": "Oldingi bob",
-    "all": "Barcha boblar"
-  },
   "zakat": {
     "money": "Naqd pul va jamgʻarma",
     "due": "Toʻlanadigan zakot",
@@ -328,7 +305,10 @@
     "export": "Faylga saqlash",
     "import": "Fayldan yuklash",
     "fileNote": "Sozlamalar, belgilar, qaydlar va natijalar — hisob yoʻq.",
-    "badFile": "Bu Tajweed sozlamalar fayli emas."
+    "badFile": "Bu Tajweed sozlamalar fayli emas.",
+    "texts": "Matnlar",
+    "tashkeel": "Harakatlarni koʻrsatish",
+    "tashkeelNote": "Azkorlar va fazilatlarga tatbiq etiladi, har birining oʻz kaliti ham bor. Hadis va tafsir ulardagi iqtibos keltirilgan oyatlar belgilanmaguncha harakatlari bilan koʻrsatiladi; Qurʼoni Karim doimo toʻliq harakatlari bilan koʻrsatiladi."
   },
   "sections": {
     "title": "Barcha boʻlimlar",
@@ -509,5 +489,40 @@
   },
   "reciters": {
     "search": "Qori, mushaf yoki rivoyat boʻyicha qidirish"
+  },
+  "adhkar": {
+    "search": "Boblardan qidirish",
+    "items": "Zikrlar: {{n}}",
+    "preface": "Muallif muqaddimasi",
+    "sourcesTitle": "Ikki manba",
+    "bookSite": "Kitob muallifning rasmiy saytida",
+    "sunnahCom": "Kitob sunnah.com saytida",
+    "notice": "Alloh uchun vaqf: muallif, Alloh uni rahmat qilsin, kitobni hech narsa qisqartirmay, qo‘shmay va o‘zgartirmay bepul chop etish va tarqatishga ruxsat bergan. Bu yerdagi matn uning rasmiy nusxasidagidek; oyatlar mushaf matnidan (Tanzil).",
+    "virtues": "Kitobdan zikr fazilatlari",
+    "dhikrOf": "Zikr {{k}} / {{n}}",
+    "number": "Kitobda {{n}}-raqam",
+    "repeat": "Kitobdagi soni",
+    "page": "Muallif nusxasining {{n}}-sahifasi",
+    "onSunnah": "Bu zikr sunnah.com saytida",
+    "english": "sunnah.com inglizcha tarjimasi",
+    "tap": "Sanash uchun bosing",
+    "chapterDone": "Bu bob zikrlari tugadi.",
+    "next": "Keyingi zikr",
+    "previous": "Oldingi zikr",
+    "nextChapter": "Keyingi bob",
+    "previousChapter": "Oldingi bob",
+    "all": "Barcha boblar"
+  },
+  "text": {
+    "tashkeel": "Harakatlar",
+    "size": "Matn oʻlchami",
+    "smaller": "Kichikroq matn",
+    "larger": "Kattaroq matn",
+    "letter": "A",
+    "copy": "Nusxalash",
+    "share": "Ulashish",
+    "print": "Chop etish",
+    "copied": "Nusxalandi",
+    "copyFailed": "Nusxalab boʻlmadi"
   }
 }

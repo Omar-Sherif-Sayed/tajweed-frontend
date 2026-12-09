@@ -276,29 +276,6 @@
     "virtueOfDhikr": "The virtues of dhikr",
     "generalAdhkar": "Adhkar at any time"
   },
-  "adhkar": {
-    "search": "Search the chapters",
-    "items": "Adhkar {{n}}",
-    "preface": "The author's preface",
-    "sourcesTitle": "The two sources",
-    "bookSite": "The book on its author's official site",
-    "sunnahCom": "The book on sunnah.com",
-    "notice": "An endowment for Allah: the author, may Allah have mercy on him, allowed the book to be printed and distributed free of charge without deletion, addition or change. The text here is as in his official copy; the ayahs are from the mushaf text (Tanzil).",
-    "virtues": "Virtues of dhikr from the book",
-    "dhikrOf": "Dhikr {{k}} of {{n}}",
-    "number": "No. {{n}} in the book",
-    "repeat": "Count in the book",
-    "page": "Page {{n}} of the author's copy",
-    "onSunnah": "This dhikr on sunnah.com",
-    "english": "sunnah.com's English translation",
-    "tap": "Tap to count",
-    "chapterDone": "The adhkar of this chapter are done.",
-    "next": "Next dhikr",
-    "previous": "Previous dhikr",
-    "nextChapter": "Next chapter",
-    "previousChapter": "Previous chapter",
-    "all": "All chapters"
-  },
   "zakat": {
     "money": "Cash and savings",
     "due": "Zakat due",
@@ -328,7 +305,10 @@
     "export": "Save to a file",
     "import": "Load from a file",
     "fileNote": "Settings, markers, notes and progress — there are no accounts.",
-    "badFile": "This is not a Tajweed settings file."
+    "badFile": "This is not a Tajweed settings file.",
+    "texts": "Texts",
+    "tashkeel": "Show tashkeel",
+    "tashkeelNote": "Applies to the adhkar and the virtues, and each has its own switch too. Hadith and tafsir keep their tashkeel until the ayahs they quote are marked; the Noble Quran is always shown with its full tashkeel."
   },
   "sections": {
     "title": "All sections",
@@ -509,5 +489,40 @@
   },
   "reciters": {
     "search": "Search by reciter, mushaf or riwayah"
+  },
+  "adhkar": {
+    "search": "Search the chapters",
+    "items": "Adhkar {{n}}",
+    "preface": "The author's preface",
+    "sourcesTitle": "The two sources",
+    "bookSite": "The book on its author's official site",
+    "sunnahCom": "The book on sunnah.com",
+    "notice": "An endowment for Allah: the author, may Allah have mercy on him, allowed the book to be printed and distributed free of charge without deletion, addition or change. The text here is as in his official copy; the ayahs are from the mushaf text (Tanzil).",
+    "virtues": "Virtues of dhikr from the book",
+    "dhikrOf": "Dhikr {{k}} of {{n}}",
+    "number": "No. {{n}} in the book",
+    "repeat": "Count in the book",
+    "page": "Page {{n}} of the author's copy",
+    "onSunnah": "This dhikr on sunnah.com",
+    "english": "sunnah.com's English translation",
+    "tap": "Tap to count",
+    "chapterDone": "The adhkar of this chapter are done.",
+    "next": "Next dhikr",
+    "previous": "Previous dhikr",
+    "nextChapter": "Next chapter",
+    "previousChapter": "Previous chapter",
+    "all": "All chapters"
+  },
+  "text": {
+    "tashkeel": "Tashkeel",
+    "size": "Text size",
+    "smaller": "Smaller text",
+    "larger": "Larger text",
+    "letter": "A",
+    "copy": "Copy",
+    "share": "Share",
+    "print": "Print",
+    "copied": "Copied",
+    "copyFailed": "Couldn’t copy"
   }
 }

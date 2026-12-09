@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
 import { DtoAdhkarQuran, DtoAdhkarText } from '@shared/schema/response/adhkar';
 import { adhkarSegments } from '@shared/utils/adhkar-text';
 import { mushafNumber } from '@shared/utils/quran-text';
@@ -6,9 +7,11 @@ import { mushafNumber } from '@shared/utils/quran-text';
 /**
  * A text of «حصن المسلم» as printed: its words in Arabic, each Quran passage from the Tanzil text in the Quran font
  * with the ayah numbers, each footnote mark as a small number, and the footnotes — the book's takhrij — under it.
+ * Without tashkeel when the visitor hides it: the book's words and footnotes only, never a Quran passage.
  */
 @Component({
   selector: 'tj-adhkar-text',
+  imports: [TashkeelPipe],
   templateUrl: './adhkar-text.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -18,6 +21,9 @@ export class AdhkarTextComponent {
 
   /** Whether the footnotes are listed under the text. */
   readonly footnotes = input(true);
+
+  /** Whether the tashkeel of the book's words is shown (the Quran passages always keep theirs). */
+  readonly tashkeel = input(true);
 
   /** The text's size: `lg` for a dhikr on its own page, `base` in a list. */
   readonly size = input<'lg' | 'base'>('lg');

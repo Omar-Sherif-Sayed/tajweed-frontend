@@ -10,7 +10,7 @@ no login, no tracking.
 > again from Al-Fatihah); Quran radio; hadith (HadeethEnc, and the collections from sunnah.com); prayer times, the last third of the night, the Qibla and the
 > Hijri calendar, calculated on your device; memorisation, the khatma, notes, sharing an ayah, the prayer and fasting
 > tracker, kids, the Zakat calculator (Egypt's and Saudi Arabia's rulings side by side), the virtues, the blessed days,
-> the adhkar of «حصن المسلم» with a counter, the misbaha, nearby mosques (OpenStreetMap), the translation of the meanings in 18 languages with its source,
+> the adhkar of «حصن المسلم» with a counter, the misbaha, nearby mosques (OpenStreetMap), the translation of the meanings in 18 languages with its source, the adhkar and virtues readable without their tashkeel, every text with size, copy, share and print,
 > settings with the settings file — all kept on your device; Sources; About; the privacy policy. Next: the
 > sections that wait for their sources' permissions.
 

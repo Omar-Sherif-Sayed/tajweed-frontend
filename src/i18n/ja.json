@@ -276,29 +276,6 @@
     "virtueOfDhikr": "ズィクルの徳",
     "generalAdhkar": "いつでも唱えるズィクル"
   },
-  "adhkar": {
-    "search": "章を検索",
-    "items": "ズィクル {{n}}",
-    "preface": "著者の序文",
-    "sourcesTitle": "二つの出典",
-    "bookSite": "著者の公式サイトの本",
-    "sunnahCom": "sunnah.com の本",
-    "notice": "アッラーのためのワクフ：著者（アッラーの慈悲がありますように）は、削除・追加・変更をせずに本書を無料で印刷・配布することを許可しました。本文は公式版のとおりで、節はムスハフの本文（Tanzil）からです。",
-    "virtues": "本書に見るズィクルの徳",
-    "dhikrOf": "ズィクル {{k}}／{{n}}",
-    "number": "本書の番号 {{n}}",
-    "repeat": "本書の回数",
-    "page": "著者版 {{n}} ページ",
-    "onSunnah": "sunnah.com のこのズィクル",
-    "english": "sunnah.com の英訳",
-    "tap": "タップして数える",
-    "chapterDone": "この章のズィクルを終えました。",
-    "next": "次のズィクル",
-    "previous": "前のズィクル",
-    "nextChapter": "次の章",
-    "previousChapter": "前の章",
-    "all": "すべての章"
-  },
   "zakat": {
     "money": "現金と貯蓄",
     "due": "納めるべきザカート",
@@ -328,7 +305,10 @@
     "export": "ファイルに保存",
     "import": "ファイルから読み込む",
     "fileNote": "設定・マーカー・メモ・進み具合 — アカウントはありません。",
-    "badFile": "これは Tajweed の設定ファイルではありません。"
+    "badFile": "これは Tajweed の設定ファイルではありません。",
+    "texts": "テキスト",
+    "tashkeel": "母音記号を表示",
+    "tashkeelNote": "アズカールと美徳に適用され、それぞれに独自のスイッチもあります。ハディースとタフスィールは、引用された節が示されるまで母音記号付きで表示されます。聖クルアーンは常にすべての母音記号付きで表示されます。"
   },
   "sections": {
     "title": "すべてのセクション",
@@ -509,5 +489,40 @@
   },
   "reciters": {
     "search": "朗誦者・ムスハフ・リワーヤで検索"
+  },
+  "adhkar": {
+    "search": "章を検索",
+    "items": "ズィクル {{n}}",
+    "preface": "著者の序文",
+    "sourcesTitle": "二つの出典",
+    "bookSite": "著者の公式サイトの本",
+    "sunnahCom": "sunnah.com の本",
+    "notice": "アッラーのためのワクフ：著者（アッラーの慈悲がありますように）は、削除・追加・変更をせずに本書を無料で印刷・配布することを許可しました。本文は公式版のとおりで、節はムスハフの本文（Tanzil）からです。",
+    "virtues": "本書に見るズィクルの徳",
+    "dhikrOf": "ズィクル {{k}}／{{n}}",
+    "number": "本書の番号 {{n}}",
+    "repeat": "本書の回数",
+    "page": "著者版 {{n}} ページ",
+    "onSunnah": "sunnah.com のこのズィクル",
+    "english": "sunnah.com の英訳",
+    "tap": "タップして数える",
+    "chapterDone": "この章のズィクルを終えました。",
+    "next": "次のズィクル",
+    "previous": "前のズィクル",
+    "nextChapter": "次の章",
+    "previousChapter": "前の章",
+    "all": "すべての章"
+  },
+  "text": {
+    "tashkeel": "母音記号",
+    "size": "文字サイズ",
+    "smaller": "文字を小さく",
+    "larger": "文字を大きく",
+    "letter": "あ",
+    "copy": "コピー",
+    "share": "共有",
+    "print": "印刷",
+    "copied": "コピーしました",
+    "copyFailed": "コピーできませんでした"
   }
 }

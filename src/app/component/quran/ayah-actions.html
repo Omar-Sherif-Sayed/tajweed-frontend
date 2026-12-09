@@ -87,12 +87,13 @@
       <p class="mt-2 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
     } @else if (tafsirs.data(); as t) {
       @for (item of t.tafsirs; track item.tafsir.id) {
-        <article class="mt-3 rounded-xl border border-border bg-page p-3" lang="ar" dir="rtl">
+        <article data-print-card class="mt-3 rounded-xl border border-border bg-page p-3" lang="ar" dir="rtl">
+          <tj-text-toolbar class="mb-2 border-b border-border pb-1" section="tafsir" [text]="item.text" [source]="item.tafsir.nameAr + ' — ' + item.tafsir.authorAr + ' · ' + item.from + (item.from !== item.to ? '–' + item.to : '') + ' · ' + t.credit.name" />
           <h4 class="font-heading font-bold text-ink">{{ item.tafsir.nameAr }} <span class="text-xs font-normal text-muted">— {{ item.tafsir.authorAr }}</span></h4>
           @if (item.from !== item.to) {
             <p class="text-xs text-muted" dir="ltr">{{ item.from }} – {{ item.to }}</p>
           }
-          <div class="mt-2 text-sm leading-7" [innerHTML]="item.text"></div>
+          <div class="mt-2 text-sm leading-7" [style.zoom]="display.scale()" [innerHTML]="item.text | tashkeelHtml: tafsirMarks()"></div>
         </article>
       } @empty {
         <p class="mt-2 text-sm text-muted">{{ 'tafsir.none' | translate }}</p>

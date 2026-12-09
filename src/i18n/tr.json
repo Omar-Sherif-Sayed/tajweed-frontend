@@ -276,29 +276,6 @@
     "virtueOfDhikr": "Zikrin faziletleri",
     "generalAdhkar": "Her zaman okunan zikirler"
   },
-  "adhkar": {
-    "search": "Bölümlerde ara",
-    "items": "Zikirler: {{n}}",
-    "preface": "Yazarın önsözü",
-    "sourcesTitle": "İki kaynak",
-    "bookSite": "Kitap, yazarın resmî sitesinde",
-    "sunnahCom": "Kitap sunnah.com'da",
-    "notice": "Allah için vakıf: Yazar (Allah ona rahmet etsin) kitabın hiçbir şey çıkarılmadan, eklenmeden ve değiştirilmeden ücretsiz basılıp dağıtılmasına izin verdi. Metin onun resmî nüshasındaki gibidir; ayetler mushaf metninden (Tanzil) alınmıştır.",
-    "virtues": "Kitaptan zikrin faziletleri",
-    "dhikrOf": "Zikir {{k}} / {{n}}",
-    "number": "Kitapta {{n}} numara",
-    "repeat": "Kitaptaki sayı",
-    "page": "Yazarın nüshasında {{n}}. sayfa",
-    "onSunnah": "Bu zikir sunnah.com'da",
-    "english": "sunnah.com'un İngilizce çevirisi",
-    "tap": "Saymak için dokunun",
-    "chapterDone": "Bu bölümün zikirleri tamamlandı.",
-    "next": "Sonraki zikir",
-    "previous": "Önceki zikir",
-    "nextChapter": "Sonraki bölüm",
-    "previousChapter": "Önceki bölüm",
-    "all": "Tüm bölümler"
-  },
   "zakat": {
     "money": "Nakit ve birikim",
     "due": "Ödenecek zekât",
@@ -328,7 +305,10 @@
     "export": "Dosyaya kaydet",
     "import": "Dosyadan yükle",
     "fileNote": "Ayarlar, işaretler, notlar ve ilerleme — hesap yoktur.",
-    "badFile": "Bu bir Tajweed ayar dosyası değil."
+    "badFile": "Bu bir Tajweed ayar dosyası değil.",
+    "texts": "Metinler",
+    "tashkeel": "Harekeleri göster",
+    "tashkeelNote": "Zikirler ve faziletler için geçerlidir; her birinin kendi anahtarı da vardır. Hadis ve tefsir, alıntıladıkları ayetler işaretlenene kadar harekeleriyle gösterilir; Kur’an-ı Kerim her zaman tam harekeleriyle gösterilir."
   },
   "sections": {
     "title": "Tüm bölümler",
@@ -509,5 +489,40 @@
   },
   "reciters": {
     "search": "Kârî, mushaf veya rivayete göre ara"
+  },
+  "adhkar": {
+    "search": "Bölümlerde ara",
+    "items": "Zikirler: {{n}}",
+    "preface": "Yazarın önsözü",
+    "sourcesTitle": "İki kaynak",
+    "bookSite": "Kitap, yazarın resmî sitesinde",
+    "sunnahCom": "Kitap sunnah.com'da",
+    "notice": "Allah için vakıf: Yazar (Allah ona rahmet etsin) kitabın hiçbir şey çıkarılmadan, eklenmeden ve değiştirilmeden ücretsiz basılıp dağıtılmasına izin verdi. Metin onun resmî nüshasındaki gibidir; ayetler mushaf metninden (Tanzil) alınmıştır.",
+    "virtues": "Kitaptan zikrin faziletleri",
+    "dhikrOf": "Zikir {{k}} / {{n}}",
+    "number": "Kitapta {{n}} numara",
+    "repeat": "Kitaptaki sayı",
+    "page": "Yazarın nüshasında {{n}}. sayfa",
+    "onSunnah": "Bu zikir sunnah.com'da",
+    "english": "sunnah.com'un İngilizce çevirisi",
+    "tap": "Saymak için dokunun",
+    "chapterDone": "Bu bölümün zikirleri tamamlandı.",
+    "next": "Sonraki zikir",
+    "previous": "Önceki zikir",
+    "nextChapter": "Sonraki bölüm",
+    "previousChapter": "Önceki bölüm",
+    "all": "Tüm bölümler"
+  },
+  "text": {
+    "tashkeel": "Harekeler",
+    "size": "Yazı boyutu",
+    "smaller": "Daha küçük yazı",
+    "larger": "Daha büyük yazı",
+    "letter": "A",
+    "copy": "Kopyala",
+    "share": "Paylaş",
+    "print": "Yazdır",
+    "copied": "Kopyalandı",
+    "copyFailed": "Kopyalanamadı"
   }
 }

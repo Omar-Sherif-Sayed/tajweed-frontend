@@ -1,0 +1,19 @@
+@if (display.switchable(section())) {
+  <div class="rounded-full border border-border px-3 py-0.5" [class.border-dot]="shown()">
+    <tj-switch [checked]="shown()" [label]="'text.tashkeel' | translate" (changed)="display.setSection(section(), $event)" />
+  </div>
+}
+<div class="flex items-center rounded-full border border-border" role="group" [attr.aria-label]="'text.size' | translate">
+  <tj-icon-button [label]="'text.smaller' | translate" [disabled]="!display.canShrink()" (pressed)="display.resize(-1)"><span class="text-sm font-bold leading-none" aria-hidden="true">{{ 'text.letter' | translate }}</span></tj-icon-button>
+  <tj-icon-button [label]="'text.larger' | translate" [disabled]="!display.canGrow()" (pressed)="display.resize(1)"><span class="text-xl font-bold leading-none" aria-hidden="true">{{ 'text.letter' | translate }}</span></tj-icon-button>
+</div>
+<div class="ms-auto flex items-center gap-1">
+  <span class="text-xs text-muted" role="status">
+    @if (note(); as n) {
+      {{ (n === 'copied' ? 'text.copied' : 'text.copyFailed') | translate }}
+    }
+  </span>
+  <tj-icon-button icon="copy" [label]="'text.copy' | translate" (pressed)="copy()" />
+  <tj-icon-button icon="share" [label]="'text.share' | translate" (pressed)="share()" />
+  <tj-icon-button icon="print" [label]="'text.print' | translate" (pressed)="print()" />
+</div>

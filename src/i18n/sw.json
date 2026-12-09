@@ -276,29 +276,6 @@
     "virtueOfDhikr": "Fadhila za dhikr",
     "generalAdhkar": "Adhkar za wakati wowote"
   },
-  "adhkar": {
-    "search": "Tafuta milango",
-    "items": "Adhkar: {{n}}",
-    "preface": "Utangulizi wa mwandishi",
-    "sourcesTitle": "Vyanzo viwili",
-    "bookSite": "Kitabu kwenye tovuti rasmi ya mwandishi",
-    "sunnahCom": "Kitabu kwenye sunnah.com",
-    "notice": "Wakfu kwa ajili ya Allah: mwandishi, Allah amrehemu, aliruhusu kitabu kichapishwe na kusambazwa bure bila kupunguza, kuongeza wala kubadilisha. Maandishi hapa ni kama ya nakala yake rasmi; aya ni kutoka maandishi ya msahafu (Tanzil).",
-    "virtues": "Fadhila za dhikr kutoka kitabu",
-    "dhikrOf": "Dhikr {{k}} kati ya {{n}}",
-    "number": "Na. {{n}} katika kitabu",
-    "repeat": "Idadi katika kitabu",
-    "page": "Ukurasa {{n}} wa nakala ya mwandishi",
-    "onSunnah": "Dhikr hii kwenye sunnah.com",
-    "english": "Tafsiri ya Kiingereza ya sunnah.com",
-    "tap": "Gusa kuhesabu",
-    "chapterDone": "Adhkar za mlango huu zimekamilika.",
-    "next": "Dhikr inayofuata",
-    "previous": "Dhikr iliyotangulia",
-    "nextChapter": "Mlango unaofuata",
-    "previousChapter": "Mlango uliotangulia",
-    "all": "Milango yote"
-  },
   "zakat": {
     "money": "Fedha na akiba",
     "due": "Zaka inayodaiwa",
@@ -328,7 +305,10 @@
     "export": "Hifadhi kwenye faili",
     "import": "Pakia kutoka faili",
     "fileNote": "Mipangilio, alama, maelezo na maendeleo — hakuna akaunti.",
-    "badFile": "Hili si faili la mipangilio ya Tajweed."
+    "badFile": "Hili si faili la mipangilio ya Tajweed.",
+    "texts": "Maandishi",
+    "tashkeel": "Onyesha irabu",
+    "tashkeelNote": "Inatumika kwa adhkar na fadhila, na kila moja lina swichi yake pia. Hadithi na tafsiri zinabaki na irabu zake hadi aya wanazonukuu zitakapowekwa alama; Qur’ani Tukufu huonyeshwa daima na irabu zake zote."
   },
   "sections": {
     "title": "Sehemu zote",
@@ -509,5 +489,40 @@
   },
   "reciters": {
     "search": "Tafuta kwa msomaji, msahafu au riwaya"
+  },
+  "adhkar": {
+    "search": "Tafuta milango",
+    "items": "Adhkar: {{n}}",
+    "preface": "Utangulizi wa mwandishi",
+    "sourcesTitle": "Vyanzo viwili",
+    "bookSite": "Kitabu kwenye tovuti rasmi ya mwandishi",
+    "sunnahCom": "Kitabu kwenye sunnah.com",
+    "notice": "Wakfu kwa ajili ya Allah: mwandishi, Allah amrehemu, aliruhusu kitabu kichapishwe na kusambazwa bure bila kupunguza, kuongeza wala kubadilisha. Maandishi hapa ni kama ya nakala yake rasmi; aya ni kutoka maandishi ya msahafu (Tanzil).",
+    "virtues": "Fadhila za dhikr kutoka kitabu",
+    "dhikrOf": "Dhikr {{k}} kati ya {{n}}",
+    "number": "Na. {{n}} katika kitabu",
+    "repeat": "Idadi katika kitabu",
+    "page": "Ukurasa {{n}} wa nakala ya mwandishi",
+    "onSunnah": "Dhikr hii kwenye sunnah.com",
+    "english": "Tafsiri ya Kiingereza ya sunnah.com",
+    "tap": "Gusa kuhesabu",
+    "chapterDone": "Adhkar za mlango huu zimekamilika.",
+    "next": "Dhikr inayofuata",
+    "previous": "Dhikr iliyotangulia",
+    "nextChapter": "Mlango unaofuata",
+    "previousChapter": "Mlango uliotangulia",
+    "all": "Milango yote"
+  },
+  "text": {
+    "tashkeel": "Irabu (tashkil)",
+    "size": "Ukubwa wa maandishi",
+    "smaller": "Maandishi madogo",
+    "larger": "Maandishi makubwa",
+    "letter": "A",
+    "copy": "Nakili",
+    "share": "Shiriki",
+    "print": "Chapisha",
+    "copied": "Imenakiliwa",
+    "copyFailed": "Imeshindwa kunakili"
   }
 }

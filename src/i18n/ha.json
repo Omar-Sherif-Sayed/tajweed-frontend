@@ -276,29 +276,6 @@
     "virtueOfDhikr": "Falalar zikiri",
     "generalAdhkar": "Azkar na kowane lokaci"
   },
-  "adhkar": {
-    "search": "Nemo babi",
-    "items": "Azkar: {{n}}",
-    "preface": "Gabatarwar marubuci",
-    "sourcesTitle": "Majiyoyi biyu",
-    "bookSite": "Littafin a shafin marubuci na hukuma",
-    "sunnahCom": "Littafin a sunnah.com",
-    "notice": "Wakafi saboda Allah: marubucin, Allah Ya jikansa, ya yarda a buga littafin a kuma yada shi kyauta ba tare da ragi, kari ko canji ba. Rubutun nan kamar yadda yake a bugunsa na hukuma; ayoyin daga rubutun Mushafi (Tanzil).",
-    "virtues": "Falalar zikiri daga littafin",
-    "dhikrOf": "Zikiri {{k}} cikin {{n}}",
-    "number": "Lamba {{n}} a littafin",
-    "repeat": "Adadi a littafin",
-    "page": "Shafi na {{n}} na bugun marubuci",
-    "onSunnah": "Wannan zikirin a sunnah.com",
-    "english": "Fassarar Turanci ta sunnah.com",
-    "tap": "Taba don ƙirgawa",
-    "chapterDone": "Azkar na wannan babin sun kammala.",
-    "next": "Zikiri na gaba",
-    "previous": "Zikiri na baya",
-    "nextChapter": "Babi na gaba",
-    "previousChapter": "Babi na baya",
-    "all": "Duk babuka"
-  },
   "zakat": {
     "money": "Kuɗi da ajiya",
     "due": "Zakkar da ta wajaba",
@@ -328,7 +305,10 @@
     "export": "Ajiye a fayil",
     "import": "Loda daga fayil",
     "fileNote": "Saituna, alamomi, bayanai da ci gaba — babu asusu.",
-    "badFile": "Wannan ba fayil ɗin saituna na Tajweed ba ne."
+    "badFile": "Wannan ba fayil ɗin saituna na Tajweed ba ne.",
+    "texts": "Rubutu",
+    "tashkeel": "Nuna wasula",
+    "tashkeelNote": "Yana aiki a kan adhkar da falala, kuma kowanne yana da nasa maɓalli. Hadisi da tafsiri suna nan da wasulansu har sai an yi alamar ayoyin da suke kawowa; Alƙur’ani Mai Girma yana bayyana kullum da cikakkun wasulansa."
   },
   "sections": {
     "title": "Dukkan sassa",
@@ -509,5 +489,40 @@
   },
   "reciters": {
     "search": "Nemo da sunan mai karatu, mushafi ko riwaya"
+  },
+  "adhkar": {
+    "search": "Nemo babi",
+    "items": "Azkar: {{n}}",
+    "preface": "Gabatarwar marubuci",
+    "sourcesTitle": "Majiyoyi biyu",
+    "bookSite": "Littafin a shafin marubuci na hukuma",
+    "sunnahCom": "Littafin a sunnah.com",
+    "notice": "Wakafi saboda Allah: marubucin, Allah Ya jikansa, ya yarda a buga littafin a kuma yada shi kyauta ba tare da ragi, kari ko canji ba. Rubutun nan kamar yadda yake a bugunsa na hukuma; ayoyin daga rubutun Mushafi (Tanzil).",
+    "virtues": "Falalar zikiri daga littafin",
+    "dhikrOf": "Zikiri {{k}} cikin {{n}}",
+    "number": "Lamba {{n}} a littafin",
+    "repeat": "Adadi a littafin",
+    "page": "Shafi na {{n}} na bugun marubuci",
+    "onSunnah": "Wannan zikirin a sunnah.com",
+    "english": "Fassarar Turanci ta sunnah.com",
+    "tap": "Taba don ƙirgawa",
+    "chapterDone": "Azkar na wannan babin sun kammala.",
+    "next": "Zikiri na gaba",
+    "previous": "Zikiri na baya",
+    "nextChapter": "Babi na gaba",
+    "previousChapter": "Babi na baya",
+    "all": "Duk babuka"
+  },
+  "text": {
+    "tashkeel": "Wasula (tashkil)",
+    "size": "Girman rubutu",
+    "smaller": "Ƙaramin rubutu",
+    "larger": "Babban rubutu",
+    "letter": "A",
+    "copy": "Kwafa",
+    "share": "Raba",
+    "print": "Buga",
+    "copied": "An kwafa",
+    "copyFailed": "Ba a iya kwafa ba"
   }
 }

@@ -4,10 +4,14 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { AdhkarTextComponent } from '@shared/component/business/adhkar-text/adhkar-text';
-import { DtoDhikr } from '@shared/schema/response/adhkar';
+import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
+import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
+import { DtoAdhkarChapter, DtoDhikr } from '@shared/schema/response/adhkar';
 import { AdhkarService } from '@shared/service/integration/adhkar/adhkar.service';
 import { SettingsService } from '@shared/service/settings.service';
-import { localNumber } from '@shared/utils/quran-text';
+import { TextDisplayService } from '@shared/service/text-display.service';
+import { adhkarPlainText } from '@shared/utils/adhkar-text';
+import { localNumber, mushafNumber } from '@shared/utils/quran-text';
 
 /** How long the finished dhikr stays before the next one opens, in milliseconds. */
 const NEXT_DELAY = 450;
@@ -16,11 +20,12 @@ const NEXT_DELAY = 450;
  * One chapter of «حصن المسلم» (F12, design 3, like the Hisn al-Muslim application): its own text where it has one, then
  * one dhikr at a time with its count in the book's words, its takhrij, its page in the author's copy and its page on
  * sunnah.com; a counter at the bottom counts the dhikr down and opens the next by itself (F24 — the author,
- * 2026-11-20). The count lives on the page only; nothing is kept and nothing reminds.
+ * 2026-11-20). The count lives on the page only; nothing is kept and nothing reminds. Above the dhikr, the text tools:
+ * the section's tashkeel switch, the text size, copy, share and print.
  */
 @Component({
   selector: 'tj-adhkar-chapter',
-  imports: [TranslatePipe, RouterLink, AdhkarTextComponent],
+  imports: [TranslatePipe, RouterLink, AdhkarTextComponent, TextToolbarComponent, TashkeelPipe],
   templateUrl: './adhkar-chapter.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -36,6 +41,12 @@ export class AdhkarChapterComponent {
 
   /** The interface language. */
   private readonly settings = inject(SettingsService);
+
+  /** How the visitor reads the texts: the tashkeel and the size. */
+  protected readonly display = inject(TextDisplayService);
+
+  /** Whether the adhkar show their tashkeel. */
+  protected readonly shown = computed(() => this.display.shown('adhkar'));
 
   /** Whether the page runs in a browser (for the vibration and the timer). */
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -116,6 +127,28 @@ export class AdhkarChapterComponent {
         }
       }, NEXT_DELAY);
     }
+  }
+
+  /**
+   * A dhikr as copied or shared: its words with the Tanzil words of its passages, and its count.
+   *
+   * @param x the dhikr
+   * @returns plain text
+   */
+  protected copyText(x: DtoDhikr): string {
+    return adhkarPlainText(x.body) + (x.repeatText ? `\n«${x.repeatText}»` : '');
+  }
+
+  /**
+   * The source under a copied dhikr: the book, the dhikr's number and page, and the book's takhrij.
+   *
+   * @param c the chapter
+   * @param x the dhikr
+   * @returns the source lines
+   */
+  protected copySource(c: DtoAdhkarChapter, x: DtoDhikr): string {
+    const notes = x.body.footnotes.map((f, i) => `(${mushafNumber(i + 1)}) ${f.text}`);
+    return [`«${c.source.title}» — ${c.source.author} · ${mushafNumber(x.number)} · ${mushafNumber(x.page)}`, ...notes].join('\n');
   }
 
   /**

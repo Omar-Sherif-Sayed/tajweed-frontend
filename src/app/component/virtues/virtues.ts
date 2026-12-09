@@ -3,11 +3,16 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { AdhkarTextComponent } from '@shared/component/business/adhkar-text/adhkar-text';
+import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
+import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
+import { DtoAdhkarSource, DtoAdhkarVirtue } from '@shared/schema/response/adhkar';
 import { DtoHadithCategory } from '@shared/schema/response/hadith';
 import { AdhkarService } from '@shared/service/integration/adhkar/adhkar.service';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
 import { SettingsService } from '@shared/service/settings.service';
-import { localNumber } from '@shared/utils/quran-text';
+import { TextDisplayService } from '@shared/service/text-display.service';
+import { adhkarPlainText } from '@shared/utils/adhkar-text';
+import { localNumber, mushafNumber } from '@shared/utils/quran-text';
 import { isAuthentic, VIRTUE_CATEGORIES } from '@shared/utils/virtues';
 
 /** The most hadiths a virtue category holds (HadeethEnc, 2026-11-29: 41), so one page lists it all. */
@@ -19,11 +24,12 @@ const PAGE_SIZE = 100;
  * HadeethEnc states it, and only those graded sahih or hasan (AGENTS.md F29); the hadith opens in full on the hadith
  * screen, with its explanation and HadeethEnc's credit. Then the virtues «حصن المسلم» states (the author, 2026-12-07:
  * «لو لقيت أي فضل فيه حطه في قسم الفضائل») — «فضل الذكر» piece by piece with its takhrij, the chapters on a virtue,
- * and the footnotes that state a dhikr's virtue — each in the book's words, with a link to its dhikr.
+ * and the footnotes that state a dhikr's virtue — each in the book's words, with a link to its dhikr, and the text
+ * tools (tashkeel, size, copy, share, print).
  */
 @Component({
   selector: 'tj-virtues',
-  imports: [TranslatePipe, RouterLink, AdhkarTextComponent],
+  imports: [TranslatePipe, RouterLink, AdhkarTextComponent, TextToolbarComponent, TashkeelPipe],
   templateUrl: './virtues.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -94,5 +100,33 @@ export class VirtuesComponent {
    */
   protected num(n: number): string {
     return localNumber(n, this.lang());
+  }
+
+  /** How the visitor reads the texts: the tashkeel and the size. */
+  protected readonly display = inject(TextDisplayService);
+
+  /** Whether the virtues show their tashkeel. */
+  protected readonly shown = computed(() => this.display.shown('virtues'));
+
+  /**
+   * A virtue as copied or shared: the book's words with the Tanzil words of its passages.
+   *
+   * @param v the virtue
+   * @returns plain text
+   */
+  protected copyText(v: DtoAdhkarVirtue): string {
+    return adhkarPlainText(v.body);
+  }
+
+  /**
+   * The source under a copied virtue: its part of the book, the book, and the book's takhrij.
+   *
+   * @param v the virtue
+   * @param source the book
+   * @returns the source lines
+   */
+  protected copySource(v: DtoAdhkarVirtue, source: DtoAdhkarSource): string {
+    const notes = v.body.footnotes.map((f, i) => `(${mushafNumber(i + 1)}) ${f.text}`);
+    return [`${v.chapterTitle} — «${source.title}» — ${source.author}`, ...notes].join('\n');
   }
 }

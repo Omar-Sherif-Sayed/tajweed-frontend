@@ -276,29 +276,6 @@
     "virtueOfDhikr": "Kelebihan zikir",
     "generalAdhkar": "Zikir pada bila-bila masa"
   },
-  "adhkar": {
-    "search": "Cari bab",
-    "items": "Zikir: {{n}}",
-    "preface": "Mukadimah penulis",
-    "sourcesTitle": "Dua sumber",
-    "bookSite": "Buku di laman rasmi penulis",
-    "sunnahCom": "Buku di sunnah.com",
-    "notice": "Wakaf kerana Allah: penulis, semoga Allah merahmatinya, membenarkan buku ini dicetak dan disebarkan secara percuma tanpa pengurangan, penambahan atau perubahan. Teks di sini mengikut edisi rasminya; ayat-ayat daripada teks mushaf (Tanzil).",
-    "virtues": "Kelebihan zikir daripada buku",
-    "dhikrOf": "Zikir {{k}} daripada {{n}}",
-    "number": "No. {{n}} dalam buku",
-    "repeat": "Bilangan dalam buku",
-    "page": "Halaman {{n}} edisi penulis",
-    "onSunnah": "Zikir ini di sunnah.com",
-    "english": "Terjemahan Inggeris sunnah.com",
-    "tap": "Ketik untuk mengira",
-    "chapterDone": "Zikir bab ini telah selesai.",
-    "next": "Zikir seterusnya",
-    "previous": "Zikir sebelumnya",
-    "nextChapter": "Bab seterusnya",
-    "previousChapter": "Bab sebelumnya",
-    "all": "Semua bab"
-  },
   "zakat": {
     "money": "Wang tunai dan simpanan",
     "due": "Zakat yang wajib",
@@ -328,7 +305,10 @@
     "export": "Simpan ke fail",
     "import": "Muat daripada fail",
     "fileNote": "Tetapan, penanda, nota dan kemajuan — tiada akaun.",
-    "badFile": "Ini bukan fail tetapan Tajweed."
+    "badFile": "Ini bukan fail tetapan Tajweed.",
+    "texts": "Teks",
+    "tashkeel": "Tunjukkan baris",
+    "tashkeelNote": "Terpakai pada zikir dan kelebihan, dan setiap satunya juga ada suis sendiri. Hadis dan tafsir kekal berbaris sehingga ayat yang dipetiknya ditanda; Al-Quran al-Karim sentiasa dipaparkan dengan baris penuh."
   },
   "sections": {
     "title": "Semua bahagian",
@@ -509,5 +489,40 @@
   },
   "reciters": {
     "search": "Cari mengikut qari, mushaf atau riwayat"
+  },
+  "adhkar": {
+    "search": "Cari bab",
+    "items": "Zikir: {{n}}",
+    "preface": "Mukadimah penulis",
+    "sourcesTitle": "Dua sumber",
+    "bookSite": "Buku di laman rasmi penulis",
+    "sunnahCom": "Buku di sunnah.com",
+    "notice": "Wakaf kerana Allah: penulis, semoga Allah merahmatinya, membenarkan buku ini dicetak dan disebarkan secara percuma tanpa pengurangan, penambahan atau perubahan. Teks di sini mengikut edisi rasminya; ayat-ayat daripada teks mushaf (Tanzil).",
+    "virtues": "Kelebihan zikir daripada buku",
+    "dhikrOf": "Zikir {{k}} daripada {{n}}",
+    "number": "No. {{n}} dalam buku",
+    "repeat": "Bilangan dalam buku",
+    "page": "Halaman {{n}} edisi penulis",
+    "onSunnah": "Zikir ini di sunnah.com",
+    "english": "Terjemahan Inggeris sunnah.com",
+    "tap": "Ketik untuk mengira",
+    "chapterDone": "Zikir bab ini telah selesai.",
+    "next": "Zikir seterusnya",
+    "previous": "Zikir sebelumnya",
+    "nextChapter": "Bab seterusnya",
+    "previousChapter": "Bab sebelumnya",
+    "all": "Semua bab"
+  },
+  "text": {
+    "tashkeel": "Baris (harakat)",
+    "size": "Saiz teks",
+    "smaller": "Teks lebih kecil",
+    "larger": "Teks lebih besar",
+    "letter": "A",
+    "copy": "Salin",
+    "share": "Kongsi",
+    "print": "Cetak",
+    "copied": "Disalin",
+    "copyFailed": "Tidak dapat menyalin"
   }
 }

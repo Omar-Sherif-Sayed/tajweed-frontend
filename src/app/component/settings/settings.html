@@ -38,6 +38,12 @@
   </div>
 </section>
 
+<section class="mt-4 rounded-2xl border border-border bg-surface p-4">
+  <h2 class="font-heading text-lg font-bold text-ink">{{ 'settings.texts' | translate }}</h2>
+  <div class="mt-2"><tj-switch [checked]="text.tashkeel()" [label]="'settings.tashkeel' | translate" (changed)="text.setAll($event)" /></div>
+  <p class="mt-1 text-sm text-muted">{{ 'settings.tashkeelNote' | translate }}</p>
+</section>
+
 <section class="mt-4 flex flex-wrap gap-2 text-sm">
   <a [routerLink]="['/', lang(), 'prayer']" class="rounded-full border border-border px-4 py-1.5">{{ 'prayer.method' | translate }}</a>
   <a [routerLink]="['/', lang(), 'hijri']" class="rounded-full border border-border px-4 py-1.5">{{ 'settings.hijri' | translate }}</a>

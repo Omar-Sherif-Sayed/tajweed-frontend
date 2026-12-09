@@ -276,29 +276,6 @@
     "virtueOfDhikr": "디크르의 공덕",
     "generalAdhkar": "언제든 하는 아즈카르"
   },
-  "adhkar": {
-    "search": "장 검색",
-    "items": "아드카르 {{n}}",
-    "preface": "저자 서문",
-    "sourcesTitle": "두 출처",
-    "bookSite": "저자 공식 사이트의 책",
-    "sunnahCom": "sunnah.com의 책",
-    "notice": "알라를 위한 와크프: 저자(알라께서 그에게 자비를 베푸시길)는 삭제·추가·변경 없이 이 책을 무료로 인쇄하고 배포하는 것을 허락했습니다. 본문은 공식판 그대로이며, 아야는 무스하프 본문(Tanzil)에서 가져왔습니다.",
-    "virtues": "책에 나오는 디크르의 덕",
-    "dhikrOf": "디크르 {{k}} / {{n}}",
-    "number": "책의 {{n}}번",
-    "repeat": "책에 나온 횟수",
-    "page": "저자판 {{n}}쪽",
-    "onSunnah": "sunnah.com의 이 디크르",
-    "english": "sunnah.com 영어 번역",
-    "tap": "눌러서 세기",
-    "chapterDone": "이 장의 아드카르를 마쳤습니다.",
-    "next": "다음 디크르",
-    "previous": "이전 디크르",
-    "nextChapter": "다음 장",
-    "previousChapter": "이전 장",
-    "all": "모든 장"
-  },
   "zakat": {
     "money": "현금과 저축",
     "due": "납부할 자카트",
@@ -328,7 +305,10 @@
     "export": "파일로 저장",
     "import": "파일에서 불러오기",
     "fileNote": "설정, 표시, 메모, 진도 — 계정은 없습니다.",
-    "badFile": "Tajweed 설정 파일이 아닙니다."
+    "badFile": "Tajweed 설정 파일이 아닙니다.",
+    "texts": "글",
+    "tashkeel": "모음 부호 표시",
+    "tashkeelNote": "아드카르와 덕목에 적용되며, 각각 자체 스위치도 있습니다. 하디스와 타프시르는 인용된 구절이 표시될 때까지 모음 부호와 함께 표시됩니다. 고귀한 꾸란은 항상 모든 모음 부호와 함께 표시됩니다."
   },
   "sections": {
     "title": "모든 메뉴",
@@ -509,5 +489,40 @@
   },
   "reciters": {
     "search": "낭송자, 무스하프, 리와야로 검색"
+  },
+  "adhkar": {
+    "search": "장 검색",
+    "items": "아드카르 {{n}}",
+    "preface": "저자 서문",
+    "sourcesTitle": "두 출처",
+    "bookSite": "저자 공식 사이트의 책",
+    "sunnahCom": "sunnah.com의 책",
+    "notice": "알라를 위한 와크프: 저자(알라께서 그에게 자비를 베푸시길)는 삭제·추가·변경 없이 이 책을 무료로 인쇄하고 배포하는 것을 허락했습니다. 본문은 공식판 그대로이며, 아야는 무스하프 본문(Tanzil)에서 가져왔습니다.",
+    "virtues": "책에 나오는 디크르의 덕",
+    "dhikrOf": "디크르 {{k}} / {{n}}",
+    "number": "책의 {{n}}번",
+    "repeat": "책에 나온 횟수",
+    "page": "저자판 {{n}}쪽",
+    "onSunnah": "sunnah.com의 이 디크르",
+    "english": "sunnah.com 영어 번역",
+    "tap": "눌러서 세기",
+    "chapterDone": "이 장의 아드카르를 마쳤습니다.",
+    "next": "다음 디크르",
+    "previous": "이전 디크르",
+    "nextChapter": "다음 장",
+    "previousChapter": "이전 장",
+    "all": "모든 장"
+  },
+  "text": {
+    "tashkeel": "모음 부호",
+    "size": "글자 크기",
+    "smaller": "글자 작게",
+    "larger": "글자 크게",
+    "letter": "가",
+    "copy": "복사",
+    "share": "공유",
+    "print": "인쇄",
+    "copied": "복사됨",
+    "copyFailed": "복사할 수 없음"
   }
 }
