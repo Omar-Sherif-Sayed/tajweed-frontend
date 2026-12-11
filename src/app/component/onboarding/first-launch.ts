@@ -10,6 +10,8 @@ import { DIRECTIONS } from '@shared/constants/directions';
 import { LANGUAGES, languageOf } from '@shared/constants/languages';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { SettingsService } from '@shared/service/settings.service';
+import { ChoiceComponent } from '@shared/component/general/choice/choice';
+import { SwitchComponent } from '@shared/component/general/switch/switch';
 
 /**
  * The first launch (F1, F18 — design 3's first screen, «one screen»): the language from the searchable list of 22,
@@ -18,7 +20,7 @@ import { SettingsService } from '@shared/service/settings.service';
  */
 @Component({
   selector: 'tj-first-launch',
-  imports: [TranslatePipe, LanguagePickerComponent, ButtonComponent, IconComponent, LogoMarkComponent],
+  imports: [TranslatePipe, LanguagePickerComponent, ButtonComponent, IconComponent, LogoMarkComponent, ChoiceComponent, SwitchComponent],
   templateUrl: './first-launch.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

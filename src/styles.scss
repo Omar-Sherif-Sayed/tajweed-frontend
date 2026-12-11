@@ -95,6 +95,27 @@ body {
   }
 }
 
+// An outlined `tj-button` on a card of the primary colour (the khatma's portion): drawn in the card's own text colour.
+.tj-on-primary {
+  @include mat.button-overrides(
+    (
+      outlined-label-text-color: var(--t-onprimary),
+      outlined-outline-color: var(--t-onprimary),
+    )
+  );
+}
+
+// `tj-text-field`: the pages write each field's label beside it, so the field is as low as a button (44 px).
+.mat-mdc-form-field {
+  @include mat.form-field-overrides(
+    (
+      container-height: 44px,
+      container-vertical-padding: 10px,
+      outlined-container-shape: 12px,
+    )
+  );
+}
+
 // Printing one card (`tj-text-toolbar`): only the card is printed, from the top of the page.
 @media print {
   body.tj-printing * {

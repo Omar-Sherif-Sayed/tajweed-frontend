@@ -8,6 +8,7 @@ import { PlayerBarComponent } from '@shared/component/business/player-bar/player
 import { languageOf } from '@shared/constants/languages';
 import { PlayerService } from '@shared/service/audio/player.service';
 import { SettingsService } from '@shared/service/settings.service';
+import { ChoiceComponent } from '@shared/component/general/choice/choice';
 
 /** The sections in the navigation, in order: the path under `/<lang>/` and the text key. */
 const LINKS = [
@@ -33,16 +34,7 @@ const LINKS = [
  */
 @Component({
   selector: 'tj-main-layout',
-  imports: [
-    RouterOutlet,
-    RouterLink,
-    RouterLinkActive,
-    TranslatePipe,
-    LanguagePickerComponent,
-    IconComponent,
-    LogoMarkComponent,
-    PlayerBarComponent,
-  ],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe, LanguagePickerComponent, IconComponent, LogoMarkComponent, PlayerBarComponent, ChoiceComponent],
   templateUrl: './main-layout.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

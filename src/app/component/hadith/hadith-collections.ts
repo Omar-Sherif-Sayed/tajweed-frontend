@@ -9,6 +9,7 @@ import { HadithService } from '@shared/service/integration/hadith/hadith.service
 import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService } from '@shared/service/text-display.service';
 import { localNumber } from '@shared/utils/quran-text';
+import { ButtonComponent } from '@shared/component/general/button/button';
 
 /**
  * The books of hadith (F13) from sunnah.com: the collections (`/hadith/collections`), the books of one
@@ -19,7 +20,7 @@ import { localNumber } from '@shared/utils/quran-text';
  */
 @Component({
   selector: 'tj-hadith-collections',
-  imports: [TranslatePipe, RouterLink, TextToolbarComponent, TashkeelHtmlPipe, TashkeelPipe],
+  imports: [TranslatePipe, RouterLink, TextToolbarComponent, TashkeelHtmlPipe, TashkeelPipe, ButtonComponent],
   templateUrl: './hadith-collections.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

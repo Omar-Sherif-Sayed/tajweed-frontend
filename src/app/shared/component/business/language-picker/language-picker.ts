@@ -4,14 +4,15 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  ElementRef,
   input,
   output,
   signal,
   viewChild,
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { IconComponent } from '@shared/component/general/icon/icon';
+import { ChoiceComponent } from '@shared/component/general/choice/choice';
+import { IconButtonComponent } from '@shared/component/general/icon-button/icon-button';
+import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 import { Language, LANGUAGES } from '@shared/constants/languages';
 
 /**
@@ -21,7 +22,7 @@ import { Language, LANGUAGES } from '@shared/constants/languages';
  */
 @Component({
   selector: 'tj-language-picker',
-  imports: [TranslatePipe, IconComponent, NgTemplateOutlet],
+  imports: [TranslatePipe, NgTemplateOutlet, ChoiceComponent, TextFieldComponent, IconButtonComponent],
   templateUrl: './language-picker.html',
   host: { '(keydown.escape)': 'closed.emit()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -43,7 +44,7 @@ export class LanguagePickerComponent {
   protected readonly query = signal('');
 
   /** The search box, focused when the list opens. */
-  private readonly search = viewChild.required<ElementRef<HTMLInputElement>>('search');
+  private readonly search = viewChild.required(TextFieldComponent);
 
   /** The languages that match the search. */
   protected readonly matches = computed(() => {
@@ -55,7 +56,7 @@ export class LanguagePickerComponent {
 
   /** Focuses the search box once the list is shown. */
   constructor() {
-    afterNextRender(() => this.search().nativeElement.focus());
+    afterNextRender(() => this.search().focus());
   }
 
   /**
@@ -70,14 +71,5 @@ export class LanguagePickerComponent {
     } catch {
       return code;
     }
-  }
-
-  /**
-   * Reads the search box.
-   *
-   * @param event the input event
-   */
-  protected onSearch(event: Event): void {
-    this.query.set((event.target as HTMLInputElement).value);
   }
 }

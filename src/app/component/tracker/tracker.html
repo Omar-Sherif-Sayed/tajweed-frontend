@@ -17,19 +17,15 @@
           <th class="whitespace-nowrap pe-2 text-start text-xs" [class.text-ink]="first" [class.font-bold]="first">{{ d.label }}</th>
           @for (i of items; track i) {
             <td>
-              <button
-                type="button"
-                class="size-9 rounded-full border text-base"
-                [class.bg-primary]="study.tracker()[d.key]?.[i]"
-                [class.text-onprimary]="study.tracker()[d.key]?.[i]"
-                [class.border-primary]="study.tracker()[d.key]?.[i]"
-                [class.border-border]="!study.tracker()[d.key]?.[i]"
-                [attr.aria-pressed]="!!study.tracker()[d.key]?.[i]"
-                [attr.aria-label]="(label(i) | translate) + ' · ' + d.label"
-                (click)="study.toggle(d.key, i)"
+              <tj-choice
+                look="size-9 rounded-full text-base"
+                accent="primary"
+                [selected]="!!study.tracker()[d.key]?.[i]"
+                [label]="(label(i) | translate) + ' · ' + d.label"
+                (pressed)="study.toggle(d.key, i)"
               >
                 {{ study.tracker()[d.key]?.[i] ? '✓' : '' }}
-              </button>
+              </tj-choice>
             </td>
           }
         </tr>

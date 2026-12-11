@@ -8,6 +8,7 @@ import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber, surahName } from '@shared/utils/quran-text';
+import { ChoiceComponent } from '@shared/component/general/choice/choice';
 
 /** The first surah of the short surahs shown to children: an-Naba', the first of the thirtieth juz. */
 const FIRST_SHORT_SURAH = 78;
@@ -23,7 +24,7 @@ const LETTERS = ['ا', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز
  */
 @Component({
   selector: 'tj-kids',
-  imports: [TranslatePipe, SelectComponent],
+  imports: [TranslatePipe, SelectComponent, ChoiceComponent],
   templateUrl: './kids.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -6,6 +6,8 @@ import { DtoSearchHit } from '@shared/schema/response/quran';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber, mushafNumber, surahName } from '@shared/utils/quran-text';
+import { ButtonComponent } from '@shared/component/general/button/button';
+import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 
 /** One word of a found ayah, and whether it matched. */
 interface Word {
@@ -22,7 +24,7 @@ interface Word {
  */
 @Component({
   selector: 'tj-search',
-  imports: [TranslatePipe, RouterLink],
+  imports: [TranslatePipe, RouterLink, ButtonComponent, TextFieldComponent],
   templateUrl: './search.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -17,38 +17,22 @@
       <a [routerLink]="['/', lang(), 'quran', 'page', d.surah.startPage]" class="rounded-full border border-border px-3 py-1.5 text-sm">
         {{ 'reader.byPage' | translate }}
       </a>
-      <button
-        type="button"
-        class="size-9 rounded-full border border-border text-sm"
-        [attr.aria-label]="'reader.smaller' | translate"
-        [disabled]="reading.textSize() === 0"
-        (click)="reading.changeTextSize(-1)"
-      >
-        −
-      </button>
-      <button
-        type="button"
-        class="size-9 rounded-full border border-border text-lg"
-        [attr.aria-label]="'reader.larger' | translate"
-        (click)="reading.changeTextSize(1)"
-      >
-        +
-      </button>
+      <span class="flex items-center rounded-full border border-border" role="group" [attr.aria-label]="'text.size' | translate">
+        <tj-icon-button [label]="'reader.smaller' | translate" [disabled]="reading.textSize() === 0" (pressed)="reading.changeTextSize(-1)">
+          <span class="text-sm font-bold leading-none" aria-hidden="true">{{ 'text.letter' | translate }}</span>
+        </tj-icon-button>
+        <tj-icon-button [label]="'reader.larger' | translate" (pressed)="reading.changeTextSize(1)">
+          <span class="text-xl font-bold leading-none" aria-hidden="true">{{ 'text.letter' | translate }}</span>
+        </tj-icon-button>
+      </span>
       @if (lang() !== 'ar') {
-        <button
-          type="button"
-          class="rounded-full border px-3 py-1.5 text-sm"
-          [class.border-primary]="showTranslation()"
-          [class.border-border]="!showTranslation()"
-          [attr.aria-pressed]="showTranslation()"
-          (click)="toggleTranslation()"
-        >
+        <tj-button [selected]="showTranslation()" (pressed)="toggleTranslation()">
           {{ 'reader.translation' | translate }}
-        </button>
+        </tj-button>
       }
-      <button type="button" class="rounded-full bg-primary px-4 py-1.5 text-sm text-onprimary" (click)="listen()">
+      <tj-button variant="filled" (pressed)="listen()">
         {{ 'actions.listen' | translate }}
-      </button>
+      </tj-button>
     </div>
   </header>
 

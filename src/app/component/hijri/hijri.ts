@@ -3,6 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { addDays, HIJRI_ADJUSTMENTS, hijriDay, HijriService } from '@shared/service/hijri.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
+import { ToggleGroupComponent, ToggleOption } from '@shared/component/general/toggle-group/toggle-group';
 
 /** One day in the month's grid. */
 interface GridDay {
@@ -21,7 +22,7 @@ interface GridDay {
  */
 @Component({
   selector: 'tj-hijri',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, ToggleGroupComponent],
   templateUrl: './hijri.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -34,6 +35,9 @@ export class HijriComponent {
 
   /** The adjustments offered. */
   protected readonly adjustments = HIJRI_ADJUSTMENTS;
+
+  /** The adjustments as choices, each written with its sign. */
+  protected readonly adjustmentOptions = computed<ToggleOption[]>(() => this.adjustments.map((a) => ({ value: a, label: this.signed(a) })));
 
   /** The current moment — in the browser only. */
   protected readonly now = signal<Date | null>(null);

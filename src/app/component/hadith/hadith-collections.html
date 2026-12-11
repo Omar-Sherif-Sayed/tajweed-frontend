@@ -104,14 +104,9 @@
       }
     </ol>
     @if (hadiths.hasNextPage()) {
-      <button
-        type="button"
-        class="mt-3 rounded-full border border-border px-4 py-1.5 text-sm"
-        [disabled]="hadiths.isFetchingNextPage()"
-        (click)="hadiths.fetchNextPage()"
-      >
+      <tj-button class="mt-3" [disabled]="hadiths.isFetchingNextPage()" (pressed)="hadiths.fetchNextPage()">
         {{ 'search.more' | translate }}
-      </button>
+      </tj-button>
     }
     <p class="mt-4 text-xs text-muted"><a [href]="first.credit.url" rel="noopener" class="underline">{{ first.credit.name }}</a></p>
   }

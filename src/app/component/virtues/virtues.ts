@@ -14,6 +14,7 @@ import { TextDisplayService } from '@shared/service/text-display.service';
 import { adhkarPlainText } from '@shared/utils/adhkar-text';
 import { localNumber, mushafNumber } from '@shared/utils/quran-text';
 import { isAuthentic, VIRTUE_CATEGORIES } from '@shared/utils/virtues';
+import { ChoiceComponent } from '@shared/component/general/choice/choice';
 
 /** The most hadiths a virtue category holds (HadeethEnc, 2026-11-29: 41), so one page lists it all. */
 const PAGE_SIZE = 100;
@@ -29,7 +30,7 @@ const PAGE_SIZE = 100;
  */
 @Component({
   selector: 'tj-virtues',
-  imports: [TranslatePipe, RouterLink, AdhkarTextComponent, TextToolbarComponent, TashkeelPipe],
+  imports: [TranslatePipe, RouterLink, AdhkarTextComponent, TextToolbarComponent, TashkeelPipe, ChoiceComponent],
   templateUrl: './virtues.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

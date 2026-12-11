@@ -41,18 +41,18 @@
         </details>
       }
 
-      <button
-        type="button"
-        class="absolute bottom-4 start-4 grid size-16 place-items-center rounded-full bg-primary text-onprimary shadow-sm select-none active:scale-95"
-        [attr.aria-label]="'adhkar.tap' | translate"
-        (click)="tap()"
+      <tj-choice
+        look="absolute bottom-4 start-4 grid size-16 place-items-center rounded-full bg-primary text-onprimary shadow-sm select-none active:scale-95"
+        [framed]="false"
+        [label]="'adhkar.tap' | translate"
+        (pressed)="tap()"
       >
         <span class="font-heading text-2xl font-bold" aria-live="polite">{{ left() > 0 ? num(left()) : '✓' }}</span>
-      </button>
+      </tj-choice>
 
       <div class="absolute bottom-4 end-4 flex gap-2">
-        <button type="button" class="rounded-full border border-border px-3 py-1.5 text-sm disabled:opacity-40" [disabled]="index() === 0" (click)="open(index() - 1)">{{ 'adhkar.previous' | translate }}</button>
-        <button type="button" class="rounded-full border border-border px-3 py-1.5 text-sm disabled:opacity-40" [disabled]="index() + 1 >= c.items.length" (click)="open(index() + 1)">{{ 'adhkar.next' | translate }}</button>
+        <tj-button [disabled]="index() === 0" (pressed)="open(index() - 1)">{{ 'adhkar.previous' | translate }}</tj-button>
+        <tj-button [disabled]="index() + 1 >= c.items.length" (pressed)="open(index() + 1)">{{ 'adhkar.next' | translate }}</tj-button>
       </div>
     </section>
 

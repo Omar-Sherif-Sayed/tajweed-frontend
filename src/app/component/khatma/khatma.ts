@@ -5,6 +5,8 @@ import { SettingsService } from '@shared/service/settings.service';
 import { StudyService } from '@shared/service/study.service';
 import { localNumber } from '@shared/utils/quran-text';
 import { MUSHAF_PAGES, nextPortion, portions } from '@shared/utils/study';
+import { ButtonComponent } from '@shared/component/general/button/button';
+import { ToggleGroupComponent, ToggleOption } from '@shared/component/general/toggle-group/toggle-group';
 
 /**
  * The khatma and the daily portion (F31, design 3): choose in how many days to read the whole mushaf; the 604 printed
@@ -13,7 +15,7 @@ import { MUSHAF_PAGES, nextPortion, portions } from '@shared/utils/study';
  */
 @Component({
   selector: 'tj-khatma',
-  imports: [TranslatePipe, RouterLink],
+  imports: [TranslatePipe, RouterLink, ButtonComponent, ToggleGroupComponent],
   templateUrl: './khatma.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -26,6 +28,9 @@ export class KhatmaComponent {
 
   /** The choices of days. */
   protected readonly choices = [7, 10, 15, 20, 30, 40, 60];
+
+  /** The choices of days, written in the interface language. */
+  protected readonly dayOptions = computed<ToggleOption[]>(() => this.choices.map((n) => ({ value: n, label: this.num(n) })));
 
   /** The days chosen before starting. */
   protected readonly days = signal(30);

@@ -12,6 +12,8 @@ import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService } from '@shared/service/text-display.service';
 import { adhkarPlainText } from '@shared/utils/adhkar-text';
 import { localNumber, mushafNumber } from '@shared/utils/quran-text';
+import { ButtonComponent } from '@shared/component/general/button/button';
+import { ChoiceComponent } from '@shared/component/general/choice/choice';
 
 /** How long the finished dhikr stays before the next one opens, in milliseconds. */
 const NEXT_DELAY = 450;
@@ -25,7 +27,7 @@ const NEXT_DELAY = 450;
  */
 @Component({
   selector: 'tj-adhkar-chapter',
-  imports: [TranslatePipe, RouterLink, AdhkarTextComponent, TextToolbarComponent, TashkeelPipe],
+  imports: [TranslatePipe, RouterLink, AdhkarTextComponent, TextToolbarComponent, TashkeelPipe, ButtonComponent, ChoiceComponent],
   templateUrl: './adhkar-chapter.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

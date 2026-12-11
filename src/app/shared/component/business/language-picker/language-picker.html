@@ -7,20 +7,16 @@
 >
   <div class="flex items-center justify-between pb-2">
     <b id="language-picker-title" class="text-sm">{{ 'firstLaunch.chooseLanguage' | translate }}</b>
-    <button type="button" class="rounded-full px-2 py-1 text-muted" (click)="closed.emit()" [attr.aria-label]="'common.close' | translate">✕</button>
+    <tj-icon-button [label]="'common.close' | translate" (pressed)="closed.emit()"><span class="text-muted" aria-hidden="true">✕</span></tj-icon-button>
   </div>
-  <label class="flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2">
-    <tj-icon name="search" class="text-muted" />
-    <input
-      #search
-      type="search"
-      autocomplete="off"
-      class="min-w-0 flex-1 bg-transparent text-sm outline-none"
-      [attr.aria-label]="'firstLaunch.chooseLanguage' | translate"
-      [placeholder]="'firstLaunch.searchLanguages' | translate"
-      (input)="onSearch($event)"
-    />
-  </label>
+  <tj-text-field
+    type="search"
+    icon="search"
+    autocomplete="off"
+    [label]="'firstLaunch.chooseLanguage' | translate"
+    [placeholder]="'firstLaunch.searchLanguages' | translate"
+    (valueChange)="query.set($event)"
+  />
   <div class="-mx-4 mt-2 flex-1 overflow-auto px-4 pb-4">
     @if (!query()) {
       <h5 class="mx-0.5 mt-2.5 mb-1 text-xs font-semibold text-muted">{{ 'firstLaunch.deviceLanguage' | translate }}</h5>
@@ -36,11 +32,11 @@
 </div>
 
 <ng-template #row let-lang>
-  <button
-    type="button"
-    class="flex w-full items-center gap-2.5 border-b border-border px-1 py-2.5 text-start"
-    [attr.aria-pressed]="lang.code === current()"
-    (click)="chosen.emit(lang.code)"
+  <tj-choice
+    look="flex w-full items-center gap-2.5 border-b border-border px-1 py-2.5 text-start"
+    [framed]="false"
+    [selected]="lang.code === current()"
+    (pressed)="chosen.emit(lang.code)"
   >
     @if (lang.code === current()) {
       <span class="size-1.5 rounded-full bg-dot" aria-hidden="true"></span>
@@ -50,5 +46,5 @@
     @if (lang.dir === 'rtl') {
       <span class="ms-auto rounded-full border border-rule px-2 text-[10px] font-bold text-muted">{{ 'firstLaunch.rightToLeft' | translate }}</span>
     }
-  </button>
+  </tj-choice>
 </ng-template>

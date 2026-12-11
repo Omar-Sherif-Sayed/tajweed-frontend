@@ -5,27 +5,21 @@
 <section class="mt-4 rounded-2xl border border-border bg-surface p-4">
   <label class="block text-sm">
     <span class="font-bold text-ink">{{ 'zakat.money' | translate }}</span>
-    <input
-      type="number"
-      inputmode="decimal"
-      min="0"
-      class="mt-1 w-full rounded-lg border border-border bg-page px-3 py-2"
-      (input)="set('amount', $any($event.target).value)"
-    />
+    <tj-text-field type="number" inputmode="decimal" min="0" class="mt-1" [label]="'zakat.money' | translate" [value]="null" (valueChange)="set('amount', $event)" />
   </label>
   <p class="mt-3 text-xs text-muted">{{ 'zakat.prices' | translate }}</p>
   <div class="mt-1 grid gap-3 sm:grid-cols-3">
     <label class="block text-sm">
       <span class="text-muted">{{ 'zakat.gold21' | translate }}</span>
-      <input type="number" inputmode="decimal" min="0" class="mt-1 w-full rounded-lg border border-border bg-page px-3 py-2" (input)="set('gold21', $any($event.target).value)" />
+      <tj-text-field type="number" inputmode="decimal" min="0" class="mt-1" [label]="'zakat.gold21' | translate" [value]="null" (valueChange)="set('gold21', $event)" />
     </label>
     <label class="block text-sm">
       <span class="text-muted">{{ 'zakat.gold24' | translate }}</span>
-      <input type="number" inputmode="decimal" min="0" class="mt-1 w-full rounded-lg border border-border bg-page px-3 py-2" (input)="set('gold24', $any($event.target).value)" />
+      <tj-text-field type="number" inputmode="decimal" min="0" class="mt-1" [label]="'zakat.gold24' | translate" [value]="null" (valueChange)="set('gold24', $event)" />
     </label>
     <label class="block text-sm">
       <span class="text-muted">{{ 'zakat.silver' | translate }}</span>
-      <input type="number" inputmode="decimal" min="0" class="mt-1 w-full rounded-lg border border-border bg-page px-3 py-2" (input)="set('silver', $any($event.target).value)" />
+      <tj-text-field type="number" inputmode="decimal" min="0" class="mt-1" [label]="'zakat.silver' | translate" [value]="null" (valueChange)="set('silver', $event)" />
     </label>
   </div>
 </section>

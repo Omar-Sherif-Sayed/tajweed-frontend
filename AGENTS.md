@@ -32,7 +32,15 @@ conventions). The plan this scaffold follows, with the author's answers: `docs/p
 4. **No third-party request**: no Google Fonts, no CDN, no analytics, no ads. Fonts and icons are self-hosted.
 5. **The Quran text is shown exactly as the backend sends it** — never trimmed, joined, re-encoded or changed (§6.1);
    ayah numbers and highlights are display elements beside it.
-6. **Pages never import Angular Material directly**: only our wrappers in `shared/component/general/` do.
+6. **Pages never import Angular Material directly**: only our wrappers in `shared/component/general/` do — and
+   **pages write no native control at all** (the author, 2026-12-11: «خلي كله في ال wrappers»): no `<button>`,
+   `<input>`, `<textarea>`, `<select>` outside `shared/component/general/`; lint fails on one (`no-restricted-syntax`
+   in `eslint.config.js`). Which wrapper: an action → `tj-button` (`filled` / `outlined` / `text`; `[selected]` for a
+   button that switches); an icon or one letter → `tj-icon-button`; a card or row with content of its own (a station,
+   a recitation, a colour direction, a language, the misbaha's ring) → `tj-choice` (the page gives its layout in
+   `look`); a few short choices of which one is on → `tj-toggle-group`; a long list → `tj-select`; on / off →
+   `tj-switch`; text, number, search or a note → `tj-text-field`; a file → `tj-file-button`. The design will be
+   refined later in the wrappers alone (the author: «ممكن نرجع لحته التصميم دي بعدين»).
 7. **Logical-direction utilities only** (`ms-*`, `pe-*`, `start-*`, `text-start` …), never `ml-*`, `mr-*`, `left-*`,
    `right-*`, `text-left`, `text-right` — the same page serves right-to-left and left-to-right languages.
 8. **Commits** as Omar Sherif with his address, no AI co-author line; push at the end of a task.
@@ -80,8 +88,10 @@ src/
                                recitation, radio, hadith (categories, collections, detail), prayer, qibla, hijri, sources, about,
                                not-found
     shared/
-      component/general/       our wrappers: button, icon-button (+ tooltip), switch (slide toggle) — Material;
-                               select (searchable list); icon and logo-mark (design 3's SVGs, GENERATED icons.ts, logo.ts)
+      component/general/       our wrappers: button, icon-button (+ tooltip), choice (a card button with Material's
+                               ripple), toggle-group (button toggles), switch (slide toggle), text-field (form field and
+                               input / textarea), file-button — Material; select (searchable list); icon and logo-mark
+                               (design 3's SVGs, GENERATED icons.ts, logo.ts); wrappers.spec.ts
       component/business/      language-picker (the searchable list of 22), player-bar (the one player, on every page),
                                place-form (the place for prayer times and the Qibla)
       layout/main-layout       brand, search, language button, the sections, the player bar
@@ -270,8 +280,10 @@ node dist/tajweed-frontend/server/server.mjs   # the built server (PORT, default
 The backend must allow the web's origin (`CORS_ORIGINS` there). The workspace's `.claude/launch.json` starts both for
 the agent's previews (`backend`, `web`).
 
-Size budget (`angular.json`): the first load is about 712 kB raw — 176 kB over the network — mostly Angular, Material,
-TanStack Query and ngx-translate; the warning stands at 750 kB so a real increase is noticed. The fonts of
+Size budget (`angular.json`): the first load is about 808 kB raw — 192 kB over the network — mostly Angular, Material,
+TanStack Query and ngx-translate; the warning stands at 850 kB so a real increase is noticed (raised from 750 kB on
+2026-12-11, when every control moved onto Material: + 11 kB over the network; the language list, with its search
+field, is loaded with `@defer` when first opened). The fonts of
 Chinese, Japanese and Korean (about 200 kB of CSS each) load only with their language.
 
 ## Verified on 2026-11-26

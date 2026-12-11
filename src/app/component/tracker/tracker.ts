@@ -3,6 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { SettingsService } from '@shared/service/settings.service';
 import { DAY_ITEMS, StudyService } from '@shared/service/study.service';
 import { dayKey } from '@shared/utils/study';
+import { ChoiceComponent } from '@shared/component/general/choice/choice';
 
 /** A day of the week shown. */
 interface ShownDay {
@@ -18,7 +19,7 @@ interface ShownDay {
  */
 @Component({
   selector: 'tj-tracker',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, ChoiceComponent],
   templateUrl: './tracker.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

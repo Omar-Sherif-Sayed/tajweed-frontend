@@ -8,13 +8,14 @@
   <p class="mt-1 text-sm text-muted" lang="ar" dir="rtl">«{{ d.source.title }}» — {{ d.source.author }}</p>
 
   <div class="mt-4 flex flex-wrap items-center gap-2">
-    <input
+    <tj-text-field
       type="search"
-      class="min-w-0 flex-1 rounded-xl border border-border bg-surface px-3 py-2 text-sm"
-      [attr.aria-label]="'adhkar.search' | translate"
+      icon="search"
+      class="min-w-0 flex-1"
+      [label]="'adhkar.search' | translate"
       [placeholder]="'adhkar.search' | translate"
       [value]="query()"
-      (input)="query.set($any($event.target).value)"
+      (valueChange)="query.set($event)"
     />
     <a [routerLink]="['/', lang(), 'virtues']" class="rounded-full border border-border px-3 py-1.5 text-sm hover:border-dot">{{ 'adhkar.virtues' | translate }}</a>
   </div>

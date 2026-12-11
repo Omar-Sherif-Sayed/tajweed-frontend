@@ -3,6 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { ZAKAT_BODIES, ZakatBody } from '@shared/constants/zakat-bodies';
 import { SettingsService } from '@shared/service/settings.service';
 import { egyptNisab, saudiNisab, zakatOn, ZakatOutcome } from '@shared/utils/zakat';
+import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 
 /** A body with its outcome for the amounts typed. */
 interface BodyOutcome {
@@ -20,7 +21,7 @@ interface BodyOutcome {
  */
 @Component({
   selector: 'tj-zakat',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, TextFieldComponent],
   templateUrl: './zakat.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

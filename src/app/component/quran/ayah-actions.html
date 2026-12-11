@@ -7,28 +7,26 @@
 >
   <header class="flex items-center gap-2">
     <h2 id="ayah-actions-title" class="flex-1 font-heading text-lg font-bold text-ink">{{ 'actions.title' | translate }} · {{ reference() }}</h2>
-    <button type="button" class="rounded-full border border-border px-3 py-1 text-sm" (click)="closed.emit()">{{ 'common.close' | translate }}</button>
+    <tj-button variant="text" (pressed)="closed.emit()">{{ 'common.close' | translate }}</tj-button>
   </header>
 
   <h3 class="mt-4 text-sm font-bold">{{ 'markers.title' | translate }}</h3>
   <div class="mt-2 flex flex-wrap items-center gap-2">
     @for (c of colours; track c.id) {
-      <button
-        type="button"
-        class="flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm"
-        [style.border-color]="c.colour"
-        [style.background-color]="reading.markers()[ayah().surahNumber + ':' + ayah().number] === c.id ? c.colour + '26' : null"
-        [attr.aria-pressed]="reading.markers()[ayah().surahNumber + ':' + ayah().number] === c.id"
-        (click)="mark(c.id)"
+      <tj-choice
+        look="flex items-center gap-1.5 rounded-full px-3 py-1 text-sm"
+        [tint]="c.colour"
+        [selected]="reading.markers()[ayah().surahNumber + ':' + ayah().number] === c.id"
+        (pressed)="mark(c.id)"
       >
         <span class="size-3 rounded-full" [style.background-color]="c.colour"></span>
         {{ 'markers.' + c.id | translate }}
-      </button>
+      </tj-choice>
     }
     @if (reading.markers()[ayah().surahNumber + ':' + ayah().number]) {
-      <button type="button" class="rounded-full border border-border px-3 py-1 text-sm" (click)="mark(null)">
+      <tj-button variant="text" (pressed)="mark(null)">
         {{ 'actions.removeMarker' | translate }}
-      </button>
+      </tj-button>
     }
   </div>
   <p class="mt-1 text-xs text-muted">{{ 'markers.tintNote' | translate }} {{ 'markers.local' | translate }}</p>
@@ -49,29 +47,35 @@
     <p class="mt-1 text-xs text-muted">{{ 'player.wholeSurahs' | translate }}</p>
   }
   <div class="mt-2 flex flex-wrap gap-2">
-    <button type="button" class="rounded-full bg-primary px-4 py-1.5 text-sm text-onprimary" (click)="listen()">
+    <tj-button variant="filled" (pressed)="listen()">
       {{ 'common.play' | translate }}
-    </button>
-    <button type="button" class="rounded-full border border-border px-4 py-1.5 text-sm" (click)="copy()">
+    </tj-button>
+    <tj-button (pressed)="copy()">
       {{ (copied() ? 'actions.copied' : 'actions.copy') | translate }}
-    </button>
-    <button type="button" class="rounded-full border border-border px-4 py-1.5 text-sm" (click)="showTafsirs.set(true)">
+    </tj-button>
+    <tj-button (pressed)="showTafsirs.set(true)">
       {{ 'actions.allTafsirs' | translate }}
-    </button>
-    <button type="button" class="rounded-full border border-border px-4 py-1.5 text-sm" (click)="share()">
+    </tj-button>
+    <tj-button (pressed)="share()">
       {{ (shared() ? 'actions.copied' : 'actions.share') | translate }}
-    </button>
-    <button type="button" class="rounded-full border border-border px-4 py-1.5 text-sm" [attr.aria-expanded]="writing()" (click)="writing.set(!writing())">
+    </tj-button>
+    <tj-button [expanded]="writing()" (pressed)="writing.set(!writing())">
       {{ 'notes.add' | translate }}
-    </button>
+    </tj-button>
   </div>
   @if (writing() || note()) {
     <div class="mt-3">
       @if (writing()) {
-        <textarea #noteText rows="3" class="w-full rounded-xl border border-border bg-page p-2 text-sm" [placeholder]="'notes.placeholder' | translate" [value]="note()"></textarea>
-        <button type="button" class="mt-1 rounded-full bg-primary px-4 py-1.5 text-sm text-onprimary" (click)="saveNote(noteText.value)">
+        <tj-text-field
+          [rows]="3"
+          [label]="'notes.placeholder' | translate"
+          [placeholder]="'notes.placeholder' | translate"
+          [value]="note()"
+          (valueChange)="draft.set($event)"
+        />
+        <tj-button variant="filled" class="mt-1" (pressed)="saveNote(draft() ?? note())">
           {{ 'notes.save' | translate }}
-        </button>
+        </tj-button>
       } @else {
         <p class="whitespace-pre-line rounded-xl bg-dotsoft p-2 text-sm">{{ note() }}</p>
       }

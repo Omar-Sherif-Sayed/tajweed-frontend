@@ -41,6 +41,21 @@ module.exports = defineConfig([
   {
     files: ['**/*.html'],
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
-    rules: {},
+    rules: {
+      // `tj-text-field` holds the native field: a <label> around it labels it.
+      '@angular-eslint/template/label-has-associated-control': ['error', { controlComponents: ['tj-text-field'] }],
+      // The author's rule (2026-12-11: «خلي كله في ال wrappers»): pages use the wrappers of shared/component/general
+      // — tj-button, tj-icon-button, tj-choice, tj-toggle-group, tj-switch, tj-select, tj-text-field, tj-file-button —
+      // never a native control, so every control comes from Angular Material and its look from design 3.
+      'no-restricted-syntax': ['error', {
+        selector: '*[name=/^(button|input|textarea|select)$/][children]',
+        message: 'Use a wrapper of shared/component/general (tj-button, tj-choice, tj-text-field …), not a native control.',
+      }],
+    },
+  },
+  {
+    // The wrappers themselves hold the native controls.
+    files: ['src/app/shared/component/general/**/*.html', 'src/app/shared/component/general/**/*.ts'],
+    rules: { 'no-restricted-syntax': 'off' },
   },
 ]);

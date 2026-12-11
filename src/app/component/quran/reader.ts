@@ -13,6 +13,8 @@ import { SettingsService } from '@shared/service/settings.service';
 import { LocalStore } from '@shared/service/local-store';
 import { localNumber, mushafNumber, reportLink, splitBasmala, surahName, translationText } from '@shared/utils/quran-text';
 import { AyahActionsComponent } from './ayah-actions';
+import { ButtonComponent } from '@shared/component/general/button/button';
+import { IconButtonComponent } from '@shared/component/general/icon-button/icon-button';
 
 /** One ayah as the reader draws it. */
 interface ReaderAyah {
@@ -35,7 +37,7 @@ interface ReaderAyah {
  */
 @Component({
   selector: 'tj-reader',
-  imports: [TranslatePipe, RouterLink, AyahActionsComponent],
+  imports: [TranslatePipe, RouterLink, AyahActionsComponent, ButtonComponent, IconButtonComponent],
   templateUrl: './reader.html',
   host: { '(window:scroll)': 'onScroll()' },
   changeDetection: ChangeDetectionStrategy.OnPush,

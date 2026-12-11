@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ButtonComponent } from '@shared/component/general/button/button';
+import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 import { PrayerSettings } from '@shared/service/prayer/prayer-settings.service';
 
 /**
@@ -8,40 +10,42 @@ import { PrayerSettings } from '@shared/service/prayer/prayer-settings.service';
  */
 @Component({
   selector: 'tj-place-form',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, ButtonComponent, TextFieldComponent],
   template: `
     <div class="flex flex-wrap items-end gap-2 rounded-2xl border border-border bg-surface p-3 text-sm">
-      <button type="button" class="rounded-full bg-primary px-4 py-1.5 text-onprimary" (click)="prayer.locate()">
+      <tj-button variant="filled" (pressed)="prayer.locate()">
         {{ 'prayer.useLocation' | translate }}
-      </button>
+      </tj-button>
       <form class="flex flex-wrap items-end gap-2" (submit)="$event.preventDefault(); save()">
         <label class="block">
           <span class="block text-xs text-muted">{{ 'prayer.latitude' | translate }}</span>
-          <input
+          <tj-text-field
             type="number"
             step="any"
             min="-90"
             max="90"
             dir="ltr"
-            class="w-28 rounded-lg border border-border bg-surface px-2 py-1"
+            class="w-32"
+            [label]="'prayer.latitude' | translate"
             [value]="lat()"
-            (input)="lat.set($any($event.target).value)"
+            (valueChange)="lat.set($event)"
           />
         </label>
         <label class="block">
           <span class="block text-xs text-muted">{{ 'prayer.longitude' | translate }}</span>
-          <input
+          <tj-text-field
             type="number"
             step="any"
             min="-180"
             max="180"
             dir="ltr"
-            class="w-28 rounded-lg border border-border bg-surface px-2 py-1"
+            class="w-32"
+            [label]="'prayer.longitude' | translate"
             [value]="lng()"
-            (input)="lng.set($any($event.target).value)"
+            (valueChange)="lng.set($event)"
           />
         </label>
-        <button type="submit" class="rounded-full border border-border px-3 py-1">{{ 'quran.go' | translate }}</button>
+        <tj-button type="submit">{{ 'quran.go' | translate }}</tj-button>
       </form>
       @if (prayer.problem() || !prayer.place()) {
         <p class="w-full text-xs text-muted" role="status">{{ 'prayer.noLocation' | translate }}</p>

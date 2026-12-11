@@ -6,6 +6,8 @@ import { DtoRadioStation } from '@shared/schema/response/radio';
 import { PlayerService } from '@shared/service/audio/player.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
 import { SettingsService } from '@shared/service/settings.service';
+import { ChoiceComponent } from '@shared/component/general/choice/choice';
+import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 
 /**
  * Quran radio (F7): the stations the backend checks every day — recitation only (the author, 2026-11-22) — played
@@ -14,7 +16,7 @@ import { SettingsService } from '@shared/service/settings.service';
  */
 @Component({
   selector: 'tj-radio',
-  imports: [TranslatePipe, IconComponent],
+  imports: [TranslatePipe, IconComponent, ChoiceComponent, TextFieldComponent],
   templateUrl: './radio.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -10,6 +10,10 @@ import { ReciterService } from '@shared/service/integration/reciter/reciter.serv
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber, surahName } from '@shared/utils/quran-text';
 import { filterReciters } from '@shared/utils/reciter-search';
+import { ButtonComponent } from '@shared/component/general/button/button';
+import { ChoiceComponent } from '@shared/component/general/choice/choice';
+import { ToggleGroupComponent, ToggleOption } from '@shared/component/general/toggle-group/toggle-group';
+import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 
 /** The languages that show the reciters' Arabic names (the others show their English names). */
 const ARABIC_NAMES = ['ar', 'ur', 'fa', 'ps'];
@@ -22,7 +26,7 @@ const ARABIC_NAMES = ['ar', 'ur', 'fa', 'ps'];
  */
 @Component({
   selector: 'tj-recitation',
-  imports: [TranslatePipe, SelectComponent],
+  imports: [TranslatePipe, SelectComponent, ButtonComponent, ChoiceComponent, ToggleGroupComponent, TextFieldComponent],
   templateUrl: './recitation.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -76,6 +80,15 @@ export class RecitationComponent {
 
   /** The mode. */
   protected readonly mode = signal<RecitationMode>('surah');
+
+  /** The modes offered: a range only where ayah files or timings exist. */
+  protected readonly modeOptions = computed<ToggleOption[]>(() =>
+    [
+      { value: 'surah', label: '', key: 'player.modeSurah' },
+      { value: 'range', label: '', key: 'player.modeRange' },
+      { value: 'endless', label: '', key: 'player.modeEndless' },
+    ].filter((o) => o.value !== 'range' || this.canRange()),
+  );
 
   /** The surah. */
   protected readonly surah = signal(1);

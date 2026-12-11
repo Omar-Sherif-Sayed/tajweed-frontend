@@ -11,15 +11,10 @@
     >
       <tj-icon name="search" class="size-4" />
     </a>
-    <button
-      type="button"
-      class="flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-sm"
-      aria-haspopup="dialog"
-      (click)="pickerOpen.set(true)"
-    >
+    <tj-choice look="flex items-center gap-1.5 rounded-full px-3 py-1 text-sm" haspopup="dialog" (pressed)="pickerOpen.set(true)">
       <tj-icon name="globe" class="size-4" />
       <span [attr.lang]="language().code" [style.font-family]="language().font">{{ language().nativeName }}</span>
-    </button>
+    </tj-choice>
   </div>
   <nav class="mx-auto max-w-5xl overflow-x-auto px-2" [attr.aria-label]="'app.name' | translate">
     <ul class="flex gap-1 whitespace-nowrap pb-2 text-sm">
@@ -46,10 +41,13 @@
 <tj-player-bar />
 
 @if (pickerOpen()) {
-  <tj-language-picker
-    [current]="language().code"
-    [suggested]="suggested"
-    (chosen)="chooseLanguage($event)"
-    (closed)="pickerOpen.set(false)"
-  />
+  <!-- Loaded when first opened, with its search field, so the first page stays light. -->
+  @defer {
+    <tj-language-picker
+      [current]="language().code"
+      [suggested]="suggested"
+      (chosen)="chooseLanguage($event)"
+      (closed)="pickerOpen.set(false)"
+    />
+  }
 }

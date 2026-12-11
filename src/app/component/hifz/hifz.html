@@ -8,22 +8,22 @@
   </div>
   <label class="flex flex-col gap-1">
     <span class="text-muted">{{ 'hifz.from' | translate }}</span>
-    <input type="number" min="1" [max]="count()" class="w-20 rounded-lg border border-border bg-page px-2 py-1.5" [value]="from()" (change)="setEnd('from', $any($event.target).value)" />
+    <tj-text-field type="number" min="1" inputmode="numeric" class="w-24" [max]="count()" [label]="'hifz.from' | translate" [value]="from()" (committed)="setEnd('from', $event)" />
   </label>
   <label class="flex flex-col gap-1">
     <span class="text-muted">{{ 'hifz.to' | translate }}</span>
-    <input type="number" min="1" [max]="count()" class="w-20 rounded-lg border border-border bg-page px-2 py-1.5" [value]="to()" (change)="setEnd('to', $any($event.target).value)" />
+    <tj-text-field type="number" min="1" inputmode="numeric" class="w-24" [max]="count()" [label]="'hifz.to' | translate" [value]="to()" (committed)="setEnd('to', $event)" />
   </label>
   <div class="flex flex-col gap-1">
     <span class="text-muted">{{ 'actions.repeat' | translate: { n: num(repeat()) } }}</span>
     <tj-select [options]="repeatOptions()" [value]="repeat()" (valueChange)="repeat.set(+$event)" />
   </div>
   <div class="flex flex-wrap gap-2">
-    <button type="button" class="rounded-full bg-primary px-4 py-1.5 text-onprimary" (click)="listen()">{{ 'common.play' | translate }}</button>
-    <button type="button" class="rounded-full border border-border px-4 py-1.5" [attr.aria-pressed]="hidden()" (click)="toggleHidden()">
+    <tj-button variant="filled" (pressed)="listen()">{{ 'common.play' | translate }}</tj-button>
+    <tj-button [selected]="hidden()" (pressed)="toggleHidden()">
       {{ 'hifz.hide' | translate }}
-    </button>
-    <button type="button" class="rounded-full border border-border px-4 py-1.5" (click)="keep()">{{ 'hifz.keep' | translate }}</button>
+    </tj-button>
+    <tj-button (pressed)="keep()">{{ 'hifz.keep' | translate }}</tj-button>
   </div>
 </section>
 
@@ -34,7 +34,7 @@
   @for (d of range(); track d.ayah.id) {
     @for (w of d.words; track $index) {
       @if (hidden() && !revealed().has(d.ayah.id + ':' + $index)) {
-        <button type="button" class="hide-word" [attr.aria-label]="'hifz.showWord' | translate" (click)="reveal(d.ayah.id + ':' + $index)">{{ w }}</button>
+        <tj-choice look="hide-word" [framed]="false" [label]="'hifz.showWord' | translate" (pressed)="reveal(d.ayah.id + ':' + $index)">{{ w }}</tj-choice>
       } @else {
         <span>{{ w }}</span>
       }
@@ -60,11 +60,11 @@
       <span class="min-w-0 flex-1 font-bold text-ink">{{ nameOf(r.surah) }} {{ num(r.from) }} – {{ num(r.to) }}</span>
       @if (due(i); as d) {
         <span [class.text-dot]="isDue(i)" [class.font-bold]="isDue(i)" class="text-muted">{{ 'hifz.next' | translate: { d: d } }}</span>
-        <button type="button" class="rounded-full border border-border px-3 py-1" (click)="study.reviewed(i)">{{ 'hifz.reviewed' | translate }}</button>
+        <tj-button (pressed)="study.reviewed(i)">{{ 'hifz.reviewed' | translate }}</tj-button>
       } @else {
         <span class="text-muted">{{ 'hifz.doneAll' | translate }}</span>
       }
-      <button type="button" class="rounded-full border border-border px-3 py-1" (click)="study.removeRange(i)">{{ 'common.remove' | translate }}</button>
+      <tj-button variant="text" (pressed)="study.removeRange(i)">{{ 'common.remove' | translate }}</tj-button>
     </li>
   }
 </ul>

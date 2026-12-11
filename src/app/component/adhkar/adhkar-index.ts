@@ -6,6 +6,7 @@ import { AdhkarService } from '@shared/service/integration/adhkar/adhkar.service
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
 import { matchesSearch } from '@shared/utils/search-key';
+import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 
 /**
  * The adhkar (F12, design 3 — like the Hisn al-Muslim application, the author's choice of 2026-11-20): every chapter
@@ -14,7 +15,7 @@ import { matchesSearch } from '@shared/utils/search-key';
  */
 @Component({
   selector: 'tj-adhkar-index',
-  imports: [TranslatePipe, RouterLink],
+  imports: [TranslatePipe, RouterLink, TextFieldComponent],
   templateUrl: './adhkar-index.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

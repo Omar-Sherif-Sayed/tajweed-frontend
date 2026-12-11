@@ -5,6 +5,9 @@ import { LocalStore } from '@shared/service/local-store';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
 import { dayKey } from '@shared/utils/study';
+import { ButtonComponent } from '@shared/component/general/button/button';
+import { ChoiceComponent } from '@shared/component/general/choice/choice';
+import { ToggleGroupComponent, ToggleOption } from '@shared/component/general/toggle-group/toggle-group';
 
 /** The day's total, kept on the device. */
 interface DayTotal {
@@ -25,7 +28,7 @@ const TARGETS = [33, 100, 0] as const;
  */
 @Component({
   selector: 'tj-misbaha',
-  imports: [TranslatePipe, RouterLink],
+  imports: [TranslatePipe, RouterLink, ButtonComponent, ChoiceComponent, ToggleGroupComponent],
   templateUrl: './misbaha.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -38,6 +41,11 @@ export class MisbahaComponent {
 
   /** The counts to choose from. */
   protected readonly targets = TARGETS;
+
+  /** The counts as choices: a number in the interface language, or «open». */
+  protected readonly targetOptions = computed<ToggleOption[]>(() =>
+    this.targets.map((t) => (t ? { value: t, label: this.num(t) } : { value: t, label: '', key: 'misbaha.open' })),
+  );
 
   /** The chosen count (0 = open). */
   protected readonly target = signal<number>(this.store.read('misbahaTarget', 33));

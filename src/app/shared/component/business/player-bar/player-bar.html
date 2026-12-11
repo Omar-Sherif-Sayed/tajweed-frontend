@@ -26,26 +26,22 @@
         }
       </div>
       @if (player.status() === 'playing' || player.status() === 'loading' || player.status() === 'reconnecting') {
-        <button type="button" class="rounded-full border border-border px-3 py-1.5 text-sm" (click)="player.pause()">
+        <tj-button (pressed)="player.pause()">
           {{ 'player.pause' | translate }}
-        </button>
+        </tj-button>
       } @else {
-        <button type="button" class="rounded-full bg-primary px-3 py-1.5 text-sm text-onprimary" (click)="player.resume()">
+        <tj-button variant="filled" (pressed)="player.resume()">
           {{ 'player.resume' | translate }}
-        </button>
+        </tj-button>
       }
       @if (canSkip()) {
-        <button
-          type="button"
-          class="hidden rounded-full border border-border px-3 py-1.5 text-sm sm:block"
-          (click)="player.nextTrack()"
-        >
+        <tj-button class="max-sm:hidden" (pressed)="player.nextTrack()">
           {{ 'reader.next' | translate }}
-        </button>
+        </tj-button>
       }
-      <button type="button" class="rounded-full border border-border px-3 py-1.5 text-sm" (click)="player.stop()">
+      <tj-button (pressed)="player.stop()">
         {{ 'player.stop' | translate }}
-      </button>
+      </tj-button>
     </div>
     @if (credits().length) {
       <p class="mx-auto max-w-5xl px-4 pb-1.5 text-[0.7rem] text-muted" dir="ltr">

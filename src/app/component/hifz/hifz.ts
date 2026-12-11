@@ -12,6 +12,9 @@ import { StudyService } from '@shared/service/study.service';
 import { units } from '@shared/utils/mushaf-page';
 import { localNumber, mushafNumber, surahName } from '@shared/utils/quran-text';
 import { dayKey, memorisedAyahs, nextReview, QURAN_AYAHS } from '@shared/utils/study';
+import { ButtonComponent } from '@shared/component/general/button/button';
+import { ChoiceComponent } from '@shared/component/general/choice/choice';
+import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 
 /** An ayah of the range as drawn: its words grouped with their marks, and its number. */
 interface DrawnAyah {
@@ -29,7 +32,7 @@ interface DrawnAyah {
  */
 @Component({
   selector: 'tj-hifz',
-  imports: [TranslatePipe, SelectComponent],
+  imports: [TranslatePipe, SelectComponent, ButtonComponent, ChoiceComponent, TextFieldComponent],
   templateUrl: './hifz.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

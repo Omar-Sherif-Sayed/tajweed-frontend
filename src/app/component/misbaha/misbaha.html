@@ -1,29 +1,16 @@
 <h1 class="font-heading text-2xl font-bold text-ink">{{ 'nav.misbaha' | translate }}</h1>
 <p class="mt-1 text-xs text-muted">{{ 'common.device' | translate }} · {{ 'common.noRemind' | translate }}</p>
 
-<div class="mt-4 flex flex-wrap items-center justify-center gap-2" role="group" [attr.aria-label]="'misbaha.count' | translate">
+<div class="mt-4 flex flex-wrap items-center justify-center gap-2">
   <span class="text-sm text-muted">{{ 'misbaha.count' | translate }}</span>
-  @for (t of targets; track t) {
-    <button
-      type="button"
-      class="rounded-full border px-3 py-1 text-sm"
-      [class.bg-primary]="target() === t"
-      [class.text-onprimary]="target() === t"
-      [class.border-primary]="target() === t"
-      [class.border-border]="target() !== t"
-      [attr.aria-pressed]="target() === t"
-      (click)="choose(t)"
-    >
-      {{ t ? num(t) : ('misbaha.open' | translate) }}
-    </button>
-  }
+  <tj-toggle-group [options]="targetOptions()" [value]="target()" [label]="'misbaha.count' | translate" (valueChange)="choose(+$event)" />
 </div>
 
-<button
-  type="button"
-  class="relative mx-auto mt-6 grid size-64 place-items-center rounded-full bg-surface shadow-sm select-none active:scale-[0.98] sm:size-72"
-  [attr.aria-label]="'misbaha.tap' | translate"
-  (click)="tap()"
+<tj-choice
+  look="mx-auto mt-6 grid size-64 place-items-center rounded-full bg-surface shadow-sm select-none active:scale-[0.98] sm:size-72"
+  [framed]="false"
+  [label]="'misbaha.tap' | translate"
+  (pressed)="tap()"
 >
   <svg viewBox="0 0 100 100" class="absolute inset-0 size-full -rotate-90" aria-hidden="true">
     <circle cx="50" cy="50" r="45" fill="none" stroke="var(--t-border)" stroke-width="4" />
@@ -45,13 +32,13 @@
       <span class="block text-sm text-muted">/ {{ num(target()) }}</span>
     }
   </span>
-</button>
+</tj-choice>
 <p class="mt-2 text-center text-xs text-muted">{{ 'misbaha.tap' | translate }}</p>
 
 <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-sm">
   <span>{{ 'misbaha.rounds' | translate: { n: num(rounds()) } }}</span>
   <span>{{ 'misbaha.today' | translate: { n: num(today()?.total ?? 0) } }}</span>
-  <button type="button" class="rounded-full border border-border px-3 py-1" (click)="reset()">{{ 'misbaha.reset' | translate }}</button>
+  <tj-button (pressed)="reset()">{{ 'misbaha.reset' | translate }}</tj-button>
 </div>
 <p class="mt-2 text-center text-xs text-muted">{{ 'misbaha.vibrate' | translate }}</p>
 

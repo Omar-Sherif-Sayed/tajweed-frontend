@@ -5,6 +5,7 @@ import { injectInfiniteQuery, injectQuery } from '@tanstack/angular-query-experi
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
+import { ButtonComponent } from '@shared/component/general/button/button';
 
 /**
  * Hadith (F13) — HadeethEnc's categories as a tree, and the hadiths of a category (`/hadith?category=`). Every screen
@@ -13,7 +14,7 @@ import { localNumber } from '@shared/utils/quran-text';
  */
 @Component({
   selector: 'tj-hadith-categories',
-  imports: [TranslatePipe, RouterLink],
+  imports: [TranslatePipe, RouterLink, ButtonComponent],
   templateUrl: './hadith-categories.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

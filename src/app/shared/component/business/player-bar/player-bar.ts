@@ -7,6 +7,7 @@ import { PlayerService } from '@shared/service/audio/player.service';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber, surahName } from '@shared/utils/quran-text';
+import { ButtonComponent } from '@shared/component/general/button/button';
 
 /**
  * The player bar at the bottom of every page (F3, F7, F11): what is playing — the surah and ayah with the reciter and
@@ -15,7 +16,7 @@ import { localNumber, surahName } from '@shared/utils/quran-text';
  */
 @Component({
   selector: 'tj-player-bar',
-  imports: [TranslatePipe, IconComponent, RouterLink],
+  imports: [TranslatePipe, IconComponent, RouterLink, ButtonComponent],
   templateUrl: './player-bar.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

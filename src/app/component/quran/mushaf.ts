@@ -25,6 +25,7 @@ import { juzName, layoutPage, PageLine, quarterLabel, QuarterLabel, spreadStart 
 import { localNumber, mushafNumber, reportLink } from '@shared/utils/quran-text';
 import { AyahActionsComponent } from './ayah-actions';
 import { MushafJuzListComponent } from './mushaf-juz-list';
+import { ButtonComponent } from '@shared/component/general/button/button';
 
 /** One page of the spread, ready to draw. */
 interface DrawnPage {
@@ -57,7 +58,7 @@ interface OpenAyah {
  */
 @Component({
   selector: 'tj-mushaf',
-  imports: [TranslatePipe, RouterLink, AyahActionsComponent, NgTemplateOutlet, MushafJuzListComponent],
+  imports: [TranslatePipe, RouterLink, AyahActionsComponent, NgTemplateOutlet, MushafJuzListComponent, ButtonComponent],
   templateUrl: './mushaf.html',
   styleUrl: './mushaf.scss',
   host: { '(document:keydown)': 'onKey($event)' },

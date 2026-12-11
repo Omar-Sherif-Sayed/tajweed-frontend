@@ -6,6 +6,9 @@ import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { DtoSurah } from '@shared/schema/response/quran';
 import { localNumber, surahMeaning, surahName } from '@shared/utils/quran-text';
+import { ButtonComponent } from '@shared/component/general/button/button';
+import { ToggleGroupComponent } from '@shared/component/general/toggle-group/toggle-group';
+import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 
 /**
  * The index of the mushaf (F2, AGENTS.md §8.1): the 114 surahs with Makki / Madani, their ayahs and first page, the 30
@@ -13,7 +16,7 @@ import { localNumber, surahMeaning, surahName } from '@shared/utils/quran-text';
  */
 @Component({
   selector: 'tj-quran-index',
-  imports: [TranslatePipe, RouterLink],
+  imports: [TranslatePipe, RouterLink, ButtonComponent, ToggleGroupComponent, TextFieldComponent],
   templateUrl: './quran-index.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

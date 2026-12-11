@@ -11,6 +11,9 @@ import { Preferences } from '@shared/service/preferences';
 import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService } from '@shared/service/text-display.service';
 import { dayKey, parseSettingsFile, SettingsFile } from '@shared/utils/study';
+import { ButtonComponent } from '@shared/component/general/button/button';
+import { ChoiceComponent } from '@shared/component/general/choice/choice';
+import { FileButtonComponent } from '@shared/component/general/file-button/file-button';
 
 /** The key, inside a settings file, of the language and appearance (kept in a cookie, not in the browser's storage). */
 const PREFERENCES_KEY = '_preferences';
@@ -23,7 +26,7 @@ const PREFERENCES_KEY = '_preferences';
  */
 @Component({
   selector: 'tj-settings',
-  imports: [TranslatePipe, RouterLink, LanguagePickerComponent, SwitchComponent],
+  imports: [TranslatePipe, RouterLink, LanguagePickerComponent, SwitchComponent, ButtonComponent, ChoiceComponent, FileButtonComponent],
   templateUrl: './settings.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -87,11 +90,10 @@ export class SettingsComponent {
   /**
    * Loads a settings file: replaces what the device keeps, then reloads the page so every screen reads it.
    *
-   * @param input the file field
+   * @param chosen the file the visitor chose
    */
-  protected async load(input: HTMLInputElement): Promise<void> {
-    const text = await input.files?.[0]?.text();
-    input.value = '';
+  protected async load(chosen: File): Promise<void> {
+    const text = await chosen.text();
     const file = text ? parseSettingsFile(text) : null;
     if (!file) {
       this.fileResult.set('bad');

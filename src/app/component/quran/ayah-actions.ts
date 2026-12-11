@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { SelectComponent, SelectOption } from '@shared/component/general/select/select';
@@ -14,6 +14,9 @@ import { SettingsService } from '@shared/service/settings.service';
 import { StudyService } from '@shared/service/study.service';
 import { TextDisplayService } from '@shared/service/text-display.service';
 import { localNumber, reportLink, surahName } from '@shared/utils/quran-text';
+import { ButtonComponent } from '@shared/component/general/button/button';
+import { ChoiceComponent } from '@shared/component/general/choice/choice';
+import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 
 /**
  * The actions on an ayah or a range (F26) and its markers (F25), in a sheet over the reader: a marker colour (a tint
@@ -26,7 +29,7 @@ import { localNumber, reportLink, surahName } from '@shared/utils/quran-text';
  */
 @Component({
   selector: 'tj-ayah-actions',
-  imports: [TranslatePipe, SelectComponent, TextToolbarComponent, TashkeelHtmlPipe],
+  imports: [TranslatePipe, SelectComponent, TextToolbarComponent, TashkeelHtmlPipe, ButtonComponent, ChoiceComponent, TextFieldComponent],
   templateUrl: './ayah-actions.html',
   host: { '(document:keydown.escape)': 'closed.emit()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -127,6 +130,9 @@ export class AyahActionsComponent {
   /** The ayah's note, or an empty text. */
   protected readonly note = computed(() => this.study.notes()[`${this.ayah().surahNumber}:${this.ayah().number}`] ?? '');
 
+  /** The note as it is being written, or none before a key is pressed; forgotten when another ayah is opened. */
+  protected readonly draft = linkedSignal<string | null>(() => (this.ayah(), null));
+
   /** The link that reports a mistake in this ayah. */
   protected readonly report = computed(() => reportLink(`Quran ${this.ayah().surahNumber}:${this.ayah().number}`));
 
@@ -156,6 +162,7 @@ export class AyahActionsComponent {
    */
   protected saveNote(text: string): void {
     this.study.saveNote(this.ayah().surahNumber, this.ayah().number, text);
+    this.draft.set(null);
     this.writing.set(false);
   }
 

@@ -6,6 +6,7 @@ import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { StudyService } from '@shared/service/study.service';
 import { localNumber, surahName } from '@shared/utils/quran-text';
+import { ButtonComponent } from '@shared/component/general/button/button';
 
 /** A note as listed. */
 interface ListedNote {
@@ -23,7 +24,7 @@ interface ListedNote {
  */
 @Component({
   selector: 'tj-notes',
-  imports: [TranslatePipe, RouterLink],
+  imports: [TranslatePipe, RouterLink, ButtonComponent],
   templateUrl: './notes.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

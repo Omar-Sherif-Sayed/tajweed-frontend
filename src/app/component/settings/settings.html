@@ -2,30 +2,24 @@
 
 <section class="mt-4 rounded-2xl border border-border bg-surface p-4">
   <h2 class="font-heading text-lg font-bold text-ink">{{ 'settings.language' | translate }}</h2>
-  <button type="button" class="mt-2 rounded-full border border-border px-4 py-1.5 text-sm" (click)="pickerOpen.set(true)">{{ languageName() }}</button>
+  <tj-button class="mt-2" haspopup="dialog" (pressed)="pickerOpen.set(true)">{{ languageName() }}</tj-button>
 </section>
 
 <section class="mt-4 rounded-2xl border border-border bg-surface p-4">
   <h2 class="font-heading text-lg font-bold text-ink">{{ 'settings.appearance' | translate }}</h2>
-  <button
-    type="button"
-    role="switch"
-    class="mt-2 rounded-full border border-border px-4 py-1.5 text-sm"
-    [attr.aria-checked]="settings.preferences().night"
-    (click)="settings.useAppearance(settings.preferences().direction, !settings.preferences().night); settings.save()"
-  >
-    {{ (settings.preferences().night ? 'firstLaunch.night' : 'firstLaunch.day') | translate }}
-  </button>
+  <div class="mt-2">
+    <tj-switch
+      [checked]="settings.preferences().night"
+      [label]="'firstLaunch.night' | translate"
+      (changed)="settings.useAppearance(settings.preferences().direction, $event); settings.save()"
+    />
+  </div>
   <div class="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
     @for (d of directions; track d.id) {
-      <button
-        type="button"
-        class="flex items-center gap-2 rounded-xl border px-2 py-1.5 text-start"
-        [class.border-dot]="settings.preferences().direction === d.id"
-        [class.bg-dotsoft]="settings.preferences().direction === d.id"
-        [class.border-border]="settings.preferences().direction !== d.id"
-        [attr.aria-pressed]="settings.preferences().direction === d.id"
-        (click)="settings.useAppearance(d.id, settings.preferences().night); settings.save()"
+      <tj-choice
+        look="flex items-center gap-2 rounded-xl px-2 py-1.5 text-start"
+        [selected]="settings.preferences().direction === d.id"
+        (pressed)="settings.useAppearance(d.id, settings.preferences().night); settings.save()"
       >
         <span class="flex shrink-0">
           @for (c of d.swatches; track $index) {
@@ -33,7 +27,7 @@
           }
         </span>
         <span class="leading-tight">{{ 'directions.' + d.id | translate }}</span>
-      </button>
+      </tj-choice>
     }
   </div>
 </section>
@@ -54,11 +48,8 @@
   <h2 class="font-heading text-lg font-bold text-ink">{{ 'settings.file' | translate }}</h2>
   <p class="mt-1 text-sm text-muted">{{ 'settings.fileNote' | translate }}</p>
   <div class="mt-3 flex flex-wrap gap-2 text-sm">
-    <button type="button" class="rounded-full bg-primary px-4 py-1.5 text-onprimary" (click)="save()">{{ 'settings.export' | translate }}</button>
-    <label class="cursor-pointer rounded-full border border-border px-4 py-1.5">
-      {{ 'settings.import' | translate }}
-      <input #file type="file" accept="application/json,.json" class="sr-only" (change)="load(file)" />
-    </label>
+    <tj-button variant="filled" (pressed)="save()">{{ 'settings.export' | translate }}</tj-button>
+    <tj-file-button accept="application/json,.json" (picked)="load($event)">{{ 'settings.import' | translate }}</tj-file-button>
   </div>
   @if (fileResult() === 'bad') {
     <p class="mt-2 text-sm text-dot" role="alert">{{ 'settings.badFile' | translate }}</p>

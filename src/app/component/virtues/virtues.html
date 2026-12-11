@@ -13,11 +13,11 @@
   <ul class="mt-4 space-y-2">
     @for (c of virtues(); track c.id) {
       <li class="rounded-xl border border-border bg-surface">
-        <button type="button" class="flex w-full items-center gap-2 px-3 py-2.5 text-start" [attr.aria-expanded]="openId() === c.id" (click)="toggle(c.id)">
+        <tj-choice look="flex w-full items-center gap-2 px-3 py-2.5 text-start" [framed]="false" [expanded]="openId() === c.id" (pressed)="toggle(c.id)">
           <span class="flex-1 font-semibold text-ink" [attr.lang]="c.titleLanguage">{{ c.title }}</span>
           <span class="text-xs text-muted">{{ num(c.hadithCount) }}</span>
           <span aria-hidden="true" class="text-dot">{{ openId() === c.id ? '−' : '›' }}</span>
-        </button>
+        </tj-choice>
         @if (openId() === c.id) {
           <div class="border-t border-border px-3 py-2">
             @if (hadiths.isPending()) {

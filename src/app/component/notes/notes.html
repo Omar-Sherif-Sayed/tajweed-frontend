@@ -9,9 +9,9 @@
     <li class="rounded-2xl border border-border bg-surface p-3">
       <div class="flex flex-wrap items-center gap-2 text-sm">
         <a [routerLink]="['/', lang(), 'quran', n.surah]" [fragment]="'ayah-' + n.ayah" class="font-bold text-ink underline">{{ nameOf(n.surah) }} {{ num(n.ayah) }}</a>
-        <button type="button" class="ms-auto rounded-full border border-border px-3 py-1" (click)="study.saveNote(n.surah, n.ayah, '')">
+        <tj-button variant="text" class="ms-auto" (pressed)="study.saveNote(n.surah, n.ayah, '')">
           {{ 'common.remove' | translate }}
-        </button>
+        </tj-button>
       </div>
       <p class="mt-2 whitespace-pre-line text-sm">{{ n.text }}</p>
     </li>

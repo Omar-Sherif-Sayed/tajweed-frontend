@@ -4,19 +4,19 @@
     <a [routerLink]="['/', lang(), 'quran', s]" class="rounded-full border border-border px-3 py-1.5">{{ 'reader.bySurah' | translate }}</a>
   }
   <div class="ms-auto flex items-center gap-1.5">
-    <button type="button" class="rounded-full border border-border px-3 py-1.5 lg:hidden" [disabled]="current() === 1" (click)="turn(-1)">
+    <tj-button class="lg:hidden" [disabled]="current() === 1" (pressed)="turn(-1)">
       {{ 'reader.previousPage' | translate }}
-    </button>
-    <button type="button" class="hidden rounded-full border border-border px-3 py-1.5 lg:block" [disabled]="right() === 1" (click)="turn(-2)">
+    </tj-button>
+    <tj-button class="max-lg:hidden" [disabled]="right() === 1" (pressed)="turn(-2)">
       {{ 'reader.previousPage' | translate }}
-    </button>
+    </tj-button>
     <span class="px-1 font-bold text-ink">{{ 'quran.page' | translate: { n: num(current()) } }}</span>
-    <button type="button" class="rounded-full border border-border px-3 py-1.5 lg:hidden" [disabled]="current() === 604" (click)="turn(1)">
+    <tj-button class="lg:hidden" [disabled]="current() === 604" (pressed)="turn(1)">
       {{ 'reader.nextPage' | translate }}
-    </button>
-    <button type="button" class="hidden rounded-full border border-border px-3 py-1.5 lg:block" [disabled]="right() + 1 >= 604" (click)="turn(2)">
+    </tj-button>
+    <tj-button class="max-lg:hidden" [disabled]="right() + 1 >= 604" (pressed)="turn(2)">
       {{ 'reader.nextPage' | translate }}
-    </button>
+    </tj-button>
   </div>
 </div>
 

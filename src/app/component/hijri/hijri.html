@@ -25,19 +25,12 @@
 
   <section class="mt-4 flex flex-wrap items-center gap-2 text-sm">
     <span class="font-bold">{{ 'hijri.adjust' | translate: { n: signed(hijri.adjustment()) } }}</span>
-    @for (a of adjustments; track a) {
-      <button
-        type="button"
-        class="min-w-10 rounded-full border px-3 py-1"
-        [class.bg-primary]="hijri.adjustment() === a"
-        [class.text-onprimary]="hijri.adjustment() === a"
-        [class.border-border]="hijri.adjustment() !== a"
-        [attr.aria-pressed]="hijri.adjustment() === a"
-        (click)="hijri.setAdjustment(a)"
-      >
-        {{ signed(a) }}
-      </button>
-    }
+    <tj-toggle-group
+      [options]="adjustmentOptions()"
+      [value]="hijri.adjustment()"
+      [label]="'hijri.adjust' | translate: { n: signed(hijri.adjustment()) }"
+      (valueChange)="hijri.setAdjustment(+$event)"
+    />
   </section>
   <p class="mt-2 text-xs text-muted">{{ 'hijri.note' | translate }}</p>
 } @else {
