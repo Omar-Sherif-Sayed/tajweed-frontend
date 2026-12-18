@@ -445,7 +445,12 @@
     "translationNote": "Eine Übersetzung der Bedeutungen ist nicht der Koran; der Koran ist der arabische Text.",
     "translationSource": "Quelle",
     "reviewedOnQuranEnc": "Geprüft auf QuranEnc",
-    "noTranslation": "In dieser Sprache gibt es noch keine geprüfte Übersetzung der Bedeutungen; der Koran wird auf Arabisch gezeigt."
+    "noTranslation": "In dieser Sprache gibt es noch keine geprüfte Übersetzung der Bedeutungen; der Koran wird auf Arabisch gezeigt.",
+    "translationSources": "Quelle der Übersetzung",
+    "footnotes": "Fußnoten des Übersetzers ({{n}})",
+    "version": "Version {{v}}",
+    "onQuranEnc": "ihre Seite auf QuranEnc",
+    "noAyahTranslation": "Die Quelle hat keine Übersetzung dieses Verses"
   },
   "tafsir": {
     "none": "Für diesen Vers ist noch kein Tafsir verfügbar."

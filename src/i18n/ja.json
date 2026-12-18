@@ -445,7 +445,12 @@
     "translationNote": "意味の翻訳はクルアーンではありません。クルアーンはアラビア語の本文です。",
     "translationSource": "出典",
     "reviewedOnQuranEnc": "QuranEnc で校閲済み",
-    "noTranslation": "この言語で校閲済みの意味の翻訳はまだありません。クルアーンはアラビア語で表示されます。"
+    "noTranslation": "この言語で校閲済みの意味の翻訳はまだありません。クルアーンはアラビア語で表示されます。",
+    "translationSources": "翻訳の出典",
+    "footnotes": "訳者の注 ({{n}})",
+    "version": "バージョン {{v}}",
+    "onQuranEnc": "QuranEnc のページ",
+    "noAyahTranslation": "出典にこの節の翻訳はありません"
   },
   "tafsir": {
     "none": "このアーヤのタフスィールはまだありません。"

@@ -73,26 +73,67 @@
         <p class="mt-3 text-sm text-muted">{{ 'common.loading' | translate }}</p>
       } @else if (translation.isError()) {
         <p class="mt-3 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
-      } @else if (translation.data(); as t) {
+      } @else if (shownTranslation(); as t) {
+        @if (translationTabs().length > 1) {
+          <div class="mt-3">
+            <tj-toggle-group
+              [options]="translationTabs()"
+              [value]="t.source.provider"
+              [label]="'reader.translationSources' | translate"
+              (valueChange)="chooseTranslationSource($event)"
+            />
+          </div>
+        }
         @if (t.source; as s) {
           <ol class="mt-3 space-y-2" [attr.lang]="s.language">
             @for (a of t.ayahs; track a.ayahNumber) {
               <li class="flex gap-2 text-sm leading-relaxed text-ink">
                 <span class="shrink-0 font-quran text-dot" lang="ar">{{ mushaf(a.ayahNumber) }}</span>
-                <span>{{ plain(a.text) }}</span>
+                <div class="min-w-0">
+                  @if (plain(a.text)) {
+                    <span>{{ plain(a.text) }}</span>
+                  } @else {
+                    <span class="text-muted" [attr.lang]="lang()">{{ 'reader.noAyahTranslation' | translate }}</span>
+                  }
+                  @if (a.footnotes; as notes) {
+                    @let key = footnoteKey(t, a.ayahNumber);
+                    @let open = openFootnotes().has(key);
+                    <div class="mt-1" [attr.lang]="lang()">
+                      <tj-button variant="text" [expanded]="open" (pressed)="toggleFootnotes(key)">
+                        {{ 'reader.footnotes' | translate: { n: num(footnoteCount(notes)) } }}
+                      </tj-button>
+                    </div>
+                    @if (open) {
+                      <p class="mt-1 whitespace-pre-line border-s-2 border-border ps-3 text-xs leading-relaxed text-muted" [attr.lang]="s.language">{{ notes }}</p>
+                    }
+                  }
+                </div>
               </li>
             }
           </ol>
           <p class="mt-3 border-t border-border pt-2 text-xs text-muted">
-            {{ 'reader.translationSource' | translate }}: <bdi>{{ s.name }}</bdi> — <bdi>{{ s.translator }}</bdi>
-            @if (s.quranEncUrl) {
-              · <a [href]="s.quranEncUrl" target="_blank" rel="noopener" class="underline">{{ 'reader.reviewedOnQuranEnc' | translate }}</a>
+            @if (s.provider === 'QURANENC') {
+              {{ 'reader.translationSource' | translate }}:
+              <a [href]="s.providerUrl" target="_blank" rel="noopener" class="underline">{{ s.providerName }}</a>
+              — <bdi>{{ s.name }}</bdi>
+              @if (s.version) {
+                — {{ 'reader.version' | translate: { v: s.version } }}
+              }
+              @if (s.quranEncUrl) {
+                · <a [href]="s.quranEncUrl" target="_blank" rel="noopener" class="underline">{{ 'reader.onQuranEnc' | translate }}</a>
+              }
+              <br /><bdi>{{ s.translator }}</bdi>
+            } @else {
+              {{ 'reader.translationSource' | translate }}: <bdi>{{ s.name }}</bdi> — <bdi>{{ s.translator }}</bdi>
+              @if (s.quranEncUrl) {
+                · <a [href]="s.quranEncUrl" target="_blank" rel="noopener" class="underline">{{ 'reader.reviewedOnQuranEnc' | translate }}</a>
+              }
+              · <a [href]="s.providerUrl" target="_blank" rel="noopener" class="underline">{{ s.providerName }}</a>
             }
-            · <a [href]="s.providerUrl" target="_blank" rel="noopener" class="underline">{{ s.provider }}</a>
           </p>
-        } @else {
-          <p class="mt-3 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'reader.noTranslation' | translate }}</p>
         }
+      } @else {
+        <p class="mt-3 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'reader.noTranslation' | translate }}</p>
       }
     </section>
   }

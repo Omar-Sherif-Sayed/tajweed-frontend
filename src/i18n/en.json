@@ -445,7 +445,12 @@
     "translationNote": "A translation of the meanings is not the Quran; the Quran is the Arabic text.",
     "translationSource": "Source",
     "reviewedOnQuranEnc": "Reviewed on QuranEnc",
-    "noTranslation": "No reviewed translation of the meanings in this language yet; the Quran is shown in Arabic."
+    "noTranslation": "No reviewed translation of the meanings in this language yet; the Quran is shown in Arabic.",
+    "translationSources": "Source of the translation",
+    "footnotes": "Translator's footnotes ({{n}})",
+    "version": "version {{v}}",
+    "onQuranEnc": "its page on QuranEnc",
+    "noAyahTranslation": "The source has no translation for this ayah"
   },
   "tafsir": {
     "none": "No tafsir is available for this ayah yet."

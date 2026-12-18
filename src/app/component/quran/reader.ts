@@ -11,10 +11,20 @@ import { ReciterService } from '@shared/service/integration/reciter/reciter.serv
 import { ReadingService, TEXT_SIZES } from '@shared/service/reading.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { LocalStore } from '@shared/service/local-store';
-import { localNumber, mushafNumber, reportLink, splitBasmala, surahName, translationText } from '@shared/utils/quran-text';
+import {
+  footnoteCount,
+  localNumber,
+  mushafNumber,
+  reportLink,
+  splitBasmala,
+  surahName,
+  translationText,
+} from '@shared/utils/quran-text';
 import { AyahActionsComponent } from './ayah-actions';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { IconButtonComponent } from '@shared/component/general/icon-button/icon-button';
+import { ToggleGroupComponent, ToggleOption } from '@shared/component/general/toggle-group/toggle-group';
+import { DtoTranslation } from '@shared/schema/response/translation';
 
 /** One ayah as the reader draws it. */
 interface ReaderAyah {
@@ -37,7 +47,7 @@ interface ReaderAyah {
  */
 @Component({
   selector: 'tj-reader',
-  imports: [TranslatePipe, RouterLink, AyahActionsComponent, ButtonComponent, IconButtonComponent],
+  imports: [TranslatePipe, RouterLink, AyahActionsComponent, ButtonComponent, IconButtonComponent, ToggleGroupComponent],
   templateUrl: './reader.html',
   host: { '(window:scroll)': 'onScroll()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -119,13 +129,32 @@ export class ReaderComponent {
   /** Whether the translation of the meanings is shown under the text (kept on the device). */
   protected readonly showTranslation = signal<boolean>(this.store.read('showTranslation', false));
 
-  /** The surah's translation in the interface language, when it is shown (none in Arabic). */
+  /** The surah's translations in the interface language, when they are shown (none in Arabic). */
   protected readonly translation = injectQuery(() => ({
-    queryKey: ['translation', this.number(), this.settings.preferences().lang],
-    queryFn: () => this.quran.getSurahTranslation(this.number()),
+    queryKey: ['translations', this.number(), this.settings.preferences().lang],
+    queryFn: () => this.quran.getSurahTranslations(this.number()),
     enabled: this.showTranslation() && this.settings.preferences().lang !== 'ar',
     staleTime: 60 * 60 * 1000,
   }));
+
+  /** The source the visitor last chose among a language's translations (kept on the device), or `null`. */
+  protected readonly translationSource = signal<string | null>(this.store.read<string | null>('translationSource', null));
+
+  /**
+   * One tab per source when a language has two — side by side, neither placed first by us (the author, 2026-12-18).
+   */
+  protected readonly translationTabs = computed<ToggleOption[]>(() =>
+    (this.translation.data()?.translations ?? []).map((t) => ({ value: t.source.provider, label: t.source.providerName })),
+  );
+
+  /** The translation shown: the visitor's chosen source, or the first. */
+  protected readonly shownTranslation = computed<DtoTranslation | null>(() => {
+    const all = this.translation.data()?.translations ?? [];
+    return all.find((t) => t.source.provider === this.translationSource()) ?? all[0] ?? null;
+  });
+
+  /** The ayahs whose translator's footnotes are open (folded by default — the author, 2026-12-18). */
+  protected readonly openFootnotes = signal<ReadonlySet<string>>(new Set());
 
   /** The ayah whose actions are open, or `null`. */
   protected readonly selected = signal<DtoAyah | null>(null);
@@ -144,6 +173,52 @@ export class ReaderComponent {
 
   /** The link that reports a mistake in this surah. */
   protected readonly report = computed(() => reportLink(`Quran ${this.number()}`));
+
+  /**
+   * Shows a source's translation and remembers the choice.
+   *
+   * @param provider the source's provider value
+   */
+  protected chooseTranslationSource(provider: string | number): void {
+    this.translationSource.set(String(provider));
+    this.store.write('translationSource', String(provider));
+  }
+
+  /**
+   * The key of an ayah's footnotes in {@link openFootnotes}.
+   *
+   * @param t    the translation
+   * @param ayah the ayah's number
+   * @returns the key
+   */
+  protected footnoteKey(t: DtoTranslation, ayah: number): string {
+    return `${t.source.id}:${this.number()}:${ayah}`;
+  }
+
+  /**
+   * Opens or folds an ayah's footnotes.
+   *
+   * @param key the key from {@link footnoteKey}
+   */
+  protected toggleFootnotes(key: string): void {
+    this.openFootnotes.update((open) => {
+      const next = new Set(open);
+      if (!next.delete(key)) {
+        next.add(key);
+      }
+      return next;
+    });
+  }
+
+  /**
+   * How many notes an ayah's footnotes hold — each begins with its mark, «[4]».
+   *
+   * @param footnotes the footnotes as received
+   * @returns their number, at least 1
+   */
+  protected footnoteCount(footnotes: string): number {
+    return footnoteCount(footnotes);
+  }
 
   /** Shows or hides the translation of the meanings, and remembers the choice. */
   protected toggleTranslation(): void {

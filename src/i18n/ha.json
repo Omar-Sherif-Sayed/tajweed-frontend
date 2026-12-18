@@ -445,7 +445,12 @@
     "translationNote": "Fassarar ma'anoni ba Alƙur'ani ba ce; Alƙur'ani shi ne rubutun Larabci.",
     "translationSource": "Majiya",
     "reviewedOnQuranEnc": "An duba a QuranEnc",
-    "noTranslation": "Babu fassarar ma'anoni da aka duba a wannan harshe tukuna; ana nuna Alƙur'ani da Larabci."
+    "noTranslation": "Babu fassarar ma'anoni da aka duba a wannan harshe tukuna; ana nuna Alƙur'ani da Larabci.",
+    "translationSources": "Tushen fassarar",
+    "footnotes": "Bayanan ƙasa na mai fassara ({{n}})",
+    "version": "bugu {{v}}",
+    "onQuranEnc": "shafinta a QuranEnc",
+    "noAyahTranslation": "Tushen ba shi da fassarar wannan aya"
   },
   "tafsir": {
     "none": "Babu tafsirin wannan aya tukuna."

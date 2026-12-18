@@ -445,7 +445,12 @@
     "translationNote": "ترجمة المعاني ليست قرآنًا؛ القرآن هو النص العربي.",
     "translationSource": "المصدر",
     "reviewedOnQuranEnc": "مراجَعة على موسوعة القرآن الكريم (QuranEnc)",
-    "noTranslation": "لا ترجمة مراجَعة للمعاني بهذه اللغة بعد؛ يُعرض القرآن بالعربية."
+    "noTranslation": "لا ترجمة مراجَعة للمعاني بهذه اللغة بعد؛ يُعرض القرآن بالعربية.",
+    "translationSources": "مصدر الترجمة",
+    "footnotes": "حواشي المترجم ({{n}})",
+    "version": "الإصدار {{v}}",
+    "onQuranEnc": "صفحتها على QuranEnc",
+    "noAyahTranslation": "لا توجد ترجمة لهذه الآية في المصدر"
   },
   "tafsir": {
     "none": "لا يتوفر تفسير لهذه الآية بعد."

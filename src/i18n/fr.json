@@ -445,7 +445,12 @@
     "translationNote": "Une traduction des sens n'est pas le Coran ; le Coran est le texte arabe.",
     "translationSource": "Source",
     "reviewedOnQuranEnc": "Révisée sur QuranEnc",
-    "noTranslation": "Pas encore de traduction révisée des sens dans cette langue ; le Coran est affiché en arabe."
+    "noTranslation": "Pas encore de traduction révisée des sens dans cette langue ; le Coran est affiché en arabe.",
+    "translationSources": "Source de la traduction",
+    "footnotes": "Notes du traducteur ({{n}})",
+    "version": "version {{v}}",
+    "onQuranEnc": "sa page sur QuranEnc",
+    "noAyahTranslation": "La source n’a pas de traduction pour ce verset"
   },
   "tafsir": {
     "none": "Aucun tafsir n’est encore disponible pour ce verset."

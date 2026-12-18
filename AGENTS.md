@@ -204,9 +204,14 @@ public/landscapes/             GENERATED copies of design 3's 56 landscapes (day
   are named on every adhkar page and on the Sources page.
 - **The translation of the meanings** (2026-12-01): in the surah reader, a «translation of the meanings» button (kept on
   the device) shows each ayah's translation in the interface language under the Arabic text — never in its place —
-  from `/v1/surahs/{n}/translation`, its footnote marks taken out (`translationText`), and under it the source: the
-  name, the translator, its QuranEnc page and the Quran Foundation. Arabic has no button; a language without a
-  reviewed translation says so.
+  from `/v1/surahs/{n}/translations`, and under it the source. **Since 2026-12-18 two sources** (the author: a
+  translation on both is shown from both, each with its source): QuranEnc and the Quran Foundation as **tabs side by
+  side** (`tj-toggle-group`, neither placed first; the visitor's tab kept on the device as `translationSource`; no tabs
+  when a language has one). The Quran Foundation's footnote marks are taken out (`translationText`); QuranEnc's `[4]`
+  stay, and its footnotes are **folded behind a button** «Translator's footnotes (n)» per ayah (`footnoteCount`). The
+  credit: QuranEnc's in their words — «Source: QuranEnc.com — {name} — version {v}» with its page and the translator;
+  the Quran Foundation's — name, translator, the QuranEnc page that reviewed it. An ayah the source left empty (Korean
+  20:5) says so, never filled from the other source. Arabic has no button; a language without a translation says so.
 - **The home as design 3 and «كل الأقسام»** (2026-12-01, the author's choice): the home shows every tile of design
   3's home (tajweed, adhkar, duas, the library, the Names of Allah, the names of the Prophet ﷺ …) and the Lives row
   last (prophets, Companions, caliphs, scholars). Where every section F1 – F51 stands on the web is one table,

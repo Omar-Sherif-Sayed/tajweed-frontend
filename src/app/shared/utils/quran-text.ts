@@ -102,3 +102,13 @@ export function translationText(text: string): string {
     .replace(/[ \t]{2,}/g, ' ')
     .trim();
 }
+
+/**
+ * How many notes a translator's footnotes hold — QuranEnc begins each with its mark, «[4]».
+ *
+ * @param footnotes the footnotes as received
+ * @returns their number, at least 1
+ */
+export function footnoteCount(footnotes: string): number {
+  return Math.max(1, (footnotes.match(/^\s*\[\d+\]/gm) ?? []).length);
+}

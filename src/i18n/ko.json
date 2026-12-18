@@ -445,7 +445,12 @@
     "translationNote": "의미 번역은 꾸란이 아닙니다. 꾸란은 아랍어 원문입니다.",
     "translationSource": "출처",
     "reviewedOnQuranEnc": "QuranEnc에서 검토됨",
-    "noTranslation": "이 언어로 검토된 의미 번역은 아직 없습니다. 꾸란은 아랍어로 표시됩니다."
+    "noTranslation": "이 언어로 검토된 의미 번역은 아직 없습니다. 꾸란은 아랍어로 표시됩니다.",
+    "translationSources": "번역 출처",
+    "footnotes": "번역자 각주 ({{n}})",
+    "version": "버전 {{v}}",
+    "onQuranEnc": "QuranEnc 페이지",
+    "noAyahTranslation": "출처에 이 구절의 번역이 없습니다"
   },
   "tafsir": {
     "none": "이 구절의 해설(타프시르)은 아직 없습니다."

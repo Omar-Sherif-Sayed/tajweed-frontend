@@ -1,4 +1,4 @@
-import { DtoSurahTranslation } from '@shared/schema/response/translation';
+import { DtoSurahTranslations } from '@shared/schema/response/translation';
 import { inject, Injectable } from '@angular/core';
 import { DtoJuz, DtoPage, DtoQuranSearch, DtoSurah, DtoSurahAyahs } from '@shared/schema/response/quran';
 import { ApiClient } from '../api';
@@ -38,13 +38,14 @@ export class QuranService {
   }
 
   /**
-   * A surah's translation of the meanings in the interface language (the request's Accept-Language), with its source.
+   * A surah's translations of the meanings in the interface language (the request's Accept-Language) — from QuranEnc
+   * and the Quran Foundation, each with its own source.
    *
    * @param surah the surah's number, 1 – 114
-   * @returns the translation, or one without a source when the language has none
+   * @returns the translations, none when the language has none
    */
-  getSurahTranslation(surah: number): Promise<DtoSurahTranslation> {
-    return this.api.get<DtoSurahTranslation>(`/v1/surahs/${surah}/translation`);
+  getSurahTranslations(surah: number): Promise<DtoSurahTranslations> {
+    return this.api.get<DtoSurahTranslations>(`/v1/surahs/${surah}/translations`);
   }
 
   /**

@@ -445,7 +445,12 @@
     "translationNote": "د معناګانو ژباړه قرآن نه دی؛ قرآن عربي متن دی.",
     "translationSource": "سرچینه",
     "reviewedOnQuranEnc": "په QuranEnc کې کتل شوې",
-    "noTranslation": "په دې ژبه کې لا د معناګانو کتل شوې ژباړه نشته؛ قرآن په عربي ښودل کېږي."
+    "noTranslation": "په دې ژبه کې لا د معناګانو کتل شوې ژباړه نشته؛ قرآن په عربي ښودل کېږي.",
+    "translationSources": "د ژباړې سرچینه",
+    "footnotes": "د ژباړن لمنليکونه ({{n}})",
+    "version": "نسخه {{v}}",
+    "onQuranEnc": "په QuranEnc کې یې پاڼه",
+    "noAyahTranslation": "په سرچینه کې د دې آیت ژباړه نشته"
   },
   "tafsir": {
     "none": "د دې آیت تفسیر لا نشته."

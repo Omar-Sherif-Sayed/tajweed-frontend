@@ -445,7 +445,12 @@
     "translationNote": "Una traducción de los significados no es el Corán; el Corán es el texto árabe.",
     "translationSource": "Fuente",
     "reviewedOnQuranEnc": "Revisada en QuranEnc",
-    "noTranslation": "Aún no hay una traducción revisada de los significados en este idioma; el Corán se muestra en árabe."
+    "noTranslation": "Aún no hay una traducción revisada de los significados en este idioma; el Corán se muestra en árabe.",
+    "translationSources": "Fuente de la traducción",
+    "footnotes": "Notas del traductor ({{n}})",
+    "version": "versión {{v}}",
+    "onQuranEnc": "su página en QuranEnc",
+    "noAyahTranslation": "La fuente no tiene traducción de esta aleya"
   },
   "tafsir": {
     "none": "Aún no hay tafsir para esta aleya."

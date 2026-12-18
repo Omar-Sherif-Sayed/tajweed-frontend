@@ -445,7 +445,12 @@
     "translationNote": "معانی کا ترجمہ قرآن نہیں؛ قرآن عربی متن ہے۔",
     "translationSource": "ماخذ",
     "reviewedOnQuranEnc": "QuranEnc پر نظرثانی شدہ",
-    "noTranslation": "اس زبان میں ابھی معانی کا نظرثانی شدہ ترجمہ نہیں؛ قرآن عربی میں دکھایا گیا ہے۔"
+    "noTranslation": "اس زبان میں ابھی معانی کا نظرثانی شدہ ترجمہ نہیں؛ قرآن عربی میں دکھایا گیا ہے۔",
+    "translationSources": "ترجمے کا ماخذ",
+    "footnotes": "مترجم کے حواشی ({{n}})",
+    "version": "ورژن {{v}}",
+    "onQuranEnc": "QuranEnc پر اس کا صفحہ",
+    "noAyahTranslation": "ماخذ میں اس آیت کا ترجمہ نہیں ہے"
   },
   "tafsir": {
     "none": "اس آیت کی تفسیر ابھی دستیاب نہیں۔"

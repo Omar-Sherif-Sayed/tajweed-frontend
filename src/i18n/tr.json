@@ -445,7 +445,12 @@
     "translationNote": "Anlamların tercümesi Kur'an değildir; Kur'an Arapça metindir.",
     "translationSource": "Kaynak",
     "reviewedOnQuranEnc": "QuranEnc'de gözden geçirilmiş",
-    "noTranslation": "Bu dilde henüz gözden geçirilmiş bir meâl yok; Kur'an Arapça gösterilir."
+    "noTranslation": "Bu dilde henüz gözden geçirilmiş bir meâl yok; Kur'an Arapça gösterilir.",
+    "translationSources": "Çevirinin kaynağı",
+    "footnotes": "Mütercimin dipnotları ({{n}})",
+    "version": "sürüm {{v}}",
+    "onQuranEnc": "QuranEnc’teki sayfası",
+    "noAyahTranslation": "Kaynakta bu ayetin çevirisi yok"
   },
   "tafsir": {
     "none": "Bu ayetin tefsiri henüz yok."

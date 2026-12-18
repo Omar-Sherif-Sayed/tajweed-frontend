@@ -445,7 +445,12 @@
     "translationNote": "Tafsiri ya maana si Qur'ani; Qur'ani ni maandishi ya Kiarabu.",
     "translationSource": "Chanzo",
     "reviewedOnQuranEnc": "Imepitiwa na QuranEnc",
-    "noTranslation": "Bado hakuna tafsiri ya maana iliyopitiwa katika lugha hii; Qur'ani inaonyeshwa kwa Kiarabu."
+    "noTranslation": "Bado hakuna tafsiri ya maana iliyopitiwa katika lugha hii; Qur'ani inaonyeshwa kwa Kiarabu.",
+    "translationSources": "Chanzo cha tafsiri",
+    "footnotes": "Maelezo ya chini ya mfasiri ({{n}})",
+    "version": "toleo {{v}}",
+    "onQuranEnc": "ukurasa wake kwenye QuranEnc",
+    "noAyahTranslation": "Chanzo hakina tafsiri ya aya hii"
   },
   "tafsir": {
     "none": "Bado hakuna tafsiri ya aya hii."

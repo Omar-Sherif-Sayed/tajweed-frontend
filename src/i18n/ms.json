@@ -445,7 +445,12 @@
     "translationNote": "Terjemahan makna bukan al-Quran; al-Quran ialah teks Arabnya.",
     "translationSource": "Sumber",
     "reviewedOnQuranEnc": "Disemak di QuranEnc",
-    "noTranslation": "Belum ada terjemahan makna yang disemak dalam bahasa ini; al-Quran dipaparkan dalam bahasa Arab."
+    "noTranslation": "Belum ada terjemahan makna yang disemak dalam bahasa ini; al-Quran dipaparkan dalam bahasa Arab.",
+    "translationSources": "Sumber terjemahan",
+    "footnotes": "Nota kaki penterjemah ({{n}})",
+    "version": "versi {{v}}",
+    "onQuranEnc": "halamannya di QuranEnc",
+    "noAyahTranslation": "Sumber tiada terjemahan bagi ayat ini"
   },
   "tafsir": {
     "none": "Tafsir ayat ini belum tersedia."

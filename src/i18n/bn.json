@@ -445,7 +445,12 @@
     "translationNote": "অর্থের অনুবাদ কুরআন নয়; কুরআন হলো আরবি পাঠ।",
     "translationSource": "উৎস",
     "reviewedOnQuranEnc": "QuranEnc-এ পর্যালোচিত",
-    "noTranslation": "এই ভাষায় এখনো পর্যালোচিত অর্থানুবাদ নেই; কুরআন আরবিতে দেখানো হয়।"
+    "noTranslation": "এই ভাষায় এখনো পর্যালোচিত অর্থানুবাদ নেই; কুরআন আরবিতে দেখানো হয়।",
+    "translationSources": "অনুবাদের উৎস",
+    "footnotes": "অনুবাদকের টীকা ({{n}})",
+    "version": "সংস্করণ {{v}}",
+    "onQuranEnc": "QuranEnc-এ এর পাতা",
+    "noAyahTranslation": "উৎসে এই আয়াতের অনুবাদ নেই"
   },
   "tafsir": {
     "none": "এই আয়াতের তাফসীর এখনো নেই।"

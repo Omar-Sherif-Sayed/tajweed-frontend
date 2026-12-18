@@ -445,7 +445,12 @@
     "translationNote": "意义的翻译不是《古兰经》；《古兰经》是阿拉伯语原文。",
     "translationSource": "来源",
     "reviewedOnQuranEnc": "经 QuranEnc 审校",
-    "noTranslation": "此语言尚无经审校的意义翻译；《古兰经》以阿拉伯语显示。"
+    "noTranslation": "此语言尚无经审校的意义翻译；《古兰经》以阿拉伯语显示。",
+    "translationSources": "译文来源",
+    "footnotes": "译者注释 ({{n}})",
+    "version": "版本 {{v}}",
+    "onQuranEnc": "QuranEnc 上的页面",
+    "noAyahTranslation": "来源中没有这节经文的译文"
   },
   "tafsir": {
     "none": "此节经文暂无经注。"

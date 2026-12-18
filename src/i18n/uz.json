@@ -445,7 +445,12 @@
     "translationNote": "Maʼnolar tarjimasi Qurʼon emas; Qurʼon — arabcha matndir.",
     "translationSource": "Manba",
     "reviewedOnQuranEnc": "QuranEnc’da koʻrib chiqilgan",
-    "noTranslation": "Bu tilda hali koʻrib chiqilgan maʼnolar tarjimasi yoʻq; Qurʼon arabcha koʻrsatiladi."
+    "noTranslation": "Bu tilda hali koʻrib chiqilgan maʼnolar tarjimasi yoʻq; Qurʼon arabcha koʻrsatiladi.",
+    "translationSources": "Tarjima manbasi",
+    "footnotes": "Tarjimon izohlari ({{n}})",
+    "version": "{{v}}-versiya",
+    "onQuranEnc": "QuranEnc’dagi sahifasi",
+    "noAyahTranslation": "Manbada bu oyatning tarjimasi yo‘q"
   },
   "tafsir": {
     "none": "Bu oyat tafsiri hozircha yo‘q."
