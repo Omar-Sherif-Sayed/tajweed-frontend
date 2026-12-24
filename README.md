@@ -4,9 +4,12 @@ Part of **Tajweed - The Noble Quran and Its Sciences** (تجويد - القرآ�
 Quran, its recitation and its sciences — web, Android and iPhone, in 22 languages. No advertisements, no registration,
 no login, no tracking.
 
-> **State (2026-12-24)** — Design 7 in 22 languages. The home pairs a day or night painting with the reading position.
+> **State (2026-12-25)** — Design 7 in 22 languages. The home pairs a day or night painting with the reading position.
 > Choose a location on the prayer page to see the local timetable and countdown. The header shows the Hijri date and
 > time. Four links move to the bottom on small screens. Change your language in Settings or on first launch.
+> Settings and first launch show 29 watercolours by day and night. Open **Why this design?** from Settings or
+> the home to explore the colours on a painting, read the cited ayahs and open them in the reader. Previewing
+> another painting leaves your chosen colours in place.
 > The Quran includes the index and **the printed pages — two pages like an open mushaf, the 1405H lines, framed and ornamented as printed, in the King Fahd Complex's letter shapes (QCF V1, Quran fonts provided by Quran Foundation)** — and the reader by surah, ayah markers, the actions on an ayah or a range, its tafsirs; Quran search;
 > recitation with the reciter picker and uninterrupted playback (one surah, a range with repeat, or to the end and
 > again from Al-Fatihah); Quran radio; hadith (HadeethEnc, and the collections from sunnah.com); prayer times, the last third of the night, the Qibla and the
@@ -41,7 +44,7 @@ others; Arabic, Urdu, Persian and Pashto are shown right to left.
 | `npx ng lint` | checks the code (0 errors; a comment on everything) |
 | `npx ng test --watch=false` | runs the unit tests |
 | `npx ng build` | builds the production version with its server (`dist/`) |
-| `node tools/sync-design.mjs` | copies the design's texts, colours, icons, landscapes and responsive paintings from `../tajweed-docs` |
+| `node tools/sync-design.mjs` | copies the design's texts, colours, icons, design references and responsive paintings from `../tajweed-docs` |
 
 ## The plan and the rules
 
@@ -62,6 +65,6 @@ this codebase: [`AGENTS.md`](AGENTS.md).
 The code is under the MIT licence ([`LICENSE`](LICENSE)). **The content the application shows** — the Quran text,
 audio recordings, tafsir, hadith, books — **is not covered by it**: it belongs to its sources and keeps their
 licences, which are listed in the documentation repository. The fonts keep their SIL Open Font Licence; the design's
-landscapes and icons come from the documentation repository (CC BY 4.0).
+paintings and icons come from the documentation repository (CC BY 4.0).
 
 Author: **Omar Sherif — عمر شريف** · <https://www.linkedin.com/in/omarsherif21/>

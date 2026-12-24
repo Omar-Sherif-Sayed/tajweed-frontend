@@ -5,7 +5,7 @@
 <p class="text-[.97rem] text-muted">{{ 'd6_why_sub' | translate }}</p>
 <nav #strip class="strip" [attr.aria-label]="'firstLaunch.colours' | translate">
   @for (item of directions; track item.id) {
-    <a class="design-chip" [routerLink]="['/', lang(), 'why', item.id]"
+    <a #chip class="design-chip" (focus)="reveal(chip)" [routerLink]="['/', lang(), 'why', item.id]"
       [attr.data-direction-id]="item.id" [attr.aria-current]="item.id === direction() ? 'page' : null">
       {{ 'directions.' + item.id | translate }}
     </a>

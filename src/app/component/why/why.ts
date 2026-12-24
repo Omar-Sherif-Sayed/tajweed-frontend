@@ -102,16 +102,34 @@ export class WhyComponent {
 
   /** Centre the current chip on direct entry and subsequent in-page navigation. */
   constructor() {
-    afterRenderEffect(() => {
+    afterRenderEffect((onCleanup) => {
       const id = this.direction();
       const strip = this.strip().nativeElement;
       const chip = strip.querySelector<HTMLElement>(`[data-direction-id="${id}"]`);
-      if (chip) {
+      if (!chip) return;
+
+      /** Re-centre when the viewport or the script's font changes the available space. */
+      const centre = (): void => {
         const box = strip.getBoundingClientRect();
         const target = chip.getBoundingClientRect();
         strip.scrollBy({ left: target.x - box.x + (target.width - box.width) / 2 });
-      }
+      };
+      const observer = new ResizeObserver(centre);
+      observer.observe(strip);
+      observer.observe(chip);
+      onCleanup(() => observer.disconnect());
     });
+  }
+
+  /**
+   * Keep the whole focused name visible when tabbing along the strip. Leave pointer clicks in place.
+   *
+   * @param chip the direction link receiving focus
+   */
+  protected reveal(chip: HTMLElement): void {
+    if (chip.matches(':focus-visible')) {
+      chip.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
   }
 
   /**

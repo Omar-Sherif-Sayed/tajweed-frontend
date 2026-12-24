@@ -42,6 +42,74 @@ test('after Isha the home and the prayer page agree on the following Fajr', asyn
   await expect(page.locator('tj-home .remaining')).toHaveText(remaining);
 });
 
+test('Settings keeps language, night, direction and text display, including a file round-trip', async ({ page }) => {
+  await page.goto('/ar/settings');
+  const settings = page.locator('tj-settings');
+  await expect(settings.locator('.languages button')).toHaveCount(22);
+  await settings.locator('.languages [lang="en"] button').click();
+  await expect(page).toHaveURL(/\/en\/settings$/);
+  await settings.locator('tj-theme-chips button').last().click();
+  await settings.locator('.direction-card').filter({ has: page.locator('img[src*="/zar-"]') }).click();
+  const tashkeel = settings.getByRole('switch');
+  await tashkeel.click();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-direction', 'zar');
+  await expect(page.locator('html')).toHaveAttribute('data-night', 'true');
+  await expect(settings.locator('.languages [lang="en"] button')).toHaveAttribute('aria-pressed', 'true');
+  await expect(tashkeel).not.toBeChecked();
+  await expect(settings.locator('a[href="/en/why/zar"]')).toBeVisible();
+  const [saved] = await Promise.all([
+    page.waitForEvent('download'),
+    settings.locator('tj-button button').click(),
+  ]);
+  const input = settings.locator('input[type=file]');
+  await input.setInputFiles({ name: 'invalid.json', mimeType: 'application/json', buffer: Buffer.from('{}') });
+  await expect(settings.getByRole('alert')).toBeVisible();
+  await tashkeel.click();
+  await settings.locator('tj-theme-chips button').first().click();
+  await settings.locator('.direction-card').first().click();
+  await Promise.all([page.waitForEvent('load'), input.setInputFiles(await saved.path())]);
+  await expect(page.locator('html')).toHaveAttribute('data-direction', 'zar');
+  await expect(page.locator('html')).toHaveAttribute('data-night', 'true');
+  await expect(tashkeel).not.toBeChecked();
+});
+
+test('the design reference reads the exact backend ayah, selects a colour and opens that ayah', async ({ page, request }) => {
+  const response = await request.get('http://localhost:8080/v1/surahs/48/ayahs/29');
+  expect(response.ok()).toBe(true);
+  const { data } = await response.json();
+  await page.goto('/ar/why/zar');
+  const why = page.locator('tj-why');
+  await expect(why.locator('tj-why-ayah .font-quran')).toHaveJSProperty('textContent', data.text);
+  const role = why.locator('.info h2');
+  const initial = await role.innerText();
+  const point = why.locator('.point button').nth(1);
+  await point.press('Enter');
+  await expect(point).toHaveAttribute('aria-pressed', 'true');
+  await expect(role).not.toHaveText(initial);
+  await why.locator('.roles button').first().press('Space');
+  await expect(role).toHaveText(initial);
+  await why.locator('tj-why-ayah a').click();
+  await expect(page).toHaveURL(/\/ar\/quran\/48\?ayah=29$/);
+  await expect(page.locator('#ayah-29')).toBeInViewport();
+});
+
+test('both short design links honour the saved direction and previewing another leaves it alone', async ({ page }) => {
+  await page.goto('/ar/settings');
+  await page.locator('.direction-card').filter({ has: page.locator('img[src*="/sinwan-"]') }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-direction', 'sinwan');
+  for (const path of ['why', 'sections/f19']) {
+    await page.goto('/ar/' + path);
+    await expect(page).toHaveURL(/\/ar\/why\/sinwan$/);
+  }
+  await page.locator('[data-direction-id="asr"]').click();
+  await expect(page.locator('.figure img')).toHaveAttribute('src', /asr-day/);
+  await expect(page.locator('html')).toHaveAttribute('data-direction', 'sinwan');
+  const missing = await page.goto('/ar/why/unknown');
+  expect(missing?.status()).toBe(404);
+  await expect(page.locator('tj-not-found')).toBeVisible();
+});
+
 test('a printed page has its 15 lines, and the surah band reads «سورة الأعراف»', async ({ page }) => {
   await page.goto('/ar/quran/page/151');
   const first = page.locator('section.mpage').first();

@@ -1,9 +1,8 @@
 # AGENTS.md — tajweed-frontend
 
-> **State (2026-12-24, ChatGPT)** — Angular 22.3 with server rendering and 22 languages. Design 7 now covers the
-> shared layout, home and sections. The 29 saved directions work by day and night. The first launch and juz list
-> still use SVGs. The next review covers the paintings in Settings and first launch, and F19 (task 09).
-> See [the web plan](../tajweed-docs/docs/plan/design-7-web-plan.md).
+> **State (2026-12-25, ChatGPT)** — Design 7 covers the web layout, home, directory, Settings, first launch
+> and «Why this design?». All 29 directions use the WebP paintings, including in the reader's juz list.
+> The [web plan](../tajweed-docs/docs/plan/design-7-web-plan.md) continues with task 10 after Claude's review.
 
 ## Read first
 
@@ -110,7 +109,6 @@ src/
                                of tajweed-docs/docs/data-sources/prayer-methods.json), web-credits (fonts, libraries, the content sites)
 tools/sync-design.mjs          syncs the design manifest, texts, icons and images from ../tajweed-docs
 tools/extra-texts.json         the interface texts the design does not have, in the 22 languages
-public/landscapes/             the 56 shared SVGs and two for Ṣinwān
 public/paintings/              GENERATED watercolours, three widths per theme and direction
 ```
 
@@ -215,10 +213,18 @@ public/paintings/              GENERATED watercolours, three widths per theme an
 - **Design 7 home and sections (2026-12-24, ChatGPT)** — Run `python -I docs/design/prototypes/tools/build_round7.py --data-only`
   in the docs repository, then `node tools/sync-design.mjs` here. The generated `home-icons.ts` supplies the flat order.
   `home.ts` maps labels to features in `shared/constants/sections.ts`, which owns the nine groups, states and routes.
-  Waiting items link to `/sections/f<n>`. F19 remains there until task 09. Only the main home painting has high priority.
+  Waiting items link to `/sections/f<n>`. F19 opens the selected direction. Only the main home painting has high priority.
   `MinuteClock` starts after hydration. `PrayerSchedule` shares local calendar days, method, school and countdown between
   the two pages. Keep the next prayer's own time after Isha. The four links move to the bottom at 720 px and below.
   Language choice stays in Settings and first launch.
+- **Settings and F19 (2026-12-25, ChatGPT)** — The two screens that select a direction share
+  `shared/component/business/appearance` and the plain, rounded variant of `tj-painting`. First launch saves on Start.
+  Settings saves immediately and retains the version 1 file format. The first six launch previews load eagerly to
+  keep the largest visible image out of lazy loading. A phone requests the 384 px previews.
+  `/:lang/why` and `/:lang/sections/f19` open `/:lang/why/:direction`. Unknown ids return 404. Previewing does
+  not change preferences. Only the lazy page imports the generated `shared/constants/design-reasons.json`.
+  It contains coordinates and references. Fetch each ayah via `QuranService.getAyah` and display it verbatim with
+  its source. Keep the reference on failure. The hadith references are book, number and optional subject only.
 - **Drop-down lists** (2026-12-01, the author: every list searchable): pages never use a native `<select>`; they use
   `tj-select` (`shared/component/general/select`) with `SelectOption`s — a button with the current choice that opens a
   list with a search box (↓ ↑ Enter Escape; `combobox` + `listbox` for screen readers), placed with `position: fixed`
