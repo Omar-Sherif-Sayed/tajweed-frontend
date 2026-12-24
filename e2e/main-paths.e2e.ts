@@ -38,6 +38,7 @@ test('after Isha the home and the prayer page agree on the following Fajr', asyn
   await expect(page.locator('tj-home .stops li')).toHaveCount(6);
   await expect(page.locator('tj-home .prayer strong')).toContainText('الفجر');
   await expect(page.locator('tj-home .prayer bdi')).toHaveText(next.split('·')[1].trim());
+  await expect(page.locator('tj-home .stops [aria-current] time')).toHaveText(next.split('·')[1].trim());
   await expect(page.locator('tj-home .remaining')).toHaveText(remaining);
 });
 

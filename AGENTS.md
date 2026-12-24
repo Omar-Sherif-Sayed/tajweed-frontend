@@ -232,7 +232,7 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   ligatures; they are written as two isolated pieces in a `dir="rtl"` box (`.qpair`), never as `surah007`, which the
   browser lays out left to right («الأعراف سورة»).
 - **End-to-end tests** (2026-12-01): `npm run e2e` — Playwright in the installed Chrome (`channel: 'chrome'`, no
-  browser downloaded) against the running site (`E2E_BASE_URL`, default `http://localhost:24201`, with the backend):
+  browser downloaded) against the running site (`E2E_BASE_URL`, default `http://localhost:4201`, with the backend):
   the home and «كل الأقسام», a printed page's 15 lines and its surah band, the juz list, search, a searchable list,
   the reciters' search, playback through a broken source (F11) and prayer times. Not in CI yet (it needs the backend).
 - **Playback** (`shared/service/audio`): one `PlayerService` for recitations and radio — the rules of the client Since 2026-12-01 the rule of retrying is `SourceFailover` (with its own tests), the lock

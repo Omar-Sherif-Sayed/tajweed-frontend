@@ -24,14 +24,12 @@ export class PrayerStripComponent {
   protected readonly link = computed(() => ['/', this.settings.preferences().lang, 'prayer']);
 
   /** Align the circles with the six equal columns, preserving the locale's day period order. */
-  protected readonly stops = computed(() => {
-    const today = this.schedule.today();
-    if (!today) return [];
-    return this.schedule.names.map((name, index) => ({
+  protected readonly stops = computed(() =>
+    this.schedule.stops().map(({ name, time }, index) => ({
       name,
       x: (2 * index + 1) * 100 / 12 + '%',
       y: [82, 59, 18, 29, 59, 82][index] + '%',
-      parts: this.schedule.formatter().formatToParts(today[name]),
-    }));
-  });
+      parts: this.schedule.formatter().formatToParts(time),
+    })),
+  );
 }

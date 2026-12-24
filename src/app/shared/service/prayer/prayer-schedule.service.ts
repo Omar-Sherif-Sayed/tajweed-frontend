@@ -51,6 +51,16 @@ export class PrayerSchedule {
     return { ...next, h: this.num(Math.floor(minutes / 60)), m: this.num(minutes % 60) };
   });
 
+  /**
+   * The six times to list. The next prayer carries its own moment, so after Isha Fajr shows tomorrow's time, the same as
+   * in the panel above the list.
+   */
+  readonly stops = computed(() => {
+    const today = this.today();
+    const next = this.next();
+    return today ? TIME_NAMES.map((name) => ({ name, time: name === next?.name ? next.time : today[name] })) : [];
+  });
+
   /** Only the prayer page asks for the final third of tonight. */
   readonly lastThird = computed(() => {
     const schedule = this.schedule();
@@ -63,9 +73,6 @@ export class PrayerSchedule {
   readonly formatter = computed(() =>
     new Intl.DateTimeFormat(this.settings.preferences().lang, { hour: 'numeric', minute: '2-digit' }),
   );
-
-  /** The six time names in chronological order. */
-  readonly names = TIME_NAMES;
 
   /**
    * A number in the interface language.

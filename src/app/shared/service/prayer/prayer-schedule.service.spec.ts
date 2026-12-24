@@ -53,6 +53,8 @@ describe('PrayerSchedule', () => {
     now.set(today.isha);
     expect(schedule.next()).toMatchObject({ name: 'fajr', time: fajr });
     expect(schedule.lastThird()?.fajr).toEqual(fajr);
+    expect(schedule.stops()[0]).toEqual({ name: 'fajr', time: fajr });
+    expect(schedule.stops().slice(1).map((stop) => stop.time)).toEqual(Object.values(today).slice(1));
     now.set(tomorrow);
     expect(schedule.today()?.fajr).toEqual(fajr);
   });

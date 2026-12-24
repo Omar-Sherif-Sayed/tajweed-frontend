@@ -4,7 +4,7 @@
       {{ 'prayer.next' | translate }}
       <strong>
         {{ 'prayer.' + next.name | translate }}
-        <bdi dir="ltr">{{ schedule.formatter().format(next.time) }}</bdi>
+        <bdi>{{ schedule.formatter().format(next.time) }}</bdi>
       </strong>
       <span class="remaining">{{ 'prayer.in' | translate: { h: next.h, m: next.m } }}</span>
     </span>
@@ -28,7 +28,7 @@
       @for (stop of stops(); track stop.name) {
         <li [attr.aria-current]="stop.name === next.name ? 'time' : null">
           <span>{{ 'prayer.' + stop.name | translate }}</span>
-          <time dir="ltr">
+          <time dir="auto">
             @for (part of stop.parts; track $index) {
               <span [class.period]="part.type === 'dayPeriod'">{{ part.value }}</span>
             }
