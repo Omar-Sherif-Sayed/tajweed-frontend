@@ -134,3 +134,33 @@ body {
     border: 0;
   }
 }
+
+// Design 7 uses the same chip for links and for the native button inside tj-choice.
+.design-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px 16px;
+  border: 1px solid var(--t-border);
+  border-radius: 24px;
+  color: var(--t-text);
+  font-size: .92rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+
+  &:hover { background: var(--t-surface2); }
+  &[aria-pressed='true'], &[aria-current='page'] {
+    background: var(--t-primary);
+    border-color: var(--t-primary);
+    color: var(--t-onprimary);
+    font-weight: 700;
+  }
+}
+.design-chip:focus-visible, .direction-card:focus-visible {
+  outline: 2px solid var(--t-dot);
+  outline-offset: 2px;
+}

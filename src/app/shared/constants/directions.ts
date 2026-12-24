@@ -6,43 +6,45 @@ export interface Direction {
   readonly id: string;
   /** The base name of the six responsive images. */
   readonly painting: string;
-  /** The day theme's background, primary and dot colours, for the picker's swatches. */
-  readonly swatches: readonly string[];
+  /** Background, primary, dot and card in the day theme. */
+  readonly day: readonly string[];
+  /** The same four roles at night. */
+  readonly night: readonly string[];
   /** Whether it is the direction made for low vision and colour blindness (only Mountains — AGENTS.md §8.10). */
   readonly highContrast: boolean;
 }
 
 /** The 29 directions of design 7, in the design's order. */
 export const DIRECTIONS: readonly Direction[] = [
-  { id: 'suhuf', painting: 'suhuf', swatches: ['#F3F0E8', '#3A3024', '#8C5A2B'], highContrast: false },
-  { id: 'hira', painting: 'hira', swatches: ['#EEECE8', '#2B2722', '#785A13'], highContrast: false },
-  { id: 'ghar', painting: 'ghar', swatches: ['#F1ECE2', '#24304A', '#7E5229'], highContrast: false },
-  { id: 'taybah', painting: 'taybah', swatches: ['#EFEDE2', '#2F4D2B', '#874422'], highContrast: false },
-  { id: 'uhud', painting: 'uhud', swatches: ['#F2ECE8', '#6B2E22', '#8E3B26'], highContrast: false },
-  { id: 'ibil', painting: 'ibil', swatches: ['#F2EEE6', '#2E4A63', '#8B5A2B'], highContrast: false },
-  { id: 'fajr', painting: 'fajr', swatches: ['#F4EFF0', '#3B3560', '#93445A'], highContrast: false },
-  { id: 'duha', painting: 'duha', swatches: ['#F7F2E4', '#5C4410', '#8A5B06'], highContrast: false },
-  { id: 'ghaith', painting: 'ghaith', swatches: ['#EEF1EF', '#2F4B5B', '#2E6A3A'], highContrast: false },
-  { id: 'jannatan', painting: 'jannatan', swatches: ['#EFF1EB', '#14402C', '#9A2B39'], highContrast: false },
-  { id: 'tin', painting: 'tin', swatches: ['#F1F0E8', '#3F4A1E', '#6E2E55'], highContrast: false },
-  { id: 'kawthar', painting: 'kawthar', swatches: ['#EEF3F5', '#1D4E6B', '#7A5A14'], highContrast: false },
-  { id: 'qamar', painting: 'qamar', swatches: ['#F1F1F3', '#2E3157', '#7A5C14'], highContrast: false },
-  { id: 'dhariyat', painting: 'dhariyat', swatches: ['#F6F0E4', '#6A4416', '#8A3F1E'], highContrast: false },
-  { id: 'zar', painting: 'zar', swatches: ['#F0F2E8', '#2E5422', '#7A5A0E'], highContrast: false },
-  { id: 'mara', painting: 'mara', swatches: ['#EFF1EA', '#3B4F2E', '#6B4A2A'], highContrast: false },
-  { id: 'shajara', painting: 'shajara', swatches: ['#EEF1E8', '#2D4A1E', '#7A4E1E'], highContrast: false },
-  { id: 'tayr', painting: 'tayr', swatches: ['#EEF4F5', '#1D5E6B', '#7A4614'], highContrast: false },
-  { id: 'zill', painting: 'zill', swatches: ['#F7F6E4', '#5C5310', '#716005'], highContrast: false },
-  { id: 'fulk', painting: 'fulk', swatches: ['#EEF1F5', '#1D376B', '#646310'], highContrast: false },
-  { id: 'asr', painting: 'asr', swatches: ['#F7EEE4', '#5C3510', '#8A4106'], highContrast: false },
-  { id: 'mamdud', painting: 'mamdud', swatches: ['#EEF1EB', '#144035', '#9A332B'], highContrast: false },
-  { id: 'anhar', painting: 'anhar', swatches: ['#EEF5F5', '#1D626B', '#7A4014'], highContrast: false },
-  { id: 'ghuraf', painting: 'ghuraf', swatches: ['#F5F3EC', '#4A3A12', '#86610E'], highContrast: false },
-  { id: 'qutuf', painting: 'qutuf', swatches: ['#EDF1E8', '#254A1E', '#6E2E30'], highContrast: false },
-  { id: 'khiyam', painting: 'khiyam', swatches: ['#EEEEF5', '#201D6B', '#4A6A10'], highContrast: false },
-  { id: 'nur', painting: 'nur', swatches: ['#F5F3EC', '#4A3A12', '#86610E'], highContrast: false },
-  { id: 'sinwan', painting: 'sinwan', swatches: ['#F4EFE4', '#5B2B4C', '#9A3F25'], highContrast: false },
-  { id: 'mountains', painting: 'mountains', swatches: ['#FFFFFF', '#000000', '#8E0016'], highContrast: true },
+  { id: 'suhuf', painting: 'suhuf', day: ["#F3F0E8","#3A3024","#8C5A2B","#6E5A3E"], night: ["#1A1814","#E3D8C2","#D5A574","#4E4232"], highContrast: false },
+  { id: 'hira', painting: 'hira', day: ["#EEECE8","#2B2722","#785A13","#3A3530"], night: ["#191816","#E6D3A3","#DDBE78","#46403A"], highContrast: false },
+  { id: 'ghar', painting: 'ghar', day: ["#F1ECE2","#24304A","#7E5229","#2C3A57"], night: ["#13171F","#D9C9A5","#D9A877","#2E3A55"], highContrast: false },
+  { id: 'taybah', painting: 'taybah', day: ["#EFEDE2","#2F4D2B","#874422","#7A5232"], night: ["#151A11","#B4D2A0","#DFA081","#5C4128"], highContrast: false },
+  { id: 'uhud', painting: 'uhud', day: ["#F2ECE8","#6B2E22","#8E3B26","#7A3A2A"], night: ["#1C1615","#E6B6A5","#E39A84","#5B2D23"], highContrast: false },
+  { id: 'ibil', painting: 'ibil', day: ["#F2EEE6","#2E4A63","#8B5A2B","#80592E"], night: ["#14181D","#A9C8E3","#DCAA77","#5E4628"], highContrast: false },
+  { id: 'fajr', painting: 'fajr', day: ["#F4EFF0","#3B3560","#93445A","#45406E"], night: ["#191823","#D8C7E6","#E5A0B2","#3C3760"], highContrast: false },
+  { id: 'duha', painting: 'duha', day: ["#F7F2E4","#5C4410","#8A5B06","#7E570E"], night: ["#161922","#C7D2E8","#D6C08A","#2E3850"], highContrast: false },
+  { id: 'ghaith', painting: 'ghaith', day: ["#EEF1EF","#2F4B5B","#2E6A3A","#3E5C6C"], night: ["#12181C","#A9C9DB","#8FCB99","#2D4552"], highContrast: false },
+  { id: 'jannatan', painting: 'jannatan', day: ["#EFF1EB","#14402C","#9A2B39","#1E5236"], night: ["#101913","#9CCFB0","#E59AA5","#245A3F"], highContrast: false },
+  { id: 'tin', painting: 'tin', day: ["#F1F0E8","#3F4A1E","#6E2E55","#4A5524"], night: ["#16170F","#C7D29A","#D7A0C2","#3E4720"], highContrast: false },
+  { id: 'kawthar', painting: 'kawthar', day: ["#EEF3F5","#1D4E6B","#7A5A14","#245C7C"], night: ["#11181C","#9DCBE3","#D9C186","#23495D"], highContrast: false },
+  { id: 'qamar', painting: 'qamar', day: ["#F1F1F3","#2E3157","#7A5C14","#393D6A"], night: ["#141520","#D7D9EC","#E2CD94","#34375E"], highContrast: false },
+  { id: 'dhariyat', painting: 'dhariyat', day: ["#F6F0E4","#6A4416","#8A3F1E","#855A22"], night: ["#1B1611","#E8C99A","#E3A27E","#5A4120"], highContrast: false },
+  { id: 'zar', painting: 'zar', day: ["#F0F2E8","#2E5422","#7A5A0E","#3A6A2B"], night: ["#12180F","#B2D69C","#DCC07E","#2F4D24"], highContrast: false },
+  { id: 'mara', painting: 'mara', day: ["#EFF1EA","#3B4F2E","#6B4A2A","#45603A"], night: ["#171A12","#BACB98","#D9B48E","#3D4A2C"], highContrast: false },
+  { id: 'shajara', painting: 'shajara', day: ["#EEF1E8","#2D4A1E","#7A4E1E","#365524"], night: ["#13170F","#B0D29A","#D8B07A","#2E4720"], highContrast: false },
+  { id: 'tayr', painting: 'tayr', day: ["#EEF4F5","#1D5E6B","#7A4614","#246E7C"], night: ["#111A1C","#9DD9E3","#D9B086","#23555D"], highContrast: false },
+  { id: 'zill', painting: 'zill', day: ["#F7F6E4","#5C5310","#716005","#7E6D0E"], night: ["#161722","#C7CBE8","#D6CF8A","#2E3150"], highContrast: false },
+  { id: 'fulk', painting: 'fulk', day: ["#EEF1F5","#1D376B","#646310","#24427C"], night: ["#11171E","#9DB6E3","#D8D986","#23385D"], highContrast: false },
+  { id: 'asr', painting: 'asr', day: ["#F7EEE4","#5C3510","#8A4106","#7E410E"], night: ["#161B22","#C7D9E8","#D6B18A","#2E3F50"], highContrast: false },
+  { id: 'mamdud', painting: 'mamdud', day: ["#EEF1EB","#144035","#9A332B","#1E5240"], night: ["#101915","#9CCFBA","#E59E9A","#245A4A"], highContrast: false },
+  { id: 'anhar', painting: 'anhar', day: ["#EEF5F5","#1D626B","#7A4014","#24727C"], night: ["#111B1C","#9DDCE3","#D9AC86","#23575D"], highContrast: false },
+  { id: 'ghuraf', painting: 'ghuraf', day: ["#F5F3EC","#4A3A12","#86610E","#5A4718"], night: ["#181712","#E4D3A6","#DCC58E","#4E4220"], highContrast: false },
+  { id: 'qutuf', painting: 'qutuf', day: ["#EDF1E8","#254A1E","#6E2E30","#2D5524"], night: ["#13190F","#A6D29A","#D7A0A2","#274720"], highContrast: false },
+  { id: 'khiyam', painting: 'khiyam', day: ["#EEEEF5","#201D6B","#4A6A10","#27247C"], night: ["#16162A","#9E9DE3","#BAD986","#34336B"], highContrast: false },
+  { id: 'nur', painting: 'nur', day: ["#F5F3EC","#4A3A12","#86610E","#5A4718"], night: ["#181712","#E4D3A6","#DCC58E","#4E4220"], highContrast: false },
+  { id: 'sinwan', painting: 'sinwan', day: ["#F4EFE4","#5B2B4C","#9A3F25","#4A2A42"], night: ["#1C1620","#D8AECB","#E6A28C","#4C3047"], highContrast: false },
+  { id: 'mountains', painting: 'mountains', day: ["#FFFFFF","#000000","#8E0016","#000000"], night: ["#000000","#FFFFFF","#FF9C9C","#FFFFFF"], highContrast: true },
 ];
 
 /** The direction used before the user chooses one: the first of the design. */

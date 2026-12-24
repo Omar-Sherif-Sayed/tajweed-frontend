@@ -6,19 +6,26 @@ import { SettingsService } from '@shared/service/settings.service';
 @Component({
   selector: 'tj-painting',
   template: `
-    <img
-      [src]="base() + '-768.webp'"
-      [attr.srcset]="sources()"
-      [attr.sizes]="sizes()"
-      width="1536"
-      height="512"
-      alt=""
-      [attr.loading]="priority() ? 'eager' : 'lazy'"
-      [attr.fetchpriority]="priority() ? 'high' : 'auto'"
-    />
+    <picture>
+      @if (plain()) {
+        <source media="(max-width: 720px)" [attr.srcset]="base() + '-384.webp 384w'" [attr.sizes]="sizes()" />
+      }
+      <img
+        [class.plain]="plain()"
+        [src]="base() + (plain() ? '-384.webp' : '-768.webp')"
+        [attr.srcset]="sources()"
+        [attr.sizes]="sizes()"
+        width="1536"
+        height="512"
+        alt=""
+        [attr.loading]="priority() || eager() ? 'eager' : 'lazy'"
+        [attr.fetchpriority]="priority() ? 'high' : 'auto'"
+      />
+    </picture>
   `,
   styles: `
-    :host, img { display: block; width: 100%; aspect-ratio: 3 / 1; }
+    :host, picture, img { display: block; width: 100%; aspect-ratio: 3 / 1; }
+    img.plain { mask-image: none; border-radius: 12px; }
     img {
       height: auto;
       mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent),
@@ -34,6 +41,12 @@ export class PaintingComponent {
 
   /** Only the main painting above the fold gets priority. */
   readonly priority = input(false);
+
+  /** Cards and the juz list use a crisp edge and the smallest source on phones. */
+  readonly plain = input(false);
+
+  /** Allow the visible first row to load immediately without assigning it high priority. */
+  readonly eager = input(false);
 
   /** A specific direction for a preview, otherwise the saved direction. */
   readonly direction = input<string>();

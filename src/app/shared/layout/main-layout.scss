@@ -49,6 +49,14 @@ main:has(> tj-home), main:has(> tj-sections) {
   line-height: 1.6;
 }
 main:has(> tj-sections) { padding-top: 34px; }
+main:has(> tj-settings, > tj-why) {
+  width: min(1240px, 92%);
+  max-width: none;
+  padding: 34px 0 65px;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
 
 @media (max-width: 1100px) {
   .top { gap: 6px; }

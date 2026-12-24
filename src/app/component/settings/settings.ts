@@ -2,10 +2,12 @@ import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LanguagePickerComponent } from '@shared/component/business/language-picker/language-picker';
+import { DirectionCardComponent } from '@shared/component/business/appearance/direction-card';
+import { ThemeChipsComponent } from '@shared/component/business/appearance/theme-chips';
+import { localNumber } from '@shared/utils/quran-text';
 import { SwitchComponent } from '@shared/component/general/switch/switch';
 import { DIRECTIONS } from '@shared/constants/directions';
-import { languageOf } from '@shared/constants/languages';
+import { LANGUAGES, languageOf } from '@shared/constants/languages';
 import { LocalStore } from '@shared/service/local-store';
 import { Preferences } from '@shared/service/preferences';
 import { SettingsService } from '@shared/service/settings.service';
@@ -19,15 +21,16 @@ import { FileButtonComponent } from '@shared/component/general/file-button/file-
 const PREFERENCES_KEY = '_preferences';
 
 /**
- * Settings (design 3): the language, the colour direction with day or night, the tashkeel of every text but the
+ * Settings (design 7): the language, the colour direction with day or night, the tashkeel of every text but the
  * Quran (shown by default; each section's own switch can change it for itself), links to the prayer-time method and the
  * Hijri adjustment, and the settings file (F47) — save everything the device keeps (settings, markers, notes, progress)
  * to a file and load it on another device; there are no accounts. The file never leaves the visitor's hands.
  */
 @Component({
   selector: 'tj-settings',
-  imports: [TranslatePipe, RouterLink, LanguagePickerComponent, SwitchComponent, ButtonComponent, ChoiceComponent, FileButtonComponent],
+  imports: [TranslatePipe, RouterLink, DirectionCardComponent, ThemeChipsComponent, SwitchComponent, ButtonComponent, ChoiceComponent, FileButtonComponent],
   templateUrl: './settings.html',
+  styleUrl: './settings.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SettingsComponent {
@@ -49,8 +52,8 @@ export class SettingsComponent {
   /** The colour directions. */
   protected readonly directions = DIRECTIONS;
 
-  /** Whether the language list is open. */
-  protected readonly pickerOpen = signal(false);
+  /** Language names use each language's native font and direction. */
+  protected readonly languages = LANGUAGES;
 
   /** What loading a file gave: `loaded`, `bad`, or nothing yet. */
   protected readonly fileResult = signal<'loaded' | 'bad' | null>(null);
@@ -58,8 +61,19 @@ export class SettingsComponent {
   /** The interface language's code. */
   protected readonly lang = computed(() => this.settings.preferences().lang);
 
-  /** The current language's own name. */
-  protected readonly languageName = computed(() => languageOf(this.lang())?.nativeName ?? this.lang());
+  /** Direction count in the same digits as the rest of the web. */
+  protected readonly count = computed(() => localNumber(this.directions.length, this.lang()));
+
+  /**
+   * Apply and save an appearance immediately on this screen.
+   *
+   * @param direction the selected palette
+   * @param night true for the night painting
+   */
+  protected apply(direction: string, night: boolean): void {
+    this.settings.useAppearance(direction, night);
+    this.settings.save();
+  }
 
   /**
    * Switches the language: the same page under the new language.
@@ -67,8 +81,7 @@ export class SettingsComponent {
    * @param code the language's code
    */
   protected async chooseLanguage(code: string): Promise<void> {
-    this.pickerOpen.set(false);
-    await this.router.navigateByUrl(`/${code}/settings`);
+    if (await this.router.navigateByUrl(`/${code}/settings`)) this.settings.save();
   }
 
   /** Saves everything the device keeps to a file the visitor downloads. */

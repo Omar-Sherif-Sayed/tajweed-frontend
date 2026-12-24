@@ -293,8 +293,10 @@ export interface Direction {
   readonly id: string;
   /** The base name of the six responsive images. */
   readonly painting: string;
-  /** The day theme's background, primary and dot colours, for the picker's swatches. */
-  readonly swatches: readonly string[];
+  /** Background, primary, dot and card in the day theme. */
+  readonly day: readonly string[];
+  /** The same four roles at night. */
+  readonly night: readonly string[];
   /** Whether it is the direction made for low vision and colour blindness (only Mountains — AGENTS.md §8.10). */
   readonly highContrast: boolean;
 }
@@ -302,8 +304,9 @@ export interface Direction {
 /** The 29 directions of design 7, in the design's order. */
 export const DIRECTIONS: readonly Direction[] = [
 ${directionIds.map((id) => {
-  const l = tokens.directions[id].light;
-  return `  { id: '${id}', painting: '${tokens.directions[id].painting}', swatches: ['${l.bg}', '${l.primary}', '${l.dot}'], highContrast: ${id === 'mountains'} },`;
+  const { light, dark, painting } = tokens.directions[id];
+  const swatches = (c) => JSON.stringify([c.bg, c.primary, c.dot, c.card]);
+  return `  { id: '${id}', painting: '${painting}', day: ${swatches(light)}, night: ${swatches(dark)}, highContrast: ${id === 'mountains'} },`;
 }).join('\n')}
 ];
 
