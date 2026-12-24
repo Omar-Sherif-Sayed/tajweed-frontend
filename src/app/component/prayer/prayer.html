@@ -1,31 +1,31 @@
 <h1 class="font-heading text-2xl font-bold text-ink">{{ 'nav.prayer' | translate }}</h1>
 <p class="text-sm text-muted">{{ 'prayer.calcNote' | translate }}</p>
 
-@if (now()) {
+@if (schedule.now()) {
   <tj-place-form class="mt-4 block" />
 
-  @if (today(); as t) {
-    @if (next(); as n) {
+  @if (schedule.today(); as t) {
+    @if (schedule.next(); as n) {
       <section class="mt-4 rounded-2xl bg-primary p-4 text-onprimary">
         <p class="text-sm opacity-80">{{ 'prayer.next' | translate }}</p>
-        <p class="text-2xl font-bold">{{ 'prayer.' + n.name | translate }} · {{ time(t[n.name]) }}</p>
-        <p class="text-sm">{{ 'prayer.in' | translate: { h: num(n.h), m: num(n.m) } }}</p>
+        <p class="text-2xl font-bold">{{ 'prayer.' + n.name | translate }} · {{ schedule.formatter().format(n.time) }}</p>
+        <p class="text-sm">{{ 'prayer.in' | translate: { h: n.h, m: n.m } }}</p>
       </section>
     }
     <ul class="mt-3 divide-y divide-border rounded-2xl border border-border bg-surface">
-      @for (name of names; track name) {
-        <li class="flex items-center justify-between px-4 py-2.5" [class.font-bold]="next()?.name === name" [class.text-ink]="next()?.name === name">
+      @for (name of schedule.names; track name) {
+        <li class="flex items-center justify-between px-4 py-2.5" [class.font-bold]="schedule.next()?.name === name" [class.text-ink]="schedule.next()?.name === name">
           <span>{{ 'prayer.' + name | translate }}</span>
-          <span>{{ time(t[name]) }}</span>
+          <span>{{ schedule.formatter().format(t[name]) }}</span>
         </li>
       }
     </ul>
 
-    @if (lastThird(); as l) {
+    @if (schedule.lastThird(); as l) {
       <section class="mt-3 rounded-2xl border border-rule bg-page px-4 py-3">
         <h2 class="text-sm font-bold">{{ 'prayer.lastThird' | translate }}</h2>
-        <p class="mt-1">{{ 'prayer.lastThirdStarts' | translate }} <strong class="text-ink">{{ time(l.starts) }}</strong></p>
-        <p class="text-xs text-muted">{{ 'prayer.lastThirdFrom' | translate: { a: time(l.maghrib), b: time(l.fajr) } }}</p>
+        <p class="mt-1">{{ 'prayer.lastThirdStarts' | translate }} <strong class="text-ink">{{ schedule.formatter().format(l.starts) }}</strong></p>
+        <p class="text-xs text-muted">{{ 'prayer.lastThirdFrom' | translate: { a: schedule.formatter().format(l.maghrib), b: schedule.formatter().format(l.fajr) } }}</p>
       </section>
     }
   }

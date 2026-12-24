@@ -1,11 +1,11 @@
-import { isPlatformBrowser } from '@angular/common';
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, inject, PLATFORM_ID, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { IconComponent } from '@shared/component/general/icon/icon';
-import { LogoMarkComponent } from '@shared/component/general/icon/logo-mark';
-import { HijriService } from '@shared/service/hijri.service';
+import { PaintingComponent } from '@shared/component/business/painting/painting';
+import { MinuteClock } from '@shared/service/minute-clock.service';
+import { PrayerStripComponent } from './prayer-strip';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { ReadingService } from '@shared/service/reading.service';
 import { SettingsService } from '@shared/service/settings.service';
@@ -60,27 +60,28 @@ function destination(tile: (typeof TILES | typeof LIVES)[number]) {
   return { ...tile, path };
 }
 
-/**
- * The home page: the Hijri date and the time at the top (F27 — the author, 2026-11-20), «continue reading» from the
- * position kept on the device, every section of design 7's home, and the Lives last.
- */
+/** Resume reading alongside the selected painting, then prayer times and the flat directory. */
 @Component({
   selector: 'tj-home',
-  imports: [TranslatePipe, IconComponent, LogoMarkComponent, RouterLink],
+  imports: [TranslatePipe, IconComponent, PaintingComponent, PrayerStripComponent, RouterLink],
   templateUrl: './home.html',
+  styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
-  /** The interface language. */
+  /** The interface language and direction. */
   protected readonly settings = inject(SettingsService);
 
-  /** The reading position. */
-  protected readonly reading = inject(ReadingService);
+  /** The reading position is local. Wait until hydration before using it. */
+  private readonly reading = inject(ReadingService);
 
-  /** The Hijri date. */
-  private readonly hijri = inject(HijriService);
+  /** Browser time becomes available after hydration. */
+  private readonly now = inject(MinuteClock).now;
 
-  /** The surahs' names. */
+  /** Start on page one until the visitor has saved a position. */
+  protected readonly position = computed(() => (this.now() && this.reading.position()) ?? { surah: 1, ayah: 1, page: 1 });
+
+  /** The Quran index, without downloading ayah text on the home. */
   private readonly quran = inject(QuranService);
 
   /** The sections. */
@@ -89,50 +90,35 @@ export class HomeComponent {
   /** The Lives. */
   protected readonly lives = LIVES.map(destination);
 
-  /** The current time — set in the browser only, so the server's clock and time zone are never shown. */
-  protected readonly now = signal<Date | null>(null);
-
   /** The interface language's code. */
   protected readonly lang = computed(() => this.settings.preferences().lang);
 
-  /** The surahs, for the name of the reading position. */
+  /** Cached index shared with the reader. */
   private readonly surahs = injectQuery(() => ({
     queryKey: ['surahs', this.lang()],
     queryFn: () => this.quran.getSurahs(),
     staleTime: Infinity,
-    enabled: this.reading.position() !== null,
   }));
 
-  /** The Hijri date, in the interface language. */
-  protected readonly hijriDate = computed(() => {
-    const now = this.now();
-    return now ? this.hijri.format(now, this.lang()) : '';
-  });
+  /** Juz boundaries are only needed for a saved printed page. */
+  private readonly juzs = injectQuery(() => ({
+    queryKey: ['juzs'],
+    queryFn: () => this.quran.getJuzs(),
+    enabled: (this.position().page ?? 0) > 1,
+    staleTime: Infinity,
+  }));
 
-  /** The time where the visitor is. */
-  protected readonly time = computed(() => {
-    const now = this.now();
-    return now ? new Intl.DateTimeFormat(this.lang(), { hour: 'numeric', minute: '2-digit' }).format(now) : '';
+  /** The title and location in the current script, keeping an ayah bookmark distinct from a page. */
+  protected readonly bookmark = computed(() => {
+    const { page, surah, ayah } = this.position();
+    const entry = this.surahs.data()?.find((item) => item.number === surah);
+    const juz = page === 1 ? 1 : this.juzs.data()?.filter((item) => item.startPage <= (page ?? 0)).at(-1)?.number;
+    const lang = this.lang();
+    return {
+      name: entry ? surahName(entry, lang) : null,
+      page: page ? localNumber(page, lang) : null,
+      juz: juz ? localNumber(juz, lang) : null,
+      ayah: localNumber(ayah, lang),
+    };
   });
-
-  /** «Al-Baqarah 255» — where the visitor stopped. */
-  protected readonly position = computed(() => {
-    const p = this.reading.position();
-    const s = this.surahs.data()?.find((x) => x.number === p?.surah);
-    return p && s ? `${surahName(s, this.lang())} ${localNumber(p.ayah, this.lang())}` : null;
-  });
-
-  /** Starts the clock in the browser, every minute's change. */
-  constructor() {
-    const browser = isPlatformBrowser(inject(PLATFORM_ID));
-    const destroy = inject(DestroyRef);
-    afterNextRender(() => {
-      if (!browser) {
-        return;
-      }
-      this.now.set(new Date());
-      const timer = setInterval(() => this.now.set(new Date()), 15_000);
-      destroy.onDestroy(() => clearInterval(timer));
-    });
-  }
 }

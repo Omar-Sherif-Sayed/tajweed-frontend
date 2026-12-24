@@ -1,55 +1,57 @@
-<section class="flex flex-wrap items-center gap-3">
-  <tj-logo-mark class="size-14" />
-  <div class="min-w-0 flex-1">
-    <h1 class="font-heading text-2xl font-bold text-ink">{{ 'app.name' | translate }}</h1>
-    <p class="text-sm text-muted">{{ 'app.tagline' | translate }}</p>
+@let p = position();
+@let mark = bookmark();
+<section class="opening">
+  <div class="details">
+    <span class="hint">{{ 'home.continue' | translate }}</span>
+    <h1 class="font-heading">
+      @if (mark.name) {
+        {{ 'd6_surah' | translate: { name: mark.name } }}
+      } @else {
+        {{ 'nav.quran' | translate }}
+      }
+    </h1>
+    <p>
+      @if (mark.page) {
+        {{ 'quran.page' | translate: { n: mark.page } }}
+      } @else {
+        {{ 'player.from' | translate }} {{ mark.ayah }}
+      }
+      @if (mark.juz) { · {{ 'quran.juz' | translate: { n: mark.juz } }} }
+    </p>
+    <div class="acts">
+      <a class="btn" [routerLink]="p.page ? ['/', lang(), 'quran', 'page', p.page] : ['/', lang(), 'quran', p.surah]"
+        [queryParams]="p.page ? {} : { ayah: p.ayah }">
+        {{ 'home.resume' | translate }} <tj-icon name="next" class="rtl:rotate-180" />
+      </a>
+      <a class="btn ghost" [routerLink]="['/', lang(), 'recitation']">
+        <tj-icon name="ear" /> {{ 'listen' | translate }}
+      </a>
+    </div>
   </div>
-  <a [routerLink]="['/', lang(), 'hijri']" class="rounded-xl border border-border bg-surface px-3 py-2 text-end">
-    <span class="block text-sm font-bold text-ink" [attr.aria-label]="'home.hijriDate' | translate">{{ hijriDate() || '…' }}</span>
-    <span class="block text-xs text-muted" [attr.aria-label]="'home.localTime' | translate">{{ time() }}</span>
-  </a>
+  <div class="painting">
+    <tj-painting [priority]="true" sizes="(max-width: 720px) min(92vw, 490px), (max-width: 960px) 53vw, min(57vw, 696px)" />
+    <div class="caption">
+      <a [routerLink]="['/', lang(), 'settings']">
+        <i></i>{{ 'directions.' + settings.preferences().direction | translate }}<tj-icon name="next" class="size-4 rotate-90" />
+      </a>
+      <span></span>
+      <a [routerLink]="['/', lang(), 'sections', 'f19']">{{ 'f19' | translate }}</a>
+    </div>
+  </div>
 </section>
-
-@if (now() && reading.position(); as p) {
-  <a
-    [routerLink]="p.page ? ['/', lang(), 'quran', 'page', p.page] : ['/', lang(), 'quran', p.surah]"
-    [queryParams]="p.page ? {} : { ayah: p.ayah }"
-    class="mt-5 flex items-center gap-3 rounded-2xl border border-rule bg-page p-4"
-  >
-    <tj-icon name="book" class="size-7 text-dot" />
-    <span class="min-w-0 flex-1">
-      <span class="block text-sm text-muted">{{ 'home.continue' | translate }}</span>
-      <span class="block font-bold text-ink">{{ position() ?? '…' }}</span>
-    </span>
-    <span class="rounded-full bg-primary px-3 py-1 text-sm text-onprimary">{{ 'home.resume' | translate }}</span>
-  </a>
-}
-
-<ul class="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5">
-  @for (tile of tiles; track tile.path) {
-    <li>
-      <a
-        [routerLink]="'/' + lang() + '/' + tile.path"
-        class="flex h-full flex-col items-center gap-1.5 rounded-xl border border-border bg-surface p-3 text-center text-xs font-semibold text-ink hover:border-dot"
-      >
-        <tj-icon [name]="tile.icon" class="size-7 text-dot" />
-        <span>{{ tile.key | translate }}</span>
-      </a>
-    </li>
+<tj-prayer-strip />
+<section class="directory" [attr.aria-label]="'sections.title' | translate">
+  @for (list of [tiles, lives]; track $index) {
+    @if ($last) { <h2 class="font-heading">{{ 'nav.lives' | translate }}</h2> }
+    <ul [class.biographies]="$last">
+      @for (tile of list; track tile.path) {
+        <li>
+          <a class="destination" [routerLink]="'/' + lang() + '/' + tile.path">
+            <tj-icon [name]="tile.icon" />
+            {{ tile.key | translate }}
+          </a>
+        </li>
+      }
+    </ul>
   }
-</ul>
-
-<h2 class="mt-6 font-heading text-lg font-bold text-ink">{{ 'nav.lives' | translate }}</h2>
-<ul class="mt-2 grid grid-cols-4 gap-3">
-  @for (tile of lives; track tile.path) {
-    <li>
-      <a
-        [routerLink]="'/' + lang() + '/' + tile.path"
-        class="flex h-full flex-col items-center gap-1.5 rounded-xl border border-border bg-surface p-3 text-center text-xs font-semibold text-ink hover:border-dot"
-      >
-        <tj-icon [name]="tile.icon" class="size-7 text-dot" />
-        <span>{{ tile.key | translate }}</span>
-      </a>
-    </li>
-  }
-</ul>
+</section>

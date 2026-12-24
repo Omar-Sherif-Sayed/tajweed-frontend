@@ -1,0 +1,55 @@
+:host {
+  display: grid;
+  grid-template-columns: 39% 61%;
+  align-items: center;
+  text-align: center;
+  border-top: 1px solid var(--t-border);
+  padding-top: clamp(18px, 4vh, 52px);
+  overflow-wrap: anywhere;
+}
+.choose {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--t-primary);
+  font-weight: 700;
+}
+a { min-height: 44px; }
+a:focus-visible { outline: 2px solid var(--t-dot); }
+a:hover { text-decoration: underline; }
+.sunpath { min-width: 0; padding-inline: 3%; }
+.sunpath > svg { display: block; width: 100%; height: clamp(60px, 7vw, 88px); }
+.sunpath:dir(rtl) > svg { transform: scaleX(-1); }
+.sunpath .orbit { stroke: var(--t-dot); stroke-width: 1.6; stroke-dasharray: 2 5; stroke-linecap: round; }
+.sunpath .horizon { stroke: var(--t-rule); stroke-width: 1; }
+.sunpath path { vector-effect: non-scaling-stroke; fill: none; }
+.stops { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0; margin: 4px 0 0;
+  list-style: none; color: var(--t-muted); font-size: .9rem; }
+.stops li { display: flex; flex-direction: column; justify-content: space-between; gap: 3px; padding: 0 2px;
+  overflow-wrap: anywhere; hyphens: auto; }
+/* A compound boundary also works when the browser has no German dictionary. */
+.stops:lang(de) span { -webkit-hyphens: auto; hyphens: auto; }
+.stops time { display: block; overflow-wrap: normal; font-variant-numeric: tabular-nums; color: var(--t-ink); }
+.stops [aria-current], .stops [aria-current] time { color: var(--t-primary); font-weight: 700; }
+.stops [aria-current] time { text-decoration: underline; text-underline-offset: 4px; }
+.prayer { display: flex; align-items: center; justify-content: center; gap: 26px; color: var(--t-muted); }
+.prayer strong { display: block; margin-top: 5px; color: var(--t-ink); font: 700 1.8rem/1.3 'Amiri', serif; }
+.prayer .remaining { display: block; margin-top: 4px; font-size: 1rem; }
+.prayer bdi { display: inline-block; margin: 0 9px; font: 400 1.45rem/1 var(--app-font, sans-serif); }
+.prayer tj-icon { width: 22px; height: 22px; color: var(--t-muted); }
+
+@media (max-width: 960px) {
+  :host { grid-template-columns: 43% 57%; }
+  .stops { font-size: .8rem; }
+  .sunpath { padding-inline: 0; }
+}
+@media (max-width: 720px) {
+  :host { grid-template-columns: 100%; padding-top: 3px; }
+  .sunpath { padding-bottom: 13px; }
+  .stops { font-size: .77rem; }
+  .stops time .period { display: block; }
+  .prayer { justify-content: space-between; padding: 8px 2px; text-align: start; }
+  .prayer strong { font-size: 1.34rem; margin-top: 0; }
+}

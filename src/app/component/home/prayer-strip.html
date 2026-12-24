@@ -1,0 +1,46 @@
+@if (schedule.next(); as next) {
+  <a class="prayer" [routerLink]="link()">
+    <span>
+      {{ 'prayer.next' | translate }}
+      <strong>
+        {{ 'prayer.' + next.name | translate }}
+        <bdi dir="ltr">{{ schedule.formatter().format(next.time) }}</bdi>
+      </strong>
+      <span class="remaining">{{ 'prayer.in' | translate: { h: next.h, m: next.m } }}</span>
+    </span>
+    <tj-icon name="next" class="rtl:rotate-180" />
+  </a>
+  <div class="sunpath">
+    <svg aria-hidden="true" focusable="false">
+      <svg width="100%" height="100%" viewBox="0 0 12 100" preserveAspectRatio="none">
+        <path class="horizon" d="M0 59H12" />
+        <path class="orbit" d="M1 82 Q2 76 3 59 C4 42 4 18 5 18 Q6 18 7 29 C8 40 8 44 9 59 Q10 74 11 82" />
+      </svg>
+      @for (stop of stops(); track stop.name) {
+        @if (stop.name === next.name) {
+          <circle [attr.cx]="stop.x" [attr.cy]="stop.y" r="9" fill="var(--t-bg)" stroke="var(--t-primary)" stroke-width="1.5" />
+        }
+        <circle [attr.cx]="stop.x" [attr.cy]="stop.y" [attr.r]="stop.name === next.name ? 5.5 : 3.5"
+          [attr.fill]="stop.name === next.name ? 'var(--t-primary)' : 'var(--t-dot)'" />
+      }
+    </svg>
+    <ol class="stops" [attr.aria-label]="'nav.prayer' | translate">
+      @for (stop of stops(); track stop.name) {
+        <li [attr.aria-current]="stop.name === next.name ? 'time' : null">
+          <span>{{ 'prayer.' + stop.name | translate }}</span>
+          <time dir="ltr">
+            @for (part of stop.parts; track $index) {
+              <span [class.period]="part.type === 'dayPeriod'">{{ part.value }}</span>
+            }
+          </time>
+        </li>
+      }
+    </ol>
+  </div>
+} @else {
+  <a class="choose" [routerLink]="link()">
+    <tj-icon name="shadow" />
+    {{ 'nav.prayer' | translate }} · {{ 'prayer.choosePlace' | translate }}
+    <tj-icon name="next" class="rtl:rotate-180" />
+  </a>
+}
