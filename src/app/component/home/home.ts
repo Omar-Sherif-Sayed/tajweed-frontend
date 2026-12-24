@@ -10,52 +10,59 @@ import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { ReadingService } from '@shared/service/reading.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber, surahName } from '@shared/utils/quran-text';
+import { LIVES, TILES } from '@shared/constants/home-icons';
+import { findSection } from '@shared/constants/sections';
+
+/** Each short home label leads to one catalogue entry. The last tile opens the directory itself. */
+const FEATURES: Record<(typeof TILES | typeof LIVES)[number]['key'], string> = {
+  'nav.quran': 'f2',
+  'nav.recitation': 'f3',
+  'feature.f6': 'f6',
+  'nav.prayer': 'f8',
+  'nav.qibla': 'f10',
+  'feature.f12': 'f12',
+  'feature.f23': 'f23',
+  'feature.f14': 'f14',
+  'nav.hadith': 'f13',
+  'nav.radio': 'f7',
+  'nav.search': 'f16',
+  'nav.mosques': 'f46',
+  'nav.hijri': 'f27',
+  'nav.virtues': 'f29',
+  'nav.islamicDays': 'f35',
+  'nav.misbaha': 'f24',
+  'feature.f39': 'f39',
+  'feature.f48': 'f48',
+  'nav.hifz': 'f30',
+  'nav.khatma': 'f31',
+  'nav.notes': 'f32',
+  'nav.tracker': 'f37',
+  'nav.kids': 'f41',
+  'nav.zakat': 'f42',
+  'nav.sources': 'f17',
+  'nav.settings': 'f18',
+  'sections.title': 'sections',
+  'nav.prophets': 'f20',
+  'nav.companions': 'f21',
+  'nav.caliphs': 'f22',
+  'nav.scholars': 'f51',
+};
 
 /**
- * The home's sections in design 3's order: the path under `/<lang>/`, the text key and the icon. A section that is not
- * ready yet opens the page that says why (`sections/f<n>`, the author's choice of 2026-12-01).
+ * Resolves a tile using the catalogue's current availability, including waiting pages.
+ *
+ * @param tile the prototype's label and icon
+ * @returns the tile and its path under the current language
  */
-const TILES = [
-  { path: 'quran', key: 'nav.quran', icon: 'book' },
-  { path: 'recitation', key: 'nav.recitation', icon: 'ear' },
-  { path: 'sections/f6', key: 'feature.f6', icon: 'madd' },
-  { path: 'prayer', key: 'nav.prayer', icon: 'shadow' },
-  { path: 'qibla', key: 'nav.qibla', icon: 'kaaba' },
-  { path: 'adhkar', key: 'feature.f12', icon: 'hand' },
-  { path: 'sections/f23', key: 'feature.f23', icon: 'ex-dua' },
-  { path: 'sections/f14', key: 'feature.f14', icon: 'sheet' },
-  { path: 'hadith', key: 'nav.hadith', icon: 'qalam' },
-  { path: 'radio', key: 'nav.radio', icon: 'radio' },
-  { path: 'search', key: 'nav.search', icon: 'search' },
-  { path: 'mosques', key: 'nav.mosques', icon: 'pin' },
-  { path: 'hijri', key: 'nav.hijri', icon: 'ex-cal' },
-  { path: 'virtues', key: 'nav.virtues', icon: 'mark' },
-  { path: 'islamic-days', key: 'nav.islamicDays', icon: 'ex-cal' },
-  { path: 'misbaha', key: 'nav.misbaha', icon: 'ex-misbaha' },
-  { path: 'sections/f39', key: 'feature.f39', icon: 'd3-names' },
-  { path: 'sections/f48', key: 'feature.f48', icon: 'd3-pnames' },
-  { path: 'hifz', key: 'nav.hifz', icon: 'd3-hifz' },
-  { path: 'khatma', key: 'nav.khatma', icon: 'book' },
-  { path: 'notes', key: 'nav.notes', icon: 'mark' },
-  { path: 'tracker', key: 'nav.tracker', icon: 'sun' },
-  { path: 'kids', key: 'nav.kids', icon: 'ear' },
-  { path: 'zakat', key: 'nav.zakat', icon: 'sheet' },
-  { path: 'sources', key: 'nav.sources', icon: 'sheet' },
-  { path: 'settings', key: 'nav.settings', icon: 'dots' },
-  { path: 'sections', key: 'sections.title', icon: 'd3-all' },
-] as const;
-
-/** The Lives, last on the home as in design 3: the prophets, the Companions, the caliphs and the scholars (F20 – F22, F51). */
-const LIVES = [
-  { path: 'sections/f20', key: 'nav.prophets', icon: 'lv-prophets' },
-  { path: 'sections/f21', key: 'nav.companions', icon: 'lv-companions' },
-  { path: 'sections/f22', key: 'nav.caliphs', icon: 'lv-caliphs' },
-  { path: 'sections/f51', key: 'nav.scholars', icon: 'd3-scholars' },
-] as const;
+function destination(tile: (typeof TILES | typeof LIVES)[number]) {
+  const id = FEATURES[tile.key];
+  const path = id === 'sections' ? id : findSection(id)?.path ?? 'sections/' + id;
+  return { ...tile, path };
+}
 
 /**
  * The home page: the Hijri date and the time at the top (F27 — the author, 2026-11-20), «continue reading» from the
- * position kept on the device, every section of design 3's home, and the Lives last.
+ * position kept on the device, every section of design 7's home, and the Lives last.
  */
 @Component({
   selector: 'tj-home',
@@ -77,10 +84,10 @@ export class HomeComponent {
   private readonly quran = inject(QuranService);
 
   /** The sections. */
-  protected readonly tiles = TILES;
+  protected readonly tiles = TILES.map(destination);
 
   /** The Lives. */
-  protected readonly lives = LIVES;
+  protected readonly lives = LIVES.map(destination);
 
   /** The current time — set in the browser only, so the server's clock and time zone are never shown. */
   protected readonly now = signal<Date | null>(null);

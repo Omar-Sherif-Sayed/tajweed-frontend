@@ -1,5 +1,5 @@
 /**
- * Every section of the product (F1 – F51, `tajweed-docs/AGENTS.md` §2) in design 3's groups, with where it stands on
+ * Every section of the product (F1 – F51, `tajweed-docs/AGENTS.md` §2) in design 7's groups, with where it stands on
  * the web. The names come from the design (`feature.f<n>`); the state is ours, kept here so the home page, «كل
  * الأقسام» and the page of a section that is not ready yet never disagree.
  */
@@ -22,7 +22,7 @@ export interface Section {
   readonly reason?: SectionReason;
 }
 
-/** A group of design 3's «كل الأقسام». */
+/** A group of design 7's «كل الأقسام». */
 export interface SectionGroup {
   /** The group, e.g. `quran`; its name is the text `sections.group.quran`. */
   readonly id: string;
@@ -31,7 +31,7 @@ export interface SectionGroup {
 }
 
 /**
- * The sections by group, in design 3's order (`tools/build_design3.py`, FEATURE_GROUPS). Waiting: tajweed (the King
+ * The sections by group, in design 7's order. Waiting: tajweed (the King
  * Fahd Complex's «التجويد الميسر», letter 01d), the duas (a named book's chapters), offline listening
  * (EveryAyah), the Names of Allah (letters 03, 05), the guides (letter 13), ethics and manners (Dorar's key), the adhan
  * (recordings, letter 14); the books, the Lives, ruqyah, word meanings and the names of the Prophet ﷺ wait for their
@@ -44,10 +44,10 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
       { id: 'f2', state: 'ready', path: 'quran' },
       { id: 'f16', state: 'ready', path: 'search' },
       { id: 'f5', state: 'inside', path: 'quran' },
-      { id: 'f6', state: 'waiting', reason: 'permission' },
       { id: 'f25', state: 'inside', path: 'quran' },
       { id: 'f26', state: 'inside', path: 'quran' },
       { id: 'f33', state: 'inside', path: 'quran' },
+      { id: 'f6', state: 'waiting', reason: 'permission' },
       { id: 'f34', state: 'waiting', reason: 'edition' },
     ],
   },
@@ -57,29 +57,21 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
       { id: 'f3', state: 'ready', path: 'recitation' },
       { id: 'f4', state: 'inside', path: 'kids' },
       { id: 'f7', state: 'ready', path: 'radio' },
-      { id: 'f28', state: 'waiting', reason: 'permission' },
       { id: 'f11', state: 'inside', path: 'recitation' },
-    ],
-  },
-  {
-    id: 'hifz',
-    sections: [
-      { id: 'f30', state: 'ready', path: 'hifz' },
-      { id: 'f31', state: 'ready', path: 'khatma' },
-      { id: 'f32', state: 'ready', path: 'notes' },
+      { id: 'f28', state: 'waiting', reason: 'permission' },
     ],
   },
   {
     id: 'prayer',
     sections: [
       { id: 'f8', state: 'ready', path: 'prayer' },
-      { id: 'f9', state: 'waiting', reason: 'recordings' },
       { id: 'f10', state: 'ready', path: 'qibla' },
       { id: 'f27', state: 'ready', path: 'hijri' },
       { id: 'f36', state: 'inside', path: 'prayer' },
       { id: 'f35', state: 'ready', path: 'islamic-days' },
       { id: 'f37', state: 'ready', path: 'tracker' },
       { id: 'f46', state: 'ready', path: 'mosques' },
+      { id: 'f9', state: 'waiting', reason: 'recordings' },
     ],
   },
   {
@@ -89,6 +81,14 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
       { id: 'f24', state: 'ready', path: 'misbaha' },
       { id: 'f23', state: 'waiting', reason: 'permission' },
       { id: 'f38', state: 'waiting', reason: 'edition' },
+    ],
+  },
+  {
+    id: 'hifz',
+    sections: [
+      { id: 'f30', state: 'ready', path: 'hifz' },
+      { id: 'f31', state: 'ready', path: 'khatma' },
+      { id: 'f32', state: 'ready', path: 'notes' },
     ],
   },
   {
@@ -106,9 +106,9 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
   {
     id: 'guides',
     sections: [
-      { id: 'f40', state: 'waiting', reason: 'permission' },
       { id: 'f41', state: 'ready', path: 'kids' },
       { id: 'f42', state: 'ready', path: 'zakat' },
+      { id: 'f40', state: 'waiting', reason: 'permission' },
     ],
   },
   {
@@ -116,13 +116,13 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
     sections: [
       { id: 'f1', state: 'inside', path: 'settings' },
       { id: 'f18', state: 'inside', path: 'settings' },
+      { id: 'f47', state: 'inside', path: 'settings' },
+      { id: 'f17', state: 'ready', path: 'sources' },
+      { id: 'f15', state: 'ready', path: 'about' },
       { id: 'f43', state: 'phones' },
       { id: 'f44', state: 'phones' },
       { id: 'f45', state: 'phones' },
-      { id: 'f47', state: 'inside', path: 'settings' },
-      { id: 'f17', state: 'ready', path: 'sources' },
       { id: 'f19', state: 'waiting', reason: 'reviewer' },
-      { id: 'f15', state: 'ready', path: 'about' },
     ],
   },
   {
