@@ -365,7 +365,7 @@ for (const list of ['tiles', 'lives']) {
   });
   directory.push('', `/** The home ${list} in display order. */`, `export const ${list.toUpperCase()} = [`, ...rows, '] as const;');
 }
-writeFileSync(join(root, 'src', 'app', 'shared', 'constants', 'home-icons.ts'), directory.join('\\n') + '\\n');
+writeFileSync(join(root, 'src', 'app', 'shared', 'constants', 'home-icons.ts'), directory.join('\n') + '\n');
 
 // ---------------------------------------------------------------------------------------------------------------
 // 4. The prayer-time methods (P2-D1): one data file shared by the three clients, copied as it is
