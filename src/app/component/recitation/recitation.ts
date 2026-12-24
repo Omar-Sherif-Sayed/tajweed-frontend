@@ -25,6 +25,7 @@ const ARABIC_NAMES = ['ar', 'ur', 'fa', 'ps'];
  * Al-Fatihah, forever; with repeat. Streaming only: no source allows downloading yet (F28).
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-recitation',
   imports: [TranslatePipe, SelectComponent, ButtonComponent, ChoiceComponent, ToggleGroupComponent, TextFieldComponent],
   templateUrl: './recitation.html',

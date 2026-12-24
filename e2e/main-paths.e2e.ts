@@ -108,6 +108,27 @@ test('a surah opened at an ayah scrolls freely and remembers where the reader st
   expect(saved.ayah).toBeLessThan(20);
 });
 
+test('a note from the ayah sheet wraps on a phone and links back to the same ayah', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/ar/quran/1');
+  await page.locator('#ayah-1').press('Enter');
+  const sheet = page.getByRole('dialog');
+  await sheet.getByRole('button', { name: 'أضف ملاحظة' }).press('Space');
+  const note = 'تجربة'.repeat(20);
+  await sheet.locator('textarea').fill(note);
+  await sheet.getByRole('button', { name: 'احفظ', exact: true }).press('Enter');
+  await expect(sheet.getByText(note)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await page.goto('/ar/notes');
+  const row = page.locator('tj-notes li');
+  await expect(row.getByText(note)).toBeVisible();
+  await expect(row.getByRole('link')).toHaveAttribute('href', '/ar/quran/1#ayah-1');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  await row.getByRole('button').press('Enter');
+  await expect(row).toHaveCount(0);
+});
+
 test('both short design links honour the saved direction and previewing another leaves it alone', async ({ page }) => {
   await page.goto('/ar/settings');
   await page.locator('.direction-card').filter({ has: page.locator('img[src*="/sinwan-"]') }).click();

@@ -1,20 +1,20 @@
 <div class="fixed inset-0 z-50 bg-black/40" (click)="closed.emit()" aria-hidden="true"></div>
 <section
-  class="fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[85vh] max-w-2xl overflow-y-auto rounded-t-2xl border border-border bg-surface p-4 shadow-xl"
+  class="fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[85vh] max-w-2xl overflow-y-auto rounded-t-2xl border border-border bg-surface p-5 [overflow-wrap:anywhere] sm:p-7"
   role="dialog"
   aria-modal="true"
   aria-labelledby="ayah-actions-title"
 >
   <header class="flex items-center gap-2">
-    <h2 id="ayah-actions-title" class="flex-1 font-heading text-lg font-bold text-ink">{{ 'actions.title' | translate }} · {{ reference() }}</h2>
+    <h2 id="ayah-actions-title" class="flex-1 font-heading text-2xl font-bold text-ink">{{ 'actions.title' | translate }} · {{ reference() }}</h2>
     <tj-button variant="text" (pressed)="closed.emit()">{{ 'common.close' | translate }}</tj-button>
   </header>
 
-  <h3 class="mt-4 text-sm font-bold">{{ 'markers.title' | translate }}</h3>
+  <h3 class="design-section">{{ 'markers.title' | translate }}</h3>
   <div class="mt-2 flex flex-wrap items-center gap-2">
     @for (c of colours; track c.id) {
       <tj-choice
-        look="flex items-center gap-1.5 rounded-full px-3 py-1 text-sm"
+        look="flex min-h-11 items-center gap-1.5 rounded-full px-3 py-1 text-sm"
         [tint]="c.colour"
         [selected]="reading.markers()[ayah().surahNumber + ':' + ayah().number] === c.id"
         (pressed)="mark(c.id)"
@@ -31,14 +31,14 @@
   </div>
   <p class="mt-1 text-xs text-muted">{{ 'markers.tintNote' | translate }} {{ 'markers.local' | translate }}</p>
 
-  <h3 class="mt-4 text-sm font-bold">{{ 'actions.listen' | translate }}</h3>
+  <h3 class="design-section">{{ 'actions.listen' | translate }}</h3>
   @if (canRange()) {
     <div class="mt-2 flex flex-wrap items-center gap-3 text-sm">
-      <div class="flex items-center gap-1.5">
+      <div class="flex flex-wrap items-center gap-1.5">
         {{ 'actions.to' | translate }}
         <tj-select [options]="followingOptions()" [value]="last()" [label]="'actions.to' | translate" (valueChange)="to.set(+$event)" />
       </div>
-      <div class="flex items-center gap-1.5">
+      <div class="flex flex-wrap items-center gap-1.5">
         <tj-select [options]="repeatOptions()" [value]="repeat()" [translated]="true" (valueChange)="repeat.set(+$event)" />
       </div>
       <span class="text-muted">{{ 'actions.range' | translate: { a: num(ayah().number), b: num(last()) } }}</span>
@@ -84,7 +84,7 @@
   }
 
   @if (showTafsirs()) {
-    <h3 class="mt-5 text-sm font-bold">{{ 'actions.tafsirs' | translate }}</h3>
+    <h3 class="design-section">{{ 'actions.tafsirs' | translate }}</h3>
     @if (tafsirs.isPending()) {
       <p class="mt-2 text-sm text-muted">{{ 'common.loading' | translate }}</p>
     } @else if (tafsirs.isError()) {

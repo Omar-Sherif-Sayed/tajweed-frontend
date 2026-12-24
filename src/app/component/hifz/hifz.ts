@@ -31,6 +31,7 @@ interface DrawnAyah {
  * Everything is kept on the device; no reminder.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-hifz',
   imports: [TranslatePipe, SelectComponent, ButtonComponent, ChoiceComponent, TextFieldComponent],
   templateUrl: './hifz.html',

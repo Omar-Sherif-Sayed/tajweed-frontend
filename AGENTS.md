@@ -2,7 +2,8 @@
 
 > **State (2026-12-25, ChatGPT)** — Design 7 covers the web layout, home, directory, Settings, first launch
 > and «Why this design?». All 29 directions use the WebP paintings, including in the reader's juz list.
-> The [web plan](../tajweed-docs/docs/plan/design-7-web-plan.md) continues with task 10 after Claude's review.
+> Task 10A brings the same layout to the Quran index and surah reader, the ayah sheet, search, recitation,
+> radio, memorisation, khatma and notes. Review before 10B. See the [web plan](../tajweed-docs/docs/plan/design-7-web-plan.md).
 
 ## Read first
 
@@ -226,6 +227,11 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   It contains coordinates and references. Fetch each ayah via `QuranService.getAyah` and display it verbatim with
   its source. Keep the reference on failure. The hadith references are book, number and optional subject only.
   Its tafsir link opens the reader with `?ayah=<n>&tafsir=1`, which shows the ayah's tafsirs at once.
+- **Design 7 pages (task 10A, ChatGPT)** — Give the routed component the static host class `design-page`.
+  The single width rule is in `main-layout.scss`. Home and the directory keep their narrower content.
+  Reuse `design-title`, `design-section`, `design-grid`, `design-row` and the smaller pieces in
+  `src/styles/_design-page.scss`. Keep the Material radio group for keyboard control. A narrow search field
+  shows its translated hint above it. The printed mushaf stays outside this layout.
 - **The surah reader's position (2026-12-25)** — save it with `untracked` inside an effect: an effect that reads the position it
   saves runs again at every scroll and pulls the page back to `?ayah=`.
 - **Drop-down lists** (2026-12-01, the author: every list searchable): pages never use a native `<select>`; they use

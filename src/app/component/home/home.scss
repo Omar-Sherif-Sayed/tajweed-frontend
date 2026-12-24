@@ -1,4 +1,4 @@
-:host { display: block; overflow-wrap: anywhere; }
+:host { max-width: 1140px; padding-block-start: 0; }
 a:focus-visible { outline: 2px solid var(--t-dot); outline-offset: 1px; }
 .caption a:hover { background: var(--t-surface2); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 46px; padding: 0 24px;

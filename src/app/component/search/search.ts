@@ -23,6 +23,7 @@ interface Word {
  * matched words are tinted as a display layer (the whole ayah when the two spellings split words differently).
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-search',
   imports: [TranslatePipe, RouterLink, ButtonComponent, TextFieldComponent],
   templateUrl: './search.html',

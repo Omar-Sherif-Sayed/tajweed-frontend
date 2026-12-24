@@ -1,0 +1,96 @@
+// Shared by the routed Design 7 pages. Keep the printed mushaf outside this scope.
+.design-page {
+  display: block;
+  margin-inline: auto;
+  padding-block-start: 34px;
+  overflow-wrap: anywhere;
+}
+
+// The same sheet also opens over a printed page. Scope these controls to the sheet there.
+:is(.design-page, tj-ayah-actions) {
+  :is(a, button):focus-visible { outline: 2px solid var(--t-dot); outline-offset: 2px; }
+
+  // Keep Material's radio group, focus and arrow keys. Allow a new line between choices.
+  tj-toggle-group {
+    overflow: visible;
+    .mat-button-toggle-group { flex-wrap: wrap; gap: 8px; border: 0; overflow: visible; }
+    .mat-button-toggle {
+      border: 1px solid var(--t-border);
+      border-radius: 24px;
+      background: transparent;
+      color: var(--t-text);
+      max-width: 100%;
+    }
+    .mat-button-toggle + .mat-button-toggle { border-inline-start-width: 1px; }
+    .mat-button-toggle-checked {
+      background: var(--t-primary);
+      color: var(--t-onprimary);
+      border-color: var(--t-primary);
+    }
+    .mat-button-toggle-label-content { white-space: normal; line-height: 1.5; }
+    button { min-height: 44px; min-width: 44px; border-radius: inherit; }
+  }
+  tj-select, tj-button { max-width: 100%; }
+  tj-select > button, tj-button > button { height: auto; min-height: 44px; padding-block: 6px; }
+  tj-select > button > span { overflow: visible; white-space: normal; }
+  // Nastaliq descenders extend well below the baseline, including inside a ripple.
+  &:lang(ur) :is(.design-chip, .design-chip > span, tj-select > button, tj-button > button, .mat-button-toggle-label-content) {
+    line-height: 2.3;
+  }
+  tj-icon-button > button { display: grid; place-items: center; width: 48px; height: 48px; line-height: 1; }
+  tj-text-field[type='search'] .mat-mdc-form-field {
+    --mat-form-field-outlined-container-shape: 28px;
+    --mat-form-field-container-height: 52px;
+    --mat-form-field-container-vertical-padding: 14px;
+  }
+}
+
+// On small screens the translated hint can be longer than a single-line input.
+.design-search { container-type: inline-size; }
+.design-hint { display: none; }
+@container (max-width: 36rem) {
+  .design-hint { display: block; margin-bottom: 6px; font-size: .9rem; color: var(--t-muted); }
+  // Override the Material input state rules only while the full hint is shown above.
+  .design-search input::placeholder { opacity: 0 !important; transition: none; }
+}
+
+.design-title, .design-heading, .design-section, .design-name {
+  font-family: 'Amiri', serif;
+  color: var(--t-ink);
+  font-weight: 700;
+}
+.design-title { margin-bottom: 6px; font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.35; text-wrap: balance; }
+.design-heading, .design-section { margin-bottom: 12px; font-size: 1.48rem; line-height: 1.4; }
+.design-section { margin-top: 26px; padding-bottom: 8px; border-bottom: 1px solid var(--t-border); }
+.design-sub { margin-bottom: 24px; color: var(--t-muted); font-size: .97rem; }
+.design-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  column-gap: 30px;
+}
+.design-row {
+  display: flex;
+  &:not(.flex-col) { align-items: center; }
+  gap: 13px;
+  width: 100%;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--t-border);
+  text-align: start;
+}
+:is(a, button).design-row {
+  cursor: pointer;
+  &:hover, &[aria-pressed='true'] { background: var(--t-surface2); }
+}
+.design-number {
+  display: grid;
+  place-items: center;
+  min-width: 2.4rem;
+  height: 2.4rem;
+  flex: none;
+  border: 1px solid var(--t-border);
+  border-radius: 50%;
+  color: var(--t-primary);
+  font-variant-numeric: tabular-nums;
+}
+.design-name { font-size: 1.25rem; line-height: 1.45; }
+.design-meta { display: block; font-size: .82rem; color: var(--t-muted); }

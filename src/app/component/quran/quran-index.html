@@ -1,5 +1,5 @@
-<h1 class="font-heading text-2xl font-bold text-ink">{{ 'quran.index' | translate }}</h1>
-<p class="text-sm text-muted">{{ 'quran.indexSub' | translate }}</p>
+<h1 class="design-title">{{ 'quran.index' | translate }}</h1>
+<p class="design-sub">{{ 'quran.indexSub' | translate }}</p>
 
 <div class="mt-4 flex flex-wrap items-center gap-2">
   <tj-toggle-group
@@ -8,7 +8,7 @@
     [label]="'quran.index' | translate"
     (valueChange)="tab.set($any($event))"
   />
-  <form class="ms-auto flex items-center gap-2 text-sm" (submit)="$event.preventDefault(); goToPage()">
+  <form class="flex flex-wrap items-center sm:ms-auto gap-2 text-sm" (submit)="$event.preventDefault(); goToPage()">
     <label for="go-page" class="text-muted">{{ 'quran.goToPage' | translate }}</label>
     <tj-text-field
       fieldId="go-page"
@@ -31,29 +31,29 @@
 }
 
 @if (tab() === 'surahs') {
-  <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+  <ul class="design-grid mt-4">
     @for (s of surahs.data() ?? []; track s.number) {
       <li>
         <a
           [routerLink]="['/', lang(), 'quran', 'page', s.startPage]"
-          class="flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5 hover:border-dot"
+          class="design-row h-full"
         >
-          <span class="grid size-9 shrink-0 place-items-center rounded-full border border-dot text-sm text-dot">{{ num(s.number) }}</span>
+          <span class="design-number">{{ num(s.number) }}</span>
           <span class="min-w-0 flex-1">
-            <span class="block truncate font-bold text-ink">
+            <span class="design-name block">
               {{ nameOf(s.number) }}
               @if (meaningOf(s); as m) {
-                <span class="font-normal text-muted"> · {{ m }}</span>
+                <span class="font-sans text-sm font-normal text-muted"> · {{ m }}</span>
               }
             </span>
-            <span class="block text-xs text-muted">
+            <span class="design-meta">
               {{ 'quran.indexLine' | translate: { type: ((s.revelationType === 'MECCAN' ? 'quran.makki' : 'quran.madani') | translate), n: num(s.ayahCount) } }}
             </span>
           </span>
           @if (settings.preferences().lang !== 'ar') {
-            <span class="font-quran text-lg text-ink" lang="ar" dir="rtl">{{ s.nameAr }}</span>
+            <span class="max-w-[25%] font-quran text-lg text-ink" lang="ar" dir="rtl">{{ s.nameAr }}</span>
           }
-          <span class="text-xs text-muted">{{ 'quran.page' | translate: { n: num(s.startPage) } }}</span>
+          <span class="design-meta max-w-[25%]">{{ 'quran.page' | translate: { n: num(s.startPage) } }}</span>
         </a>
       </li>
     }
@@ -62,21 +62,21 @@
   @if (juzs.isPending()) {
     <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
   }
-  <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+  <ul class="design-grid mt-4">
     @for (j of juzs.data() ?? []; track j.number) {
       <li>
         <a
           [routerLink]="['/', lang(), 'quran', 'page', j.startPage]"
-          class="flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5 hover:border-dot"
+          class="design-row h-full"
         >
-          <span class="grid size-9 shrink-0 place-items-center rounded-full border border-dot text-sm text-dot">{{ num(j.number) }}</span>
+          <span class="design-number">{{ num(j.number) }}</span>
           <span class="min-w-0 flex-1">
-            <span class="block font-bold text-ink">{{ 'quran.juz' | translate: { n: num(j.number) } }}</span>
-            <span class="block truncate text-xs text-muted">
+            <span class="design-name block">{{ 'quran.juz' | translate: { n: num(j.number) } }}</span>
+            <span class="design-meta">
               {{ 'quran.juzStarts' | translate: { name: nameOf(j.startSurahNumber), s: num(j.startSurahNumber), a: num(j.startAyahNumber) } }}
             </span>
           </span>
-          <span class="text-xs text-muted">{{ 'quran.page' | translate: { n: num(j.startPage) } }}</span>
+          <span class="design-meta max-w-[25%]">{{ 'quran.page' | translate: { n: num(j.startPage) } }}</span>
         </a>
       </li>
     }

@@ -1,3 +1,4 @@
+:host { max-width: 1140px; }
 .groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4.5svh, 52px) clamp(28px, 5vw, 72px); }
 .group h2 { overflow-wrap: anywhere; hyphens: auto; margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--t-border);
   font-size: 1.5rem; text-align: start; }

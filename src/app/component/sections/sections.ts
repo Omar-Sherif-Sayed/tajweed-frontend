@@ -10,6 +10,7 @@ import { SettingsService } from '@shared/service/settings.service';
  * page, the page that holds it, why it is not ready yet, or that it belongs to the phones.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-sections',
   imports: [TranslatePipe, RouterLink, NgTemplateOutlet],
   templateUrl: './sections.html',

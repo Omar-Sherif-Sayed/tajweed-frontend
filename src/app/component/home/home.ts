@@ -62,6 +62,7 @@ function destination(tile: (typeof TILES | typeof LIVES)[number]) {
 
 /** Resume reading alongside the selected painting, then prayer times and the flat directory. */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-home',
   imports: [TranslatePipe, IconComponent, PaintingComponent, PrayerStripComponent, RouterLink],
   templateUrl: './home.html',

@@ -1,7 +1,7 @@
 @let prefs = settings.preferences();
-<h1 class="font-heading">{{ 'nav.settings' | translate }}</h1>
+<h1 class="design-title">{{ 'nav.settings' | translate }}</h1>
 <section>
-  <h2 class="font-heading">{{ 'settings.language' | translate }}</h2>
+  <h2 class="design-heading">{{ 'settings.language' | translate }}</h2>
   <div class="languages flex flex-wrap gap-2">
     @for (item of languages; track item.code) {
       <tj-choice [attr.lang]="item.code" [attr.dir]="item.dir" [style.font-family]="item.font"
@@ -13,7 +13,7 @@
 </section>
 
 <section>
-  <h2 class="font-heading">{{ 'settings.appearance' | translate }}</h2>
+  <h2 class="design-heading">{{ 'settings.appearance' | translate }}</h2>
   <div class="flex flex-wrap gap-1.5">
     <tj-theme-chips (changed)="apply(prefs.direction, $event)" />
     <a class="design-chip" [routerLink]="['/', lang(), 'why', prefs.direction]">{{ 'f19' | translate }}</a>
@@ -21,7 +21,7 @@
 </section>
 
 <section>
-  <h2 class="font-heading">{{ 'firstLaunch.colours' | translate }}</h2>
+  <h2 class="design-heading">{{ 'firstLaunch.colours' | translate }}</h2>
   <p class="mb-6 text-[.97rem] text-muted">{{ 'd6_dirs_sub' | translate: { n: count() } }}</p>
   <div class="directions">
     @for (d of directions; track d.id) {
@@ -32,7 +32,7 @@
 </section>
 
 <section>
-  <h2 class="font-heading">{{ 'settings.texts' | translate }}</h2>
+  <h2 class="design-heading">{{ 'settings.texts' | translate }}</h2>
   <div class="mt-2"><tj-switch [checked]="text.tashkeel()" [label]="'settings.tashkeel' | translate" (changed)="text.setAll($event)" /></div>
   <p class="mt-1 text-sm text-muted">{{ 'settings.tashkeelNote' | translate }}</p>
 </section>
@@ -44,7 +44,7 @@
 </section>
 
 <section>
-  <h2 class="font-heading">{{ 'settings.file' | translate }}</h2>
+  <h2 class="design-heading">{{ 'settings.file' | translate }}</h2>
   <p class="mt-1 text-sm text-muted">{{ 'settings.fileNote' | translate }}</p>
   <div class="mt-3 flex flex-wrap gap-2 text-sm">
     <tj-button variant="filled" (pressed)="save()">{{ 'settings.export' | translate }}</tj-button>

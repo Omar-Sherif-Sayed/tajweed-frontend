@@ -2,6 +2,7 @@
 // Tailwind's base layer.
 @use '@angular/material' as mat;
 @use 'styles/directions';
+@use 'styles/design-page';
 
 html {
   height: 100%;
@@ -152,6 +153,7 @@ body {
   overflow-wrap: anywhere;
   cursor: pointer;
 
+  &.flex-col { gap: 0; }
   &:hover { background: var(--t-surface2); }
   &[aria-pressed='true'], &[aria-current='page'] {
     background: var(--t-primary);

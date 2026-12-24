@@ -44,6 +44,7 @@ interface HadithReference {
 
 /** F19 explains a direction without changing the visitor's chosen palette. */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-why',
   imports: [TranslatePipe, RouterLink, ChoiceComponent, PaintingComponent, LogoMarkComponent, WhyAyahComponent],
   templateUrl: './why.html',

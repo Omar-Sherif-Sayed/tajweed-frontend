@@ -15,6 +15,7 @@ import { TextFieldComponent } from '@shared/component/general/text-field/text-fi
  * juz with where they start, and «go to page». From the backend's `/v1/surahs` and `/v1/juzs` (Tanzil's metadata).
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-quran-index',
   imports: [TranslatePipe, RouterLink, ButtonComponent, ToggleGroupComponent, TextFieldComponent],
   templateUrl: './quran-index.html',

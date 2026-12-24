@@ -49,7 +49,7 @@ interface ReaderAyah {
   selector: 'tj-reader',
   imports: [TranslatePipe, RouterLink, AyahActionsComponent, ButtonComponent, IconButtonComponent, ToggleGroupComponent],
   templateUrl: './reader.html',
-  host: { '(window:scroll)': 'onScroll()' },
+  host: { class: 'design-page', '(window:scroll)': 'onScroll()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReaderComponent {

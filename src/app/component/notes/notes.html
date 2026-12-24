@@ -1,19 +1,19 @@
-<h1 class="font-heading text-2xl font-bold text-ink">{{ 'nav.notes' | translate }}</h1>
-<p class="mt-1 text-xs text-muted">{{ 'common.device' | translate }}</p>
+<h1 class="design-title">{{ 'nav.notes' | translate }}</h1>
+<p class="design-sub">{{ 'common.device' | translate }}</p>
 
 @if (list().length === 0) {
-  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm">{{ 'notes.empty' | translate }}</p>
+  <p class="border-t border-border pt-5 text-muted">{{ 'notes.empty' | translate }}</p>
 }
-<ul class="mt-4 space-y-3">
+<ul class="mt-4">
   @for (n of list(); track n.surah + ':' + n.ayah) {
-    <li class="rounded-2xl border border-border bg-surface p-3">
+    <li class="design-row flex-col">
       <div class="flex flex-wrap items-center gap-2 text-sm">
-        <a [routerLink]="['/', lang(), 'quran', n.surah]" [fragment]="'ayah-' + n.ayah" class="font-bold text-ink underline">{{ nameOf(n.surah) }} {{ num(n.ayah) }}</a>
+        <a [routerLink]="['/', lang(), 'quran', n.surah]" [fragment]="'ayah-' + n.ayah" class="design-name inline-flex min-h-11 items-center underline underline-offset-4">{{ nameOf(n.surah) }} {{ num(n.ayah) }}</a>
         <tj-button variant="text" class="ms-auto" (pressed)="study.saveNote(n.surah, n.ayah, '')">
           {{ 'common.remove' | translate }}
         </tj-button>
       </div>
-      <p class="mt-2 whitespace-pre-line text-sm">{{ n.text }}</p>
+      <p class="whitespace-pre-line">{{ n.text }}</p>
     </li>
   }
 </ul>

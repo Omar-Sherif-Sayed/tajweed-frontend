@@ -6,15 +6,15 @@
 
 @if (data.data(); as d) {
   <header class="flex flex-wrap items-center gap-3">
-    <div class="min-w-0 flex-1">
-      <h1 class="font-heading text-2xl font-bold text-ink">{{ nameOf(d.surah.number) }}</h1>
+    <div class="grow basis-60">
+      <h1 class="design-title">{{ nameOf(d.surah.number) }}</h1>
       <p class="text-sm text-muted">
         {{ 'quran.indexLine' | translate: { type: ((d.surah.revelationType === 'MECCAN' ? 'quran.makki' : 'quran.madani') | translate), n: num(d.surah.ayahCount) } }}
         · {{ 'quran.page' | translate: { n: num(d.surah.startPage) } }}
       </p>
     </div>
-    <div class="flex items-center gap-1.5">
-      <a [routerLink]="['/', lang(), 'quran', 'page', d.surah.startPage]" class="rounded-full border border-border px-3 py-1.5 text-sm">
+    <div class="flex flex-wrap items-center gap-2">
+      <a [routerLink]="['/', lang(), 'quran', 'page', d.surah.startPage]" class="design-chip">
         {{ 'reader.byPage' | translate }}
       </a>
       <span class="flex items-center rounded-full border border-border" role="group" [attr.aria-label]="'text.size' | translate">
@@ -36,7 +36,7 @@
     </div>
   </header>
 
-  <article class="mt-4 rounded-2xl border border-rule bg-page px-4 py-6 sm:px-8">
+  <article class="mx-auto mt-6 max-w-5xl border-y border-rule py-6 sm:px-8">
     <h2 class="mb-2 text-center font-quran text-[1.9rem] text-ink" lang="ar" dir="rtl">{{ d.surah.nameAr }}</h2>
     @if (basmala(); as b) {
       <p class="mb-4 text-center font-quran text-ink" lang="ar" dir="rtl" [style.font-size.rem]="textSize()">{{ b }}</p>
@@ -66,8 +66,8 @@
   </article>
 
   @if (showTranslation() && lang() !== 'ar') {
-    <section class="mt-4 rounded-2xl border border-border bg-surface px-4 py-4 sm:px-6" [attr.aria-label]="'reader.translation' | translate">
-      <h2 class="font-heading text-lg font-bold text-ink">{{ 'reader.translation' | translate }}</h2>
+    <section class="mx-auto max-w-5xl" [attr.aria-label]="'reader.translation' | translate">
+      <h2 class="design-section">{{ 'reader.translation' | translate }}</h2>
       <p class="text-xs text-muted">{{ 'reader.translationNote' | translate }}</p>
       @if (translation.isPending()) {
         <p class="mt-3 text-sm text-muted">{{ 'common.loading' | translate }}</p>
@@ -85,9 +85,9 @@
           </div>
         }
         @if (t.source; as s) {
-          <ol class="mt-3 space-y-2" [attr.lang]="s.language">
+          <ol class="mt-3" [attr.lang]="s.language">
             @for (a of t.ayahs; track a.ayahNumber) {
-              <li class="flex gap-2 text-sm leading-relaxed text-ink">
+              <li class="design-row text-ink">
                 <span class="shrink-0 font-quran text-dot" lang="ar">{{ mushaf(a.ayahNumber) }}</span>
                 <div class="min-w-0">
                   @if (plain(a.text)) {
@@ -111,7 +111,7 @@
               </li>
             }
           </ol>
-          <p class="mt-3 border-t border-border pt-2 text-xs text-muted">
+          <p class="mt-3 text-xs text-muted">
             @if (s.provider === 'QURANENC') {
               {{ 'reader.translationSource' | translate }}:
               <a [href]="s.providerUrl" target="_blank" rel="noopener" class="underline">{{ s.providerName }}</a>
@@ -138,16 +138,16 @@
     </section>
   }
 
-  <nav class="mt-4 flex items-center justify-between gap-2 text-sm">
+  <nav class="mt-4 flex flex-wrap items-center justify-between gap-2">
     @if (d.surah.number > 1) {
-      <a [routerLink]="['/', lang(), 'quran', d.surah.number - 1]" class="rounded-full border border-border px-3 py-1.5">
+      <a [routerLink]="['/', lang(), 'quran', d.surah.number - 1]" class="design-chip">
         {{ 'reader.previous' | translate }} · {{ nameOf(d.surah.number - 1) }}
       </a>
     } @else {
       <span></span>
     }
     @if (d.surah.number < 114) {
-      <a [routerLink]="['/', lang(), 'quran', d.surah.number + 1]" class="rounded-full border border-border px-3 py-1.5">
+      <a [routerLink]="['/', lang(), 'quran', d.surah.number + 1]" class="design-chip">
         {{ 'reader.next' | translate }} · {{ nameOf(d.surah.number + 1) }}
       </a>
     }

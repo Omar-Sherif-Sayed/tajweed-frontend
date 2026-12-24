@@ -23,6 +23,7 @@ interface ListedNote {
  * ayah. A note is written from the ayah's actions (tap an ayah). Kept on the device only.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-notes',
   imports: [TranslatePipe, RouterLink, ButtonComponent],
   templateUrl: './notes.html',

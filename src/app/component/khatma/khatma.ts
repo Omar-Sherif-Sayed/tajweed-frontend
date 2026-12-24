@@ -14,6 +14,7 @@ import { ToggleGroupComponent, ToggleOption } from '@shared/component/general/to
  * the device; no reminder (the only notification is the adhan).
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-khatma',
   imports: [TranslatePipe, RouterLink, ButtonComponent, ToggleGroupComponent],
   templateUrl: './khatma.html',

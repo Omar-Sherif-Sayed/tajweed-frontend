@@ -15,6 +15,7 @@ import { TextFieldComponent } from '@shared/component/general/text-field/text-fi
  * point. A station's riwayah is shown only when the channel names it.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-radio',
   imports: [TranslatePipe, IconComponent, ChoiceComponent, TextFieldComponent],
   templateUrl: './radio.html',

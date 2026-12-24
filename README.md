@@ -10,6 +10,8 @@ no login, no tracking.
 > Settings and first launch show 29 watercolours by day and night. Open **Why this design?** from Settings or
 > the home to explore the colours on a painting, read the cited ayahs and open them in the reader. Previewing
 > another painting leaves your chosen colours in place.
+> The Quran index, surah reader, ayah options, search, recitation, radio, memorisation, khatma and notes
+> share the same headings and rows. On narrow screens the search hint moves above its field.
 > The Quran includes the index and **the printed pages — two pages like an open mushaf, the 1405H lines, framed and ornamented as printed, in the King Fahd Complex's letter shapes (QCF V1, Quran fonts provided by Quran Foundation)** — and the reader by surah, ayah markers, the actions on an ayah or a range, its tafsirs; Quran search;
 > recitation with the reciter picker and uninterrupted playback (one surah, a range with repeat, or to the end and
 > again from Al-Fatihah); Quran radio; hadith (HadeethEnc, and the collections from sunnah.com); prayer times, the last third of the night, the Qibla and the

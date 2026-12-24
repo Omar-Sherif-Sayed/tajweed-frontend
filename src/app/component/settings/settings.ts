@@ -27,6 +27,7 @@ const PREFERENCES_KEY = '_preferences';
  * to a file and load it on another device; there are no accounts. The file never leaves the visitor's hands.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-settings',
   imports: [TranslatePipe, RouterLink, DirectionCardComponent, ThemeChipsComponent, SwitchComponent, ButtonComponent, ChoiceComponent, FileButtonComponent],
   templateUrl: './settings.html',
