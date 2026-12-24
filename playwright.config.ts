@@ -13,7 +13,7 @@ export default defineConfig({
   retries: 0,
   reporter: 'list',
   use: {
-    baseURL: process.env['E2E_BASE_URL'] ?? 'http://localhost:4201',
+    baseURL: process.env['E2E_BASE_URL'] ?? 'http://localhost:24201',
     channel: 'chrome',
     locale: 'ar',
     geolocation: { latitude: 21.4225, longitude: 39.8262 },
