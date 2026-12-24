@@ -35,7 +35,7 @@ export interface SectionGroup {
  * Fahd Complex's «التجويد الميسر», letter 01d), the duas (a named book's chapters), offline listening
  * (EveryAyah), the Names of Allah (letters 03, 05), the guides (letter 13), ethics and manners (Dorar's key), the adhan
  * (recordings, letter 14); the books, the Lives, ruqyah, word meanings and the names of the Prophet ﷺ wait for their
- * editions; «Why this design?» for a reviewer.
+ * editions.
  */
 export const SECTION_GROUPS: readonly SectionGroup[] = [
   {
@@ -118,11 +118,11 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
       { id: 'f18', state: 'inside', path: 'settings' },
       { id: 'f47', state: 'inside', path: 'settings' },
       { id: 'f17', state: 'ready', path: 'sources' },
+      { id: 'f19', state: 'ready', path: 'why' },
       { id: 'f15', state: 'ready', path: 'about' },
       { id: 'f43', state: 'phones' },
       { id: 'f44', state: 'phones' },
       { id: 'f45', state: 'phones' },
-      { id: 'f19', state: 'waiting', reason: 'reviewer' },
     ],
   },
   {

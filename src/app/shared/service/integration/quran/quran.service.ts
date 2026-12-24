@@ -1,6 +1,6 @@
 import { DtoSurahTranslations } from '@shared/schema/response/translation';
 import { inject, Injectable } from '@angular/core';
-import { DtoJuz, DtoPage, DtoQuranSearch, DtoSurah, DtoSurahAyahs } from '@shared/schema/response/quran';
+import { DtoAyah, DtoJuz, DtoPage, DtoQuranSearch, DtoSurah, DtoSurahAyahs } from '@shared/schema/response/quran';
 import { ApiClient } from '../api';
 
 /** The backend's `quran` area. The text is shown exactly as received (AGENTS.md §6.1). */
@@ -16,6 +16,17 @@ export class QuranService {
    */
   getSurahs(): Promise<DtoSurah[]> {
     return this.api.get<DtoSurah[]>('/v1/surahs');
+  }
+
+  /**
+   * One complete ayah for a source reference, with no client-side changes to its text.
+   *
+   * @param surah the surah number
+   * @param ayah the number within that surah
+   * @returns the requested ayah
+   */
+  getAyah(surah: number, ayah: number): Promise<DtoAyah> {
+    return this.api.get<DtoAyah>(`/v1/surahs/${surah}/ayahs/${ayah}`);
   }
 
   /**

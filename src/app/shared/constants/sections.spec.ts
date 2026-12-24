@@ -18,7 +18,7 @@ const PAGES = new Set((routes.find((r) => r.path === ':lang')?.children ?? []).m
 describe('sections', () => {
   const all = SECTION_GROUPS.flatMap((g) => g.sections);
 
-  it('orders the groups and keeps available features first, with F19 still waiting', () => {
+  it('orders the groups and keeps available features first, including F19', () => {
     expect(SECTION_GROUPS.map((group) => group.id)).toEqual([
       'quran', 'listen', 'prayer', 'dhikr', 'hifz', 'know', 'guides', 'app', 'lives',
     ]);
@@ -26,7 +26,7 @@ describe('sections', () => {
       const waiting = group.sections.map((s) => Number(s.state === 'waiting' || s.state === 'phones'));
       expect(waiting).toEqual([...waiting].sort());
     }
-    expect(findSection('f19')?.state).toBe('waiting');
+    expect(findSection('f19')).toMatchObject({ state: 'ready', path: 'why' });
   });
 
   it('lists every feature F1 – F51 exactly once', () => {

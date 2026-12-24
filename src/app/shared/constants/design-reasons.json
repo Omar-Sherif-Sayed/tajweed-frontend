@@ -1,0 +1,2079 @@
+{
+  "suhuf": {
+    "roles": [
+      "bg",
+      "card",
+      "dot",
+      "ink"
+    ],
+    "note": "r4_suhuf",
+    "references": [
+      {
+        "surah": 96,
+        "ayah": 4
+      }
+    ],
+    "hadith": [
+      {
+        "book": "b",
+        "n": 4986,
+        "subject": "r4_b4986t"
+      }
+    ],
+    "points": {
+      "day": {
+        "bg": [
+          199,
+          103
+        ],
+        "card": [
+          223,
+          92
+        ],
+        "dot": [
+          113,
+          101
+        ],
+        "ink": [
+          147,
+          103
+        ]
+      },
+      "night": {
+        "bg": [
+          96,
+          43
+        ],
+        "card": [
+          223,
+          92
+        ],
+        "dot": [
+          113,
+          101
+        ],
+        "ink": [
+          199,
+          103
+        ]
+      }
+    },
+    "day": {
+      "bg": "#F3F0E8",
+      "card": "#6E5A3E",
+      "dot": "#8C5A2B",
+      "ink": "#1D1913",
+      "text": "#26211A"
+    },
+    "night": {
+      "bg": "#1A1814",
+      "card": "#4E4232",
+      "dot": "#D5A574",
+      "ink": "#EDE7DA",
+      "text": "#E9E3D6"
+    }
+  },
+  "hira": {
+    "roles": [
+      "primary",
+      "card",
+      "dot",
+      "bg"
+    ],
+    "note": "r4_hira",
+    "references": [
+      {
+        "surah": 96,
+        "ayah": 1
+      },
+      {
+        "surah": 96,
+        "ayah": 2
+      },
+      {
+        "surah": 96,
+        "ayah": 3
+      }
+    ],
+    "hadith": [
+      {
+        "book": "b",
+        "n": 3,
+        "subject": "r4_b3t"
+      }
+    ],
+    "points": {
+      "day": {
+        "primary": [
+          166,
+          79
+        ],
+        "card": [
+          108,
+          97
+        ],
+        "dot": [
+          149,
+          68
+        ],
+        "bg": [
+          238,
+          48
+        ]
+      },
+      "night": {
+        "primary": [
+          166,
+          79
+        ],
+        "card": [
+          108,
+          97
+        ],
+        "dot": [
+          149,
+          68
+        ],
+        "bg": [
+          238,
+          48
+        ]
+      }
+    },
+    "day": {
+      "primary": "#2B2722",
+      "card": "#3A3530",
+      "dot": "#785A13",
+      "bg": "#EEECE8",
+      "text": "#1F1D1A"
+    },
+    "night": {
+      "primary": "#E6D3A3",
+      "card": "#46403A",
+      "dot": "#DDBE78",
+      "bg": "#191816",
+      "text": "#E8E4DC"
+    }
+  },
+  "ghar": {
+    "roles": [
+      "primary",
+      "card",
+      "dot",
+      "bg"
+    ],
+    "note": "r4_ghar",
+    "references": [
+      {
+        "surah": 9,
+        "ayah": 40
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "primary": [
+          201,
+          99
+        ],
+        "card": [
+          79,
+          39
+        ],
+        "dot": [
+          151,
+          89
+        ],
+        "bg": [
+          99,
+          107
+        ]
+      },
+      "night": {
+        "primary": [
+          201,
+          99
+        ],
+        "card": [
+          79,
+          39
+        ],
+        "dot": [
+          151,
+          89
+        ],
+        "bg": [
+          99,
+          107
+        ]
+      }
+    },
+    "day": {
+      "primary": "#24304A",
+      "card": "#2C3A57",
+      "dot": "#7E5229",
+      "bg": "#F1ECE2",
+      "text": "#22201C"
+    },
+    "night": {
+      "primary": "#D9C9A5",
+      "card": "#2E3A55",
+      "dot": "#D9A877",
+      "bg": "#13171F",
+      "text": "#E5E7EC"
+    }
+  },
+  "taybah": {
+    "roles": [
+      "primary",
+      "second",
+      "dot",
+      "card"
+    ],
+    "note": "d7_note_taybah",
+    "references": [
+      {
+        "surah": 50,
+        "ayah": 10
+      }
+    ],
+    "hadith": [
+      {
+        "book": "m",
+        "n": 1385,
+        "subject": "r4_m1385t"
+      }
+    ],
+    "points": {
+      "day": {
+        "primary": [
+          137,
+          81
+        ],
+        "second": [
+          188,
+          63
+        ],
+        "dot": [
+          201,
+          78
+        ],
+        "card": [
+          192,
+          98
+        ]
+      },
+      "night": {
+        "primary": [
+          137,
+          81
+        ],
+        "second": [
+          188,
+          63
+        ],
+        "dot": [
+          201,
+          78
+        ],
+        "card": [
+          192,
+          98
+        ]
+      }
+    },
+    "day": {
+      "primary": "#2F4D2B",
+      "second": "#3F6A38",
+      "dot": "#874422",
+      "card": "#7A5232",
+      "text": "#1F241A"
+    },
+    "night": {
+      "primary": "#B4D2A0",
+      "second": "#A6C796",
+      "dot": "#DFA081",
+      "card": "#5C4128",
+      "text": "#E6EADF"
+    }
+  },
+  "uhud": {
+    "roles": [
+      "primary",
+      "card",
+      "dot",
+      "second"
+    ],
+    "note": "r4_uhud",
+    "references": [],
+    "hadith": [
+      {
+        "book": "b",
+        "n": 4084,
+        "subject": "r4_b4084t"
+      }
+    ],
+    "points": {
+      "day": {
+        "primary": [
+          225,
+          89
+        ],
+        "card": [
+          175,
+          106
+        ],
+        "dot": [
+          138,
+          90
+        ],
+        "second": [
+          103,
+          36
+        ]
+      },
+      "night": {
+        "primary": [
+          225,
+          89
+        ],
+        "card": [
+          175,
+          106
+        ],
+        "dot": [
+          138,
+          90
+        ],
+        "second": [
+          103,
+          36
+        ]
+      }
+    },
+    "day": {
+      "primary": "#6B2E22",
+      "card": "#7A3A2A",
+      "dot": "#8E3B26",
+      "second": "#4F6170",
+      "text": "#241C19"
+    },
+    "night": {
+      "primary": "#E6B6A5",
+      "card": "#5B2D23",
+      "dot": "#E39A84",
+      "second": "#A9B9C6",
+      "text": "#EEE4E0"
+    }
+  },
+  "ibil": {
+    "roles": [
+      "card",
+      "primary",
+      "second",
+      "dot"
+    ],
+    "note": "r4_ibil",
+    "references": [
+      {
+        "surah": 88,
+        "ayah": 17
+      },
+      {
+        "surah": 88,
+        "ayah": 18
+      },
+      {
+        "surah": 88,
+        "ayah": 19
+      },
+      {
+        "surah": 88,
+        "ayah": 20
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "card": [
+          150,
+          91
+        ],
+        "primary": [
+          200,
+          31
+        ],
+        "second": [
+          112,
+          83
+        ],
+        "dot": [
+          177,
+          109
+        ]
+      },
+      "night": {
+        "card": [
+          150,
+          91
+        ],
+        "primary": [
+          200,
+          31
+        ],
+        "second": [
+          112,
+          83
+        ],
+        "dot": [
+          177,
+          109
+        ]
+      }
+    },
+    "day": {
+      "card": "#80592E",
+      "primary": "#2E4A63",
+      "second": "#5C6470",
+      "dot": "#8B5A2B",
+      "text": "#23201B"
+    },
+    "night": {
+      "card": "#5E4628",
+      "primary": "#A9C8E3",
+      "second": "#B5BDC7",
+      "dot": "#DCAA77",
+      "text": "#E6E9EC"
+    }
+  },
+  "fajr": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "bg"
+    ],
+    "note": "r4_fajr",
+    "references": [
+      {
+        "surah": 89,
+        "ayah": 1
+      },
+      {
+        "surah": 81,
+        "ayah": 18
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "primary": [
+          155,
+          104
+        ],
+        "dot": [
+          191,
+          100
+        ],
+        "second": [
+          95,
+          106
+        ],
+        "bg": [
+          248,
+          48
+        ]
+      },
+      "night": {
+        "primary": [
+          155,
+          104
+        ],
+        "dot": [
+          191,
+          100
+        ],
+        "second": [
+          95,
+          106
+        ],
+        "bg": [
+          248,
+          48
+        ]
+      }
+    },
+    "day": {
+      "primary": "#3B3560",
+      "dot": "#93445A",
+      "second": "#5A5E86",
+      "bg": "#F4EFF0",
+      "text": "#221D22"
+    },
+    "night": {
+      "primary": "#D8C7E6",
+      "dot": "#E5A0B2",
+      "second": "#B3B5DA",
+      "bg": "#191823",
+      "text": "#E9E6EE"
+    }
+  },
+  "duha": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_duha",
+    "references": [
+      {
+        "surah": 93,
+        "ayah": 1
+      },
+      {
+        "surah": 93,
+        "ayah": 2
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "primary": [
+          132,
+          106
+        ],
+        "dot": [
+          176,
+          90
+        ],
+        "second": [
+          255,
+          46
+        ],
+        "card": [
+          213,
+          103
+        ]
+      },
+      "night": {
+        "primary": [
+          132,
+          106
+        ],
+        "dot": [
+          176,
+          90
+        ],
+        "second": [
+          255,
+          46
+        ],
+        "card": [
+          213,
+          103
+        ]
+      }
+    },
+    "day": {
+      "primary": "#5C4410",
+      "dot": "#8A5B06",
+      "second": "#3E6380",
+      "card": "#7E570E",
+      "text": "#25200F"
+    },
+    "night": {
+      "primary": "#C7D2E8",
+      "dot": "#D6C08A",
+      "second": "#9FB3CF",
+      "card": "#2E3850",
+      "text": "#E4E7ED"
+    }
+  },
+  "ghaith": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_ghaith",
+    "references": [
+      {
+        "surah": 22,
+        "ayah": 63
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "primary": [
+          182,
+          72
+        ],
+        "dot": [
+          158,
+          110
+        ],
+        "second": [
+          199,
+          92
+        ],
+        "card": [
+          95,
+          43
+        ]
+      },
+      "night": {
+        "primary": [
+          182,
+          72
+        ],
+        "dot": [
+          158,
+          110
+        ],
+        "second": [
+          199,
+          92
+        ],
+        "card": [
+          95,
+          43
+        ]
+      }
+    },
+    "day": {
+      "primary": "#2F4B5B",
+      "dot": "#2E6A3A",
+      "second": "#3D5F73",
+      "card": "#3E5C6C",
+      "text": "#1C2320"
+    },
+    "night": {
+      "primary": "#A9C9DB",
+      "dot": "#8FCB99",
+      "second": "#9EBACB",
+      "card": "#2D4552",
+      "text": "#E3EAEE"
+    }
+  },
+  "jannatan": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_jannatan",
+    "references": [
+      {
+        "surah": 55,
+        "ayah": 62
+      },
+      {
+        "surah": 55,
+        "ayah": 64
+      },
+      {
+        "surah": 55,
+        "ayah": 66
+      },
+      {
+        "surah": 55,
+        "ayah": 68
+      }
+    ],
+    "hadith": [
+      {
+        "book": "b",
+        "n": 4878,
+        "subject": null
+      }
+    ],
+    "points": {
+      "day": {
+        "primary": [
+          63,
+          90
+        ],
+        "dot": [
+          93,
+          94
+        ],
+        "second": [
+          85,
+          60
+        ],
+        "card": [
+          268,
+          91
+        ]
+      },
+      "night": {
+        "primary": [
+          63,
+          90
+        ],
+        "dot": [
+          93,
+          94
+        ],
+        "second": [
+          85,
+          60
+        ],
+        "card": [
+          268,
+          91
+        ]
+      }
+    },
+    "day": {
+      "primary": "#14402C",
+      "dot": "#9A2B39",
+      "second": "#2F6B44",
+      "card": "#1E5236",
+      "text": "#17221A"
+    },
+    "night": {
+      "primary": "#9CCFB0",
+      "dot": "#E59AA5",
+      "second": "#8FCCA4",
+      "card": "#245A3F",
+      "text": "#E3EDE6"
+    }
+  },
+  "tin": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_tin",
+    "references": [
+      {
+        "surah": 95,
+        "ayah": 1
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "primary": [
+          129,
+          75
+        ],
+        "dot": [
+          205,
+          91
+        ],
+        "second": [
+          146,
+          84
+        ],
+        "card": [
+          219,
+          102
+        ]
+      },
+      "night": {
+        "primary": [
+          129,
+          75
+        ],
+        "dot": [
+          205,
+          91
+        ],
+        "second": [
+          146,
+          84
+        ],
+        "card": [
+          219,
+          102
+        ]
+      }
+    },
+    "day": {
+      "primary": "#3F4A1E",
+      "dot": "#6E2E55",
+      "second": "#55652A",
+      "card": "#4A5524",
+      "text": "#1F2118"
+    },
+    "night": {
+      "primary": "#C7D29A",
+      "dot": "#D7A0C2",
+      "second": "#B5C58E",
+      "card": "#3E4720",
+      "text": "#E7E8DF"
+    }
+  },
+  "kawthar": {
+    "roles": [
+      "primary",
+      "second",
+      "dot",
+      "card"
+    ],
+    "note": "r4_kawthar",
+    "references": [
+      {
+        "surah": 108,
+        "ayah": 1
+      }
+    ],
+    "hadith": [
+      {
+        "book": "b",
+        "n": 4964,
+        "subject": null
+      }
+    ],
+    "points": {
+      "day": {
+        "primary": [
+          202,
+          99
+        ],
+        "second": [
+          102,
+          100
+        ],
+        "dot": [
+          258,
+          100
+        ],
+        "card": [
+          155,
+          109
+        ]
+      },
+      "night": {
+        "primary": [
+          202,
+          99
+        ],
+        "second": [
+          102,
+          100
+        ],
+        "dot": [
+          258,
+          100
+        ],
+        "card": [
+          155,
+          109
+        ]
+      }
+    },
+    "day": {
+      "primary": "#1D4E6B",
+      "second": "#2F6874",
+      "dot": "#7A5A14",
+      "card": "#245C7C",
+      "text": "#18232A"
+    },
+    "night": {
+      "primary": "#9DCBE3",
+      "second": "#95C9D1",
+      "dot": "#D9C186",
+      "card": "#23495D",
+      "text": "#E3ECF0"
+    }
+  },
+  "qamar": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_qamar",
+    "references": [
+      {
+        "surah": 91,
+        "ayah": 1
+      },
+      {
+        "surah": 91,
+        "ayah": 2
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "primary": [
+          125,
+          61
+        ],
+        "dot": [
+          196,
+          76
+        ],
+        "second": [
+          245,
+          88
+        ],
+        "card": [
+          153,
+          104
+        ]
+      },
+      "night": {
+        "primary": [
+          125,
+          61
+        ],
+        "dot": [
+          196,
+          76
+        ],
+        "second": [
+          245,
+          88
+        ],
+        "card": [
+          153,
+          104
+        ]
+      }
+    },
+    "day": {
+      "primary": "#2E3157",
+      "dot": "#7A5C14",
+      "second": "#4F5A7A",
+      "card": "#393D6A",
+      "text": "#1D1E25"
+    },
+    "night": {
+      "primary": "#D7D9EC",
+      "dot": "#E2CD94",
+      "second": "#AEB7D4",
+      "card": "#34375E",
+      "text": "#E8E8EE"
+    }
+  },
+  "dhariyat": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_dhariyat",
+    "references": [
+      {
+        "surah": 51,
+        "ayah": 1
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "primary": [
+          144,
+          94
+        ],
+        "dot": [
+          178,
+          88
+        ],
+        "second": [
+          91,
+          108
+        ],
+        "card": [
+          209,
+          103
+        ]
+      },
+      "night": {
+        "primary": [
+          144,
+          94
+        ],
+        "dot": [
+          178,
+          88
+        ],
+        "second": [
+          91,
+          108
+        ],
+        "card": [
+          209,
+          103
+        ]
+      }
+    },
+    "day": {
+      "primary": "#6A4416",
+      "dot": "#8A3F1E",
+      "second": "#5A5F42",
+      "card": "#855A22",
+      "text": "#2A2015"
+    },
+    "night": {
+      "primary": "#E8C99A",
+      "dot": "#E3A27E",
+      "second": "#C2C29C",
+      "card": "#5A4120",
+      "text": "#EEE6D9"
+    }
+  },
+  "zar": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_zar",
+    "references": [
+      {
+        "surah": 48,
+        "ayah": 29
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "primary": [
+          178,
+          80
+        ],
+        "dot": [
+          178,
+          56
+        ],
+        "second": [
+          160,
+          92
+        ],
+        "card": [
+          194,
+          94
+        ]
+      },
+      "night": {
+        "primary": [
+          178,
+          80
+        ],
+        "dot": [
+          178,
+          56
+        ],
+        "second": [
+          160,
+          92
+        ],
+        "card": [
+          194,
+          94
+        ]
+      }
+    },
+    "day": {
+      "primary": "#2E5422",
+      "dot": "#7A5A0E",
+      "second": "#4A6A28",
+      "card": "#3A6A2B",
+      "text": "#1B2216"
+    },
+    "night": {
+      "primary": "#B2D69C",
+      "dot": "#DCC07E",
+      "second": "#B4CC8C",
+      "card": "#2F4D24",
+      "text": "#E5EBDF"
+    }
+  },
+  "mara": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_mara",
+    "references": [
+      {
+        "surah": 87,
+        "ayah": 4
+      },
+      {
+        "surah": 87,
+        "ayah": 5
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "primary": [
+          135,
+          99
+        ],
+        "dot": [
+          101,
+          106
+        ],
+        "second": [
+          212,
+          101
+        ],
+        "card": [
+          175,
+          104
+        ]
+      },
+      "night": {
+        "primary": [
+          135,
+          99
+        ],
+        "dot": [
+          101,
+          106
+        ],
+        "second": [
+          212,
+          101
+        ],
+        "card": [
+          175,
+          104
+        ]
+      }
+    },
+    "day": {
+      "primary": "#3B4F2E",
+      "dot": "#6B4A2A",
+      "second": "#4F693B",
+      "card": "#45603A",
+      "text": "#1C211A"
+    },
+    "night": {
+      "primary": "#BACB98",
+      "dot": "#D9B48E",
+      "second": "#AFC594",
+      "card": "#3D4A2C",
+      "text": "#E6E9DF"
+    }
+  },
+  "shajara": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_shajara",
+    "references": [
+      {
+        "surah": 14,
+        "ayah": 24
+      },
+      {
+        "surah": 14,
+        "ayah": 25
+      }
+    ],
+    "hadith": [
+      {
+        "book": "b",
+        "n": 4698,
+        "subject": null
+      }
+    ],
+    "points": {
+      "day": {
+        "primary": [
+          148,
+          65
+        ],
+        "dot": [
+          172,
+          73
+        ],
+        "second": [
+          166,
+          48
+        ],
+        "card": [
+          159,
+          104
+        ]
+      },
+      "night": {
+        "primary": [
+          148,
+          65
+        ],
+        "dot": [
+          172,
+          73
+        ],
+        "second": [
+          166,
+          48
+        ],
+        "card": [
+          159,
+          104
+        ]
+      }
+    },
+    "day": {
+      "primary": "#2D4A1E",
+      "dot": "#7A4E1E",
+      "second": "#3C652A",
+      "card": "#365524",
+      "text": "#1B2118"
+    },
+    "night": {
+      "primary": "#B0D29A",
+      "dot": "#D8B07A",
+      "second": "#9EC58E",
+      "card": "#2E4720",
+      "text": "#E3E8DF"
+    }
+  },
+  "tayr": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_tayr",
+    "references": [
+      {
+        "surah": 67,
+        "ayah": 19
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "primary": [
+          149,
+          71
+        ],
+        "dot": [
+          247,
+          104
+        ],
+        "second": [
+          209,
+          82
+        ],
+        "card": [
+          99,
+          45
+        ]
+      },
+      "night": {
+        "primary": [
+          149,
+          71
+        ],
+        "dot": [
+          247,
+          104
+        ],
+        "second": [
+          209,
+          82
+        ],
+        "card": [
+          99,
+          45
+        ]
+      }
+    },
+    "day": {
+      "primary": "#1D5E6B",
+      "dot": "#7A4614",
+      "second": "#2A6867",
+      "card": "#246E7C",
+      "text": "#18272A"
+    },
+    "night": {
+      "primary": "#9DD9E3",
+      "dot": "#D9B086",
+      "second": "#95D1CD",
+      "card": "#23555D",
+      "text": "#E3EFF0"
+    }
+  },
+  "zill": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_zill",
+    "references": [
+      {
+        "surah": 25,
+        "ayah": 45
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "primary": [
+          142,
+          108
+        ],
+        "dot": [
+          223,
+          102
+        ],
+        "second": [
+          271,
+          110
+        ],
+        "card": [
+          185,
+          105
+        ]
+      },
+      "night": {
+        "primary": [
+          142,
+          108
+        ],
+        "dot": [
+          223,
+          102
+        ],
+        "second": [
+          271,
+          110
+        ],
+        "card": [
+          185,
+          105
+        ]
+      }
+    },
+    "day": {
+      "primary": "#5C5310",
+      "dot": "#716005",
+      "second": "#3E5680",
+      "card": "#7E6D0E",
+      "text": "#25240F"
+    },
+    "night": {
+      "primary": "#C7CBE8",
+      "dot": "#D6CF8A",
+      "second": "#9FA9CF",
+      "card": "#2E3150",
+      "text": "#E4E5ED"
+    }
+  },
+  "fulk": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_fulk",
+    "references": [
+      {
+        "surah": 55,
+        "ayah": 24
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "primary": [
+          192,
+          106
+        ],
+        "dot": [
+          132,
+          101
+        ],
+        "second": [
+          247,
+          94
+        ],
+        "card": [
+          148,
+          81
+        ]
+      },
+      "night": {
+        "primary": [
+          192,
+          106
+        ],
+        "dot": [
+          132,
+          101
+        ],
+        "second": [
+          247,
+          94
+        ],
+        "card": [
+          148,
+          81
+        ]
+      }
+    },
+    "day": {
+      "primary": "#1D376B",
+      "dot": "#646310",
+      "second": "#2F5374",
+      "card": "#24427C",
+      "text": "#181E2A"
+    },
+    "night": {
+      "primary": "#9DB6E3",
+      "dot": "#D8D986",
+      "second": "#95B7D1",
+      "card": "#23385D",
+      "text": "#E3E8F0"
+    }
+  },
+  "asr": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_asr",
+    "references": [
+      {
+        "surah": 103,
+        "ayah": 1
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "primary": [
+          127,
+          108
+        ],
+        "dot": [
+          105,
+          97
+        ],
+        "second": [
+          289,
+          99
+        ],
+        "card": [
+          197,
+          98
+        ]
+      },
+      "night": {
+        "primary": [
+          127,
+          108
+        ],
+        "dot": [
+          313,
+          97
+        ],
+        "second": [
+          91,
+          73
+        ],
+        "card": [
+          197,
+          98
+        ]
+      }
+    },
+    "day": {
+      "primary": "#5C3510",
+      "dot": "#8A4106",
+      "second": "#386573",
+      "card": "#7E410E",
+      "text": "#251C0F"
+    },
+    "night": {
+      "primary": "#C7D9E8",
+      "dot": "#D6B18A",
+      "second": "#9FBDCF",
+      "card": "#2E3F50",
+      "text": "#E4E9ED"
+    }
+  },
+  "mamdud": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_mamdud",
+    "references": [
+      {
+        "surah": 56,
+        "ayah": 28
+      },
+      {
+        "surah": 56,
+        "ayah": 29
+      },
+      {
+        "surah": 56,
+        "ayah": 30
+      }
+    ],
+    "hadith": [
+      {
+        "book": "b",
+        "n": 4881,
+        "subject": null
+      }
+    ],
+    "points": {
+      "day": {
+        "primary": [
+          110,
+          70
+        ],
+        "dot": [
+          179,
+          61
+        ],
+        "second": [
+          147,
+          52
+        ],
+        "card": [
+          185,
+          108
+        ]
+      },
+      "night": {
+        "primary": [
+          110,
+          70
+        ],
+        "dot": [
+          179,
+          61
+        ],
+        "second": [
+          147,
+          52
+        ],
+        "card": [
+          185,
+          108
+        ]
+      }
+    },
+    "day": {
+      "primary": "#144035",
+      "dot": "#9A332B",
+      "second": "#2F6B50",
+      "card": "#1E5240",
+      "text": "#17221C"
+    },
+    "night": {
+      "primary": "#9CCFBA",
+      "dot": "#E59E9A",
+      "second": "#8FCCB0",
+      "card": "#245A4A",
+      "text": "#E3EDE8"
+    }
+  },
+  "anhar": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_anhar",
+    "references": [
+      {
+        "surah": 47,
+        "ayah": 15
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "primary": [
+          90,
+          96
+        ],
+        "dot": [
+          268,
+          95
+        ],
+        "second": [
+          176,
+          94
+        ],
+        "card": [
+          115,
+          76
+        ]
+      },
+      "night": {
+        "primary": [
+          90,
+          96
+        ],
+        "dot": [
+          268,
+          95
+        ],
+        "second": [
+          176,
+          94
+        ],
+        "card": [
+          115,
+          76
+        ]
+      }
+    },
+    "day": {
+      "primary": "#1D626B",
+      "dot": "#7A4014",
+      "second": "#296560",
+      "card": "#24727C",
+      "text": "#18272A"
+    },
+    "night": {
+      "primary": "#9DDCE3",
+      "dot": "#D9AC86",
+      "second": "#95D1CA",
+      "card": "#23575D",
+      "text": "#E3EFF0"
+    }
+  },
+  "ghuraf": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_ghuraf",
+    "references": [
+      {
+        "surah": 39,
+        "ayah": 20
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "primary": [
+          266,
+          92
+        ],
+        "dot": [
+          246,
+          86
+        ],
+        "second": [
+          208,
+          107
+        ],
+        "card": [
+          275,
+          75
+        ]
+      },
+      "night": {
+        "primary": [
+          266,
+          92
+        ],
+        "dot": [
+          246,
+          86
+        ],
+        "second": [
+          208,
+          107
+        ],
+        "card": [
+          275,
+          75
+        ]
+      }
+    },
+    "day": {
+      "primary": "#4A3A12",
+      "dot": "#86610E",
+      "second": "#4B6175",
+      "card": "#5A4718",
+      "text": "#222019"
+    },
+    "night": {
+      "primary": "#E4D3A6",
+      "dot": "#DCC58E",
+      "second": "#ABC0D2",
+      "card": "#4E4220",
+      "text": "#EDEAE0"
+    }
+  },
+  "qutuf": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_qutuf",
+    "references": [
+      {
+        "surah": 69,
+        "ayah": 23
+      },
+      {
+        "surah": 76,
+        "ayah": 14
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "primary": [
+          150,
+          79
+        ],
+        "dot": [
+          210,
+          101
+        ],
+        "second": [
+          187,
+          85
+        ],
+        "card": [
+          160,
+          110
+        ]
+      },
+      "night": {
+        "primary": [
+          150,
+          79
+        ],
+        "dot": [
+          210,
+          101
+        ],
+        "second": [
+          187,
+          85
+        ],
+        "card": [
+          160,
+          110
+        ]
+      }
+    },
+    "day": {
+      "primary": "#254A1E",
+      "dot": "#6E2E30",
+      "second": "#33652A",
+      "card": "#2D5524",
+      "text": "#1A2118"
+    },
+    "night": {
+      "primary": "#A6D29A",
+      "dot": "#D7A0A2",
+      "second": "#95C58E",
+      "card": "#274720",
+      "text": "#E2E8DF"
+    }
+  },
+  "khiyam": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_khiyam",
+    "references": [
+      {
+        "surah": 55,
+        "ayah": 72
+      }
+    ],
+    "hadith": [
+      {
+        "book": "b",
+        "n": 4879,
+        "subject": null
+      },
+      {
+        "book": "m",
+        "n": 2838,
+        "subject": null
+      }
+    ],
+    "points": {
+      "day": {
+        "primary": [
+          180,
+          98
+        ],
+        "dot": [
+          200,
+          85
+        ],
+        "second": [
+          150,
+          94
+        ],
+        "card": [
+          176,
+          75
+        ]
+      },
+      "night": {
+        "primary": [
+          180,
+          98
+        ],
+        "dot": [
+          200,
+          85
+        ],
+        "second": [
+          150,
+          94
+        ],
+        "card": [
+          176,
+          75
+        ]
+      }
+    },
+    "day": {
+      "primary": "#201D6B",
+      "dot": "#4A6A10",
+      "second": "#2F3A74",
+      "card": "#27247C",
+      "text": "#19182A"
+    },
+    "night": {
+      "primary": "#9E9DE3",
+      "dot": "#BAD986",
+      "second": "#95A1D1",
+      "card": "#34336B",
+      "text": "#E3E3F0"
+    }
+  },
+  "nur": {
+    "roles": [
+      "primary",
+      "dot",
+      "second",
+      "card"
+    ],
+    "note": "r4_nur",
+    "references": [
+      {
+        "surah": 24,
+        "ayah": 35
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "primary": [
+          157,
+          81
+        ],
+        "dot": [
+          180,
+          96
+        ],
+        "second": [
+          181,
+          76
+        ],
+        "card": [
+          202,
+          102
+        ]
+      },
+      "night": {
+        "primary": [
+          157,
+          81
+        ],
+        "dot": [
+          180,
+          96
+        ],
+        "second": [
+          181,
+          76
+        ],
+        "card": [
+          202,
+          102
+        ]
+      }
+    },
+    "day": {
+      "primary": "#4A3A12",
+      "dot": "#86610E",
+      "second": "#4B6175",
+      "card": "#5A4718",
+      "text": "#222019"
+    },
+    "night": {
+      "primary": "#E4D3A6",
+      "dot": "#DCC58E",
+      "second": "#ABC0D2",
+      "card": "#4E4220",
+      "text": "#EDEAE0"
+    }
+  },
+  "sinwan": {
+    "roles": [
+      "bg",
+      "primary",
+      "dot",
+      "second"
+    ],
+    "note": "d6_note_sinwan",
+    "references": [
+      {
+        "surah": 13,
+        "ayah": 4
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "bg": [
+          169,
+          100
+        ],
+        "primary": [
+          262,
+          99
+        ],
+        "dot": [
+          130,
+          77
+        ],
+        "second": [
+          73,
+          68
+        ]
+      },
+      "night": {
+        "bg": [
+          212,
+          26
+        ],
+        "primary": [
+          262,
+          99
+        ],
+        "dot": [
+          130,
+          77
+        ],
+        "second": [
+          73,
+          68
+        ]
+      }
+    },
+    "day": {
+      "bg": "#F4EFE4",
+      "primary": "#5B2B4C",
+      "dot": "#9A3F25",
+      "second": "#3F6232",
+      "text": "#241C20"
+    },
+    "night": {
+      "bg": "#1C1620",
+      "primary": "#D8AECB",
+      "dot": "#E6A28C",
+      "second": "#ABC79A",
+      "text": "#ECE4E9"
+    }
+  },
+  "mountains": {
+    "roles": [
+      "bg",
+      "dot",
+      "text"
+    ],
+    "note": "d6_note_mountains",
+    "references": [
+      {
+        "surah": 35,
+        "ayah": 27
+      }
+    ],
+    "hadith": [],
+    "points": {
+      "day": {
+        "bg": [
+          157,
+          84
+        ],
+        "dot": [
+          232,
+          91
+        ],
+        "text": [
+          117,
+          86
+        ]
+      },
+      "night": {
+        "bg": [
+          117,
+          86
+        ],
+        "dot": [
+          232,
+          91
+        ],
+        "text": [
+          157,
+          84
+        ]
+      }
+    },
+    "day": {
+      "bg": "#FFFFFF",
+      "dot": "#8E0016",
+      "text": "#000000"
+    },
+    "night": {
+      "bg": "#000000",
+      "dot": "#FF9C9C",
+      "text": "#FFFFFF"
+    }
+  }
+}

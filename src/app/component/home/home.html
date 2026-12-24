@@ -35,7 +35,7 @@
         <i></i>{{ 'directions.' + settings.preferences().direction | translate }}<tj-icon name="next" class="size-4 rotate-90" />
       </a>
       <span></span>
-      <a [routerLink]="['/', lang(), 'sections', 'f19']">{{ 'f19' | translate }}</a>
+      <a [routerLink]="['/', lang(), 'why', settings.preferences().direction]">{{ 'f19' | translate }}</a>
     </div>
   </div>
 </section>

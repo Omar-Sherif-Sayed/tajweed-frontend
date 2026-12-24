@@ -315,6 +315,19 @@ export const DEFAULT_DIRECTION = '${directionIds[0]}';
 `;
 writeFileSync(join(root, 'src', 'app', 'shared', 'constants', 'directions.ts'), ts, 'utf8');
 
+// The explanation page is lazy. Export only the colours it uses, with the original coordinates and references.
+const reasons = {};
+for (const [id, { light, dark, roles, note, ayat, hadith, points }] of Object.entries(tokens.directions)) {
+  const references = ayat.map((ref) => {
+    if (!/^\d+:\d+$/.test(ref)) throw new Error('Invalid reference for ' + id);
+    const [surah, ayah] = ref.split(':').map(Number);
+    return { surah, ayah };
+  });
+  const palette = (theme) => Object.fromEntries([...roles, 'text'].map((role) => [role, theme[role]]));
+  reasons[id] = { roles, note, references, hadith, points, day: palette(light), night: palette(dark) };
+}
+writeFileSync(join(root, 'src', 'app', 'shared', 'constants', 'design-reasons.json'), JSON.stringify(reasons, null, 2) + '\n');
+
 // ---------------------------------------------------------------------------------------------------------------
 // 3. Icons, logo, landscapes
 // ---------------------------------------------------------------------------------------------------------------

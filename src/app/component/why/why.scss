@@ -1,0 +1,39 @@
+h1, h2 { font-family: 'Amiri', serif; color: var(--t-ink); font-weight: 700; }
+h1 { margin-bottom: 6px; font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.35; text-wrap: balance; }
+h2 { margin-bottom: 12px; font-size: 1.48rem; line-height: 1.4; }
+.strip {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0 24px;
+  padding: 4px 4px 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--t-primary) var(--t-surface2);
+  scroll-padding-inline: 4px;
+}
+.strip a { flex: none; max-width: 100%; }
+.split, .sources { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 4%; align-items: center; }
+.info h2 { margin-top: 4px; font-size: clamp(1.75rem, 3vw, 2.45rem); }
+.figure { position: relative; container-type: inline-size; }
+.point {
+  position: absolute;
+  width: max(24px, 5cqw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.point:focus-within { z-index: 1; outline: 3px solid var(--t-dot); box-shadow: 0 0 0 5px var(--t-bg); }
+.point i {
+  width: 2.5cqw;
+  aspect-ratio: 1;
+  border: max(1px, .22cqw) solid;
+  border-radius: 50%;
+  box-shadow: 0 0 0 .7cqw var(--t-surface);
+}
+.point.active i { width: 3.06cqw; box-shadow: 0 0 0 .83cqw var(--t-ink); }
+.sources { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 18px; margin-top: 34px; }
+a:focus-visible { outline: 2px solid var(--t-dot); outline-offset: 2px; }
+@media (max-width: 960px) {
+  .split, .sources { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .preview { order: -1; }
+}

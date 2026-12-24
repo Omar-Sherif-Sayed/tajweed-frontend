@@ -1,0 +1,84 @@
+@let current = reason();
+@let active = selected();
+@let palette = colours();
+<h1>{{ 'f19' | translate }}</h1>
+<p class="text-[.97rem] text-muted">{{ 'd6_why_sub' | translate }}</p>
+<nav #strip class="strip" [attr.aria-label]="'firstLaunch.colours' | translate">
+  @for (item of directions; track item.id) {
+    <a class="design-chip" [routerLink]="['/', lang(), 'why', item.id]"
+      [attr.data-direction-id]="item.id" [attr.aria-current]="item.id === direction() ? 'page' : null">
+      {{ 'directions.' + item.id | translate }}
+    </a>
+  }
+</nav>
+<section class="split">
+  <div class="info">
+    <div class="font-bold text-dot">{{ 'directions.' + direction() | translate }}</div>
+    <div aria-live="polite" aria-atomic="true">
+      <h2>{{ 'role_' + active | translate }}</h2>
+      <div class="mb-3 flex items-center gap-3">
+        <i class="size-[35px] rounded-full border border-border" [style.background]="palette[active]"></i>
+        <code dir="ltr" class="text-muted">{{ palette[active] }}</code>
+      </div>
+    </div>
+    <p>{{ current.note | translate }}</p>
+    <p class="mt-3.5 border-s-[3px] border-dot px-3 py-1 text-[.88rem] text-muted">{{ 'disclaimer' | translate }}</p>
+  </div>
+  <div class="preview">
+    <div class="figure" dir="ltr">
+      <tj-painting [direction]="direction()" [eager]="true" sizes="(max-width: 960px) 92vw, min(57vw, 758px)" />
+      @for (pt of points(); track pt.role) {
+        <span class="point" [class.active]="pt.role === active" [style.inset-inline-start.%]="pt.x" [style.top.%]="pt.y">
+          <tj-choice [framed]="false" look="grid size-full place-items-center rounded-full"
+            [label]="'role_' + pt.role | translate" [selected]="pt.role === active" (pressed)="selected.set(pt.role)">
+            <i [style.background]="palette[pt.role]" [style.border-color]="palette['text']"></i>
+          </tj-choice>
+        </span>
+      }
+    </div>
+    <div class="roles mt-3.5 flex flex-wrap justify-center gap-2">
+      @for (role of current.roles; track role) {
+        <tj-choice [framed]="false" look="design-chip" [selected]="role === active" (pressed)="selected.set(role)">
+          <i class="size-3.5 shrink-0 rounded-full border border-border" [style.background]="palette[role]"></i>
+          {{ 'role_' + role | translate }}
+        </tj-choice>
+      }
+    </div>
+    <p class="mt-2.5 text-center text-[.85rem] text-muted">{{ 'd6_points' | translate }}</p>
+  </div>
+</section>
+
+<div class="sources">
+  <section>
+    @if (current.references.length) {
+      <h2>{{ 'd6_from_quran' | translate }}</h2>
+      @for (ref of current.references; track ref.surah + ':' + ref.ayah) {
+        <tj-why-ayah [reference]="ref" />
+      }
+      @if (source(); as credit) {
+        <bdi dir="ltr" class="text-xs text-muted">
+          <a [href]="credit.sourceUrl" rel="noopener" class="underline">{{ credit.name }}</a> · {{ credit.licence }}
+        </bdi>
+      } @else {
+        <a class="text-sm underline" [routerLink]="['/', lang(), 'sources']">{{ 'nav.sources' | translate }}</a>
+      }
+    }
+  </section>
+  <section>
+    @if (current.hadith.length) {
+      <h2>{{ 'd6_from_sunnah' | translate }}</h2>
+      @for (item of current.hadith; track item.book + item.n) {
+        <div class="hadith border-t border-border py-4">
+          <b>{{ 'book_' + item.book | translate: { n: num(item.n) } }}</b>
+          @if (item.subject) { <p class="text-muted">{{ item.subject | translate }}</p> }
+        </div>
+      }
+    }
+    <h2 [class.mt-6]="current.hadith.length">{{ 'd6_logo' | translate }}</h2>
+    <div class="flex items-center gap-[18px] border-t border-border py-4">
+      <tj-logo-mark class="size-24 shrink-0" />
+      <p>{{ 'd6_logo_note' | translate }}</p>
+    </div>
+  </section>
+</div>
+<a class="inline-flex min-h-11 items-center text-sm text-muted underline" [href]="report()" rel="noopener">{{ 'common.report' | translate }}</a>

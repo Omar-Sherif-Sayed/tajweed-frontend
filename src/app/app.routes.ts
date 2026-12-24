@@ -1,8 +1,14 @@
+import { inject } from '@angular/core';
+import { DIRECTIONS } from '@shared/constants/directions';
+import { SettingsService } from '@shared/service/settings.service';
 import { Routes } from '@angular/router';
 import { FirstLaunchComponent } from '@component/onboarding/first-launch';
 import { NotFoundComponent } from '@component/not-found/not-found';
 import { MainLayoutComponent } from '@shared/layout/main-layout';
 import { firstLaunchResolver, languageMatch, languageResolver } from '@shared/routing/language';
+
+/** Resolve both the short address and the old F19 link using the current preference. */
+const preferredDesign = (): string => 'why/' + inject(SettingsService).preferences().direction;
 
 /**
  * The routes. `/` is the first launch (the server sends a returning visitor straight to `/<lang>/` — `server.ts`);
@@ -69,6 +75,13 @@ export const routes: Routes = [
       { path: 'mosques', loadComponent: () => import('@component/mosques/mosques').then((m) => m.MosquesComponent) },
       { path: 'settings', loadComponent: () => import('@component/settings/settings').then((m) => m.SettingsComponent) },
       { path: 'sections', loadComponent: () => import('@component/sections/sections').then((m) => m.SectionsComponent) },
+      { path: 'sections/f19', pathMatch: 'full', redirectTo: preferredDesign },
+      { path: 'why', pathMatch: 'full', redirectTo: preferredDesign },
+      {
+        path: 'why/:direction',
+        canMatch: [(_route, segments) => DIRECTIONS.some((d) => d.id === segments[1]?.path)],
+        loadComponent: () => import('@component/why/why').then((m) => m.WhyComponent),
+      },
       { path: 'sections/:id', loadComponent: () => import('@component/sections/section').then((m) => m.SectionComponent) },
       { path: 'privacy', loadComponent: () => import('@component/privacy/privacy').then((m) => m.PrivacyComponent) },
       { path: '**', component: NotFoundComponent },
