@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, ElementRef, input, output, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, output, viewChild } from '@angular/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { SettingsService } from '@shared/service/settings.service';
+import { localDigits, plainNumber } from '@shared/utils/digits';
 import { IconComponent } from '../icon/icon';
 
 /**
@@ -8,6 +10,9 @@ import { IconComponent } from '../icon/icon';
  * (the author's rule: pages never import the UI library directly). The page writes the field's visible label beside
  * it as before; {@link label} is its name for screen readers. {@link valueChange} follows every key; {@link committed}
  * comes when the visitor leaves the field or presses Enter in a number field.
+ *
+ * In Arabic a number field shows and takes «١٢٣» (the author, 2026-12-25). The browser's own number field writes 0 – 9 only
+ * and refuses the digits of an Arabic keyboard, so there it is a text field; the page still receives 0 – 9.
  */
 @Component({
   selector: 'tj-text-field',
@@ -32,9 +37,9 @@ import { IconComponent } from '../icon/icon';
         <input
           #field
           matInput
-          [type]="type()"
+          [type]="arabicNumber() ? 'text' : type()"
           [placeholder]="placeholder()"
-          [value]="value()"
+          [value]="shown()"
           [id]="fieldId() ?? ''"
           [attr.name]="name()"
           [attr.min]="min()"
@@ -50,7 +55,8 @@ import { IconComponent } from '../icon/icon';
       }
     </mat-form-field>
   `,
-  host: { class: 'block' },
+  // `dir` belongs to the writing inside: left on the host it breaks the frame's corners in a right-to-left page.
+  host: { class: 'block', '[attr.dir]': 'null' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TextFieldComponent {
@@ -105,18 +111,52 @@ export class TextFieldComponent {
   /** The native field, for {@link focus}. */
   private readonly field = viewChild<ElementRef<HTMLInputElement | HTMLTextAreaElement>>('field');
 
+  /** The interface language, for the digits. */
+  private readonly settings = inject(SettingsService);
+
+  /** Whether this is a number field of the Arabic interface. */
+  protected readonly arabicNumber = computed(() => this.type() === 'number' && this.settings.preferences().lang === 'ar');
+
+  /** The value in the digits of the interface. */
+  protected readonly shown = computed(() => (this.arabicNumber() ? localDigits(String(this.value() ?? ''), 'ar') : this.value()));
+
   /** Puts the keyboard's focus in the field (a search box opened by the visitor). */
   focus(): void {
     this.field()?.nativeElement.focus();
   }
 
   /**
-   * The field's text.
+   * The field's text. An Arabic number is written again with «١٢٣» where the caret stands, and read with 0 – 9.
    *
    * @param event the field's input or change event
    * @returns its value
    */
   protected read(event: Event): string {
-    return (event.target as HTMLInputElement | HTMLTextAreaElement).value;
+    const field = event.target as HTMLInputElement | HTMLTextAreaElement;
+    if (!this.arabicNumber()) {
+      return field.value;
+    }
+    const number = plainNumber(field.value);
+    const caret = plainNumber(field.value.slice(0, field.selectionStart ?? field.value.length)).length;
+    field.value = localDigits(number, 'ar');
+    field.setSelectionRange(caret, caret);
+    field.setCustomValidity(this.outOfRange(number));
+    return number;
+  }
+
+  /**
+   * The browser's own words for a number outside {@link min} and {@link max}, as its number field says them.
+   *
+   * @param number the number, with 0 – 9
+   * @returns the message; empty when the number is accepted
+   */
+  private outOfRange(number: string): string {
+    const probe = document.createElement('input');
+    probe.type = 'number';
+    probe.min = String(this.min() ?? '');
+    probe.max = String(this.max() ?? '');
+    probe.step = this.step() ?? (this.inputmode() === 'decimal' ? 'any' : '1');
+    probe.value = number;
+    return probe.validationMessage;
   }
 }

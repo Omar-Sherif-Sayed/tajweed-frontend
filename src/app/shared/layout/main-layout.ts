@@ -8,6 +8,7 @@ import { LogoMarkComponent } from '@shared/component/general/icon/logo-mark';
 import { HijriService } from '@shared/service/hijri.service';
 import { MinuteClock } from '@shared/service/minute-clock.service';
 import { SettingsService } from '@shared/service/settings.service';
+import { intlLocale } from '@shared/utils/digits';
 
 /** A single set of links moves to the foot of narrow screens. */
 const LINKS = [
@@ -53,7 +54,7 @@ export class MainLayoutComponent {
   /** Time in the current language. */
   protected readonly time = computed(() => {
     const now = this.now();
-    return now ? new Intl.DateTimeFormat(this.lang(), { hour: 'numeric', minute: '2-digit' }).format(now) : '';
+    return now ? new Intl.DateTimeFormat(intlLocale(this.lang()), { hour: 'numeric', minute: '2-digit' }).format(now) : '';
   });
 
   /** The top bar. */

@@ -13,7 +13,7 @@
       <a [href]="app.author.link" class="underline" rel="noopener">{{ app.author.name }}</a>
     </dd>
     <dt class="text-muted">{{ 'about.apiVersion' | translate }}</dt>
-    <dd><bdi dir="ltr">{{ app.apiVersion }}</bdi></dd>
+    <dd><bdi dir="ltr">{{ app.apiVersion | localDigits: settings.preferences().lang }}</bdi></dd>
   </dl>
 }
 
@@ -23,7 +23,7 @@
     @for (s of content.sources; track s.code) {
       <li class="px-3 py-2">
         <a [href]="s.sourceUrl" class="font-semibold underline" rel="noopener">{{ s.name }}</a>
-        <span class="block text-xs text-muted">{{ s.licence }} · {{ s.obtainedOn }}</span>
+        <span class="block text-xs text-muted">{{ s.licence }} · {{ s.obtainedOn | localDigits: settings.preferences().lang }}</span>
       </li>
     }
   </ul>

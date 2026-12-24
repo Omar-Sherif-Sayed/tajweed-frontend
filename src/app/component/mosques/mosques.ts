@@ -8,6 +8,7 @@ import { MosqueService } from '@shared/service/integration/mosque/mosque.service
 import { PrayerSettings } from '@shared/service/prayer/prayer-settings.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { bearing, cellsAround, compassPoint, distanceKm } from '@shared/utils/mosques';
+import { intlLocale } from '@shared/utils/digits';
 
 /** A mosque with its distance and direction from the visitor. */
 interface NearMosque {
@@ -127,8 +128,8 @@ export class MosquesComponent {
    */
   protected distance(km: number): string {
     return km < 1
-      ? new Intl.NumberFormat(this.lang(), { style: 'unit', unit: 'meter', maximumFractionDigits: 0 }).format(Math.round(km * 100) * 10)
-      : new Intl.NumberFormat(this.lang(), { style: 'unit', unit: 'kilometer', maximumFractionDigits: 1 }).format(km);
+      ? new Intl.NumberFormat(intlLocale(this.lang()), { style: 'unit', unit: 'meter', maximumFractionDigits: 0 }).format(Math.round(km * 100) * 10)
+      : new Intl.NumberFormat(intlLocale(this.lang()), { style: 'unit', unit: 'kilometer', maximumFractionDigits: 1 }).format(km);
   }
 
   /**

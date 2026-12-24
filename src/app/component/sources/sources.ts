@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { CONTENT_SITES, WEB_FONTS, WEB_LIBRARIES } from '@shared/constants/web-credits';
+import { LocalDigitsPipe } from '@shared/pipes/local-digits.pipe';
 import { AppInfoService } from '@shared/service/integration/appinfo/appinfo.service';
 import { SettingsService } from '@shared/service/settings.service';
 
@@ -13,7 +14,7 @@ import { SettingsService } from '@shared/service/settings.service';
  */
 @Component({
   selector: 'tj-sources',
-  imports: [TranslatePipe],
+  imports: [LocalDigitsPipe, TranslatePipe],
   templateUrl: './sources.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -22,7 +23,7 @@ export class SourcesComponent {
   private readonly appInfo = inject(AppInfoService);
 
   /** The interface language. */
-  private readonly settings = inject(SettingsService);
+  protected readonly settings = inject(SettingsService);
 
   /** The content sources. */
   protected readonly content = injectQuery(() => ({

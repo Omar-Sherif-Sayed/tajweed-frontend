@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ZAKAT_BODIES, ZakatBody } from '@shared/constants/zakat-bodies';
+import { LocalDigitsPipe } from '@shared/pipes/local-digits.pipe';
 import { SettingsService } from '@shared/service/settings.service';
 import { egyptNisab, saudiNisab, zakatOn, ZakatOutcome } from '@shared/utils/zakat';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
+import { intlLocale } from '@shared/utils/digits';
 
 /** A body with its outcome for the amounts typed. */
 interface BodyOutcome {
@@ -21,13 +23,13 @@ interface BodyOutcome {
  */
 @Component({
   selector: 'tj-zakat',
-  imports: [TranslatePipe, TextFieldComponent],
+  imports: [LocalDigitsPipe, TranslatePipe, TextFieldComponent],
   templateUrl: './zakat.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ZakatComponent {
   /** The interface language. */
-  private readonly settings = inject(SettingsService);
+  protected readonly settings = inject(SettingsService);
 
   /** The money and savings. */
   protected readonly amount = signal<number | null>(null);
@@ -53,7 +55,7 @@ export class ZakatComponent {
   );
 
   /** The numbers' format in the interface language. */
-  private readonly format = computed(() => new Intl.NumberFormat(this.settings.preferences().lang, { maximumFractionDigits: 2 }));
+  private readonly format = computed(() => new Intl.NumberFormat(intlLocale(this.settings.preferences().lang), { maximumFractionDigits: 2 }));
 
   /**
    * Reads a typed number.

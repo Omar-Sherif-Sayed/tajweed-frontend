@@ -4,6 +4,7 @@ import { addDays, HIJRI_ADJUSTMENTS, hijriDay, HijriService } from '@shared/serv
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
 import { ToggleGroupComponent, ToggleOption } from '@shared/component/general/toggle-group/toggle-group';
+import { intlLocale } from '@shared/utils/digits';
 
 /** One day in the month's grid. */
 interface GridDay {
@@ -54,21 +55,21 @@ export class HijriComponent {
   /** The time where the visitor is. */
   protected readonly time = computed(() => {
     const now = this.now();
-    return now ? new Intl.DateTimeFormat(this.lang(), { hour: 'numeric', minute: '2-digit', weekday: 'long' }).format(now) : '';
+    return now ? new Intl.DateTimeFormat(intlLocale(this.lang()), { hour: 'numeric', minute: '2-digit', weekday: 'long' }).format(now) : '';
   });
 
   /** The month's name and year, in the interface language. */
   protected readonly monthTitle = computed(() => {
     const now = this.now();
     return now
-      ? new Intl.DateTimeFormat(`${this.lang()}-u-ca-islamic-umalqura`, { month: 'long', year: 'numeric' }).format(addDays(now, this.hijri.adjustment()))
+      ? new Intl.DateTimeFormat(intlLocale(this.lang(), 'islamic-umalqura'), { month: 'long', year: 'numeric' }).format(addDays(now, this.hijri.adjustment()))
       : '';
   });
 
   /** The short weekday names in the interface language, Sunday first (2026-11-22 was a Sunday). */
   protected readonly weekdays = computed(() => {
     const sunday = new Date(2026, 10, 22);
-    return Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(this.lang(), { weekday: 'short' }).format(addDays(sunday, i)));
+    return Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(intlLocale(this.lang()), { weekday: 'short' }).format(addDays(sunday, i)));
   });
 
   /** The days of the current Hijri month, with blanks before the first so it starts on its weekday. */
@@ -120,7 +121,7 @@ export class HijriComponent {
    * @returns e.g. «22 نوفمبر»
    */
   protected gregorian(d: Date): string {
-    return new Intl.DateTimeFormat(this.lang(), { day: 'numeric', month: 'short' }).format(d);
+    return new Intl.DateTimeFormat(intlLocale(this.lang()), { day: 'numeric', month: 'short' }).format(d);
   }
 
   /**
@@ -130,6 +131,6 @@ export class HijriComponent {
    * @returns e.g. «+1»
    */
   protected signed(n: number): string {
-    return new Intl.NumberFormat(this.lang(), { signDisplay: 'exceptZero' }).format(n);
+    return new Intl.NumberFormat(intlLocale(this.lang()), { signDisplay: 'exceptZero' }).format(n);
   }
 }

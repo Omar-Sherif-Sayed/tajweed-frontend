@@ -8,7 +8,7 @@
       @if (styleOf(r.recitation); as key) {
         {{ key | translate }}
       } @else {
-        {{ arabic() ? r.recitation.nameAr : r.recitation.nameEn }}
+        {{ (arabic() ? r.recitation.nameAr : r.recitation.nameEn) | localDigits: settings.preferences().lang }}
       }
     </p>
     <p class="text-sm">{{ arabic() ? r.recitation.riwayah.nameAr : r.recitation.riwayah.nameEn }}</p>
@@ -86,7 +86,7 @@
                 @if (styleOf(r); as key) {
                   {{ key | translate }}
                 } @else {
-                  {{ arabic() ? r.nameAr : r.nameEn }}
+                  {{ (arabic() ? r.nameAr : r.nameEn) | localDigits: settings.preferences().lang }}
                 }
               </span>
               <span class="block text-xs">

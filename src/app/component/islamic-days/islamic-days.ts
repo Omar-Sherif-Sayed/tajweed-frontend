@@ -8,6 +8,7 @@ import { HadithService } from '@shared/service/integration/hadith/hadith.service
 import { SettingsService } from '@shared/service/settings.service';
 import { NextBlessedDay, nextBlessedDays } from '@shared/utils/islamic-days';
 import { localNumber } from '@shared/utils/quran-text';
+import { intlLocale } from '@shared/utils/digits';
 
 /**
  * The blessed days (F35, design 3): Ramadan and its last ten nights, the two Eids, the first ten days of Dhul-Hijjah,
@@ -73,8 +74,8 @@ export class IslamicDaysComponent {
    */
   protected dates(d: NextBlessedDay): string {
     const lang = this.lang();
-    const greg = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d.date);
-    const hijri = new Intl.DateTimeFormat(`${lang}-u-ca-islamic-umalqura`, { day: 'numeric', month: 'long', year: 'numeric' }).format(
+    const greg = new Intl.DateTimeFormat(intlLocale(lang), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d.date);
+    const hijri = new Intl.DateTimeFormat(intlLocale(lang, 'islamic-umalqura'), { day: 'numeric', month: 'long', year: 'numeric' }).format(
       addDays(d.date, this.hijri.adjustment()),
     );
     return `${hijri} · ${greg}`;
@@ -88,7 +89,7 @@ export class IslamicDaysComponent {
    * @returns the phrase
    */
   protected relative(days: number): string {
-    return new Intl.RelativeTimeFormat(this.lang(), { numeric: 'auto' }).format(days, 'day');
+    return new Intl.RelativeTimeFormat(intlLocale(this.lang()), { numeric: 'auto' }).format(days, 'day');
   }
 
   /**

@@ -4,6 +4,7 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { ButtonComponent } from './button/button';
 import { ChoiceComponent } from './choice/choice';
 import { FileButtonComponent } from './file-button/file-button';
+import { SettingsService } from '@shared/service/settings.service';
 import { TextFieldComponent } from './text-field/text-field';
 import { ToggleGroupComponent, ToggleOption } from './toggle-group/toggle-group';
 
@@ -15,6 +16,7 @@ import { ToggleGroupComponent, ToggleOption } from './toggle-group/toggle-group'
     <tj-choice look="flex" [selected]="chosen() === 'a'" (pressed)="chosen.set('a')">card a</tj-choice>
     <tj-toggle-group [options]="options" [value]="days()" label="days" (valueChange)="days.set(+$event)" />
     <tj-text-field type="search" label="find" [value]="typed()" (valueChange)="typed.set($event)" />
+    <tj-text-field type="number" label="page" min="1" max="604" [value]="number()" (valueChange)="number.set($event)" />
     <tj-file-button accept=".json" (picked)="file.set($event.name)">load</tj-file-button>
   `,
 })
@@ -23,6 +25,7 @@ class PageComponent {
   readonly chosen = signal<string | null>(null);
   readonly days = signal(7);
   readonly typed = signal('');
+  readonly number = signal('12');
   readonly file = signal('');
   readonly options: ToggleOption[] = [
     { value: 7, label: '٧' },
@@ -49,6 +52,25 @@ describe('the wrappers of shared/component/general', () => {
     await fixture.whenStable();
     expect(fixture.componentInstance.on()).toBe(true);
     expect(button.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('tj-text-field writes a number with the digits of Arabic, takes either keyboard, and gives the page 0 – 9', async () => {
+    const fixture = await page();
+    const settings = TestBed.inject(SettingsService);
+    const field = (): HTMLInputElement => fixture.nativeElement.querySelector('input[aria-label="page"]');
+    settings.preferences.update((p) => ({ ...p, lang: 'en' }));
+    await fixture.whenStable();
+    expect([field().type, field().value]).toEqual(['number', '12']);
+    settings.preferences.update((p) => ({ ...p, lang: 'ar' }));
+    await fixture.whenStable();
+    expect([field().type, field().value]).toEqual(['text', '١٢']);
+    for (const typed of ['٢٥٥', '255']) {
+      field().value = typed;
+      field().dispatchEvent(new Event('input'));
+      await fixture.whenStable();
+      expect(fixture.componentInstance.number()).toBe('255');
+      expect(field().value).toBe('٢٥٥');
+    }
   });
 
   it('tj-choice is a real button, framed, and marks the chosen card', async () => {

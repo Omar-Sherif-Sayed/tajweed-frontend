@@ -145,6 +145,20 @@ test('both short design links honour the saved direction and previewing another 
   await expect(page.locator('tj-not-found')).toBeVisible();
 });
 
+test('numbers are «١٢٣» in Arabic only, and a number field takes them from either keyboard', async ({ page }) => {
+  await page.goto('/ar/quran');
+  const row = page.locator('tj-quran-index .design-row').nth(17);
+  await expect(row).toContainText('١١٠');
+  expect(await page.locator('main').innerText()).not.toMatch(/[0-9]/);
+  await expect(page.locator('header')).toContainText(/[٠-٩]:[٠-٩]{2}/);
+  await page.locator('#go-page').pressSequentially('٢9٣');
+  await expect(page.locator('#go-page')).toHaveValue('٢٩٣');
+  await page.locator('#go-page').press('Enter');
+  await expect(page).toHaveURL(/\/ar\/quran\/page\/293$/);
+  await page.goto('/en/quran');
+  await expect(page.locator('tj-quran-index .design-row').nth(17)).toContainText('110');
+});
+
 test('a printed page has its 15 lines, and the surah band reads «سورة الأعراف»', async ({ page }) => {
   await page.goto('/ar/quran/page/151');
   const first = page.locator('section.mpage').first();

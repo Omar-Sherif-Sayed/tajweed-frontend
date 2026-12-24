@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LocalDigitsPipe } from '@shared/pipes/local-digits.pipe';
 import { AppInfoService } from '@shared/service/integration/appinfo/appinfo.service';
 import { SettingsService } from '@shared/service/settings.service';
 
@@ -11,7 +12,7 @@ import { SettingsService } from '@shared/service/settings.service';
  */
 @Component({
   selector: 'tj-about',
-  imports: [TranslatePipe, RouterLink],
+  imports: [LocalDigitsPipe, TranslatePipe, RouterLink],
   templateUrl: './about.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -20,7 +21,7 @@ export class AboutComponent {
   private readonly appInfo = inject(AppInfoService);
 
   /** The page's language, part of the query keys (the answers are in that language). */
-  private readonly settings = inject(SettingsService);
+  protected readonly settings = inject(SettingsService);
 
   /** The application's facts. */
   protected readonly info = injectQuery(() => ({

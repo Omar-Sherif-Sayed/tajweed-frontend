@@ -1,5 +1,6 @@
 import { languageOf } from '@shared/constants/languages';
 import { DtoSurah } from '@shared/schema/response/quran';
+import { intlLocale } from '@shared/utils/digits';
 
 /**
  * A surah's name in an interface language: the Arabic name for the languages written in Arabic script, Tanzil's
@@ -41,14 +42,14 @@ export function mushafNumber(n: number): string {
 }
 
 /**
- * A number in the interface language's own digits and format (AGENTS.md §8.9).
+ * A number in the interface language's own digits and format (AGENTS.md §8.9); «١٢٣» in Arabic.
  *
  * @param n the number
  * @param lang the interface language
  * @returns the number, formatted
  */
 export function localNumber(n: number, lang: string): string {
-  return new Intl.NumberFormat(lang, { useGrouping: false }).format(n);
+  return new Intl.NumberFormat(intlLocale(lang), { useGrouping: false }).format(n);
 }
 
 /** An ayah's text split into the basmala heading and the rest. */

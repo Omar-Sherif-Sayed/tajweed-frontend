@@ -11,7 +11,7 @@
     @for (s of c.sources; track s.code) {
       <li class="px-3 py-2">
         <a [href]="s.sourceUrl" class="font-semibold underline" rel="noopener">{{ s.name }}</a>
-        <span class="block text-xs text-muted">{{ s.licence }} · {{ s.obtainedOn }}</span>
+        <span class="block text-xs text-muted">{{ s.licence }} · {{ s.obtainedOn | localDigits: settings.preferences().lang }}</span>
         <span class="block break-all font-mono text-[0.65rem] text-muted">SHA-256 {{ s.sha256 }}</span>
       </li>
     }

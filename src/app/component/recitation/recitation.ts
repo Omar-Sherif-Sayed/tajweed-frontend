@@ -7,6 +7,7 @@ import { PlayerService, RecitationMode } from '@shared/service/audio/player.serv
 import { RecitationChoice } from '@shared/service/audio/recitation-choice';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
+import { LocalDigitsPipe } from '@shared/pipes/local-digits.pipe';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber, surahName } from '@shared/utils/quran-text';
 import { filterReciters } from '@shared/utils/reciter-search';
@@ -27,7 +28,7 @@ const ARABIC_NAMES = ['ar', 'ur', 'fa', 'ps'];
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-recitation',
-  imports: [TranslatePipe, SelectComponent, ButtonComponent, ChoiceComponent, ToggleGroupComponent, TextFieldComponent],
+  imports: [LocalDigitsPipe, TranslatePipe, SelectComponent, ButtonComponent, ChoiceComponent, ToggleGroupComponent, TextFieldComponent],
   templateUrl: './recitation.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

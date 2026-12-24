@@ -51,8 +51,8 @@
       <ul class="mt-1 space-y-2">
         @for (f of o.body.fatwas; track f.url) {
           <li class="text-sm" dir="rtl" lang="ar">
-            <a class="font-bold text-dot underline" [href]="f.url" target="_blank" rel="noopener">{{ f.title }}</a>
-            <span class="block text-xs text-muted">{{ f.detail }}</span>
+            <a class="font-bold text-dot underline" [href]="f.url" target="_blank" rel="noopener">{{ f.title | localDigits: settings.preferences().lang }}</a>
+            <span class="block text-xs text-muted">{{ f.detail | localDigits: settings.preferences().lang }}</span>
           </li>
         }
       </ul>

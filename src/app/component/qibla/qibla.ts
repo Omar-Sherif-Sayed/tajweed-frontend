@@ -4,6 +4,7 @@ import { PlaceFormComponent } from '@shared/component/business/place-form/place-
 import { qiblaBearing } from '@shared/service/prayer/prayer-calc';
 import { PrayerSettings } from '@shared/service/prayer/prayer-settings.service';
 import { SettingsService } from '@shared/service/settings.service';
+import { intlLocale } from '@shared/utils/digits';
 
 /**
  * The Qibla (F10): the bearing from the visitor's place to the Kaaba along the great circle, calculated on the device.
@@ -34,7 +35,7 @@ export class QiblaComponent {
   /** The bearing written in the interface language, to a tenth of a degree. */
   protected readonly degrees = computed(() => {
     const b = this.bearing();
-    return b === null ? '' : new Intl.NumberFormat(this.settings.preferences().lang, { maximumFractionDigits: 1 }).format(b);
+    return b === null ? '' : new Intl.NumberFormat(intlLocale(this.settings.preferences().lang), { maximumFractionDigits: 1 }).format(b);
   });
 
   /** Shows the page's content in the browser. */

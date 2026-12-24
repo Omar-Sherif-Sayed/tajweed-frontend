@@ -137,8 +137,11 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   hydration (`afterNextRender`), so the server's page and the browser's agree.
 - **The Quran text** is drawn exactly as the backend sends it (parent `AGENTS.md` §6.1) in Amiri Quran: the basmala
   heading is the first ayah's own first four words (`splitBasmala`); search tints the matched words of the received text
-  (a display layer); the playing ayah and the markers are backgrounds. The mushaf's Arabic-Indic digits are used only
-  in the ayah-number markers; every other number is in the interface language's own digits (`localNumber`).
+  (a display layer); the playing ayah and the markers are backgrounds. The ayah-number markers have the mushaf's
+  digits in every language; every other number has the interface language's own.
+- **Digits (the author, 2026-12-25)** — «١٢٣» for every number of the Arabic interface. `shared/utils/digits.ts` is the one place: `localNumber` for a
+  number, `intlLocale(lang)` for every `Intl` formatter (never the bare language code), the `localDigits` pipe for a label that holds digits.
+  A `tj-text-field` of type number shows them, takes either keyboard and gives the page 0 – 9. Never applied to a text of a source.
 - **The printed pages** (`component/quran/mushaf`, design 3 «two pages like an open mushaf»; the author, 2026-11-26):
   `/v1/pages/{p}` gives each page's 15 lines as word positions in the Tanzil text (`mushaf_line`, 1.7.0);
   `layoutPage` takes those words from the ayahs' text split at single spaces and joins them back with single spaces —

@@ -4,6 +4,7 @@ import { SettingsService } from '@shared/service/settings.service';
 import { DAY_ITEMS, StudyService } from '@shared/service/study.service';
 import { dayKey } from '@shared/utils/study';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
+import { intlLocale } from '@shared/utils/digits';
 
 /** A day of the week shown. */
 interface ShownDay {
@@ -42,7 +43,7 @@ export class TrackerComponent {
     if (!now) {
       return [];
     }
-    const fmt = new Intl.DateTimeFormat(this.settings.preferences().lang, { weekday: 'short', day: 'numeric' });
+    const fmt = new Intl.DateTimeFormat(intlLocale(this.settings.preferences().lang), { weekday: 'short', day: 'numeric' });
     return Array.from({ length: 7 }, (_, i) => {
       const d = new Date(now);
       d.setDate(d.getDate() - i);

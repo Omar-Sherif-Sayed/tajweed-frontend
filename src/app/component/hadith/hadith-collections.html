@@ -75,7 +75,7 @@
         @for (h of page.hadiths; track h.number) {
           <li data-print-card class="rounded-2xl border border-rule bg-page p-4">
             <tj-text-toolbar class="mb-3 border-b border-border pb-2" section="hadith" [text]="copyText(h)" [source]="copySource(h)" />
-            <p class="text-xs font-bold text-muted">{{ 'hadith.number' | translate: { n: h.number } }}</p>
+            <p class="text-xs font-bold text-muted">{{ 'hadith.number' | translate: { n: h.number | localDigits: settings.preferences().lang } }}</p>
             <div class="mt-2 grid gap-4" [class.lg:grid-cols-2]="texts(h).length > 1" [style.zoom]="display.scale()">
               @for (t of texts(h); track t.language) {
                 <article [attr.lang]="t.language" [attr.dir]="t.language === 'ar' ? 'rtl' : 'ltr'">
