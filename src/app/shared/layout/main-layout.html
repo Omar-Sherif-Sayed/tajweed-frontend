@@ -1,53 +1,43 @@
-<header class="border-b border-border bg-surface">
-  <div class="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2.5">
-    <a [routerLink]="['/', language().code]" class="flex items-center gap-2">
-      <tj-logo-mark class="size-9" />
-      <span class="font-heading text-xl font-bold text-ink">{{ 'app.name' | translate }}</span>
+<header #top>
+  <div class="top">
+    <a [routerLink]="['/', lang()]" class="brand font-heading">
+      <tj-logo-mark />
+      {{ 'app.name' | translate }}
     </a>
-    <a
-      [routerLink]="['/', language().code, 'search']"
-      class="ms-auto flex size-9 items-center justify-center rounded-full border border-border"
-      [attr.aria-label]="'nav.search' | translate"
-    >
-      <tj-icon name="search" class="size-4" />
-    </a>
-    <tj-choice look="flex items-center gap-1.5 rounded-full px-3 py-1 text-sm" haspopup="dialog" (pressed)="pickerOpen.set(true)">
-      <tj-icon name="globe" class="size-4" />
-      <span [attr.lang]="language().code" [style.font-family]="language().font">{{ language().nativeName }}</span>
-    </tj-choice>
-  </div>
-  <nav class="mx-auto max-w-5xl overflow-x-auto px-2" [attr.aria-label]="'app.name' | translate">
-    <ul class="flex gap-1 whitespace-nowrap pb-2 text-sm">
+    <nav #nav [attr.aria-label]="'app.name' | translate">
       @for (link of links; track link.path) {
-        <li>
-          <a
-            [routerLink]="link.path ? ['/', language().code, link.path] : ['/', language().code]"
-            routerLinkActive="bg-dotsoft font-bold text-ink"
-            [routerLinkActiveOptions]="{ exact: !link.path }"
-            class="block rounded-full px-3 py-1 text-muted"
-          >
-            {{ link.key | translate }}
-          </a>
-        </li>
+        <a
+          [routerLink]="link.path ? ['/', lang(), link.path] : ['/', lang()]"
+          routerLinkActive="current"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: !link.path }"
+        >
+          <tj-icon [name]="link.icon" />
+          <span>{{ link.key | translate }}</span>
+        </a>
       }
-    </ul>
-  </nav>
+    </nav>
+    <div class="tools">
+      <a class="clock" [routerLink]="['/', lang(), 'hijri']" [attr.aria-label]="('home.hijriDate' | translate) + ' ' + date() + ' ' + time()">
+        <span>{{ date() }}</span>
+        <b>{{ time() }}</b>
+      </a>
+      <a class="tool" [routerLink]="['/', lang(), 'search']" [attr.aria-label]="'nav.search' | translate">
+        <tj-icon name="search" />
+      </a>
+      <tj-choice
+        [framed]="false" look="grid size-11 shrink-0 place-items-center rounded-full text-primary hover:bg-surface2"
+        [label]="(night() ? 'firstLaunch.day' : 'firstLaunch.night') | translate" (pressed)="toggleTheme()"
+      >
+        <tj-icon [name]="night() ? 'sun' : 'moon'" />
+      </tj-choice>
+      <a class="tool" [routerLink]="['/', lang(), 'settings']" [attr.aria-label]="'nav.settings' | translate">
+        <tj-icon name="dots" />
+      </a>
+    </div>
+  </div>
 </header>
-
-<main class="mx-auto max-w-5xl px-4 py-6" [class.pb-36]="player.active()">
+<main class="mx-auto max-w-5xl px-4 py-6">
   <router-outlet />
 </main>
-
-<tj-player-bar />
-
-@if (pickerOpen()) {
-  <!-- Loaded when first opened, with its search field, so the first page stays light. -->
-  @defer {
-    <tj-language-picker
-      [current]="language().code"
-      [suggested]="suggested"
-      (chosen)="chooseLanguage($event)"
-      (closed)="pickerOpen.set(false)"
-    />
-  }
-}
+<tj-player-bar #bar />
