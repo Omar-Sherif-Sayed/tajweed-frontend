@@ -76,7 +76,7 @@
 }
 <ul class="design-grid mt-2">
   @for (reciter of shown(); track reciter.id) {
-    <li class="design-row flex-col items-start justify-center">
+    <li class="design-row flex-col items-start">
       <p class="design-name">{{ arabic() ? reciter.nameAr : reciter.nameEn }}</p>
       <ul class="flex w-full flex-wrap gap-2">
         @for (r of reciter.recitations; track r.id) {
