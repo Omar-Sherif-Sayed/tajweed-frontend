@@ -1,0 +1,17 @@
+.groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4.5svh, 52px) clamp(28px, 5vw, 72px); }
+.group h2 { overflow-wrap: anywhere; hyphens: auto; margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--t-border);
+  font-size: 1.5rem; text-align: start; }
+.group ul { list-style: none; margin: 0; padding: 0; }
+.entry { display: flex; align-items: center; min-height: 46px; padding: 7px 10px; margin-inline: -10px; border-radius: 14px;
+  color: var(--t-ink); font-size: 1.02rem; line-height: 1.5; }
+.entry > span { min-width: 0; overflow-wrap: anywhere; }
+.entry small { display: block; font-size: .82rem; font-weight: 400; }
+.entry.off { color: var(--t-muted); }
+a.entry:hover, a.entry:focus-visible { background: color-mix(in srgb, var(--t-primary) 8%, transparent); }
+@media (max-width: 960px) { .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .groups { gap: 26px 20px; }
+  .group h2 { font-size: 1.22rem; margin-bottom: 4px; padding-bottom: 5px; }
+  .entry { padding: 6px; margin-inline: -6px; font-size: .94rem; min-height: 44px; }
+}
+a.entry:focus-visible { outline: 2px solid var(--t-dot); }
