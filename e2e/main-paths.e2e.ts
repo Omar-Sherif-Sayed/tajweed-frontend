@@ -213,6 +213,26 @@ test('playback keeps trying through a broken source and says it is reconnecting 
   await expect(page.getByRole('status').filter({ hasText: 'جارٍ إعادة الاتصال' })).toBeHidden({ timeout: 60_000 });
 });
 
+test('the seven tracker days fit a phone and keep the same choices at desktop width', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/ar/tracker');
+  const tracker = page.locator('tj-tracker');
+  const days = tracker.locator('tbody tr');
+  await expect(days).toHaveCount(7);
+  await expect(tracker.getByRole('button')).toHaveCount(42);
+  const first = days.first().getByRole('button').first();
+  await expect(first).toContainText('الفجر');
+  await first.press('Space');
+  await expect(first).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.reload();
+  await expect(tracker.locator('thead')).toContainText('الفجر');
+  await expect(first).toHaveAttribute('aria-pressed', 'true');
+  await first.press('Enter');
+  await expect(first).toHaveAttribute('aria-pressed', 'false');
+});
+
 test('prayer times are calculated for the visitor\'s place', async ({ page }) => {
   await page.goto('/ar/prayer');
   await page.getByRole('button', { name: 'استخدم موقعي' }).click();

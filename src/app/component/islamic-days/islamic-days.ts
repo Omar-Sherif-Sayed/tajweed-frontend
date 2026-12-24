@@ -17,6 +17,7 @@ import { intlLocale } from '@shared/utils/digits';
  * the browser; no reminder of any kind.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-islamic-days',
   imports: [TranslatePipe, RouterLink],
   templateUrl: './islamic-days.html',

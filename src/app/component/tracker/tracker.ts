@@ -19,6 +19,7 @@ interface ShownDay {
  * visitor — private, kept on the device only; no reminder.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-tracker',
   imports: [TranslatePipe, ChoiceComponent],
   templateUrl: './tracker.html',

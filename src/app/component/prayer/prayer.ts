@@ -13,6 +13,7 @@ import { PrayerSchedule } from '@shared/service/prayer/prayer-schedule.service';
  * can choose another method and the Asr school. The adhan (F9) waits for the muezzins' recordings.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-prayer',
   imports: [TranslatePipe, PlaceFormComponent, SelectComponent],
   templateUrl: './prayer.html',

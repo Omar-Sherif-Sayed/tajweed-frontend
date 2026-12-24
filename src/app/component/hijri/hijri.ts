@@ -22,6 +22,7 @@ interface GridDay {
  * days to match the country's announcement (the author, 2026-11-20), and the time where the visitor is.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-hijri',
   imports: [TranslatePipe, ToggleGroupComponent],
   templateUrl: './hijri.html',

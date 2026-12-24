@@ -3,7 +3,8 @@
 > **State (2026-12-25, ChatGPT)** — Design 7 covers the web layout, home, directory, Settings, first launch
 > and «Why this design?». All 29 directions use the WebP paintings, including in the reader's juz list.
 > Task 10A brings the same layout to the Quran index and surah reader, the ayah sheet, search, recitation,
-> radio, memorisation, khatma and notes. Review before 10B. See the [web plan](../tajweed-docs/docs/plan/design-7-web-plan.md).
+> radio, memorisation, khatma and notes. Task 10B adds prayer, Qibla, Hijri calendar, blessed days, tracker
+> and mosques. Review before 10C. See the [web plan](../tajweed-docs/docs/plan/design-7-web-plan.md).
 
 ## Read first
 

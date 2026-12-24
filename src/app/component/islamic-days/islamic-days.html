@@ -1,22 +1,22 @@
-<h1 class="font-heading text-2xl font-bold text-ink">{{ 'nav.islamicDays' | translate }}</h1>
-<p class="mt-1 text-sm text-muted">{{ 'islamicDays.note' | translate }}</p>
-<p class="mt-1 text-xs text-muted">{{ 'hijri.note' | translate }} · {{ 'common.noRemind' | translate }}</p>
+<h1 class="design-title">{{ 'nav.islamicDays' | translate }}</h1>
+<p class="text-muted">{{ 'islamicDays.note' | translate }}</p>
+<p class="mt-1 text-sm text-muted">{{ 'hijri.note' | translate }} · {{ 'common.noRemind' | translate }}</p>
 
-<ul class="mt-4 grid gap-3 sm:grid-cols-2">
+<ul class="grid gap-x-10 md:grid-cols-2">
   @for (d of days(); track d.rule.kind) {
-    <li class="rounded-2xl border border-border bg-surface p-4">
-      <div class="flex items-start gap-2">
-        <h2 class="flex-1 font-heading text-lg font-bold text-ink">{{ 'islamicDays.' + d.rule.kind | translate }}</h2>
-        <span class="shrink-0 rounded-full px-2 py-0.5 text-xs" [class.bg-primary]="d.inDays === 0" [class.text-onprimary]="d.inDays === 0" [class.bg-dotsoft]="d.inDays !== 0">
+    <li>
+      <div class="design-section flex flex-wrap items-start justify-between gap-2">
+        <h2 class="grow basis-48">{{ 'islamicDays.' + d.rule.kind | translate }}</h2>
+        <span class="rounded-full px-3 py-1 font-sans text-sm font-normal" [class.bg-primary]="d.inDays === 0" [class.text-onprimary]="d.inDays === 0" [class.bg-dotsoft]="d.inDays !== 0">
           {{ relative(d.inDays) }}
         </span>
       </div>
       <p class="mt-1 text-sm text-muted">{{ dates(d) }}</p>
-      <ul class="mt-2 flex flex-wrap gap-2">
+      <ul class="mt-3 flex flex-wrap gap-2">
         @for (id of d.rule.categoryIds; track id) {
           @if (category(id); as c) {
             <li>
-              <a [routerLink]="['/', lang(), 'hadith']" [queryParams]="{ category: c.id }" class="inline-block rounded-full border border-border px-3 py-1 text-xs text-ink hover:border-dot" [attr.lang]="c.titleLanguage">
+              <a [routerLink]="['/', lang(), 'hadith']" [queryParams]="{ category: c.id }" class="design-chip" [attr.lang]="c.titleLanguage">
                 {{ c.title }} · {{ num(c.hadithCount) }}
               </a>
             </li>
@@ -28,5 +28,5 @@
 </ul>
 
 @if (categories.data(); as c) {
-  <p class="mt-4 text-xs text-muted"><a [href]="c.credit.url" rel="noopener" class="underline">{{ c.credit.name }}</a></p>
+  <p class="design-meta mt-6"><a [href]="c.credit.url" rel="noopener" class="underline">{{ c.credit.name }}</a></p>
 }

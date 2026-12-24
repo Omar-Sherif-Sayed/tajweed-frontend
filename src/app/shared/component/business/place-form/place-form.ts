@@ -10,36 +10,37 @@ import { PrayerSettings } from '@shared/service/prayer/prayer-settings.service';
  */
 @Component({
   selector: 'tj-place-form',
+  host: { class: 'block' },
   imports: [TranslatePipe, ButtonComponent, TextFieldComponent],
   template: `
-    <div class="flex flex-wrap items-end gap-2 rounded-2xl border border-border bg-surface p-3 text-sm">
+    <div class="flex flex-wrap items-end gap-x-6 gap-y-3 border-b border-border pb-6 text-sm">
       <tj-button variant="filled" (pressed)="prayer.locate()">
         {{ 'prayer.useLocation' | translate }}
       </tj-button>
-      <form class="flex flex-wrap items-end gap-2" (submit)="$event.preventDefault(); save()">
-        <label class="block">
-          <span class="block text-xs text-muted">{{ 'prayer.latitude' | translate }}</span>
+      <form class="flex min-w-0 flex-wrap items-end gap-3" (submit)="$event.preventDefault(); save()">
+        <label class="min-w-0 grow basis-36 sm:max-w-48">
+          <span class="mb-1 block text-muted">{{ 'prayer.latitude' | translate }}</span>
           <tj-text-field
             type="number"
             step="any"
             min="-90"
             max="90"
             dir="ltr"
-            class="w-32"
+            class="w-full"
             [label]="'prayer.latitude' | translate"
             [value]="lat()"
             (valueChange)="lat.set($event)"
           />
         </label>
-        <label class="block">
-          <span class="block text-xs text-muted">{{ 'prayer.longitude' | translate }}</span>
+        <label class="min-w-0 grow basis-36 sm:max-w-48">
+          <span class="mb-1 block text-muted">{{ 'prayer.longitude' | translate }}</span>
           <tj-text-field
             type="number"
             step="any"
             min="-180"
             max="180"
             dir="ltr"
-            class="w-32"
+            class="w-full"
             [label]="'prayer.longitude' | translate"
             [value]="lng()"
             (valueChange)="lng.set($event)"
@@ -48,7 +49,7 @@ import { PrayerSettings } from '@shared/service/prayer/prayer-settings.service';
         <tj-button type="submit">{{ 'quran.go' | translate }}</tj-button>
       </form>
       @if (prayer.problem() || !prayer.place()) {
-        <p class="w-full text-xs text-muted" role="status">{{ 'prayer.noLocation' | translate }}</p>
+        <p class="w-full text-muted" role="status">{{ 'prayer.noLocation' | translate }}</p>
       }
     </div>
   `,

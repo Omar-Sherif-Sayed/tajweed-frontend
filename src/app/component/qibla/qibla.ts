@@ -11,6 +11,7 @@ import { intlLocale } from '@shared/utils/digits';
  * On a computer there is no compass, so the direction is shown in degrees from north on a fixed rose (AGENTS.md §8.5).
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-qibla',
   imports: [TranslatePipe, PlaceFormComponent],
   templateUrl: './qibla.html',

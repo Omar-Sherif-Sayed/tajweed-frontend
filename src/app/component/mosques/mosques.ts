@@ -38,6 +38,7 @@ const SHOWN = 30;
  * are measured here. A list, not a map: no tiles are fetched from OpenStreetMap. © OpenStreetMap contributors, ODbL.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-mosques',
   imports: [TranslatePipe, PlaceFormComponent],
   templateUrl: './mosques.html',
