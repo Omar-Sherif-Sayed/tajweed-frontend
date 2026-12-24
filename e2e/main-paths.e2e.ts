@@ -5,12 +5,40 @@ import { expect, test } from '@playwright/test';
  * one thing a visitor does; the texts are the Arabic interface's.
  */
 
-test('the home shows design 3\'s sections, and «كل الأقسام» lists F1 – F51', async ({ page }) => {
-  await page.goto('/ar');
-  await expect(page.getByRole('link', { name: 'القرآن', exact: true }).first()).toBeVisible();
-  await page.getByRole('link', { name: 'كل الأقسام' }).first().click();
+test('design 7 shows the painting, a place prompt and 27 destinations followed by the four Lives', async ({ page }) => {
+  const response = await page.goto('/ar');
+  expect(await response?.text()).toContain('/paintings/suhuf-day-384.webp 384w');
+  const home = page.locator('tj-home');
+  await expect(page.locator('header nav a')).toHaveCount(4);
+  await expect(page.locator('header nav a[aria-current="page"]')).toHaveAttribute('href', '/ar');
+  await expect(home.locator('.acts a').first()).toHaveAttribute('href', '/ar/quran/page/1');
+  await expect(home.locator('.choose')).toHaveAttribute('href', '/ar/prayer');
+  await expect(home.locator('.stops')).toHaveCount(0);
+  await expect(home.locator('.directory ul').first().locator('li')).toHaveCount(27);
+  await expect(home.locator('.biographies li')).toHaveCount(4);
+  await page.locator('header tj-choice button').click();
+  await expect(home.locator('tj-painting img')).toHaveAttribute('srcset', /suhuf-night-1536/);
+  await home.locator('.directory ul').first().locator('a').last().click();
   await expect(page).toHaveURL(/\/ar\/sections$/);
+  await expect(page.locator('tj-sections h1')).toHaveClass('sr-only');
+  await expect(page.locator('tj-sections h2')).toHaveCount(9);
   await expect(page.locator('tj-sections li')).toHaveCount(51);
+  await expect(page.locator('tj-sections tj-icon')).toHaveCount(0);
+});
+
+test('after Isha the home and the prayer page agree on the following Fajr', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 24, 23, 30));
+  await page.goto('/ar/prayer');
+  await page.getByRole('button', { name: 'استخدم موقعي' }).click();
+  const first = page.locator('tj-prayer section.bg-primary');
+  await expect(first).toContainText('الفجر');
+  const next = await first.locator('p').nth(1).innerText();
+  const remaining = await first.locator('p').last().innerText();
+  await page.locator('header nav a').first().click();
+  await expect(page.locator('tj-home .stops li')).toHaveCount(6);
+  await expect(page.locator('tj-home .prayer strong')).toContainText('الفجر');
+  await expect(page.locator('tj-home .prayer bdi')).toHaveText(next.split('·')[1].trim());
+  await expect(page.locator('tj-home .remaining')).toHaveText(remaining);
 });
 
 test('a printed page has its 15 lines, and the surah band reads «سورة الأعراف»', async ({ page }) => {

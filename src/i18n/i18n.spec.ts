@@ -52,11 +52,11 @@ describe('interface texts', () => {
     }
   });
 
-  it('name every colour direction of design 3', () => {
+  it('name every colour direction of design 7', () => {
     for (const d of DIRECTIONS) {
       expect(keys(en)).toContain(`directions.${d.id}`);
     }
-    expect(DIRECTIONS).toHaveLength(28);
+    expect(DIRECTIONS).toHaveLength(29);
     expect(DIRECTIONS.filter((d) => d.highContrast).map((d) => d.id)).toEqual(['mountains']);
   });
 

@@ -1,10 +1,9 @@
 # AGENTS.md — tajweed-frontend
 
-> **State (2026-11-26): scaffolded (`P0-08`).** Angular 22.3 with server-side rendering, the 22 languages in the URL
-> (`/ar/…`, `/en/…`), design 3's 28 colour directions day and night, the first launch as in design 3 (language,
-> colours, an example of Al-Fatihah from the backend, «Start»), Home (a frame), About (reads `/v1/app-info` and
-> `/v1/content-version`), 404. 14 unit tests, lint at 0 errors with TSDoc on everything, CI. Next: the reader and the
-> rest of phase 1 (`P1-W1 …`).
+> **State (2026-12-24, ChatGPT)** — Angular 22.3 with server rendering and 22 languages. Design 7 now covers the
+> shared layout, home and sections. The 29 saved directions work by day and night. The first launch and juz list
+> still use SVGs. The next review covers the paintings in Settings and first launch, and F19 (task 09).
+> See [the web plan](../tajweed-docs/docs/plan/design-7-web-plan.md).
 
 ## Read first
 
@@ -71,7 +70,7 @@ src/
   index.html                   <html lang dir data-direction data-night>, filled per request
   tailwind.css                 Tailwind, its colours and fonts mapped onto design 3's tokens
   styles.scss                  Material's theme mapped onto the tokens; the Quran text and ayah number styles
-  styles/_directions.scss      GENERATED: the 28 directions × day / night as CSS variables --t-<role>
+  styles/_directions.scss      GENERATED: the 29 directions × day / night as CSS variables --t-<role>
   styles/fonts.css             the fonts of every page; styles/fonts/<code>.css: one script's fonts, loaded only with
                                its language (angular.json: bundleName font-<code>, inject false)
   i18n/<code>.json             GENERATED: the interface texts of the 22 languages
@@ -94,7 +93,7 @@ src/
                                (design 3's SVGs, GENERATED icons.ts, logo.ts); wrappers.spec.ts
       component/business/      language-picker (the searchable list of 22), player-bar (the one player, on every page),
                                place-form (the place for prayer times and the Qibla)
-      layout/main-layout       brand, search, language button, the sections, the player bar
+      layout/main-layout       brand, four links, Hijri clock, search, theme, settings and player bar
       routing/language.ts      languageMatch (the URL's language), the resolvers, hreflang
       service/                 settings.service (language, appearance, cookie), preferences (the cookie),
                                translate-loader (the JSON files, bundled per language), integration/<area>/ (the API:
@@ -109,9 +108,10 @@ src/
       schema/response/         Dto* interfaces mirroring the backend
       constants/               languages (the 22, as data), directions (GENERATED), prayer-methods.json (GENERATED copy
                                of tajweed-docs/docs/data-sources/prayer-methods.json), web-credits (fonts, libraries, the content sites)
-tools/sync-design.mjs          copies the design from ../tajweed-docs: texts, tokens, icons, logo, landscapes
+tools/sync-design.mjs          syncs the design manifest, texts, icons and images from ../tajweed-docs
 tools/extra-texts.json         the interface texts the design does not have, in the 22 languages
-public/landscapes/             GENERATED copies of design 3's 56 landscapes (day and night)
+public/landscapes/             the 56 shared SVGs and two for Ṣinwān
+public/paintings/              GENERATED watercolours, three widths per theme and direction
 ```
 
 ## Conventions — with the real code as the example
@@ -212,13 +212,13 @@ public/landscapes/             GENERATED copies of design 3's 56 landscapes (day
   credit: QuranEnc's in their words — «Source: QuranEnc.com — {name} — version {v}» with its page and the translator;
   the Quran Foundation's — name, translator, the QuranEnc page that reviewed it. An ayah the source left empty (Korean
   20:5) says so, never filled from the other source. Arabic has no button; a language without a translation says so.
-- **The home as design 3 and «كل الأقسام»** (2026-12-01, the author's choice): the home shows every tile of design
-  3's home (tajweed, adhkar, duas, the library, the Names of Allah, the names of the Prophet ﷺ …) and the Lives row
-  last (prophets, Companions, caliphs, scholars). Where every section F1 – F51 stands on the web is one table,
-  `shared/constants/sections.ts` (ready, inside another page, waiting with its reason, phones only); a section not
-  ready yet opens `/sections/f<n>` (its name, that it is not ready, what it waits for — no content made up), and
-  `/sections` lists them all by design 3's groups. Names from the design (`feature.f<n>`, `sections.group.*`); a test
-  checks F1 – F51 once each and every link against the routes.
+- **Design 7 home and sections (2026-12-24, ChatGPT)** — Run `python -I docs/design/prototypes/tools/build_round7.py --data-only`
+  in the docs repository, then `node tools/sync-design.mjs` here. The generated `home-icons.ts` supplies the flat order.
+  `home.ts` maps labels to features in `shared/constants/sections.ts`, which owns the nine groups, states and routes.
+  Waiting items link to `/sections/f<n>`. F19 remains there until task 09. Only the main home painting has high priority.
+  `MinuteClock` starts after hydration. `PrayerSchedule` shares local calendar days, method, school and countdown between
+  the two pages. Keep the next prayer's own time after Isha. The four links move to the bottom at 720 px and below.
+  Language choice stays in Settings and first launch.
 - **Drop-down lists** (2026-12-01, the author: every list searchable): pages never use a native `<select>`; they use
   `tj-select` (`shared/component/general/select`) with `SelectOption`s — a button with the current choice that opens a
   list with a search box (↓ ↑ Enter Escape; `combobox` + `listbox` for screen readers), placed with `position: fixed`
@@ -246,7 +246,7 @@ public/landscapes/             GENERATED copies of design 3's 56 landscapes (day
   typed or read from the browser, kept on the device.
 - **Material, themed by design 3** (2026-12-09, the author kept Material over PrimeNG 22's licence): `styles.scss`
   maps every `--mat-sys-*` role Material reads (surfaces, containers, primary, secondary, tertiary, inverse …) onto the
-  tokens `--t-*`, so a wrapper follows the 28 directions, day and night, with nothing else to change. Pages use only the
+  tokens `--t-*`, so a wrapper follows the 29 directions, day and night, with nothing else to change. Pages use only the
   wrappers (rule 6).
 - **Tashkeel and the text tools** (2026-12-09, the author — like HadeethEnc's hadith card): a religious text can be read
   without its tashkeel **only where every Quran passage in it is marked** — today the adhkar and the virtues of «حصن

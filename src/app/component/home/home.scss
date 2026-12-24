@@ -22,7 +22,7 @@ a:focus-visible { outline: 2px solid var(--t-dot); outline-offset: 1px; }
 @media (max-width: 960px) {
   .opening { grid-template-columns: 43% 57%; }
   .details h1 { font-size: 2.8rem; }
-  .details .btn { padding-inline: 18px; }
+  .details .btn { padding-inline: 14px; gap: 10px; }
 }
 @media (max-width: 720px) {
   :host { max-width: 490px; margin-inline: auto; }

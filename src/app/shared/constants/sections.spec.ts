@@ -18,6 +18,17 @@ const PAGES = new Set((routes.find((r) => r.path === ':lang')?.children ?? []).m
 describe('sections', () => {
   const all = SECTION_GROUPS.flatMap((g) => g.sections);
 
+  it('orders the groups and keeps available features first, with F19 still waiting', () => {
+    expect(SECTION_GROUPS.map((group) => group.id)).toEqual([
+      'quran', 'listen', 'prayer', 'dhikr', 'hifz', 'know', 'guides', 'app', 'lives',
+    ]);
+    for (const group of SECTION_GROUPS) {
+      const waiting = group.sections.map((s) => Number(s.state === 'waiting' || s.state === 'phones'));
+      expect(waiting).toEqual([...waiting].sort());
+    }
+    expect(findSection('f19')?.state).toBe('waiting');
+  });
+
   it('lists every feature F1 – F51 exactly once', () => {
     expect(all.map((s) => Number(s.id.slice(1))).sort((a, b) => a - b)).toEqual(
       Array.from({ length: 51 }, (_, i) => i + 1),

@@ -4,8 +4,10 @@ Part of **Tajweed - The Noble Quran and Its Sciences** (تجويد - القرآ�
 Quran, its recitation and its sciences — web, Android and iPhone, in 22 languages. No advertisements, no registration,
 no login, no tracking.
 
-> **State (2026-11-27):** in the 22 languages — the first launch; home with the Hijri date and the time; the Quran:
-> the index, **the printed pages — two pages like an open mushaf, the 1405H lines, framed and ornamented as printed, in the King Fahd Complex's letter shapes (QCF V1, Quran fonts provided by Quran Foundation)** — and the reader by surah, ayah markers, the actions on an ayah or a range, its tafsirs; Quran search;
+> **State (2026-12-24)** — Design 7 in 22 languages. The home pairs a day or night painting with the reading position.
+> Choose a location on the prayer page to see the local timetable and countdown. The header shows the Hijri date and
+> time. Four links move to the bottom on small screens. Change your language in Settings or on first launch.
+> The Quran includes the index and **the printed pages — two pages like an open mushaf, the 1405H lines, framed and ornamented as printed, in the King Fahd Complex's letter shapes (QCF V1, Quran fonts provided by Quran Foundation)** — and the reader by surah, ayah markers, the actions on an ayah or a range, its tafsirs; Quran search;
 > recitation with the reciter picker and uninterrupted playback (one surah, a range with repeat, or to the end and
 > again from Al-Fatihah); Quran radio; hadith (HadeethEnc, and the collections from sunnah.com); prayer times, the last third of the night, the Qibla and the
 > Hijri calendar, calculated on your device; memorisation, the khatma, notes, sharing an ayah, the prayer and fasting
@@ -39,7 +41,7 @@ others; Arabic, Urdu, Persian and Pashto are shown right to left.
 | `npx ng lint` | checks the code (0 errors; a comment on everything) |
 | `npx ng test --watch=false` | runs the unit tests |
 | `npx ng build` | builds the production version with its server (`dist/`) |
-| `node tools/sync-design.mjs` | copies the design's texts, colours, icons and landscapes from `../tajweed-docs` |
+| `node tools/sync-design.mjs` | copies the design's texts, colours, icons, landscapes and responsive paintings from `../tajweed-docs` |
 
 ## The plan and the rules
 
