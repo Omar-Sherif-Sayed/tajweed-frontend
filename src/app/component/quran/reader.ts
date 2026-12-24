@@ -1,5 +1,5 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, PLATFORM_ID, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, PLATFORM_ID, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
@@ -58,6 +58,9 @@ export class ReaderComponent {
 
   /** The ayah to open at, from the query (`?ayah=`). */
   readonly ayah = input<string>();
+
+  /** Opens the tafsirs of that ayah at once (`?tafsir=1`, from «Why this design?»). */
+  readonly tafsir = input<string>();
 
   /** The Quran text. */
   private readonly quran = inject(QuranService);
@@ -239,18 +242,25 @@ export class ReaderComponent {
   /** When the position was last saved, so scrolling saves it at most twice a second. */
   private lastSave = 0;
 
-  /** Opens at the requested ayah once the text is drawn, and remembers it. */
+  /**
+   * Opens at the requested ayah once the text is drawn, and remembers it. Saving is untracked: the position changes with
+   * every scroll, and an effect that depended on it would pull the page back to the requested ayah.
+   */
   constructor() {
     effect(() => {
       const target = Number(this.ayah() ?? 0);
-      if (!this.browser || !this.data.data()) {
+      const surah = this.number();
+      const data = this.data.data();
+      const tafsir = this.tafsir();
+      if (!this.browser || !data) {
         return;
       }
+      untracked(() => this.reading.savePosition(surah, Math.max(target, 1)));
       if (target > 1) {
-        this.reading.savePosition(this.number(), target);
         setTimeout(() => this.document.getElementById(`ayah-${target}`)?.scrollIntoView({ block: 'center' }));
-      } else {
-        this.reading.savePosition(this.number(), 1);
+      }
+      if (tafsir) {
+        this.selected.set(data.ayahs.find((a) => a.number === target) ?? null);
       }
     });
     effect(() => {

@@ -225,6 +225,9 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   not change preferences. Only the lazy page imports the generated `shared/constants/design-reasons.json`.
   It contains coordinates and references. Fetch each ayah via `QuranService.getAyah` and display it verbatim with
   its source. Keep the reference on failure. The hadith references are book, number and optional subject only.
+  Its tafsir link opens the reader with `?ayah=<n>&tafsir=1`, which shows the ayah's tafsirs at once.
+- **The surah reader's position (2026-12-25)** — save it with `untracked` inside an effect: an effect that reads the position it
+  saves runs again at every scroll and pulls the page back to `?ayah=`.
 - **Drop-down lists** (2026-12-01, the author: every list searchable): pages never use a native `<select>`; they use
   `tj-select` (`shared/component/general/select`) with `SelectOption`s — a button with the current choice that opens a
   list with a search box (↓ ↑ Enter Escape; `combobox` + `listbox` for screen readers), placed with `position: fixed`

@@ -90,8 +90,22 @@ test('the design reference reads the exact backend ayah, selects a colour and op
   await why.locator('.roles button').first().press('Space');
   await expect(role).toHaveText(initial);
   await why.locator('tj-why-ayah a').click();
-  await expect(page).toHaveURL(/\/ar\/quran\/48\?ayah=29$/);
+  await expect(page).toHaveURL(/\/ar\/quran\/48\?ayah=29&tafsir=1$/);
   await expect(page.locator('#ayah-29')).toBeInViewport();
+  await expect(page.locator('tj-ayah-actions article').first()).toBeInViewport();
+});
+
+test('a surah opened at an ayah scrolls freely and remembers where the reader stopped', async ({ page }) => {
+  await page.goto('/ar/quran/48?ayah=20');
+  await expect(page.locator('#ayah-20')).toBeInViewport();
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.waitForTimeout(600);
+  await page.evaluate(() => scrollTo(0, 40));
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => scrollY)).toBeLessThan(60);
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('tajweed.position') ?? '{}'));
+  expect(saved.surah).toBe(48);
+  expect(saved.ayah).toBeLessThan(20);
 });
 
 test('both short design links honour the saved direction and previewing another leaves it alone', async ({ page }) => {

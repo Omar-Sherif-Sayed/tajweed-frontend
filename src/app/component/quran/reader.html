@@ -159,6 +159,6 @@
   </p>
 
   @if (selected(); as a) {
-    <tj-ayah-actions [surah]="d.surah" [ayah]="a" (closed)="selected.set(null)" />
+    <tj-ayah-actions [surah]="d.surah" [ayah]="a" [openTafsirs]="!!tafsir() && a.number === +(ayah() ?? 0)" (closed)="selected.set(null)" />
   }
 }

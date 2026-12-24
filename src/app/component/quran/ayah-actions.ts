@@ -41,6 +41,9 @@ export class AyahActionsComponent {
   /** The ayah. */
   readonly ayah = input.required<DtoAyah>();
 
+  /** Whether the sheet opens on the tafsirs, for a link that promises them. */
+  readonly openTafsirs = input(false);
+
   /** Emitted when the sheet is closed. */
   readonly closed = output<void>();
 
@@ -72,7 +75,7 @@ export class AyahActionsComponent {
   protected readonly repeat = signal(1);
 
   /** Whether the tafsirs are shown. */
-  protected readonly showTafsirs = signal(false);
+  protected readonly showTafsirs = linkedSignal(() => this.openTafsirs());
 
   /** Whether the ayah was just copied. */
   protected readonly copied = signal(false);

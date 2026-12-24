@@ -30,7 +30,7 @@ export interface AyahReference {
     <div class="flex flex-wrap items-center justify-between gap-2 text-[.85rem] text-muted">
       <span>{{ name() }} <bdi dir="ltr">{{ number() }}</bdi></span>
       <a class="inline-flex min-h-11 items-center font-bold text-primary hover:underline"
-        [routerLink]="['/', lang(), 'quran', reference().surah]" [queryParams]="{ ayah: reference().ayah }">
+        [routerLink]="['/', lang(), 'quran', reference().surah]" [queryParams]="{ ayah: reference().ayah, tafsir: 1 }">
         {{ 'd6_open_tafsir' | translate }}
       </a>
     </div>
@@ -64,7 +64,6 @@ export class WhyAyahComponent {
       queryKey: ['ayah', surah, ayah],
       queryFn: () => this.quran.getAyah(surah, ayah),
       staleTime: Infinity,
-      retry: false,
     };
   });
 
