@@ -9,12 +9,12 @@
 //   src/app/shared/constants/directions.ts    the 29 colour directions: id, names, the swatches of the picker
 //   src/styles/_directions.scss               every direction's colours, day and night, as CSS variables
 //   src/app/shared/component/general/icon/icons.ts   the design's icons, drawn with `currentColor`
-//   public/landscapes/*.svg, public/logo.svg  the landscapes and the logo
+//   public/paintings/*.webp, public/logo.svg  responsive paintings and the logo
 //   src/app/shared/constants/prayer-methods.json   each country's prayer-time method (docs/data-sources, P2-D1)
 //
 // Nothing religious is generated here: the texts are interface texts; ayahs always come from the backend's API.
 
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -329,7 +329,7 @@ for (const [id, { light, dark, roles, note, ayat, hadith, points }] of Object.en
 writeFileSync(join(root, 'src', 'app', 'shared', 'constants', 'design-reasons.json'), JSON.stringify(reasons, null, 2) + '\n');
 
 // ---------------------------------------------------------------------------------------------------------------
-// 3. Icons, logo, landscapes
+// 3. Icons, logo, paintings
 // ---------------------------------------------------------------------------------------------------------------
 const ICONS = ['globe', 'down', 'search', 'sun', 'moon', 'home', 'book', 'ear', 'shadow', 'more',
   'radio', 'tafsir', 'kaaba', 'ex-cal', 'sheet', 'next', 'prev', 'mark', 'pin', 'qalam', 'dots', 'd3-hifz', 'ex-misbaha',
@@ -357,17 +357,8 @@ writeFileSync(join(root, 'src', 'app', 'shared', 'component', 'general', 'icon',
   + `export const LOGO = ${JSON.stringify(logo.trim())};\n`, 'utf8');
 
 mkdirSync(join(root, 'public', 'paintings'), { recursive: true });
-mkdirSync(join(root, 'public', 'landscapes'), { recursive: true });
-for (const f of readdirSync(join(docs, 'elements', 'design-3', 'landscapes'))) {
-  if (f.endsWith('.svg')) copyFileSync(join(docs, 'elements', 'design-3', 'landscapes', f), join(root, 'public', 'landscapes', f));
-}
-// Until the first launch and the juz list move to paintings, Ṣinwān also needs its two vector drawings.
 for (const id of directionIds) {
   for (const mode of ['day', 'night']) {
-    const name = `${id}-${mode}`;
-    if (id === 'sinwan') {
-      copyFileSync(join(docs, 'elements', 'design-6', 'landscapes', name + '.svg'), join(root, 'public', 'landscapes', name + '.svg'));
-    }
     for (const width of [384, 768, 1536]) {
       const file = `${tokens.directions[id].painting}-${mode}-${width}.webp`;
       copyFileSync(join(docs, 'elements', 'design-7', 'paintings', 'web', file), join(root, 'public', 'paintings', file));

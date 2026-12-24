@@ -1,21 +1,22 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { PaintingComponent } from '@shared/component/business/painting/painting';
 import { DtoJuz, DtoSurah } from '@shared/schema/response/quran';
 import { SettingsService } from '@shared/service/settings.service';
 import { juzSurahs } from '@shared/utils/mushaf-page';
 import { localNumber, surahName } from '@shared/utils/quran-text';
 
 /**
- * Beside the printed pages (design 3): the colour direction's landscape, and every surah read in the juz of the page —
+ * Beside the printed pages (design 3): the chosen direction’s painting, and every surah read in the juz of the page —
  * the one the juz begins inside first, with «من الآية …» — each linked to the page it is read from, the surah being read
  * marked. Split from the mushaf page on 2026-12-01 (the review: the page did too many jobs).
  */
 @Component({
   selector: 'tj-mushaf-juz-list',
-  imports: [TranslatePipe, RouterLink],
+  imports: [TranslatePipe, RouterLink, PaintingComponent],
   template: `
-    <img [src]="landscape()" alt="" class="aspect-[3/1] w-full rounded-xl object-cover" />
+    <tj-painting [plain]="true" sizes="224px" />
     @if (juz(); as j) {
       <h2 class="mt-4 font-heading text-base font-bold text-ink">{{ 'quran.juz' | translate: { n: num(j) } }}</h2>
       <ul class="mt-1 text-sm">
@@ -63,12 +64,6 @@ export class MushafJuzListComponent {
 
   /** The interface language's code. */
   protected readonly lang = computed(() => this.settings.preferences().lang);
-
-  /** The landscape of the colour direction, day or night. */
-  protected readonly landscape = computed(() => {
-    const p = this.settings.preferences();
-    return `/landscapes/${p.direction}-${p.night ? 'night' : 'day'}.svg`;
-  });
 
   /** The surahs read in the juz. */
   protected readonly list = computed(() => {

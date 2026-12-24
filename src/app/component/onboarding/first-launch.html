@@ -24,25 +24,18 @@
     <p class="-mt-1 text-xs text-muted">{{ 'firstLaunch.draft' | translate }}</p>
   }
 
-  <div class="mt-1 flex items-center justify-between">
+  <div class="mt-1 flex flex-wrap items-center justify-between gap-2">
     <h2 class="flex items-center gap-1.5 text-xs font-semibold text-muted before:size-1 before:rounded-full before:bg-dot">
       {{ 'firstLaunch.colours' | translate }}
     </h2>
-    <span class="flex items-center gap-1.5 text-xs">
-      <tj-icon [name]="settings.preferences().night ? 'moon' : 'sun'" class="size-4" />
-      <tj-switch [checked]="settings.preferences().night" [label]="'firstLaunch.night' | translate" (changed)="toggleNight()" />
-    </span>
+    <div class="flex flex-wrap gap-1.5">
+      <tj-theme-chips (changed)="settings.useAppearance(settings.preferences().direction, $event)" />
+    </div>
   </div>
-  <div class="grid grid-cols-3 gap-2 sm:grid-cols-4">
+  <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
     @for (d of directions; track d.id) {
-      <tj-choice
-        look="flex flex-col items-center gap-1 rounded-xl pb-1.5 text-center text-[11px] font-semibold aria-pressed:!border-text aria-pressed:shadow-[inset_0_0_0_1px_var(--t-text)]"
-        [selected]="settings.preferences().direction === d.id"
-        (pressed)="chooseDirection(d.id)"
-      >
-        <img [src]="landscape(d.id)" alt="" class="h-12 w-full object-cover" loading="lazy" />
-        <span class="px-1 leading-tight">{{ 'directions.' + d.id | translate }}</span>
-      </tj-choice>
+      <tj-direction-card [item]="d" [eager]="$index < 6" sizes="(max-width: 639px) min(44vw, 254px), 162px"
+        (chosen)="chooseDirection($event)" />
     }
   </div>
 

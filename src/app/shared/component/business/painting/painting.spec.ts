@@ -4,6 +4,19 @@ import { SettingsService } from '@shared/service/settings.service';
 import { PaintingComponent } from './painting';
 
 describe('PaintingComponent', () => {
+  it('keeps the plain phone preview on the smallest asset even on high-density screens', () => {
+    const preferences = signal({ direction: 'zar', night: true });
+    TestBed.configureTestingModule({ providers: [{ provide: SettingsService, useValue: { preferences } }] });
+    const fixture = TestBed.createComponent(PaintingComponent);
+    fixture.componentRef.setInput('sizes', '200px');
+    fixture.componentRef.setInput('plain', true);
+    fixture.detectChanges();
+    const source = fixture.nativeElement.querySelector('source');
+    expect(source.getAttribute('media')).toBe('(max-width: 720px)');
+    expect(source.getAttribute('srcset')).toBe('/paintings/zar-night-384.webp 384w');
+    expect(fixture.nativeElement.querySelector('img.plain').getAttribute('loading')).toBe('lazy');
+  });
+
   it('reserves a 3:1 slot, serves one theme and gives priority only when requested', () => {
     const preferences = signal({ direction: 'sinwan', night: false });
     TestBed.configureTestingModule({ providers: [{ provide: SettingsService, useValue: { preferences } }] });

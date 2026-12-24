@@ -11,16 +11,17 @@ import { LANGUAGES, languageOf } from '@shared/constants/languages';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
-import { SwitchComponent } from '@shared/component/general/switch/switch';
+import { ThemeChipsComponent } from '@shared/component/business/appearance/theme-chips';
+import { DirectionCardComponent } from '@shared/component/business/appearance/direction-card';
 
 /**
- * The first launch (F1, F18 — design 3's first screen, «one screen»): the language from the searchable list of 22,
- * the colour direction with its landscape, day or night, an example of Al-Fatihah in the chosen colours, and «Start».
+ * The first launch (F1, F18 — design 7, «one screen»): the language from the searchable list of 22,
+ * the colour direction with its painting, day or night, an example of Al-Fatihah in the chosen colours, and «Start».
  * The choice is saved in the one functional cookie, and the visitor is taken to the home page in their language.
  */
 @Component({
   selector: 'tj-first-launch',
-  imports: [TranslatePipe, LanguagePickerComponent, ButtonComponent, IconComponent, LogoMarkComponent, ChoiceComponent, SwitchComponent],
+  imports: [TranslatePipe, LanguagePickerComponent, ButtonComponent, IconComponent, LogoMarkComponent, ChoiceComponent, ThemeChipsComponent, DirectionCardComponent],
   templateUrl: './first-launch.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -34,7 +35,7 @@ export class FirstLaunchComponent {
   /** The backend's Quran text. */
   private readonly quran = inject(QuranService);
 
-  /** The colour directions of design 3. */
+  /** The colour directions of design 7. */
   protected readonly directions = DIRECTIONS;
 
   /** How many languages there are, for the language button. */
@@ -73,22 +74,6 @@ export class FirstLaunchComponent {
    */
   protected chooseDirection(id: string): void {
     this.settings.useAppearance(id, this.settings.preferences().night);
-  }
-
-  /** Switches between day and night. */
-  protected toggleNight(): void {
-    const p = this.settings.preferences();
-    this.settings.useAppearance(p.direction, !p.night);
-  }
-
-  /**
-   * The landscape of a direction in the current day or night theme.
-   *
-   * @param id the direction
-   * @returns its address under `public/landscapes`
-   */
-  protected landscape(id: string): string {
-    return `/landscapes/${id}-${this.settings.preferences().night ? 'night' : 'day'}.svg`;
   }
 
   /**
