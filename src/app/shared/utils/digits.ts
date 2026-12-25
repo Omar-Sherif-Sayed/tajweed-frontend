@@ -5,15 +5,17 @@
  */
 
 /**
- * The locale every `Intl` formatter of the interface takes, so that dates, times and numbers agree on their digits.
+ * The locales every `Intl` formatter of the interface takes, so that dates, times and numbers agree on their digits.
+ * English follows the language with the same calendar: Chrome has no data for Hausa and Pashto, and would otherwise
+ * use the browser's own language and calendar, so a Hijri date came out Gregorian.
  *
  * @param lang the interface language
  * @param calendar a calendar other than the locale's own, e.g. `islamic-umalqura`
- * @returns e.g. `ar-u-ca-islamic-umalqura-nu-arab`
+ * @returns the locales in order, e.g. `['ps-u-ca-islamic-umalqura', 'en-u-ca-islamic-umalqura']`
  */
-export function intlLocale(lang: string, calendar?: string): string {
-  const extension = (calendar ? `-ca-${calendar}` : '') + (lang === 'ar' ? '-nu-arab' : '');
-  return extension ? `${lang}-u${extension}` : lang;
+export function intlLocale(lang: string, calendar?: string): string[] {
+  const own = (calendar ? `-ca-${calendar}` : '') + (lang === 'ar' ? '-nu-arab' : '');
+  return [lang + (own && `-u${own}`), calendar ? `en-u-ca-${calendar}` : 'en'];
 }
 
 /**

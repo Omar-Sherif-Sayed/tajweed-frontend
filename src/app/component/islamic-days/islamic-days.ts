@@ -58,13 +58,13 @@ export class IslamicDaysComponent {
   }
 
   /**
-   * A category as HadeethEnc names it.
+   * A category as HadeethEnc names it; one without a hadith is left out, its page would be empty.
    *
    * @param id the category
-   * @returns the category, or `undefined` before the list arrives
+   * @returns the category, or `undefined` when it is empty or the list has not arrived
    */
   protected category(id: number): DtoHadithCategory | undefined {
-    return this.categories.data()?.categories.find((c) => c.id === id);
+    return this.categories.data()?.categories.find((c) => c.id === id && c.hadithCount > 0);
   }
 
   /**

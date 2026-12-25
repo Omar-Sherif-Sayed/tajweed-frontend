@@ -11,9 +11,15 @@ describe('the digits of the interface', () => {
   });
 
   it('leaves the other languages as their own locale writes them', () => {
-    expect(intlLocale('en')).toBe('en');
-    expect(intlLocale('ur', 'islamic-umalqura')).toBe('ur-u-ca-islamic-umalqura');
+    expect(intlLocale('ur')[0]).toBe('ur');
+    expect(intlLocale('ur', 'islamic-umalqura')[0]).toBe('ur-u-ca-islamic-umalqura');
     expect(localDigits('1967', 'fa')).toBe('1967');
+  });
+
+  it('keeps the Hijri calendar in a language the browser has no data for', () => {
+    // «tlh» stands for Hausa and Pashto, which Chrome lacks and Node has.
+    const format = new Intl.DateTimeFormat(intlLocale('tlh', 'islamic-umalqura'), { day: 'numeric', month: 'long', year: 'numeric' });
+    expect(format.format(new Date(2026, 11, 25))).toContain('1448');
   });
 
   it('writes the digits inside a label, and the decimal point between digits only', () => {

@@ -11,7 +11,7 @@
         @for (tick of [0, 45, 90, 135, 180, 225, 270, 315]; track tick) {
           <line x1="100" y1="12" x2="100" [attr.y2]="tick % 90 === 0 ? 26 : 20" stroke="var(--t-muted)" stroke-width="2" [attr.transform]="'rotate(' + tick + ' 100 100)'" />
         }
-        <text x="100" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="var(--t-ink)" direction="ltr">N</text>
+        <text x="100" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--t-ink)">{{ 'mosques.dir.n' | translate }}</text>
         <g [attr.transform]="'rotate(' + b + ' 100 100)'">
           <line x1="100" y1="100" x2="100" y2="30" stroke="var(--t-dot)" stroke-width="5" stroke-linecap="round" />
           <circle cx="100" cy="30" r="7" fill="var(--t-dot)" />

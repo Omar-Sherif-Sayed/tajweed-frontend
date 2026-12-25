@@ -13,9 +13,9 @@
     }
     @for (d of grid(); track $index) {
       @if (d) {
-        <div class="rounded-2xl px-0.5 py-2 sm:py-3" [class.bg-primary]="d.today" [class.text-onprimary]="d.today" [attr.aria-current]="d.today ? 'date' : null">
+        <div class="rounded-2xl py-2 sm:px-0.5 sm:py-3" [class.bg-primary]="d.today" [class.text-onprimary]="d.today" [attr.aria-current]="d.today ? 'date' : null">
           <div class="text-lg font-bold">{{ num(d.hijri) }}</div>
-          <div class="text-[.7rem] text-balance sm:text-sm" [class.text-muted]="!d.today">{{ gregorian(d.date) }}</div>
+          <div class="text-[.65rem] text-balance sm:text-sm" [class.text-muted]="!d.today">{{ gregorian(d.date) }}</div>
         </div>
       } @else {
         <div></div>
