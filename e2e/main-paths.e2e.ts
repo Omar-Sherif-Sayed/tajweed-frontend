@@ -263,6 +263,27 @@ test('the dictionary opens by a letter and a root, and an unknown entry says so'
   await expect(page.getByText('لم يُعثر على شيء')).toBeVisible();
 });
 
+test('a word of an ayah opens its root in the dictionary, and the entry leads back to the ayahs of that root', async ({ page, request }) => {
+  const ayah = (await (await request.get('http://localhost:8080/v1/surahs/24/ayahs/35')).json()).data;
+  await page.goto('/ar/quran/24?ayah=35');
+  await page.locator('#ayah-35').press('Enter');
+  await page.getByRole('button', { name: 'معاني الكلمات' }).click();
+  const words = page.locator('[data-ayah-words]');
+  // The ayah is shown character for character as the server gives it, with links on the words that have a root.
+  await expect(words).toHaveJSProperty('textContent', ayah.text);
+  await expect(page.locator('tj-ayah-actions a[href="https://corpus.quran.com"]')).toBeVisible();
+  await words.getByRole('link').nth(1).click();
+  await expect(page).toHaveURL(/\/ar\/dictionary\/mufradat\/\d+$/);
+  await expect(page.locator('tj-dictionary-entry h1')).toHaveText('نور');
+  const quran = page.locator('[data-in-quran]');
+  await expect(quran.locator('li')).toHaveCount(10);
+  await expect(quran.locator('li .bg-dotsoft').first()).toBeVisible();
+  await quran.getByRole('button', { name: 'نتائج أخرى' }).click();
+  await expect(quran.locator('li')).toHaveCount(20);
+  await quran.getByRole('link').first().click();
+  await expect(page).toHaveURL(/\/ar\/quran\/\d+\?ayah=\d+$/);
+});
+
 test('a drop-down list finds a surah by its name and by its number', async ({ page }) => {
   await page.goto('/ar/recitation');
   const list = page.locator('tj-select').first();

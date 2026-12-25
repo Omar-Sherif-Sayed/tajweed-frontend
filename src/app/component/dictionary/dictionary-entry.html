@@ -72,6 +72,35 @@
     </section>
   }
 
+  @if (inQuran.data()?.pages?.[0]; as first) {
+    @if (first.total) {
+      <section data-in-quran>
+        <h2 class="design-section">
+          {{ 'dictionary.inQuran' | translate }}
+          <span class="text-sm font-normal text-muted">{{ 'dictionary.ayahCount' | translate: { n: num(first.total) } }}</span>
+        </h2>
+        <ol>
+          @for (hit of ayahs(); track hit.ayah.id) {
+            <li>
+              <a [routerLink]="['/', lang(), 'quran', hit.ayah.surahNumber]" [queryParams]="{ ayah: hit.ayah.number }" class="design-row flex-col">
+                <span class="w-full text-start text-sm text-muted">{{ nameOf(hit.ayah.surahNumber) }} {{ num(hit.ayah.number) }}</span>
+                <span class="w-full text-start font-quran text-xl leading-loose text-ink" lang="ar" dir="rtl"
+                  >@for (w of ayahText(hit); track $index; let last = $last) {<span [class.bg-dotsoft]="w.matched" [class.rounded]="w.matched">{{ w.text }}</span>{{ last ? '' : ' ' }}}</span
+                >
+              </a>
+            </li>
+          }
+        </ol>
+        @if (inQuran.hasNextPage()) {
+          <tj-button class="mt-3" [disabled]="inQuran.isFetchingNextPage()" (pressed)="inQuran.fetchNextPage()">{{ 'search.more' | translate }}</tj-button>
+        }
+        <p class="design-meta mt-2">
+          {{ 'dictionary.rootSource' | translate }} <a [href]="first.credit.url" rel="noopener" target="_blank" class="underline"><bdi>{{ first.credit.name }}</bdi></a>
+        </p>
+      </section>
+    }
+  }
+
   <nav class="mt-5 flex flex-wrap justify-between gap-3">
     @if (e.previous; as p) {
       <a [routerLink]="['/', lang(), 'dictionary', p.dictionary, p.number]" rel="prev" class="design-chip">{{ 'dictionary.previous' | translate }}: <bdi lang="ar">{{ p.head }}</bdi></a>

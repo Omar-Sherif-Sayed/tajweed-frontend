@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { SelectComponent, SelectOption } from '@shared/component/general/select/select';
@@ -7,12 +8,14 @@ import { injectQuery } from '@tanstack/angular-query-experimental';
 import { DtoAyah, DtoSurah } from '@shared/schema/response/quran';
 import { PlayerService } from '@shared/service/audio/player.service';
 import { RecitationChoice } from '@shared/service/audio/recitation-choice';
+import { DictionaryService } from '@shared/service/integration/dictionary/dictionary.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
 import { TafsirService } from '@shared/service/integration/tafsir/tafsir.service';
 import { MARKER_COLOURS, ReadingService } from '@shared/service/reading.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { StudyService } from '@shared/service/study.service';
 import { TextDisplayService } from '@shared/service/text-display.service';
+import { ayahWords } from '@shared/utils/ayah-words';
 import { localNumber, reportLink, surahName } from '@shared/utils/quran-text';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
@@ -25,11 +28,13 @@ import { TextFieldComponent } from '@shared/component/general/text-field/text-fi
  * with the Quran Foundation's credit; a private note on the ayah (F32); share it as text (F33 — the text exactly as
  * received with its reference; as an image it waits for the font's permission). The virtue (F29) waits for its
  * hadith edition. Each tafsir has the text tools (size, copy, share, print); its tashkeel switch waits for the
- * ayahs it quotes to be marked (al-Tabari writes some with no mark around them).
+ * ayahs it quotes to be marked (al-Tabari writes some with no mark around them). «Word meanings» shows the ayah with
+ * each word that has a root as a link to the dictionary (F52): the root is the Quranic Arabic Corpus's, a way into the
+ * dictionary and not a statement about the ayah.
  */
 @Component({
   selector: 'tj-ayah-actions',
-  imports: [TranslatePipe, SelectComponent, TextToolbarComponent, TashkeelHtmlPipe, ButtonComponent, ChoiceComponent, TextFieldComponent],
+  imports: [TranslatePipe, RouterLink, SelectComponent, TextToolbarComponent, TashkeelHtmlPipe, ButtonComponent, ChoiceComponent, TextFieldComponent],
   templateUrl: './ayah-actions.html',
   host: { '(document:keydown.escape)': 'closed.emit()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -65,6 +70,9 @@ export class AyahActionsComponent {
   /** The tafsirs. */
   private readonly tafsirService = inject(TafsirService);
 
+  /** The dictionary, for the words' roots. */
+  private readonly dictionary = inject(DictionaryService);
+
   /** The marker colours. */
   protected readonly colours = MARKER_COLOURS;
 
@@ -76,6 +84,9 @@ export class AyahActionsComponent {
 
   /** Whether the tafsirs are shown. */
   protected readonly showTafsirs = linkedSignal(() => this.openTafsirs());
+
+  /** Whether the words are shown with their way to the dictionary. */
+  protected readonly showWords = signal(false);
 
   /** Whether the ayah was just copied. */
   protected readonly copied = signal(false);
@@ -93,6 +104,19 @@ export class AyahActionsComponent {
     queryFn: () => this.tafsirService.getAyahTafsirs(this.ayah().surahNumber, this.ayah().number),
     enabled: this.showTafsirs(),
   }));
+
+  /** The words that lead to the dictionary, loaded when asked for. */
+  protected readonly roots = injectQuery(() => ({
+    queryKey: ['ayah-roots', this.ayah().surahNumber, this.ayah().number],
+    queryFn: () => this.dictionary.getAyahRoots(this.ayah().surahNumber, this.ayah().number),
+    enabled: this.showWords(),
+  }));
+
+  /** The ayah's words, each with the entry it opens. */
+  protected readonly words = computed(() => ayahWords(this.ayah(), this.roots.data()?.words ?? []));
+
+  /** The interface language's code. */
+  protected readonly lang = computed(() => this.settings.preferences().lang);
 
   /** The range's last ayah, defaulting to the ayah itself. */
   protected readonly last = computed(() => Math.max(this.ayah().number, Math.min(this.surah().ayahCount, this.to() ?? this.ayah().number)));

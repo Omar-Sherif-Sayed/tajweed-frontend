@@ -1,4 +1,6 @@
+import { DtoContentSource } from './appinfo';
 import { DtoCredit } from './credit';
+import { DtoSearchHit } from './quran';
 
 /** The kind of a book of the dictionary (`DictionaryCategory`). */
 export type DictionaryCategory = 'LANGUAGE' | 'GHARIB' | 'TERMS' | 'TOPICS' | 'COLLOQUIAL';
@@ -128,6 +130,42 @@ export interface DtoDictionaryEntry {
   readonly next: DtoDictionaryLink | null;
   /** The entries of its roots in every book, itself among them. */
   readonly sameRoot: readonly DtoDictionaryLink[];
+}
+
+/** A word of an ayah and its root (`DtoWordRoot`). */
+export interface DtoWordRoot {
+  /** Its place among the space-separated parts of `DtoAyah.text`, from 0. */
+  readonly word: number;
+  /** Its root, as the Quranic Arabic Corpus gives it. */
+  readonly root: string;
+  /** The entry to open. */
+  readonly first: DtoDictionaryLink;
+}
+
+/** The words of an ayah that lead to the dictionary (`DtoAyahRoots`). */
+export interface DtoAyahRoots {
+  /** The words, in order; empty until the server has the roots. */
+  readonly words: readonly DtoWordRoot[];
+  /** The source of the roots, named with its link wherever they are used. */
+  readonly credit: DtoCredit;
+}
+
+/** The ayahs that have a word of an entry's roots (`DtoEntryAyahs`). */
+export interface DtoEntryAyahs {
+  /** How many ayahs. */
+  readonly total: number;
+  /** How many words in them. */
+  readonly words: number;
+  /** The page given, from 0. */
+  readonly page: number;
+  /** Ayahs a page. */
+  readonly size: number;
+  /** The page's ayahs, in the order of the mushaf, with the places of the words. */
+  readonly ayahs: readonly DtoSearchHit[];
+  /** The source of the ayahs' text. */
+  readonly textSource: DtoContentSource;
+  /** The source of the roots, named with its link wherever they are used. */
+  readonly credit: DtoCredit;
 }
 
 /** The roots of a letter (`DtoDictionaryRoots`). */

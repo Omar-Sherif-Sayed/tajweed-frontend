@@ -265,6 +265,9 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   back. The backend finds and says which characters to tint; `shared/utils/text-pieces.ts` cuts the text there (tested alone). Books are shown as they
   are, `lang="ar"`; on a phone the books are one row that scrolls sideways. An entry shows eight books, then «كل الكتب». A long entry is cut into
   paragraphs by `shared/utils/text-blocks.ts` (tested alone): a display only, copying gives the text as it is.
+  **To and from the Quran** (2026-12-26, [plan](../tajweed-docs/docs/plan/ayah-word-dictionary-plan.md)): «معاني الكلمات» in an ayah's sheet links each word
+  that has a root to its entry (`shared/utils/ayah-words.ts`, tested alone: the text is cut at its spaces and never changed); an entry shows «في القرآن». Both
+  name the Quranic Arabic Corpus with its link and say that a root may be wrong: its terms and our rule, never left out.
 - **The index's search** (`component/quran/index-search`; 2026-12-25): what names a surah, a page or a juz is read by `shared/utils/index-search.ts`
   (tested alone) while typing; the ayahs come from the backend once typing rests. The query is kept in `?q=`.
 - **Going to an ayah** (`AyahFocusService`): the player bar's button and the index's results ask for it; the mushaf and the reader bring it in sight after

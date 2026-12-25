@@ -56,6 +56,9 @@
     <tj-button (pressed)="showTafsirs.set(true)">
       {{ 'actions.allTafsirs' | translate }}
     </tj-button>
+    <tj-button [expanded]="showWords()" (pressed)="showWords.set(!showWords())">
+      {{ 'dictionary.words' | translate }}
+    </tj-button>
     <tj-button (pressed)="share()">
       {{ (shared() ? 'actions.copied' : 'actions.share') | translate }}
     </tj-button>
@@ -81,6 +84,32 @@
       }
       <p class="mt-1 text-xs text-muted">{{ 'common.device' | translate }}</p>
     </div>
+  }
+
+  @if (showWords()) {
+    <h3 class="design-section">{{ 'dictionary.words' | translate }}</h3>
+    @if (roots.isPending()) {
+      <p class="mt-2 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+    } @else if (roots.isError()) {
+      <p class="mt-2 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+    } @else if (roots.data(); as r) {
+      @if (r.words.length) {
+        <p class="mt-1 text-xs text-muted">{{ 'dictionary.wordsHint' | translate }}</p>
+        <p data-ayah-words class="mt-2 font-quran text-2xl leading-[2.4] text-ink" lang="ar" dir="rtl"
+          >@for (w of words(); track $index; let last = $last) {@if (w.entry; as e) {<a
+              [routerLink]="['/', lang(), 'dictionary', e.dictionary, e.number]"
+              [title]="('dictionary.root' | translate) + ': ' + w.root"
+              class="rounded py-1 underline decoration-dot decoration-dotted decoration-1 underline-offset-[0.6em] hover:bg-dotsoft"
+              >{{ w.text }}</a
+            >} @else {<span class="text-muted">{{ w.text }}</span>}{{ last ? '' : ' ' }}}</p
+        >
+        <p class="mt-2 text-xs text-muted">
+          {{ 'dictionary.rootSource' | translate }} <a [href]="r.credit.url" rel="noopener" target="_blank" class="underline"><bdi>{{ r.credit.name }}</bdi></a>
+        </p>
+      } @else {
+        <p class="mt-2 text-sm text-muted">{{ 'search.noResults' | translate }}</p>
+      }
+    }
   }
 
   @if (showTafsirs()) {

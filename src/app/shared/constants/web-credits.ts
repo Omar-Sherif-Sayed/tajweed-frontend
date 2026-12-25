@@ -77,9 +77,15 @@ export const CONTENT_SITES: readonly WebCredit[] = [
   },
   {
     name: 'خزانة المعاجم — khizanat-almaajim (samt-qa)',
-    use: 'the files of the Arabic dictionary’s eight classical books',
+    use: 'the files of the Arabic dictionary’s 53 classical books',
     licence: 'CC BY 4.0 (the collection); the books are in the public domain',
     url: 'https://github.com/samt-qa/khizanat-almaajim',
+  },
+  {
+    name: 'Quranic Arabic Corpus 0.4 — Kais Dukes',
+    use: 'the roots of the words of the Quran, from an ayah to the dictionary',
+    licence: 'GNU GPL; used unchanged, named and linked as its terms ask',
+    url: 'https://corpus.quran.com',
   },
   { name: 'mp3quran.net', use: 'recitations, ayah timings, radio', licence: 'mp3quran.net terms', url: 'https://mp3quran.net' },
   { name: 'EveryAyah.com', use: 'recitations, ayah by ayah (streaming)', licence: 'credited; permission requested', url: 'https://everyayah.com' },

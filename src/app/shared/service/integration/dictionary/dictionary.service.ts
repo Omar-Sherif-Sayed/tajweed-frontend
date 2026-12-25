@@ -1,5 +1,12 @@
 import { inject, Injectable } from '@angular/core';
-import { DtoDictionaries, DtoDictionaryEntry, DtoDictionaryRoots, DtoDictionarySearch } from '@shared/schema/response/dictionary';
+import {
+  DtoAyahRoots,
+  DtoDictionaries,
+  DtoDictionaryEntry,
+  DtoDictionaryRoots,
+  DtoDictionarySearch,
+  DtoEntryAyahs,
+} from '@shared/schema/response/dictionary';
 import { ApiClient } from '../api';
 
 /** The backend's `dictionaries` area (F52): the classical Arabic dictionaries, their texts as the books have them. */
@@ -44,6 +51,29 @@ export class DictionaryService {
   getEntry(book: string, number: number, q: string): Promise<DtoDictionaryEntry> {
     const query = q ? `?${new URLSearchParams({ q })}` : '';
     return this.api.get<DtoDictionaryEntry>(`/v1/dictionaries/${encodeURIComponent(book)}/entries/${number}${query}`);
+  }
+
+  /**
+   * The words of an ayah whose root is in the dictionary.
+   *
+   * @param surah the surah
+   * @param ayah the ayah
+   * @returns the words and the source of the roots
+   */
+  getAyahRoots(surah: number, ayah: number): Promise<DtoAyahRoots> {
+    return this.api.get<DtoAyahRoots>(`/v1/surahs/${surah}/ayahs/${ayah}/roots`);
+  }
+
+  /**
+   * The ayahs that have a word of an entry's roots.
+   *
+   * @param book the book's code
+   * @param number the entry's number
+   * @param page the page, from 0
+   * @returns the ayahs and the source of the roots
+   */
+  getEntryAyahs(book: string, number: number, page: number): Promise<DtoEntryAyahs> {
+    return this.api.get<DtoEntryAyahs>(`/v1/dictionaries/${encodeURIComponent(book)}/entries/${number}/ayahs?page=${page}`);
   }
 
   /**
