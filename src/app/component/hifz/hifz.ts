@@ -15,7 +15,7 @@ import { dayKey, memorisedAyahs, nextReview, QURAN_AYAHS } from '@shared/utils/s
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
-import { intlLocale } from '@shared/utils/digits';
+import { dateFormat } from '@shared/utils/dates';
 
 /** An ayah of the range as drawn: its words grouped with their marks, and its number. */
 interface DrawnAyah {
@@ -191,7 +191,7 @@ export class HifzComponent {
   protected due(index: number): string | null {
     const r = this.study.hifz()[index];
     const d = r ? nextReview(r) : null;
-    return d ? new Intl.DateTimeFormat(intlLocale(this.lang()), { day: 'numeric', month: 'long' }).format(new Date(`${d}T12:00:00`)) : null;
+    return d ? dateFormat(this.lang(), { day: 'numeric', month: 'long' }).format(new Date(`${d}T12:00:00`)) : null;
   }
 
   /**

@@ -11,6 +11,7 @@ import { SettingsService } from '@shared/service/settings.service';
  * `/v1/app-info`, and every content source with its licence from `/v1/content-version` (the beginning of F17).
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-about',
   imports: [LocalDigitsPipe, TranslatePipe, RouterLink],
   templateUrl: './about.html',

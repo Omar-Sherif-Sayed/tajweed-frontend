@@ -22,6 +22,7 @@ interface BodyOutcome {
  * the device. No inheritance calculator (AGENTS.md F42).
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-zakat',
   imports: [LocalDigitsPipe, TranslatePipe, TextFieldComponent],
   templateUrl: './zakat.html',

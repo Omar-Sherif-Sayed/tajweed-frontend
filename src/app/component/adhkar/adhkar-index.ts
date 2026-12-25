@@ -14,6 +14,7 @@ import { TextFieldComponent } from '@shared/component/general/text-field/text-fi
  * (the author, 2026-12-07) — and its notice under the list.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-adhkar-index',
   imports: [TranslatePipe, RouterLink, TextFieldComponent],
   templateUrl: './adhkar-index.html',

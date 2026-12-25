@@ -20,6 +20,7 @@ import { ButtonComponent } from '@shared/component/general/button/button';
  * shown without sunnah.com's `[quran]` markup tags; the tashkeel switch waits for the Quran in them to be marked.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-hadith-collections',
   imports: [LocalDigitsPipe, TranslatePipe, RouterLink, TextToolbarComponent, TashkeelHtmlPipe, TashkeelPipe, ButtonComponent],
   templateUrl: './hadith-collections.html',

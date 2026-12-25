@@ -27,6 +27,7 @@ const TARGETS = [33, 100, 0] as const;
  * on dhikr. No reminder.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-misbaha',
   imports: [TranslatePipe, RouterLink, ButtonComponent, ChoiceComponent, ToggleGroupComponent],
   templateUrl: './misbaha.html',

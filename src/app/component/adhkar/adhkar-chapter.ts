@@ -26,6 +26,7 @@ const NEXT_DELAY = 450;
  * the section's tashkeel switch, the text size, copy, share and print.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-adhkar-chapter',
   imports: [TranslatePipe, RouterLink, AdhkarTextComponent, TextToolbarComponent, TashkeelPipe, ButtonComponent, ChoiceComponent],
   templateUrl: './adhkar-chapter.html',

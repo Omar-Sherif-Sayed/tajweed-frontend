@@ -1,4 +1,4 @@
-<p class="text-sm"><a [routerLink]="['/', lang(), 'hadith']" class="text-muted underline">{{ 'nav.hadith' | translate }}</a></p>
+<p><a [routerLink]="['/', lang(), 'hadith']" class="design-chip">{{ 'nav.hadith' | translate }}</a></p>
 
 @if (data.isPending()) {
   <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
@@ -8,19 +8,19 @@
   @if (arabicOnly()) {
     <p class="mt-3 rounded-xl bg-dotsoft p-3 text-sm">{{ 'hadith.arabicOnly' | translate }}</p>
   }
-  <div class="mt-3 grid gap-4" [class.lg:grid-cols-2]="texts().length > 1">
+  <div class="mt-5 grid gap-5" [class.lg:grid-cols-2]="texts().length > 1">
     @for (t of texts(); track t.language) {
       @let keep = marks(t.language);
       <article
         data-print-card
-        class="rounded-2xl border border-rule bg-page p-4"
+        class="rounded-2xl border border-border bg-surface p-4 sm:p-6"
         [attr.lang]="t.language"
         [attr.dir]="t.language === 'ar' || t.language === 'ur' || t.language === 'fa' || t.language === 'ps' ? 'rtl' : 'ltr'"
       >
         <tj-text-toolbar class="mb-3 border-b border-border pb-2" section="hadith" [text]="copyText(t)" [source]="copySource(t, d.sourceUrl)" />
         <div [style.zoom]="display.scale()">
-          <h1 class="font-heading text-xl font-bold text-ink">{{ t.title | tashkeel: keep }}</h1>
-          <h2 class="mt-3 text-xs font-bold text-muted">{{ 'hadith.text' | translate }}</h2>
+          <h1 class="font-heading text-2xl font-bold text-ink">{{ t.title | tashkeel: keep }}</h1>
+          <h2 class="mt-3 text-sm font-bold text-muted">{{ 'hadith.text' | translate }}</h2>
           @if (t.hadeethIntro) {
             <p class="mt-1">{{ t.hadeethIntro | tashkeel: keep }}</p>
           }
@@ -38,19 +38,19 @@
             </dl>
           }
           @if (t.explanation) {
-            <h2 class="mt-4 text-xs font-bold text-muted">{{ 'hadith.explanation' | translate }}</h2>
+            <h2 class="mt-4 text-sm font-bold text-muted">{{ 'hadith.explanation' | translate }}</h2>
             <p class="mt-1 whitespace-pre-line leading-7">{{ t.explanation | tashkeel: keep }}</p>
           }
           @if (t.hints.length) {
-            <h2 class="mt-4 text-xs font-bold text-muted">{{ 'hadith.benefits' | translate }}</h2>
-            <ol class="mt-1 list-decimal space-y-1 ps-5">
+            <h2 class="mt-4 text-sm font-bold text-muted">{{ 'hadith.benefits' | translate }}</h2>
+            <ol class="mt-1 list-decimal space-y-1 ps-6" [style.list-style-type]="lang() === 'ar' ? 'arabic-indic' : null">
               @for (h of t.hints; track $index) {
                 <li>{{ h | tashkeel: keep }}</li>
               }
             </ol>
           }
           @if (t.wordsMeanings.length) {
-            <h2 class="mt-4 text-xs font-bold text-muted">{{ 'hadith.words' | translate }}</h2>
+            <h2 class="mt-4 text-sm font-bold text-muted">{{ 'hadith.words' | translate }}</h2>
             <dl class="mt-1 space-y-1 text-sm">
               @for (w of t.wordsMeanings; track $index) {
                 <div><dt class="inline font-semibold">{{ w.word | tashkeel: keep }}:</dt> <dd class="inline">{{ w.meaning | tashkeel: keep }}</dd></div>
@@ -58,13 +58,13 @@
             </dl>
           }
           @if (t.reference) {
-            <p class="mt-4 text-xs text-muted">{{ t.reference | tashkeel: keep }}</p>
+            <p class="mt-4 text-sm text-muted">{{ t.reference | tashkeel: keep }}</p>
           }
         </div>
       </article>
     }
   </div>
-  <p class="mt-4 text-xs text-muted">
+  <p class="design-meta mt-6">
     <a [href]="d.sourceUrl" rel="noopener" class="underline">{{ d.credit.name }}</a>
     · <a [href]="report()" rel="noopener" class="underline">{{ 'common.report' | translate }}</a>
   </p>

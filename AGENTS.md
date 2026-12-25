@@ -1,10 +1,11 @@
 # AGENTS.md — tajweed-frontend
 
-> **State (2026-12-25, ChatGPT)** — Design 7 covers the web layout, home, directory, Settings, first launch
+> **State (2026-12-25)** — Design 7 covers the web layout, home, directory, Settings, first launch
 > and «Why this design?». All 29 directions use the WebP paintings, including in the reader's juz list.
 > Task 10A brings the same layout to the Quran index and surah reader, the ayah sheet, search, recitation,
 > radio, memorisation, khatma and notes. Task 10B adds prayer, Qibla, Hijri calendar, blessed days, tracker
-> and mosques. 10B reviewed and approved; 10C is next. See the [web plan](../tajweed-docs/docs/plan/design-7-web-plan.md).
+> and mosques. Task 10C adds adhkar, misbaha, hadith, virtues, kids,
+> Zakat, sources, about, privacy, a section not ready and the 404: every page is in Design 7. See the [web plan](../tajweed-docs/docs/plan/design-7-web-plan.md).
 
 ## Read first
 
@@ -141,8 +142,11 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   (a display layer); the playing ayah and the markers are backgrounds. The ayah-number markers have the mushaf's
   digits in every language; every other number has the interface language's own.
 - **Digits (the author, 2026-12-25)** — «١٢٣» for every number of the Arabic interface. `shared/utils/digits.ts` is the one place: `localNumber` for a
-  number, `intlLocale(lang)` for every `Intl` formatter (never the bare language code: it adds English with the same calendar for Hausa and Pashto, which Chrome lacks), the `localDigits` pipe for a label that holds digits.
+  number, `intlLocale(lang)` for an `Intl.NumberFormat`, `localDistance` for metres and kilometres, the `localDigits` pipe for a label that holds digits.
   A `tj-text-field` of type number shows them, takes either keyboard and gives the page 0 – 9. Never applied to a text of a source.
+- **Dates** — `shared/utils/dates.ts` writes every date, time and «in 45 days»; never `Intl.DateTimeFormat` in a page. Chrome has no names for Hausa, Pashto and Uzbek
+  (a Hijri date came out Gregorian): those three take them from `constants/date-names.ts`, written by `node tools/date-names.mjs` from CLDR, never by
+  hand. Pashto's civil dates are solar Hijri, as CLDR states and as in Persian.
 - **The printed pages** (`component/quran/mushaf`, design 3 «two pages like an open mushaf»; the author, 2026-11-26):
   `/v1/pages/{p}` gives each page's 15 lines as word positions in the Tanzil text (`mushaf_line`, 1.7.0);
   `layoutPage` takes those words from the ayahs' text split at single spaces and joins them back with single spaces —

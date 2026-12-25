@@ -1,6 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { LocalStore } from './local-store';
-import { intlLocale } from '@shared/utils/digits';
+import { dateFormat } from '@shared/utils/dates';
 
 /** The adjustments the visitor can choose (F27 — the author, 2026-11-20: −2 … +2 days). */
 export const HIJRI_ADJUSTMENTS = [-2, -1, 0, 1, 2] as const;
@@ -71,7 +71,7 @@ export class HijriService {
    * @returns e.g. «٢٥ جمادى الآخرة ١٤٤٨ هـ»
    */
   format(date: Date, lang: string): string {
-    return new Intl.DateTimeFormat(intlLocale(lang, 'islamic-umalqura'), { day: 'numeric', month: 'long', year: 'numeric' }).format(
+    return dateFormat(lang, { day: 'numeric', month: 'long', year: 'numeric' }, 'islamic-umalqura').format(
       addDays(date, this.adjustment()),
     );
   }

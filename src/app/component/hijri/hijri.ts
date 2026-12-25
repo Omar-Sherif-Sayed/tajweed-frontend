@@ -4,6 +4,7 @@ import { addDays, HIJRI_ADJUSTMENTS, hijriDay, HijriService } from '@shared/serv
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
 import { ToggleGroupComponent, ToggleOption } from '@shared/component/general/toggle-group/toggle-group';
+import { dateFormat } from '@shared/utils/dates';
 import { intlLocale } from '@shared/utils/digits';
 
 /** One day in the month's grid. */
@@ -56,21 +57,21 @@ export class HijriComponent {
   /** The time where the visitor is. */
   protected readonly time = computed(() => {
     const now = this.now();
-    return now ? new Intl.DateTimeFormat(intlLocale(this.lang()), { hour: 'numeric', minute: '2-digit', weekday: 'long' }).format(now) : '';
+    return now ? dateFormat(this.lang(), { hour: 'numeric', minute: '2-digit', weekday: 'long' }).format(now) : '';
   });
 
   /** The month's name and year, in the interface language. */
   protected readonly monthTitle = computed(() => {
     const now = this.now();
     return now
-      ? new Intl.DateTimeFormat(intlLocale(this.lang(), 'islamic-umalqura'), { month: 'long', year: 'numeric' }).format(addDays(now, this.hijri.adjustment()))
+      ? dateFormat(this.lang(), { month: 'long', year: 'numeric' }, 'islamic-umalqura').format(addDays(now, this.hijri.adjustment()))
       : '';
   });
 
   /** The short weekday names in the interface language, Sunday first (2026-11-22 was a Sunday). */
   protected readonly weekdays = computed(() => {
     const sunday = new Date(2026, 10, 22);
-    return Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(intlLocale(this.lang()), { weekday: 'short' }).format(addDays(sunday, i)));
+    return Array.from({ length: 7 }, (_, i) => dateFormat(this.lang(), { weekday: 'short' }).format(addDays(sunday, i)));
   });
 
   /** The days of the current Hijri month, with blanks before the first so it starts on its weekday. */
@@ -122,7 +123,7 @@ export class HijriComponent {
    * @returns e.g. «22 نوفمبر»
    */
   protected gregorian(d: Date): string {
-    return new Intl.DateTimeFormat(intlLocale(this.lang()), { day: 'numeric', month: 'short' }).format(d);
+    return dateFormat(this.lang(), { day: 'numeric', month: 'short' }).format(d);
   }
 
   /**

@@ -23,6 +23,7 @@ const LETTERS = ['ا', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز
  * source.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-kids',
   imports: [TranslatePipe, SelectComponent, ChoiceComponent],
   templateUrl: './kids.html',

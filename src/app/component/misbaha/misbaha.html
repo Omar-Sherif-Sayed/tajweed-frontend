@@ -1,5 +1,5 @@
-<h1 class="font-heading text-2xl font-bold text-ink">{{ 'nav.misbaha' | translate }}</h1>
-<p class="mt-1 text-xs text-muted">{{ 'common.device' | translate }} · {{ 'common.noRemind' | translate }}</p>
+<h1 class="design-title">{{ 'nav.misbaha' | translate }}</h1>
+<p class="design-sub">{{ 'common.device' | translate }} · {{ 'common.noRemind' | translate }}</p>
 
 <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
   <span class="text-sm text-muted">{{ 'misbaha.count' | translate }}</span>
@@ -33,20 +33,20 @@
     }
   </span>
 </tj-choice>
-<p class="mt-2 text-center text-xs text-muted">{{ 'misbaha.tap' | translate }}</p>
+<p class="mt-3 text-center text-sm text-muted">{{ 'misbaha.tap' | translate }}</p>
 
 <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-sm">
   <span>{{ 'misbaha.rounds' | translate: { n: num(rounds()) } }}</span>
   <span>{{ 'misbaha.today' | translate: { n: num(today()?.total ?? 0) } }}</span>
   <tj-button (pressed)="reset()">{{ 'misbaha.reset' | translate }}</tj-button>
 </div>
-<p class="mt-2 text-center text-xs text-muted">{{ 'misbaha.vibrate' | translate }}</p>
+<p class="mt-3 text-center text-sm text-muted">{{ 'misbaha.vibrate' | translate }}</p>
 
-<section class="mt-6 rounded-2xl border border-border bg-surface p-4 text-sm">
+<section class="mt-8 border-t border-border pt-5">
   <p class="text-muted">{{ 'misbaha.wordsNote' | translate }}</p>
-  <ul class="mt-2 flex flex-wrap gap-2">
-    <li><a [routerLink]="['/', lang(), 'adhkar']" class="inline-block rounded-full border border-border px-3 py-1 text-xs hover:border-dot">{{ 'feature.f12' | translate }}</a></li>
-    <li><a [routerLink]="['/', lang(), 'hadith']" [queryParams]="{ category: 278 }" class="inline-block rounded-full border border-border px-3 py-1 text-xs hover:border-dot">{{ 'misbaha.virtueOfDhikr' | translate }}</a></li>
-    <li><a [routerLink]="['/', lang(), 'hadith']" [queryParams]="{ category: 302 }" class="inline-block rounded-full border border-border px-3 py-1 text-xs hover:border-dot">{{ 'misbaha.generalAdhkar' | translate }}</a></li>
+  <ul class="mt-3 flex flex-wrap gap-2">
+    <li><a [routerLink]="['/', lang(), 'adhkar']" class="design-chip">{{ 'feature.f12' | translate }}</a></li>
+    <li><a [routerLink]="['/', lang(), 'hadith']" [queryParams]="{ category: 278 }" class="design-chip">{{ 'misbaha.virtueOfDhikr' | translate }}</a></li>
+    <li><a [routerLink]="['/', lang(), 'hadith']" [queryParams]="{ category: 302 }" class="design-chip">{{ 'misbaha.generalAdhkar' | translate }}</a></li>
   </ul>
 </section>

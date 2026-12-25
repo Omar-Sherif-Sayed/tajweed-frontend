@@ -1,22 +1,22 @@
-<nav class="text-sm"><a [routerLink]="['/', lang(), 'adhkar']" class="text-muted underline">{{ 'adhkar.all' | translate }}</a></nav>
+<nav class="mb-5"><a [routerLink]="['/', lang(), 'adhkar']" class="design-chip">{{ 'adhkar.all' | translate }}</a></nav>
 
 @if (data.isPending()) {
   <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
 } @else if (data.isError()) {
   <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
 } @else if (data.data(); as c) {
-  <h1 class="mt-2 font-heading text-2xl font-bold text-ink" lang="ar" dir="rtl">{{ c.title }}</h1>
+  <h1 class="design-title" lang="ar" dir="rtl">{{ c.title }}</h1>
 
   @if (c.intro; as intro) {
-    <section class="mt-4 rounded-2xl border border-border bg-surface p-4">
+    <section class="mt-3 border-t border-border pt-4">
       <div [style.zoom]="display.scale()"><tj-adhkar-text [body]="intro" [tashkeel]="shown()" /></div>
     </section>
   }
 
   @if (dhikr(); as x) {
-    <section data-print-card class="relative mt-4 rounded-2xl border border-border bg-surface p-4 pb-24" [attr.aria-label]="'adhkar.dhikrOf' | translate: { k: num(index() + 1), n: num(c.items.length) }">
+    <section data-print-card class="mt-5 rounded-2xl border border-border bg-surface p-4 sm:p-6" [attr.aria-label]="'adhkar.dhikrOf' | translate: { k: num(index() + 1), n: num(c.items.length) }">
       <tj-text-toolbar class="mb-3 border-b border-border pb-2" section="adhkar" [text]="copyText(x)" [source]="copySource(c, x)" />
-      <p class="flex flex-wrap items-center gap-x-3 text-xs text-muted">
+      <p class="flex flex-wrap items-center gap-x-3 text-sm text-muted">
         <span>{{ 'adhkar.dhikrOf' | translate: { k: num(index() + 1), n: num(c.items.length) } }}</span>
         <span>{{ 'adhkar.number' | translate: { n: num(x.number) } }}</span>
       </p>
@@ -27,10 +27,10 @@
         <p class="mt-3 text-sm"><span class="text-muted">{{ 'adhkar.repeat' | translate }}:</span> <span class="font-semibold" lang="ar">«{{ x.repeatText | tashkeel: shown() }}»</span></p>
       }
 
-      <ul class="mt-3 flex flex-wrap gap-2 text-xs">
-        <li><a [href]="c.source.bookUrl" rel="noopener" target="_blank" class="inline-block rounded-full border border-border px-3 py-1 hover:border-dot">{{ 'adhkar.page' | translate: { n: num(x.page) } }}</a></li>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        <li><a [href]="c.source.bookUrl" rel="noopener" target="_blank" class="design-chip">{{ 'adhkar.page' | translate: { n: num(x.page) } }}</a></li>
         @if (x.sunnah; as s) {
-          <li><a [href]="s.url" rel="noopener" target="_blank" class="inline-block rounded-full border border-border px-3 py-1 hover:border-dot">{{ 'adhkar.onSunnah' | translate }}</a></li>
+          <li><a [href]="s.url" rel="noopener" target="_blank" class="design-chip">{{ 'adhkar.onSunnah' | translate }}</a></li>
         }
       </ul>
 
@@ -41,18 +41,20 @@
         </details>
       }
 
-      <tj-choice
-        look="absolute bottom-4 start-4 grid size-16 place-items-center rounded-full bg-primary text-onprimary shadow-sm select-none active:scale-95"
-        [framed]="false"
-        [label]="'adhkar.tap' | translate"
-        (pressed)="tap()"
-      >
-        <span class="font-heading text-2xl font-bold" aria-live="polite">{{ left() > 0 ? num(left()) : '✓' }}</span>
-      </tj-choice>
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+        <tj-choice
+          look="grid size-16 place-items-center rounded-full bg-primary text-onprimary shadow-sm select-none active:scale-95"
+          [framed]="false"
+          [label]="'adhkar.tap' | translate"
+          (pressed)="tap()"
+        >
+          <span class="font-heading text-2xl font-bold" aria-live="polite">{{ left() > 0 ? num(left()) : '✓' }}</span>
+        </tj-choice>
 
-      <div class="absolute bottom-4 end-4 flex gap-2">
-        <tj-button [disabled]="index() === 0" (pressed)="open(index() - 1)">{{ 'adhkar.previous' | translate }}</tj-button>
-        <tj-button [disabled]="index() + 1 >= c.items.length" (pressed)="open(index() + 1)">{{ 'adhkar.next' | translate }}</tj-button>
+        <div class="flex flex-wrap gap-2">
+          <tj-button [disabled]="index() === 0" (pressed)="open(index() - 1)">{{ 'adhkar.previous' | translate }}</tj-button>
+          <tj-button [disabled]="index() + 1 >= c.items.length" (pressed)="open(index() + 1)">{{ 'adhkar.next' | translate }}</tj-button>
+        </div>
       </div>
     </section>
 
@@ -61,17 +63,17 @@
     }
   }
 
-  <nav class="mt-6 flex flex-wrap justify-between gap-2 text-sm">
+  <nav class="mt-6 flex flex-wrap justify-between gap-2">
     @if (c.previous !== null) {
-      <a [routerLink]="['/', lang(), 'adhkar', c.previous]" class="rounded-full border border-border px-3 py-1.5 hover:border-dot">{{ 'adhkar.previousChapter' | translate }}</a>
+      <a [routerLink]="['/', lang(), 'adhkar', c.previous]" class="design-chip">{{ 'adhkar.previousChapter' | translate }}</a>
     } @else {
       <span></span>
     }
     @if (c.next !== null) {
-      <a [routerLink]="['/', lang(), 'adhkar', c.next]" class="rounded-full border border-border px-3 py-1.5 hover:border-dot">{{ 'adhkar.nextChapter' | translate }}</a>
+      <a [routerLink]="['/', lang(), 'adhkar', c.next]" class="design-chip">{{ 'adhkar.nextChapter' | translate }}</a>
     }
   </nav>
-  <p class="mt-4 text-xs text-muted">
+  <p class="design-meta mt-6">
     <a [href]="c.source.bookUrl" rel="noopener" target="_blank" class="underline" lang="ar">«{{ c.source.title }}» — {{ c.source.author }}</a> ·
     <a [href]="c.source.sunnahComUrl" rel="noopener" target="_blank" class="underline">sunnah.com</a>
   </p>

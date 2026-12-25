@@ -5,7 +5,7 @@ import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
 import { lastThirdOfNight, nextPrayer, prayerTimes, TIME_NAMES } from './prayer-calc';
 import { PrayerSettings } from './prayer-settings.service';
-import { intlLocale } from '@shared/utils/digits';
+import { dateFormat } from '@shared/utils/dates';
 
 /** The local timetable shared by the home and prayer page. No location or time is ever requested by the server. */
 @Injectable({ providedIn: 'root' })
@@ -72,7 +72,7 @@ export class PrayerSchedule {
 
   /** One formatter per language for all six times. */
   readonly formatter = computed(() =>
-    new Intl.DateTimeFormat(intlLocale(this.settings.preferences().lang), { hour: 'numeric', minute: '2-digit' }),
+    dateFormat(this.settings.preferences().lang, { hour: 'numeric', minute: '2-digit' }),
   );
 
   /**

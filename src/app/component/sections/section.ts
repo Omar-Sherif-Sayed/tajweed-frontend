@@ -10,22 +10,23 @@ import { SettingsService } from '@shared/service/settings.service';
  * content is made up to fill it.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-section',
   imports: [TranslatePipe, RouterLink],
   template: `
     @if (section(); as s) {
-      <h1 class="font-heading text-2xl font-bold text-ink">{{ 'feature.' + s.id | translate }}</h1>
-      <div class="mt-4 rounded-2xl border border-border bg-surface p-5">
-        <p class="font-semibold text-ink">{{ 'sections.notReady' | translate }}</p>
+      <h1 class="design-title">{{ 'feature.' + s.id | translate }}</h1>
+      <div class="border-t border-border pt-5">
+        <p class="text-lg font-semibold text-ink">{{ 'sections.notReady' | translate }}</p>
         @if (s.reason) {
-          <p class="mt-1 text-sm text-muted">{{ 'sections.reason.' + s.reason | translate }}</p>
+          <p class="mt-1 text-muted">{{ 'sections.reason.' + s.reason | translate }}</p>
         }
-        <p class="mt-3 text-xs text-muted">{{ 'sections.noUse' | translate }}</p>
+        <p class="mt-3 text-sm text-muted">{{ 'sections.noUse' | translate }}</p>
       </div>
     } @else {
-      <h1 class="font-heading text-2xl font-bold text-ink">{{ 'sections.title' | translate }}</h1>
+      <h1 class="design-title">{{ 'sections.title' | translate }}</h1>
     }
-    <a [routerLink]="['/', lang(), 'sections']" class="mt-4 inline-block rounded-full border border-border px-4 py-1.5 text-sm text-ink hover:border-dot">
+    <a [routerLink]="['/', lang(), 'sections']" class="design-chip mt-6">
       {{ 'sections.title' | translate }}
     </a>
   `,

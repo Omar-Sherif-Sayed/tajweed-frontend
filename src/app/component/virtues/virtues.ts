@@ -29,6 +29,7 @@ const PAGE_SIZE = 100;
  * tools (tashkeel, size, copy, share, print).
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-virtues',
   imports: [TranslatePipe, RouterLink, AdhkarTextComponent, TextToolbarComponent, TashkeelPipe, ChoiceComponent],
   templateUrl: './virtues.html',

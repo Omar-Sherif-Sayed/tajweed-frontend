@@ -13,6 +13,7 @@ import { ButtonComponent } from '@shared/component/general/button/button';
  * (`HadithCollectionsComponent`); every scholar's ruling from Dorar comes later (waiting for its key).
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-hadith-categories',
   imports: [TranslatePipe, RouterLink, ButtonComponent],
   templateUrl: './hadith-categories.html',
@@ -53,9 +54,9 @@ export class HadithCategoriesComponent {
   /** The category opened, with its title. */
   protected readonly open = computed(() => this.categories.data()?.categories.find((c) => c.id === this.openId()) ?? null);
 
-  /** The categories under the one opened (or the top ones). */
+  /** The categories under the one opened (or the top ones); one without a hadith is not offered, its page would be empty. */
   protected readonly children = computed(() =>
-    (this.categories.data()?.categories ?? []).filter((c) => (c.parentId ?? null) === this.openId()),
+    (this.categories.data()?.categories ?? []).filter((c) => (c.parentId ?? null) === this.openId() && c.hadithCount > 0),
   );
 
   /** The interface language's code. */

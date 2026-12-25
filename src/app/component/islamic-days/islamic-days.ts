@@ -3,12 +3,12 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { DtoHadithCategory } from '@shared/schema/response/hadith';
-import { addDays, HijriService } from '@shared/service/hijri.service';
+import { HijriService } from '@shared/service/hijri.service';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { NextBlessedDay, nextBlessedDays } from '@shared/utils/islamic-days';
 import { localNumber } from '@shared/utils/quran-text';
-import { intlLocale } from '@shared/utils/digits';
+import { dateFormat, daysFromNow } from '@shared/utils/dates';
 
 /**
  * The blessed days (F35, design 3): Ramadan and its last ten nights, the two Eids, the first ten days of Dhul-Hijjah,
@@ -75,10 +75,8 @@ export class IslamicDaysComponent {
    */
   protected dates(d: NextBlessedDay): string {
     const lang = this.lang();
-    const greg = new Intl.DateTimeFormat(intlLocale(lang), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d.date);
-    const hijri = new Intl.DateTimeFormat(intlLocale(lang, 'islamic-umalqura'), { day: 'numeric', month: 'long', year: 'numeric' }).format(
-      addDays(d.date, this.hijri.adjustment()),
-    );
+    const greg = dateFormat(lang, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d.date);
+    const hijri = this.hijri.format(d.date, lang);
     return `${hijri} · ${greg}`;
   }
 
@@ -90,7 +88,7 @@ export class IslamicDaysComponent {
    * @returns the phrase
    */
   protected relative(days: number): string {
-    return new Intl.RelativeTimeFormat(intlLocale(this.lang()), { numeric: 'auto' }).format(days, 'day');
+    return daysFromNow(days, this.lang());
   }
 
   /**

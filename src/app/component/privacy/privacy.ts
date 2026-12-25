@@ -9,6 +9,7 @@ import { SettingsService } from '@shared/service/settings.service';
  * saying it is published in those two languages. It is still a draft until the first release.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-privacy',
   imports: [TranslatePipe],
   templateUrl: './privacy.html',

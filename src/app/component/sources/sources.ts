@@ -13,6 +13,7 @@ import { SettingsService } from '@shared/service/settings.service';
  * sources are credited on the player, HadeethEnc and the Quran Foundation on their screens.
  */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-sources',
   imports: [LocalDigitsPipe, TranslatePipe],
   templateUrl: './sources.html',

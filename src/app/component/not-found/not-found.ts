@@ -6,11 +6,12 @@ import { SettingsService } from '@shared/service/settings.service';
 
 /** A page that does not exist: answered with status 404 by the server, with a link home. */
 @Component({
+  host: { class: 'design-page' },
   selector: 'tj-not-found',
   imports: [TranslatePipe, RouterLink],
   template: `
-    <p class="mt-6 text-lg">{{ 'notFound.title' | translate }}</p>
-    <a [routerLink]="['/', settings.preferences().lang]" class="mt-3 inline-block underline">{{ 'nav.home' | translate }}</a>
+    <h1 class="design-title">{{ 'notFound.title' | translate }}</h1>
+    <a [routerLink]="['/', settings.preferences().lang]" class="design-chip mt-3">{{ 'nav.home' | translate }}</a>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

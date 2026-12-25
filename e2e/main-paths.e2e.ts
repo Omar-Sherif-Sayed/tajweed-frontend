@@ -238,3 +238,19 @@ test('prayer times are calculated for the visitor\'s place', async ({ page }) =>
   await page.getByRole('button', { name: 'استخدم موقعي' }).click();
   await expect(page.getByText('الفجر').first()).toBeVisible();
 });
+
+test('an empty hadith chapter is not offered, and says so when opened by its address', async ({ page }) => {
+  await page.goto('/ar/hadith?category=415');
+  await expect(page.locator('tj-hadith-categories .design-row').first()).toBeVisible();
+  await expect(page.locator('a[href*="category=721"]')).toHaveCount(0);
+  await page.goto('/ar/hadith?category=721');
+  await expect(page.locator('tj-hadith-categories [role="status"]')).toBeVisible();
+});
+
+test('the Hijri date is written with the names of Hausa, Pashto and Uzbek, which the browser lacks', async ({ page }) => {
+  for (const [lang, year] of [['ha', / AH$/], ['ps', /^[^A-Za-z0-9]+$/], ['uz', / hijriy$/]] as const) {
+    await page.goto(`/${lang}/hijri`);
+    await expect(page.locator('tj-hijri section p').first()).toHaveText(year);
+    await expect(page.locator('tj-hijri .grid')).not.toContainText(/M\d\d|Mon|Dec/);
+  }
+});

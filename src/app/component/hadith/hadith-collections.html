@@ -1,12 +1,12 @@
-<nav class="flex flex-wrap gap-2 text-sm" [attr.aria-label]="'nav.hadith' | translate">
-  <a [routerLink]="['/', lang(), 'hadith']" class="rounded-full border border-border px-3 py-1">{{ 'hadith.tabEncyclopedia' | translate }}</a>
-  <a [routerLink]="['/', lang(), 'hadith', 'collections']" class="rounded-full border border-dot bg-dotsoft px-3 py-1 font-semibold" aria-current="page">{{
+<nav class="mb-4 flex flex-wrap gap-2" [attr.aria-label]="'nav.hadith' | translate">
+  <a [routerLink]="['/', lang(), 'hadith']" class="design-chip">{{ 'hadith.tabEncyclopedia' | translate }}</a>
+  <a [routerLink]="['/', lang(), 'hadith', 'collections']" class="design-chip" aria-current="page">{{
     'hadith.tabCollections' | translate
   }}</a>
 </nav>
 
 @if (!name()) {
-  <h1 class="mt-3 font-heading text-2xl font-bold text-ink">{{ 'hadith.tabCollections' | translate }}</h1>
+  <h1 class="design-title">{{ 'hadith.tabCollections' | translate }}</h1>
   @if (collections.isPending()) {
     <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
   } @else if (collections.isError()) {
@@ -15,20 +15,20 @@
     @if (d.collections.length === 0) {
       <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'hadith.collectionsNotLoaded' | translate }}</p>
     }
-    <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+    <ul class="design-grid">
       @for (c of d.collections; track c.name) {
         <li>
           <a
             [routerLink]="['/', lang(), 'hadith', 'collections', c.name]"
-            class="flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2.5 hover:border-dot"
+            class="design-row h-full"
           >
-            <span class="flex-1 font-semibold text-ink" [attr.lang]="titleLang(c.titleAr, c.titleEn)">{{ title(c.titleAr, c.titleEn) }}</span>
-            <span class="text-xs text-muted">{{ num(c.hadithCount) }}</span>
+            <span class="design-name min-w-0 flex-1" [attr.lang]="titleLang(c.titleAr, c.titleEn)">{{ title(c.titleAr, c.titleEn) }}</span>
+            <span class="design-meta">{{ num(c.hadithCount) }}</span>
           </a>
         </li>
       }
     </ul>
-    <p class="mt-4 text-xs text-muted"><a [href]="d.credit.url" rel="noopener" class="underline">{{ d.credit.name }}</a></p>
+    <p class="design-meta mt-6"><a [href]="d.credit.url" rel="noopener" class="underline">{{ d.credit.name }}</a></p>
   }
 } @else if (!book()) {
   @if (books.isPending()) {
@@ -36,26 +36,26 @@
   } @else if (books.isError()) {
     <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
   } @else if (books.data(); as d) {
-    <h1 class="mt-3 font-heading text-2xl font-bold text-ink">
+    <h1 class="design-title">
       <a [routerLink]="['/', lang(), 'hadith', 'collections']" class="text-muted">{{ 'hadith.tabCollections' | translate }}</a>
       <span class="text-muted"> · </span>
       <span [attr.lang]="titleLang(d.collection.titleAr, d.collection.titleEn)">{{ title(d.collection.titleAr, d.collection.titleEn) }}</span>
     </h1>
-    <h2 class="mt-4 text-sm font-bold">{{ 'hadith.books' | translate }}</h2>
-    <ul class="mt-2 grid gap-2 sm:grid-cols-2">
+    <h2 class="design-section">{{ 'hadith.books' | translate }}</h2>
+    <ul class="design-grid">
       @for (b of d.books; track b.number) {
         <li>
           <a
             [routerLink]="['/', lang(), 'hadith', 'collections', d.collection.name, b.number]"
-            class="flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2.5 hover:border-dot"
+            class="design-row h-full"
           >
-            <span class="flex-1 text-ink" [attr.lang]="titleLang(b.nameAr, b.nameEn)">{{ title(b.nameAr, b.nameEn) }}</span>
-            <span class="text-xs text-muted">{{ num(b.hadithCount) }}</span>
+            <span class="design-name min-w-0 flex-1" [attr.lang]="titleLang(b.nameAr, b.nameEn)">{{ title(b.nameAr, b.nameEn) }}</span>
+            <span class="design-meta">{{ num(b.hadithCount) }}</span>
           </a>
         </li>
       }
     </ul>
-    <p class="mt-4 text-xs text-muted"><a [href]="d.credit.url" rel="noopener" class="underline">{{ d.credit.name }}</a></p>
+    <p class="design-meta mt-6"><a [href]="d.credit.url" rel="noopener" class="underline">{{ d.credit.name }}</a></p>
   }
 } @else {
   @if (hadiths.isPending()) {
@@ -63,7 +63,7 @@
   } @else if (hadiths.isError()) {
     <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
   } @else if (bookPage(); as first) {
-    <h1 class="mt-3 font-heading text-2xl font-bold text-ink">
+    <h1 class="design-title">
       <a [routerLink]="['/', lang(), 'hadith', 'collections', first.collection.name]" class="text-muted" [attr.lang]="titleLang(first.collection.titleAr, first.collection.titleEn)">{{
         title(first.collection.titleAr, first.collection.titleEn)
       }}</a>
@@ -73,9 +73,9 @@
     <ol class="mt-4 space-y-4">
       @for (page of hadiths.data()?.pages ?? []; track page.page) {
         @for (h of page.hadiths; track h.number) {
-          <li data-print-card class="rounded-2xl border border-rule bg-page p-4">
+          <li data-print-card class="rounded-2xl border border-border bg-surface p-4 sm:p-6">
             <tj-text-toolbar class="mb-3 border-b border-border pb-2" section="hadith" [text]="copyText(h)" [source]="copySource(h)" />
-            <p class="text-xs font-bold text-muted">{{ 'hadith.number' | translate: { n: h.number | localDigits: settings.preferences().lang } }}</p>
+            <p class="text-sm font-bold text-muted">{{ 'hadith.number' | translate: { n: h.number | localDigits: settings.preferences().lang } }}</p>
             <div class="mt-2 grid gap-4" [class.lg:grid-cols-2]="texts(h).length > 1" [style.zoom]="display.scale()">
               @for (t of texts(h); track t.language) {
                 <article [attr.lang]="t.language" [attr.dir]="t.language === 'ar' ? 'rtl' : 'ltr'">
@@ -98,16 +98,16 @@
                 </article>
               }
             </div>
-            <p class="mt-3 text-xs"><a [href]="h.sourceUrl" rel="noopener" target="_blank" class="text-muted underline">{{ 'hadith.onSunnahCom' | translate }}</a></p>
+            <p class="mt-3 text-sm"><a [href]="h.sourceUrl" rel="noopener" target="_blank" class="text-muted underline">{{ 'hadith.onSunnahCom' | translate }}</a></p>
           </li>
         }
       }
     </ol>
     @if (hadiths.hasNextPage()) {
-      <tj-button class="mt-3" [disabled]="hadiths.isFetchingNextPage()" (pressed)="hadiths.fetchNextPage()">
+      <tj-button class="mt-5 block" [disabled]="hadiths.isFetchingNextPage()" (pressed)="hadiths.fetchNextPage()">
         {{ 'search.more' | translate }}
       </tj-button>
     }
-    <p class="mt-4 text-xs text-muted"><a [href]="first.credit.url" rel="noopener" class="underline">{{ first.credit.name }}</a></p>
+    <p class="design-meta mt-6"><a [href]="first.credit.url" rel="noopener" class="underline">{{ first.credit.name }}</a></p>
   }
 }

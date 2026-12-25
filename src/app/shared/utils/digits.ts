@@ -4,18 +4,32 @@
  * are shown verbatim and never pass here.
  */
 
+/** Where Chrome lacks a language's numbers, the language that writes them the same way (checked against CLDR in the test). */
+const NUMBERS_AS: Readonly<Record<string, string>> = { ha: 'en', ps: 'fa', uz: 'ru' };
+
 /**
- * The locales every `Intl` formatter of the interface takes, so that dates, times and numbers agree on their digits.
- * English follows the language with the same calendar: Chrome has no data for Hausa and Pashto, and would otherwise
- * use the browser's own language and calendar, so a Hijri date came out Gregorian.
+ * The locales a number formatter of the interface takes. Dates, times and days from now go through `dates.ts`.
  *
  * @param lang the interface language
- * @param calendar a calendar other than the locale's own, e.g. `islamic-umalqura`
- * @returns the locales in order, e.g. `['ps-u-ca-islamic-umalqura', 'en-u-ca-islamic-umalqura']`
+ * @returns the locales in order, e.g. `['ar-u-nu-arab', 'en']`
  */
-export function intlLocale(lang: string, calendar?: string): string[] {
-  const own = (calendar ? `-ca-${calendar}` : '') + (lang === 'ar' ? '-nu-arab' : '');
-  return [lang + (own && `-u${own}`), calendar ? `en-u-ca-${calendar}` : 'en'];
+export function intlLocale(lang: string): string[] {
+  return [lang === 'ar' ? 'ar-u-nu-arab' : (NUMBERS_AS[lang] ?? lang), 'en'];
+}
+
+/**
+ * A distance in the interface language.
+ *
+ * @param value how many
+ * @param unit the unit
+ * @param lang the interface language
+ * @returns e.g. «١٫٢ كيلومتر»; Hausa, Pashto and Uzbek take the sign, «1.2 km»
+ */
+export function localDistance(value: number, unit: 'meter' | 'kilometer', lang: string): string {
+  const maximumFractionDigits = unit === 'meter' ? 0 : 1;
+  return lang in NUMBERS_AS
+    ? `${new Intl.NumberFormat(intlLocale(lang), { maximumFractionDigits }).format(value)} ${unit === 'meter' ? 'm' : 'km'}`
+    : new Intl.NumberFormat(intlLocale(lang), { style: 'unit', unit, maximumFractionDigits }).format(value);
 }
 
 /**
