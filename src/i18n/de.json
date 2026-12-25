@@ -123,6 +123,7 @@
     "noMatch": "Keine Treffer"
   },
   "player": {
+    "position": "Position in der Rezitation",
     "choose": "Rezitator wählen",
     "MURATTAL": "Murattal",
     "MUJAWWAD": "Mudschawwad",

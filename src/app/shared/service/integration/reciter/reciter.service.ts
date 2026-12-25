@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { DtoRadios } from '@shared/schema/response/radio';
-import { DtoRecitation, DtoReciter, DtoSurahTimings } from '@shared/schema/response/reciter';
+import { DtoRecitation, DtoReciter, DtoSurahTimings, DtoSurahWaveform } from '@shared/schema/response/reciter';
 import { ApiClient } from '../api';
 
 /** The backend's `reciter` and `radio` areas (F3, F4, F7, F11). */
@@ -37,6 +37,17 @@ export class ReciterService {
    */
   getTimings(id: number, surah: number): Promise<DtoSurahTimings> {
     return this.api.get<DtoSurahTimings>(`/v1/recitations/${id}/surahs/${surah}/timings`);
+  }
+
+  /**
+   * The loudness of a surah file, for the seek bar. The first request only starts the reading of the file.
+   *
+   * @param id the recitation
+   * @param surah the surah
+   * @returns the values, or whether to ask again
+   */
+  getWaveform(id: number, surah: number): Promise<DtoSurahWaveform> {
+    return this.api.get<DtoSurahWaveform>(`/v1/recitations/${id}/surahs/${surah}/waveform`);
   }
 
   /**

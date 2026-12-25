@@ -123,6 +123,7 @@
     "noMatch": "没有匹配项"
   },
   "player": {
+    "position": "诵读位置",
     "choose": "选择诵读者",
     "MURATTAL": "慢诵",
     "MUJAWWAD": "吟诵",

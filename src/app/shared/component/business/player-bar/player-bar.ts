@@ -8,15 +8,16 @@ import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber, surahName } from '@shared/utils/quran-text';
 import { ButtonComponent } from '@shared/component/general/button/button';
+import { SeekBarComponent } from '@shared/component/business/seek-bar/seek-bar';
 
 /**
  * The player bar at the bottom of every page (F3, F7, F11): what is playing — the surah and ayah with the reciter and
- * his riwayah, or the station — its controls, «جارٍ إعادة الاتصال…» while the player reconnects, «listening only» for a
+ * his riwayah, or the station — its controls, the seek bar of a surah file, «جارٍ إعادة الاتصال…» while the player reconnects, «listening only» for a
  * riwayah other than Hafs, and the sources' credits (client guide §5 rule 7).
  */
 @Component({
   selector: 'tj-player-bar',
-  imports: [TranslatePipe, IconComponent, RouterLink, ButtonComponent],
+  imports: [TranslatePipe, IconComponent, RouterLink, ButtonComponent, SeekBarComponent],
   templateUrl: './player-bar.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -41,6 +42,16 @@ export class PlayerBarComponent {
   /** Arabic for the reciter's and station's names in Arabic-script languages, English otherwise. */
   protected readonly arabicNames = computed(() => ['ar', 'ur', 'fa', 'ps'].includes(this.settings.preferences().lang));
 
+  /** The name of the surah playing. */
+  protected readonly surahTitle = computed(() => {
+    const now = this.player.now();
+    if (now?.kind !== 'recitation') {
+      return '';
+    }
+    const surah = this.surahs.data()?.find((s) => s.number === now.surah);
+    return surah ? surahName(surah, this.settings.preferences().lang) : localNumber(now.surah, this.settings.preferences().lang);
+  });
+
   /** The title of what is playing. */
   protected readonly title = computed(() => {
     const now = this.player.now();
@@ -50,8 +61,7 @@ export class PlayerBarComponent {
     if (now.kind === 'radio') {
       return this.arabicNames() ? now.station.nameAr : now.station.nameEn;
     }
-    const surah = this.surahs.data()?.find((s) => s.number === now.surah);
-    const name = surah ? surahName(surah, this.settings.preferences().lang) : String(now.surah);
+    const name = this.surahTitle();
     return now.ayah ? `${name} ${localNumber(now.ayah, this.settings.preferences().lang)}` : name;
   });
 

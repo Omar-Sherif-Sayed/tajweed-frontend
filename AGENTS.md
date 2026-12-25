@@ -6,6 +6,7 @@
 > radio, memorisation, khatma and notes. Task 10B adds prayer, Qibla, Hijri calendar, blessed days, tracker
 > and mosques. Task 10C adds adhkar, misbaha, hadith, virtues, kids,
 > Zakat, sources, about, privacy, a section not ready and the 404: every page is in Design 7. See the [web plan](../tajweed-docs/docs/plan/design-7-web-plan.md).
+> The seek bar of a surah file (F3) is in the player bar: [plan](../tajweed-docs/docs/plan/seek-bar-plan.md).
 
 ## Read first
 
@@ -258,6 +259,9 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   browser downloaded) against the running site (`E2E_BASE_URL`, default `http://localhost:4201`, with the backend):
   the home and «كل الأقسام», a printed page's 15 lines and its surah band, the juz list, search, a searchable list,
   the reciters' search, playback through a broken source (F11) and prayer times. Not in CI yet (it needs the backend).
+- **The seek bar** (`component/business/seek-bar`): `seek-bar-shape.ts` is the geometry (tested alone), the component the pointer, the keys and the
+  asking for the loudness. An SVG drawn left to right and mirrored in a right-to-left page. `PlayerService.stretch` is the part shown (the surah or the
+  range), `seek(ms)` moves. Plain lines until the backend answers `READY`; never an invented wave.
 - **Playback** (`shared/service/audio`): one `PlayerService` for recitations and radio — the rules of the client Since 2026-12-01 the rule of retrying is `SourceFailover` (with its own tests), the lock
   screen `media-session.ts`, the types `player-types.ts`; the mushaf's side list is `MushafJuzListComponent`.
   guide §5 and parent §8.3: sources in priority order (`FAILING` last, never dropped), the same source twice then the

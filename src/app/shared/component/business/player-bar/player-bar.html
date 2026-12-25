@@ -3,6 +3,9 @@
     class="border-t border-border bg-surface shadow-[0_-4px_16px_rgb(0_0_0/0.08)]"
     [attr.aria-label]="'player.now' | translate"
   >
+    @if (player.seekable()) {
+      <tj-seek-bar class="mx-auto max-w-5xl px-4 pt-1.5" [surahName]="surahTitle()" />
+    }
     <div class="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2.5">
       <tj-icon [name]="now.kind === 'radio' ? 'radio' : 'ear'" class="size-6 text-dot" />
       <div class="min-w-0 flex-1">

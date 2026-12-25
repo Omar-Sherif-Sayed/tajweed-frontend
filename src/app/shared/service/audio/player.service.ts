@@ -6,7 +6,7 @@ import { DtoSurah } from '@shared/schema/response/quran';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
 import { mediaMetadata, setupMediaSession } from './media-session';
-import { ayahAt, fillTemplate, nextSurah, orderSources } from './playback-plan';
+import { ayahAt, fillTemplate, nextSurah, orderSources, stretchOf } from './playback-plan';
 import { NowChange, NowPlaying, PlayerStatus, RecitationRequest, Source } from './player-types';
 import { SourceFailover } from './source-failover';
 
@@ -46,6 +46,31 @@ export class PlayerService {
   /** Whether something is loaded (playing, paused or reconnecting). */
   readonly active = computed(() => this.now() !== null);
 
+  /** What kind of file is playing — a surah file has a seek bar, an ayah file and a station do not. */
+  private readonly fileKind = signal<Source['kind'] | null>(null);
+
+  /** Where the surah file is, in milliseconds. */
+  readonly positionMs = signal(0);
+
+  /** How long the surah file lasts, once the browser knows. */
+  private readonly durationMs = signal<number | null>(null);
+
+  /** The timings of the surah being played (surah files), when the recitation has them. */
+  readonly timings = signal<readonly DtoAyahTiming[]>([]);
+
+  /** The recitation request being played. */
+  private readonly request = signal<Required<RecitationRequest> | null>(null);
+
+  /** Whether the seek bar applies: a surah file is playing. */
+  readonly seekable = computed(() => this.now()?.kind === 'recitation' && this.fileKind() === 'SURAH_FILE');
+
+  /** The part of the surah file that is played: all of it, or the chosen range. Empty until its length is known. */
+  readonly stretch = computed(() => {
+    const req = this.request();
+    const range = req?.mode === 'range' ? { from: req.from, to: req.to } : null;
+    return stretchOf(this.timings(), this.durationMs(), range);
+  }, { equal: (a, b) => a.startMs === b.startMs && a.endMs === b.endMs });
+
   /** The audio element, made on first use. */
   private audio: HTMLAudioElement | null = null;
 
@@ -58,14 +83,8 @@ export class PlayerService {
   /** The last position reached in the surah file playing, in milliseconds — where a failure resumes. */
   private lastMs = 0;
 
-  /** The recitation request being played. */
-  private request: Required<RecitationRequest> | null = null;
-
   /** How many more times the surah or range is played after this one. */
   private repeatsLeft = 0;
-
-  /** The timings of the surah being played (surah files), when the recitation has them. */
-  private timings: readonly DtoAyahTiming[] = [];
 
   /** The surahs, for their ayah counts. */
   private surahList: Promise<DtoSurah[]> | null = null;
@@ -87,16 +106,17 @@ export class PlayerService {
     }
     const surahs = await this.surahs();
     const count = surahs.find((s) => s.number === req.surah)?.ayahCount ?? 1;
-    this.request = {
+    const request = {
       ...req,
       from: req.mode === 'surah' ? 1 : Math.max(1, req.from ?? 1),
       to: req.mode === 'range' ? Math.min(count, req.to ?? count) : count,
       repeat: Math.max(1, req.repeat ?? 1),
     };
-    this.repeatsLeft = this.request.repeat - 1;
+    this.request.set(request);
+    this.repeatsLeft = request.repeat - 1;
     this.startItem(orderSources(req.recitation.sources).map((s: DtoAudioSource) => ({ kind: s.kind, url: s.urlTemplate })));
-    this.now.set({ kind: 'recitation', recitation: req.recitation, mode: req.mode, surah: req.surah, ayah: this.request.from });
-    await this.loadSurah(req.surah, this.request.from);
+    this.now.set({ kind: 'recitation', recitation: req.recitation, mode: req.mode, surah: req.surah, ayah: request.from });
+    await this.loadSurah(req.surah, request.from);
   }
 
   /**
@@ -108,8 +128,8 @@ export class PlayerService {
     if (!this.browser) {
       return;
     }
-    this.request = null;
-    this.timings = [];
+    this.request.set(null);
+    this.timings.set([]);
     this.startItem(orderSources(station.streams).map((s: DtoRadioStream) => ({ kind: 'STREAM' as const, url: s.url })));
     this.now.set({ kind: 'radio', station });
     this.load();
@@ -127,15 +147,16 @@ export class PlayerService {
   /** Resumes after a pause — a radio at the live point. */
   resume(): void {
     const now = this.now();
+    const request = this.request();
     if (!now) {
       return;
     }
     if (now.kind === 'radio') {
       this.load();
-    } else if (this.ending && this.request) {
+    } else if (this.ending && request) {
       // The surah or range had ended: play it again from its start.
-      this.repeatsLeft = this.request.repeat - 1;
-      void this.loadSurah(now.surah, this.request.from);
+      this.repeatsLeft = request.repeat - 1;
+      void this.loadSurah(now.surah, request.from);
     } else {
       void this.audio?.play().catch(() => this.fail());
     }
@@ -150,14 +171,40 @@ export class PlayerService {
       this.audio.removeAttribute('src');
       this.audio.load();
     }
-    this.request = null;
+    this.request.set(null);
     this.now.set(null);
     this.status.set('idle');
   }
 
+  /**
+   * Goes to a moment of the surah file (the seek bar), playing or paused, also while it is still loading.
+   *
+   * @param ms the moment; kept inside what is being played
+   */
+  seek(ms: number): void {
+    const { startMs, endMs } = this.stretch();
+    if (!this.audio || !this.seekable() || endMs <= startMs) {
+      return;
+    }
+    // A little before the end, so that the end is reached by playing and the next surah or the repeat follows.
+    const at = Math.max(startMs, Math.min(ms, endMs - 300));
+    this.ending = false;
+    this.lastMs = at;
+    this.positionMs.set(at);
+    if (this.audio.readyState >= HTMLMediaElement.HAVE_METADATA) {
+      this.audio.currentTime = at / 1000;
+    } else {
+      this.resumeMs = at;
+    }
+    const ayah = ayahAt(this.timings(), at);
+    if (ayah !== null) {
+      this.setNow({ ayah });
+    }
+  }
+
   /** Goes to the next surah (endless and surah modes). */
   async nextTrack(): Promise<void> {
-    const req = this.request;
+    const req = this.request();
     const now = this.now();
     if (!req || now?.kind !== 'recitation') {
       return;
@@ -192,22 +239,24 @@ export class PlayerService {
    */
   private async loadSurah(surah: number, ayah: number): Promise<void> {
     const gen = this.generation;
-    this.timings = [];
-    const req = this.request!;
+    this.timings.set([]);
+    const req = this.request()!;
     if (req.recitation.recitation.hasTimings && this.failover.sources.some((s) => s.kind === 'SURAH_FILE')) {
       try {
         const answer = await this.reciters.getTimings(req.recitation.recitation.id, surah);
         if (gen !== this.generation) {
           return;
         }
-        this.timings = answer.timings;
+        this.timings.set(answer.timings);
       } catch {
-        this.timings = [];
+        this.timings.set([]);
       }
     }
     this.setNow({ surah, ayah });
     this.resumeMs = this.startMsOf(ayah);
     this.lastMs = 0;
+    this.durationMs.set(null);
+    this.positionMs.set(this.resumeMs ?? 0);
     this.load();
   }
 
@@ -223,6 +272,7 @@ export class PlayerService {
     if (now?.kind === 'recitation') {
       url = source.kind === 'AYAH_FILE' ? fillTemplate(source.url, now.surah, Math.max(1, now.ayah ?? 1)) : fillTemplate(source.url, now.surah);
     }
+    this.fileKind.set(source.kind);
     this.status.set(this.failover.failures > 0 ? 'reconnecting' : 'loading');
     this.ending = false;
     audio.src = url;
@@ -247,6 +297,7 @@ export class PlayerService {
     const audio = this.document.createElement('audio');
     audio.preload = 'auto';
     audio.addEventListener('loadedmetadata', () => this.onMetadata());
+    audio.addEventListener('durationchange', () => this.onDuration());
     audio.addEventListener('playing', () => this.onPlaying());
     audio.addEventListener('timeupdate', () => this.onTime());
     audio.addEventListener('ended', () => void this.onEnded());
@@ -270,6 +321,14 @@ export class PlayerService {
     this.resumeMs = null;
   }
 
+  /** The browser learnt how long the surah file is; a failing address resets it, and what was known is kept. */
+  private onDuration(): void {
+    const seconds = this.audio?.duration ?? NaN;
+    if (this.failover.source?.kind === 'SURAH_FILE' && Number.isFinite(seconds) && seconds > 0) {
+      this.durationMs.set(seconds * 1000);
+    }
+  }
+
   /** Playing: the failures are over. */
   private onPlaying(): void {
     this.failover.playing();
@@ -283,6 +342,7 @@ export class PlayerService {
     // A failing address resets the element to 0 before its error: that 0 is not a position reached.
     if (this.audio && source?.kind === 'SURAH_FILE' && this.status() === 'playing' && this.audio.currentTime > 0) {
       this.lastMs = this.audio.currentTime * 1000;
+      this.positionMs.set(this.lastMs);
     }
     if (
       !this.audio ||
@@ -290,18 +350,18 @@ export class PlayerService {
       this.status() === 'paused' ||
       now?.kind !== 'recitation' ||
       source?.kind !== 'SURAH_FILE' ||
-      this.timings.length === 0
+      this.timings().length === 0
     ) {
       return;
     }
     const ms = this.audio.currentTime * 1000;
-    const req = this.request;
-    const last = this.timings.find((t) => t.ayah === req?.to);
+    const req = this.request();
+    const last = this.timings().find((t) => t.ayah === req?.to);
     if (req && req.mode === 'range' && last && ms >= last.endMs) {
       void this.onEnded();
       return;
     }
-    const ayah = ayahAt(this.timings, ms);
+    const ayah = ayahAt(this.timings(), ms);
     if (ayah !== null && ayah !== now.ayah) {
       this.setNow({ ayah });
     }
@@ -310,7 +370,7 @@ export class PlayerService {
   /** An ayah file ended: the next ayah; a surah or a range ended: repeat, the next surah, or stop. */
   private async onEnded(): Promise<void> {
     const now = this.now();
-    const req = this.request;
+    const req = this.request();
     if (now?.kind !== 'recitation' || !req || this.ending) {
       return;
     }
@@ -330,7 +390,7 @@ export class PlayerService {
     if (req.mode === 'endless') {
       const next = nextSurah(now.surah, req.recitation.surahs);
       if (next !== null) {
-        this.request = { ...req, from: 1, to: await this.lastAyah(next) };
+        this.request.set({ ...req, from: 1, to: await this.lastAyah(next) });
         this.repeatsLeft = req.repeat - 1;
         await this.loadSurah(next, 1);
         return;
@@ -404,7 +464,7 @@ export class PlayerService {
     if (ayah <= 1) {
       return null;
     }
-    return this.timings.find((t) => t.ayah === ayah)?.startMs ?? null;
+    return this.timings().find((t) => t.ayah === ayah)?.startMs ?? null;
   }
 
   /**
@@ -414,7 +474,7 @@ export class PlayerService {
    * @returns the ayah
    */
   private async lastAyah(surah: number): Promise<number> {
-    const req = this.request;
+    const req = this.request();
     if (req?.mode === 'range') {
       return req.to;
     }

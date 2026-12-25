@@ -123,6 +123,7 @@
     "noMatch": "Tidak ada yang cocok"
   },
   "player": {
+    "position": "Posisi dalam tilawah",
     "choose": "Pilih qari",
     "MURATTAL": "Murattal",
     "MUJAWWAD": "Mujawwad",

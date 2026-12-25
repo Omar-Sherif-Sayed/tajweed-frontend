@@ -102,6 +102,18 @@ export interface DtoAyahTiming {
   readonly endMs: number;
 }
 
+/** The loudness of a surah file (`DtoSurahWaveform`); the values come only with `READY`. */
+export interface DtoSurahWaveform {
+  /** `COMPUTING` = ask again in a little while; `UNAVAILABLE` = draw the plain bar. */
+  readonly status: 'READY' | 'COMPUTING' | 'UNAVAILABLE';
+  /** The file's length. */
+  readonly durationMs?: number;
+  /** How long one value lasts. */
+  readonly stepMs?: number;
+  /** One byte per step, 0 to 255, in base64. */
+  readonly peaks?: string;
+}
+
 /** The ayah timings of a surah file (`DtoSurahTimings`). */
 export interface DtoSurahTimings {
   /** The recitation. */

@@ -254,3 +254,45 @@ test('the Hijri date is written with the names of Hausa, Pashto and Uzbek, which
     await expect(page.locator('tj-hijri .grid')).not.toContainText(/M\d\d|Mon|Dec/);
   }
 });
+
+test('the seek bar is plain first, then the wave of the recording, and a press on it goes there', async ({ page }) => {
+  // Two minutes of silence stand in for mp3quran's file, and the answers of the backend for its reading.
+  const wav = Buffer.alloc(44 + 8000 * 120, 128);
+  wav.write('RIFF', 0);
+  wav.writeUInt32LE(wav.length - 8, 4);
+  wav.write('WAVEfmt ', 8);
+  [16, 0x0001_0001, 8000, 8000, 0x0008_0001].forEach((n, i) => wav.writeUInt32LE(n, 16 + 4 * i));
+  wav.write('data', 36);
+  wav.writeUInt32LE(8000 * 120, 40);
+  await page.route('**/*.mp3', (route) => {
+    // Parts of the file, as mp3quran gives them: without them Chrome cannot go to a moment.
+    const from = Number(/bytes=(\d+)/.exec(route.request().headers()['range'] ?? '')?.[1] ?? 0);
+    return route.fulfill({
+      status: 206,
+      contentType: 'audio/wav',
+      headers: { 'accept-ranges': 'bytes', 'content-range': `bytes ${from}-${wav.length - 1}/${wav.length}` },
+      body: wav.subarray(from),
+    });
+  });
+  let asked = 0;
+  const peaks = Buffer.from(Array.from({ length: 1200 }, (_, i) => (i < 600 ? 20 : 200))).toString('base64');
+  await page.route('**/waveform', (route) =>
+    route.fulfill({
+      headers: { 'access-control-allow-origin': '*' },
+      json: { success: true, code: 'OK', message: '', data: asked++ ? { status: 'READY', durationMs: 120000, stepMs: 100, peaks } : { status: 'COMPUTING' } },
+    }),
+  );
+  await page.goto('/ar/recitation');
+  await page.getByRole('button', { name: 'تشغيل', exact: true }).click();
+  const bar = page.getByRole('slider', { name: 'موضع التلاوة' });
+  await expect(bar).toHaveAttribute('aria-valuemax', '120');
+  const heights = async (): Promise<number> => new Set((await bar.locator('.rest').getAttribute('d'))?.match(/v[\d.]+/g)).size;
+  expect(await heights()).toBe(1);
+  await expect.poll(heights).toBeGreaterThan(1);
+  const box = (await bar.boundingBox())!;
+  // The bar runs from the right in Arabic: a quarter from the left is three quarters of the recording.
+  await bar.click({ position: { x: box.width / 4, y: 20 } });
+  await expect.poll(async () => Number(await bar.getAttribute('aria-valuenow'))).toBeGreaterThanOrEqual(89);
+  await bar.press('Home');
+  await expect.poll(async () => Number(await bar.getAttribute('aria-valuenow'))).toBeLessThan(10);
+});

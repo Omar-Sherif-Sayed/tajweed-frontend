@@ -1,4 +1,4 @@
-import { ayahAt, fillTemplate, MAX_RETRY_DELAY_MS, nextSurah, orderSources, retryStep } from './playback-plan';
+import { ayahAt, fillTemplate, MAX_RETRY_DELAY_MS, nextSurah, orderSources, retryStep, stretchOf } from './playback-plan';
 
 /** The rules of resilient playback (AGENTS.md §8.3, client guide §5) — `P1-W8`. */
 describe('playback plan', () => {
@@ -53,5 +53,24 @@ describe('playback plan', () => {
     expect(ayahAt(timings, 14999)).toBe(2);
     expect(ayahAt(timings, 20000)).toBe(2);
     expect(ayahAt([], 10)).toBeNull();
+  });
+});
+
+describe('the part the seek bar shows', () => {
+  const timings = [
+    { ayah: 0, startMs: 0, endMs: 900 },
+    { ayah: 1, startMs: 900, endMs: 4000 },
+    { ayah: 2, startMs: 4000, endMs: 9000 },
+  ];
+
+  it('is the whole file, with what comes before ayah 1; nothing while its length is not known', () => {
+    expect(stretchOf(timings, 9500, null)).toEqual({ startMs: 0, endMs: 9500 });
+    expect(stretchOf(timings, null, null)).toEqual({ startMs: 0, endMs: 0 });
+  });
+
+  it('is the chosen range, never longer than the file; without timings the whole file', () => {
+    expect(stretchOf(timings, 9500, { from: 2, to: 2 })).toEqual({ startMs: 4000, endMs: 9000 });
+    expect(stretchOf(timings, 8800, { from: 1, to: 2 })).toEqual({ startMs: 0, endMs: 8800 });
+    expect(stretchOf([], 9500, { from: 2, to: 2 })).toEqual({ startMs: 0, endMs: 9500 });
   });
 });

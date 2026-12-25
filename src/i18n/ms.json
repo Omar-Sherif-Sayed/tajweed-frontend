@@ -123,6 +123,7 @@
     "noMatch": "Tiada padanan"
   },
   "player": {
+    "position": "Kedudukan dalam bacaan",
     "choose": "Pilih qari",
     "MURATTAL": "Murattal",
     "MUJAWWAD": "Mujawwad",

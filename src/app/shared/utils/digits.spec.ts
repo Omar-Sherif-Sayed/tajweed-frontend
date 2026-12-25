@@ -1,4 +1,4 @@
-import { intlLocale, localDigits, localDistance, plainNumber } from './digits';
+import { intlLocale, localDigits, localDistance, plainNumber, localClock } from './digits';
 
 describe('the digits of the interface', () => {
   it('writes numbers in Arabic with the digits of the mushaf', () => {
@@ -21,5 +21,14 @@ describe('the digits of the interface', () => {
     expect(plainNumber('۱۲')).toBe('12');
     expect(plainNumber('-33.5')).toBe('-33.5');
     expect(plainNumber('12 ص')).toBe('12');
+  });
+});
+
+describe('the time of a recording', () => {
+  it('is written in the digits of the interface, with hours only when there are any', () => {
+    expect(localClock(247_900, 'ar')).toBe('٤:٠٧');
+    expect(localClock(3_723_000, 'ar')).toBe('١:٠٢:٠٣');
+    expect(localClock(247_900, 'en')).toBe('4:07');
+    expect(localClock(-5, 'fa')).toBe('۰:۰۰');
   });
 });

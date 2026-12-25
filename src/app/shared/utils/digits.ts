@@ -33,6 +33,22 @@ export function localDistance(value: number, unit: 'meter' | 'kilometer', lang: 
 }
 
 /**
+ * A moment of a recording in the interface's digits, hours only when there are any.
+ *
+ * @param ms milliseconds
+ * @param lang the interface language
+ * @returns e.g. «٤:٠٧», «1:02:03»
+ */
+export function localClock(ms: number, lang: string): string {
+  const all = Math.max(0, Math.floor(ms / 1000));
+  const parts = [Math.floor(all / 3600), Math.floor(all / 60) % 60, all % 60];
+  const shown = parts[0] > 0 ? parts : parts.slice(1);
+  return shown
+    .map((n, i) => new Intl.NumberFormat(intlLocale(lang), { minimumIntegerDigits: i === 0 ? 1 : 2, useGrouping: false }).format(n))
+    .join(':');
+}
+
+/**
  * Digits already inside a label (a recording's year) or a typed number, in the interface's digits.
  *
  * @param text the text

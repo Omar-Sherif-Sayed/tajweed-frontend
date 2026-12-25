@@ -123,6 +123,7 @@
     "noMatch": "일치하는 항목이 없습니다"
   },
   "player": {
+    "position": "낭송 재생 위치",
     "choose": "낭송자 선택",
     "MURATTAL": "무랏탈",
     "MUJAWWAD": "무자우와드",

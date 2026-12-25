@@ -123,6 +123,7 @@
     "noMatch": "Eşleşen sonuç yok"
   },
   "player": {
+    "position": "Tilavetteki konum",
     "choose": "Kâri seçin",
     "MURATTAL": "Murattal",
     "MUJAWWAD": "Mücevved",

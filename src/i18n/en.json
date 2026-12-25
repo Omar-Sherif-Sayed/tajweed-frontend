@@ -123,6 +123,7 @@
     "noMatch": "Nothing matches"
   },
   "player": {
+    "position": "Position in the recitation",
     "choose": "Choose a reciter",
     "MURATTAL": "Murattal",
     "MUJAWWAD": "Mujawwad",

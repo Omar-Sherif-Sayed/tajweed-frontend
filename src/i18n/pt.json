@@ -123,6 +123,7 @@
     "noMatch": "Nenhum resultado"
   },
   "player": {
+    "position": "Posição na recitação",
     "choose": "Escolher um recitador",
     "MURATTAL": "Murattal",
     "MUJAWWAD": "Mujawwad",

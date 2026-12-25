@@ -1,0 +1,35 @@
+<div class="flex items-center gap-2.5">
+  <bdi class="time" dir="ltr">{{ clock(position() - shown().startMs) }}</bdi>
+  <!-- One value to a screen reader (the slider pattern); the wave itself is drawing only. -->
+  <div
+    #track
+    class="track"
+    role="slider"
+    [attr.tabindex]="ready() ? 0 : -1"
+    [attr.aria-label]="'player.position' | translate"
+    aria-valuemin="0"
+    [attr.aria-valuemax]="seconds(shown().endMs - shown().startMs)"
+    [attr.aria-valuenow]="seconds(position() - shown().startMs)"
+    [attr.aria-valuetext]="spoken()"
+    [attr.aria-disabled]="!ready()"
+    (keydown)="onKey($event)"
+    (pointerdown)="onDown($event)"
+    (pointermove)="onMove($event)"
+    (pointerup)="onUp($event)"
+    (pointercancel)="forget()"
+    (pointerleave)="onLeave()"
+  >
+    <svg aria-hidden="true" [attr.viewBox]="'0 0 ' + width() + ' ' + height" preserveAspectRatio="none" [class.flipped]="rtl()">
+      <clipPath [attr.id]="clipId"><rect x="0" y="0" [attr.width]="x(position())" [attr.height]="height" /></clipPath>
+      @if (marked(); as m) {
+        <rect class="ayah" y="0" rx="4" [attr.x]="x(m.startMs)" [attr.width]="x(m.endMs) - x(m.startMs)" [attr.height]="height" />
+      }
+      <path class="rest" [attr.d]="path()" />
+      <path class="played" [attr.d]="path()" [attr.clip-path]="'url(#' + clipId + ')'" />
+    </svg>
+    @if (preview() !== null) {
+      <span class="tip" [style.left]="tipLeft()">{{ spoken() }}</span>
+    }
+  </div>
+  <bdi class="time" dir="ltr">{{ clock(shown().endMs - shown().startMs) }}</bdi>
+</div>

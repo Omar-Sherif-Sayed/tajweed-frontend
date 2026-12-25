@@ -89,6 +89,44 @@ export function nextSurah(surah: number, available: readonly number[]): number |
   return null;
 }
 
+/** A stretch of a surah file, in milliseconds. */
+export interface Stretch {
+  /** Where it starts. */
+  readonly startMs: number;
+  /** Where it ends. */
+  readonly endMs: number;
+}
+
+/** A range of ayahs. */
+export interface AyahRange {
+  /** The first. */
+  readonly from: number;
+  /** The last. */
+  readonly to: number;
+}
+
+/**
+ * The part of a surah file that is played, for the seek bar: from its beginning (what is recited before ayah 1 included)
+ * to its end, or the chosen range.
+ *
+ * @param timings the surah's timings, or none
+ * @param durationMs the file's length, or `null` while it is not known
+ * @param range the first and the last ayah of the range, or `null` for the whole surah
+ * @returns its start and end in milliseconds; both 0 while the length is not known
+ */
+export function stretchOf(
+  timings: readonly DtoAyahTiming[],
+  durationMs: number | null,
+  range: AyahRange | null,
+): Stretch {
+  if (durationMs === null) {
+    return { startMs: 0, endMs: 0 };
+  }
+  const first = range && range.from > 1 ? timings.find((t) => t.ayah === range.from) : undefined;
+  const last = range ? timings.find((t) => t.ayah === range.to) : undefined;
+  return { startMs: first?.startMs ?? 0, endMs: Math.min(last?.endMs ?? durationMs, durationMs) };
+}
+
 /**
  * The ayah being recited at a moment of a surah file.
  *

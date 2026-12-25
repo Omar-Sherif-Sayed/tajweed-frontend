@@ -123,6 +123,7 @@
     "noMatch": "一致するものがありません"
   },
   "player": {
+    "position": "読誦の再生位置",
     "choose": "朗誦者を選ぶ",
     "MURATTAL": "ムラッタル",
     "MUJAWWAD": "ムジャウワド",
