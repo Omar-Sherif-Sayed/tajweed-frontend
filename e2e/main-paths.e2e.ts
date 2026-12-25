@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
  * one thing a visitor does; the texts are the Arabic interface's.
  */
 
-test('design 7 shows the painting, a place prompt and 27 destinations followed by the four Lives', async ({ page }) => {
+test('design 7 shows the painting, a place prompt and 28 destinations followed by the four Lives', async ({ page }) => {
   const response = await page.goto('/ar');
   expect(await response?.text()).toContain('/paintings/suhuf-day-384.webp 384w');
   const home = page.locator('tj-home');
@@ -14,7 +14,7 @@ test('design 7 shows the painting, a place prompt and 27 destinations followed b
   await expect(home.locator('.acts a').first()).toHaveAttribute('href', '/ar/quran/page/1');
   await expect(home.locator('.choose')).toHaveAttribute('href', '/ar/prayer');
   await expect(home.locator('.stops')).toHaveCount(0);
-  await expect(home.locator('.directory ul').first().locator('li')).toHaveCount(27);
+  await expect(home.locator('.directory ul').first().locator('li')).toHaveCount(28);
   await expect(home.locator('.biographies li')).toHaveCount(4);
   await page.locator('header tj-choice button').click();
   await expect(home.locator('tj-painting img')).toHaveAttribute('srcset', /suhuf-night-1536/);
@@ -22,7 +22,7 @@ test('design 7 shows the painting, a place prompt and 27 destinations followed b
   await expect(page).toHaveURL(/\/ar\/sections$/);
   await expect(page.locator('tj-sections h1')).toHaveClass('sr-only');
   await expect(page.locator('tj-sections h2')).toHaveCount(9);
-  await expect(page.locator('tj-sections li')).toHaveCount(51);
+  await expect(page.locator('tj-sections li')).toHaveCount(52);
   await expect(page.locator('tj-sections tj-icon')).toHaveCount(0);
 });
 
@@ -212,6 +212,39 @@ test('search finds a word written without tashkeel', async ({ page }) => {
   await page.getByRole('searchbox').fill('الرحمن الرحيم');
   await page.getByRole('searchbox').press('Enter');
   await expect(page.getByText(/نتيجة/)).toBeVisible();
+});
+
+test('the dictionary finds a root in every book, a sentence inside a text, and keeps the search on the way back', async ({ page }) => {
+  await page.goto('/ar/dictionary');
+  const box = page.getByRole('searchbox');
+  const rows = page.locator('tj-dictionary ol a');
+  await box.fill('الكتب');
+  await box.press('Enter');
+  await expect(page).toHaveURL(/\/ar\/dictionary\?q=/);
+  await expect(rows.first()).toHaveAttribute('href', /\/ar\/dictionary\/lisan\/700\?q=/);
+  await expect(rows.first()).toContainText('الجزء');
+  await box.fill('طلب العلم');
+  await box.press('Enter');
+  await expect(rows.first().locator('.bg-dotsoft').first()).toHaveText(/^ط\S+ \S+$/);
+  await page.getByRole('button', { name: /^القاموس المحيط/ }).click();
+  await expect(rows.first()).toHaveAttribute('href', /\/dictionary\/qamus\//);
+  await rows.first().click();
+  await expect(page.locator('tj-dictionary-entry h1')).toBeVisible();
+  await expect(page.locator('tj-dictionary-entry article .bg-dotsoft').first()).toBeVisible();
+  // The same root in the other books, one press away.
+  await page.locator('tj-dictionary-entry nav').first().getByRole('link', { name: 'لسان العرب' }).click();
+  await expect(page).toHaveURL(/\/dictionary\/lisan\/\d+/);
+  await page.goBack();
+  await page.goBack();
+  await expect(box).toHaveValue('طلب العلم');
+});
+
+test('the dictionary opens by a letter and a root, and an unknown entry says so', async ({ page }) => {
+  await page.goto('/ar/dictionary?letter=ك');
+  await page.locator('tj-dictionary').getByRole('link', { name: 'كتب', exact: true }).click();
+  await expect(page.locator('tj-dictionary-entry h1')).toBeVisible();
+  await page.goto('/ar/dictionary/lisan/999999');
+  await expect(page.getByText('لم يُعثر على شيء')).toBeVisible();
 });
 
 test('a drop-down list finds a surah by its name and by its number', async ({ page }) => {

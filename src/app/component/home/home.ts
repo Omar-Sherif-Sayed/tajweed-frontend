@@ -26,6 +26,7 @@ const FEATURES: Record<(typeof TILES | typeof LIVES)[number]['key'], string> = {
   'nav.hadith': 'f13',
   'nav.radio': 'f7',
   'nav.search': 'f16',
+  'feature.f52': 'f52',
   'nav.mosques': 'f46',
   'nav.hijri': 'f27',
   'nav.virtues': 'f29',

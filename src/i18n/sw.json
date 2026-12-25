@@ -73,8 +73,8 @@
     "hizb": "Hizbu {{n}}",
     "juzStarts": "Inaanza: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · aya {{n}} kati ya {{k}}",
-    "find": "Jina au namba ya sura, neno, aya kama 2:255, au namba ya ukurasa",
-    "go": "Nenda"
+    "go": "Nenda",
+    "find": "Jina au namba ya sura, neno, aya kama 2:255, au namba ya ukurasa"
   },
   "search": {
     "placeholder": "Tafuta neno, sura au namba ya aya",
@@ -123,8 +123,6 @@
     "noMatch": "Hakuna kinacholingana"
   },
   "player": {
-    "toAyah": "Nenda kwenye aya",
-    "position": "Mahali katika kisomo",
     "choose": "Chagua msomaji",
     "MURATTAL": "Murattal",
     "MUJAWWAD": "Mujawwad",
@@ -145,7 +143,9 @@
     "listeningOnly": "Kusikiliza tu — maandishi yanayoonyeshwa ni riwaya ya Hafs kutoka kwa Asim",
     "wholeSurahs": "Usomaji huu hucheza sura nzima tu.",
     "streamingOnly": "Mtandaoni tu: kupakua kunasubiri ruhusa ya chanzo.",
-    "from": "Kuanzia aya"
+    "from": "Kuanzia aya",
+    "toAyah": "Nenda kwenye aya",
+    "position": "Mahali katika kisomo"
   },
   "radio": {
     "live": "Mubashara",
@@ -393,7 +393,8 @@
     "f48": "Majina ya Mtume ﷺ",
     "f49": "Maadili na mwenendo",
     "f50": "Adabu za Kiislamu",
-    "f51": "Wanazuoni wa Uislamu"
+    "f51": "Wanazuoni wa Uislamu",
+    "f52": "Kamusi ya Kiarabu"
   },
   "directions": {
     "suhuf": "Kurasa za kwanza",
@@ -534,6 +535,27 @@
     "print": "Chapisha",
     "copied": "Imenakiliwa",
     "copyFailed": "Imeshindwa kunakili"
+  },
+  "dictionary": {
+    "placeholder": "Tafuta mzizi, neno au sentensi",
+    "books": "Vitabu",
+    "allBooks": "Vitabu vyote",
+    "browse": "Vinjari kwa mzizi",
+    "root": "Mzizi",
+    "inTitle": "Kichwa cha ingizo",
+    "inText": "Ndani ya maandishi",
+    "inWords": "Maneno yakiwa mbalimbali katika maandishi",
+    "inferred": "Mzizi huu umekisiwa, haukuandikwa kitabuni, na unaweza kuwa na kosa.",
+    "place": "Juzuu {{v}}, ukurasa {{p}}",
+    "entries": "Maingizo: {{n}}",
+    "died": "alifariki {{y}} H",
+    "sameRoot": "Mzizi uleule katika kitabu hiki",
+    "previous": "Ingizo lililotangulia",
+    "next": "Ingizo linalofuata",
+    "ayahNote": "Aya zilizo ndani ya ingizo ziko kama zilivyo kitabuni; kitabu kinaweza kunukuu kisomo tofauti na cha msahafu. Kusoma Qurani, tumia msahafu.",
+    "arabicOnly": "Vitabu ni vya Kiarabu; maandishi yake yanaonyeshwa kama yalivyo.",
+    "files": "Faili za vitabu zimetoka kwa",
+    "notLoaded": "Vitabu vya kamusi bado havijapakiwa kwenye seva."
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

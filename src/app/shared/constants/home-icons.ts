@@ -14,6 +14,7 @@ export const TILES = [
   { key: 'nav.hadith', icon: 'qalam' },
   { key: 'nav.radio', icon: 'radio' },
   { key: 'nav.search', icon: 'search' },
+  { key: 'feature.f52', icon: 'lexicon' },
   { key: 'nav.mosques', icon: 'pin' },
   { key: 'nav.hijri', icon: 'ex-cal' },
   { key: 'nav.virtues', icon: 'mark' },

@@ -73,8 +73,8 @@
     "hizb": "Hizb {{n}}",
     "juzStarts": "Starts: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · Ayah {{n}} of {{k}}",
-    "find": "A surah's name or number, a word, an ayah such as 2:255, or a page number",
-    "go": "Go"
+    "go": "Go",
+    "find": "A surah's name or number, a word, an ayah such as 2:255, or a page number"
   },
   "search": {
     "placeholder": "Search a word, a surah or an ayah number",
@@ -123,8 +123,6 @@
     "noMatch": "Nothing matches"
   },
   "player": {
-    "toAyah": "Go to the ayah",
-    "position": "Position in the recitation",
     "choose": "Choose a reciter",
     "MURATTAL": "Murattal",
     "MUJAWWAD": "Mujawwad",
@@ -145,7 +143,9 @@
     "listeningOnly": "Listening only — the text shown is in the riwayah of Hafs from Asim",
     "wholeSurahs": "This recitation plays whole surahs only.",
     "streamingOnly": "Streaming only: downloading waits for the source’s permission.",
-    "from": "From ayah"
+    "from": "From ayah",
+    "toAyah": "Go to the ayah",
+    "position": "Position in the recitation"
   },
   "radio": {
     "live": "Live",
@@ -393,7 +393,8 @@
     "f48": "Names of the Prophet ﷺ",
     "f49": "Ethics and conduct",
     "f50": "Islamic manners",
-    "f51": "The scholars of Islam"
+    "f51": "The scholars of Islam",
+    "f52": "Arabic dictionary"
   },
   "directions": {
     "suhuf": "The first sheets",
@@ -534,6 +535,27 @@
     "print": "Print",
     "copied": "Copied",
     "copyFailed": "Couldn’t copy"
+  },
+  "dictionary": {
+    "placeholder": "Search a root, a word or a sentence",
+    "books": "Books",
+    "allBooks": "All books",
+    "browse": "Browse by root",
+    "root": "Root",
+    "inTitle": "Entry title",
+    "inText": "In the text",
+    "inWords": "The words, apart, in the text",
+    "inferred": "This root was inferred, not written in the book, and may be wrong.",
+    "place": "Volume {{v}}, page {{p}}",
+    "entries": "Entries: {{n}}",
+    "died": "d. {{y}} AH",
+    "sameRoot": "The same root in this book",
+    "previous": "Previous entry",
+    "next": "Next entry",
+    "ayahNote": "Ayahs inside an entry are as the book has them; it may quote another reading than the mushaf’s. To read the Quran, use the mushaf.",
+    "arabicOnly": "The books are in Arabic; their texts are shown as they are.",
+    "files": "The books’ files were gathered by",
+    "notLoaded": "The dictionary’s books have not been loaded on the server yet."
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

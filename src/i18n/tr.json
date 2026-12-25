@@ -73,8 +73,8 @@
     "hizb": "Hizb {{n}}",
     "juzStarts": "Başlangıç: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · Ayet {{n}} / {{k}}",
-    "find": "Sure adı veya numarası, bir kelime, 2:255 gibi bir ayet ya da sayfa numarası",
-    "go": "Git"
+    "go": "Git",
+    "find": "Sure adı veya numarası, bir kelime, 2:255 gibi bir ayet ya da sayfa numarası"
   },
   "search": {
     "placeholder": "Bir kelime, sure veya ayet numarası arayın",
@@ -123,8 +123,6 @@
     "noMatch": "Eşleşen sonuç yok"
   },
   "player": {
-    "toAyah": "Ayete git",
-    "position": "Tilavetteki konum",
     "choose": "Kâri seçin",
     "MURATTAL": "Murattal",
     "MUJAWWAD": "Mücevved",
@@ -145,7 +143,9 @@
     "listeningOnly": "Yalnızca dinlemek için — gösterilen metin Hafs an Âsım rivayetidir",
     "wholeSurahs": "Bu tilavet yalnızca tam sureler halinde çalar.",
     "streamingOnly": "Yalnızca çevrim içi: indirme, kaynağın iznini bekliyor.",
-    "from": "Başlangıç ayeti"
+    "from": "Başlangıç ayeti",
+    "toAyah": "Ayete git",
+    "position": "Tilavetteki konum"
   },
   "radio": {
     "live": "Canlı",
@@ -393,7 +393,8 @@
     "f48": "Peygamber'in ﷺ isimleri",
     "f49": "Ahlak ve davranış",
     "f50": "İslami adablar",
-    "f51": "İslam âlimleri"
+    "f51": "İslam âlimleri",
+    "f52": "Arapça sözlük"
   },
   "directions": {
     "suhuf": "İlk sahifeler",
@@ -534,6 +535,27 @@
     "print": "Yazdır",
     "copied": "Kopyalandı",
     "copyFailed": "Kopyalanamadı"
+  },
+  "dictionary": {
+    "placeholder": "Kök, kelime veya cümle arayın",
+    "books": "Kitaplar",
+    "allBooks": "Bütün kitaplar",
+    "browse": "Köke göre göz at",
+    "root": "Kök",
+    "inTitle": "Madde başlığı",
+    "inText": "Metnin içinde",
+    "inWords": "Kelimeler metinde ayrı ayrı",
+    "inferred": "Bu kök çıkarımla bulunmuştur, kitapta yazmaz ve yanlış olabilir.",
+    "place": "Cilt {{v}}, sayfa {{p}}",
+    "entries": "Madde: {{n}}",
+    "died": "ö. {{y}} H",
+    "sameRoot": "Bu kitapta aynı kök",
+    "previous": "Önceki madde",
+    "next": "Sonraki madde",
+    "ayahNote": "Madde içindeki ayetler kitaptaki gibidir; kitap mushaftakinden farklı bir kıraati aktarabilir. Kur’an okumak için mushafı kullanın.",
+    "arabicOnly": "Kitaplar Arapçadır; metinleri olduğu gibi gösterilir.",
+    "files": "Kitap dosyalarının kaynağı",
+    "notLoaded": "Sözlüğün kitapları henüz sunucuya yüklenmedi."
   },
   "book_b": "Sahîh-i Buhârî {{n}}",
   "book_m": "Sahîh-i Müslim {{n}}",

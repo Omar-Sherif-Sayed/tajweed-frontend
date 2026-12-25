@@ -7,6 +7,7 @@
 > and mosques. Task 10C adds adhkar, misbaha, hadith, virtues, kids,
 > Zakat, sources, about, privacy, a section not ready and the 404: every page is in Design 7. See the [web plan](../tajweed-docs/docs/plan/design-7-web-plan.md).
 > The seek bar of a surah file (F3) is in the player bar: [plan](../tajweed-docs/docs/plan/seek-bar-plan.md).
+> The Arabic dictionary (F52) is at `/dictionary`: [plan](../tajweed-docs/docs/plan/dictionary-plan.md).
 
 ## Read first
 
@@ -30,7 +31,7 @@ conventions). The plan this scaffold follows, with the author's answers: `docs/p
 3. **No user-facing text in code**: every text is a key in `src/i18n/<code>.json` for all 22 languages (the test
    `src/i18n/i18n.spec.ts` fails otherwise). **Those files are GENERATED**: a new key goes into `tools/extra-texts.json`
    (22 values, parameters written `{n}`) and `node tools/sync-design.mjs` writes it — a key typed only into
-   `src/i18n` is wiped by the next sync (it happened once, 2026-12-09). Religious content is never translated by us (parent §6.10).
+   `src/i18n` is wiped by the next sync (it happened on 2026-12-09 and again on 2026-12-25, when the end-to-end tests found it). Religious content is never translated by us (parent §6.10).
 4. **No third-party request**: no Google Fonts, no CDN, no analytics, no ads. Fonts and icons are self-hosted.
 5. **The Quran text is shown exactly as the backend sends it** — never trimmed, joined, re-encoded or changed (§6.1);
    ayah numbers and highlights are display elements beside it.
@@ -260,6 +261,9 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   browser downloaded) against the running site (`E2E_BASE_URL`, default `http://localhost:4201`, with the backend):
   the home and «كل الأقسام», a printed page's 15 lines and its surah band, the juz list, search, a searchable list,
   the reciters' search, playback through a broken source (F11) and prayer times. Not in CI yet (it needs the backend).
+- **The Arabic dictionary** (`component/dictionary`, F52; 2026-12-25): the address holds the state (`?q=`, `?letter=`), so going back brings the search
+  back. The backend finds and says which characters to tint; `shared/utils/text-pieces.ts` cuts the text there (tested alone). Books are shown as they
+  are, `lang="ar"`; on a phone the books are one row that scrolls sideways.
 - **The index's search** (`component/quran/index-search`; 2026-12-25): what names a surah, a page or a juz is read by `shared/utils/index-search.ts`
   (tested alone) while typing; the ayahs come from the backend once typing rests. The query is kept in `?q=`.
 - **Going to an ayah** (`AyahFocusService`): the player bar's button and the index's results ask for it; the mushaf and the reader bring it in sight after

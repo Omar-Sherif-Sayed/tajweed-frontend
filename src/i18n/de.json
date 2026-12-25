@@ -73,8 +73,8 @@
     "hizb": "Hizb {{n}}",
     "juzStarts": "Beginn: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · Vers {{n}} von {{k}}",
-    "find": "Name oder Nummer einer Sure, ein Wort, ein Vers wie 2:255 oder eine Seitenzahl",
-    "go": "Los"
+    "go": "Los",
+    "find": "Name oder Nummer einer Sure, ein Wort, ein Vers wie 2:255 oder eine Seitenzahl"
   },
   "search": {
     "placeholder": "Suche ein Wort, eine Sure oder eine Versnummer",
@@ -123,8 +123,6 @@
     "noMatch": "Keine Treffer"
   },
   "player": {
-    "toAyah": "Zum Vers",
-    "position": "Position in der Rezitation",
     "choose": "Rezitator wählen",
     "MURATTAL": "Murattal",
     "MUJAWWAD": "Mudschawwad",
@@ -145,7 +143,9 @@
     "listeningOnly": "Nur zum Anhören – der angezeigte Text ist die Überlieferung Hafs nach Asim",
     "wholeSurahs": "Diese Rezitation spielt nur ganze Suren.",
     "streamingOnly": "Nur online: Herunterladen wartet auf die Erlaubnis der Quelle.",
-    "from": "Ab Vers"
+    "from": "Ab Vers",
+    "toAyah": "Zum Vers",
+    "position": "Position in der Rezitation"
   },
   "radio": {
     "live": "Live",
@@ -393,7 +393,8 @@
     "f48": "Die Namen des Propheten ﷺ",
     "f49": "Ethik und Verhalten",
     "f50": "Islamische Umgangsformen",
-    "f51": "Die Gelehrten des Islam"
+    "f51": "Die Gelehrten des Islam",
+    "f52": "Arabisches Wörterbuch"
   },
   "directions": {
     "suhuf": "Die ersten Blätter",
@@ -534,6 +535,27 @@
     "print": "Drucken",
     "copied": "Kopiert",
     "copyFailed": "Kopieren nicht möglich"
+  },
+  "dictionary": {
+    "placeholder": "Wurzel, Wort oder Satz suchen",
+    "books": "Bücher",
+    "allBooks": "Alle Bücher",
+    "browse": "Nach Wurzeln blättern",
+    "root": "Wurzel",
+    "inTitle": "Stichwort",
+    "inText": "Im Text",
+    "inWords": "Die Wörter einzeln im Text",
+    "inferred": "Diese Wurzel wurde erschlossen, steht nicht im Buch und kann falsch sein.",
+    "place": "Band {{v}}, Seite {{p}}",
+    "entries": "Einträge: {{n}}",
+    "died": "gest. {{y}} n. H.",
+    "sameRoot": "Dieselbe Wurzel in diesem Buch",
+    "previous": "Voriger Eintrag",
+    "next": "Nächster Eintrag",
+    "ayahNote": "Verse in einem Eintrag stehen so da wie im Buch; es kann eine andere Lesart als der Mushaf anführen. Zum Lesen des Korans dient der Mushaf.",
+    "arabicOnly": "Die Bücher sind auf Arabisch; ihre Texte werden unverändert gezeigt.",
+    "files": "Die Dateien der Bücher stammen von",
+    "notLoaded": "Die Bücher des Wörterbuchs sind noch nicht auf dem Server."
   },
   "book_b": "Sahih al-Buchari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

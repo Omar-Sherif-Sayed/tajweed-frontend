@@ -73,8 +73,8 @@
     "hizb": "Hizbi {{n}}",
     "juzStarts": "Farawa: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · aya {{n}} cikin {{k}}",
-    "find": "Sunan sura ko lambarta, kalma, aya kamar 2:255, ko lambar shafi",
-    "go": "Je"
+    "go": "Je",
+    "find": "Sunan sura ko lambarta, kalma, aya kamar 2:255, ko lambar shafi"
   },
   "search": {
     "placeholder": "Nemi kalma, sura ko lambar aya",
@@ -123,8 +123,6 @@
     "noMatch": "Babu wanda ya dace"
   },
   "player": {
-    "toAyah": "Je zuwa ayar",
-    "position": "Wurin da ake cikin karatun",
     "choose": "Zaɓi makaranci",
     "MURATTAL": "Murattal",
     "MUJAWWAD": "Mujawwad",
@@ -145,7 +143,9 @@
     "listeningOnly": "Don saurare kawai — rubutun da ake nunawa riwayar Hafs daga Asim ne",
     "wholeSurahs": "Wannan karatun yana kunna cikakkun surori kawai.",
     "streamingOnly": "Ta intanet kawai: saukewa na jiran izinin tushe.",
-    "from": "Daga aya"
+    "from": "Daga aya",
+    "toAyah": "Je zuwa ayar",
+    "position": "Wurin da ake cikin karatun"
   },
   "radio": {
     "live": "Kai tsaye",
@@ -393,7 +393,8 @@
     "f48": "Sunayen Annabi ﷺ",
     "f49": "Halaye da ɗabi'u",
     "f50": "Ladubban Musulunci",
-    "f51": "Malaman Musulunci"
+    "f51": "Malaman Musulunci",
+    "f52": "Ƙamus na Larabci"
   },
   "directions": {
     "suhuf": "Takardun farko",
@@ -534,6 +535,27 @@
     "print": "Buga",
     "copied": "An kwafa",
     "copyFailed": "Ba a iya kwafa ba"
+  },
+  "dictionary": {
+    "placeholder": "Nemi tushe, kalma ko jimla",
+    "books": "Littattafai",
+    "allBooks": "Duk littattafai",
+    "browse": "Duba bisa tushe",
+    "root": "Tushe",
+    "inTitle": "Taken kalma",
+    "inText": "A cikin rubutu",
+    "inWords": "Kalmomin a rarrabe cikin rubutu",
+    "inferred": "An kintata wannan tushe ne, ba a rubuta shi a littafin ba, kuma yana iya zama kuskure.",
+    "place": "Mujalladi {{v}}, shafi {{p}}",
+    "entries": "Kalmomi: {{n}}",
+    "died": "ya rasu {{y}} H",
+    "sameRoot": "Tushe guda a wannan littafi",
+    "previous": "Kalma ta baya",
+    "next": "Kalma ta gaba",
+    "ayahNote": "Ayoyin da ke cikin kalma suna nan yadda littafin ya kawo su; yana iya kawo wata qira’a ba ta mushafi ba. Don karanta Alƙur’ani, yi amfani da mushafi.",
+    "arabicOnly": "Littattafan da Larabci suke; ana nuna rubutunsu yadda yake.",
+    "files": "Fayilolin littattafan daga",
+    "notLoaded": "Ba a ɗora littattafan ƙamus a sabar ba tukuna."
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

@@ -1,0 +1,82 @@
+<p>
+  <a [routerLink]="['/', lang(), 'dictionary']" [queryParams]="{ q: q() || null }" class="design-chip">{{ 'feature.f52' | translate }}</a>
+</p>
+
+@if (entry.isPending()) {
+  <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (entry.isError()) {
+  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'search.noResults' | translate }}</p>
+} @else if (entry.data(); as e) {
+  @if (tabs().length > 1) {
+    <nav class="mt-5" [attr.aria-label]="('dictionary.root' | translate) + ' ' + e.roots.join('، ')">
+      <ul class="flex gap-2 max-sm:-mx-3 max-sm:overflow-x-auto max-sm:px-3 max-sm:pb-1 sm:flex-wrap">
+        @for (t of tabs(); track t.dictionary) {
+          <li class="shrink-0 whitespace-nowrap">
+            <a
+              [routerLink]="['/', lang(), 'dictionary', t.dictionary, t.number]"
+              [queryParams]="{ q: q() || null }"
+              class="design-chip"
+              [class.bg-dotsoft]="t.dictionary === book()"
+              [attr.aria-current]="t.dictionary === book() ? 'page' : null"
+              lang="ar"
+              >{{ t.title }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+  }
+
+  <article data-print-card class="mt-5 rounded-2xl border border-border bg-surface p-4 sm:p-6">
+    <tj-text-toolbar class="mb-3 border-b border-border pb-2" section="dictionary" [text]="e.head + '\n' + e.text" [source]="source()" />
+    <h1 class="design-title" lang="ar" dir="rtl">{{ e.head }}</h1>
+    <p class="design-meta">
+      <bdi lang="ar">{{ e.dictionary.title }} — {{ e.dictionary.author }}</bdi> · {{ place(e.volume, e.page) }} · <bdi lang="ar">{{ e.chapter }}</bdi>
+      @if (e.roots.length) {
+        · {{ 'dictionary.root' | translate }}: <bdi lang="ar">{{ e.roots.join('، ') }}</bdi>
+      }
+    </p>
+    @if (e.rootInferred) {
+      <p class="design-meta">{{ 'dictionary.inferred' | translate }}</p>
+    }
+    <div [style.zoom]="display.scale()" class="mt-4">
+      <p class="whitespace-pre-line text-start text-xl leading-loose text-ink" lang="ar" dir="rtl"
+        >@for (p of pieces(); track $index) {<span [class.bg-dotsoft]="p.found" [class.rounded]="p.found">{{ p.text }}</span>}</p
+      >
+    </div>
+  </article>
+
+  @if (siblings().length) {
+    <section>
+      <h2 class="design-section">{{ 'dictionary.sameRoot' | translate }}</h2>
+      <ul class="flex flex-wrap gap-2" lang="ar" dir="rtl">
+        @for (s of siblings(); track s.number) {
+          <li>
+            <a
+              [routerLink]="['/', lang(), 'dictionary', s.dictionary, s.number]"
+              class="design-chip"
+              [class.bg-dotsoft]="s.number === e.number"
+              [attr.aria-current]="s.number === e.number ? 'page' : null"
+              >{{ s.head }}</a
+            >
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  <nav class="mt-5 flex flex-wrap justify-between gap-3">
+    @if (e.previous; as p) {
+      <a [routerLink]="['/', lang(), 'dictionary', p.dictionary, p.number]" rel="prev" class="design-chip">{{ 'dictionary.previous' | translate }}: <bdi lang="ar">{{ p.head }}</bdi></a>
+    }
+    @if (e.next; as n) {
+      <a [routerLink]="['/', lang(), 'dictionary', n.dictionary, n.number]" rel="next" class="design-chip ms-auto">{{ 'dictionary.next' | translate }}: <bdi lang="ar">{{ n.head }}</bdi></a>
+    }
+  </nav>
+
+  <p class="design-meta mt-6">{{ 'dictionary.ayahNote' | translate }}</p>
+  <p class="design-meta mt-2">
+    <a [href]="e.dictionary.sourceUrl" rel="noopener" target="_blank" class="underline"><bdi lang="ar">{{ e.dictionary.publisher }}</bdi></a>
+    · <a [href]="report()" rel="noopener" class="underline">{{ 'common.report' | translate }}</a>
+  </p>
+}

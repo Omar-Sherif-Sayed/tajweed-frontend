@@ -1,5 +1,5 @@
 /**
- * Every section of the product (F1 – F51, `tajweed-docs/AGENTS.md` §2) in design 7's groups, with where it stands on
+ * Every section of the product (F1 – F52, `tajweed-docs/AGENTS.md` §2) in design 7's groups, with where it stands on
  * the web. The names come from the design (`feature.f<n>`); the state is ours, kept here so the home page, «كل
  * الأقسام» and the page of a section that is not ready yet never disagree.
  */
@@ -96,6 +96,7 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
     sections: [
       { id: 'f13', state: 'ready', path: 'hadith' },
       { id: 'f29', state: 'ready', path: 'virtues' },
+      { id: 'f52', state: 'ready', path: 'dictionary' },
       { id: 'f14', state: 'waiting', reason: 'edition' },
       { id: 'f39', state: 'waiting', reason: 'permission' },
       { id: 'f48', state: 'waiting', reason: 'edition' },

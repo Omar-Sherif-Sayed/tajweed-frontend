@@ -73,8 +73,8 @@
     "hizb": "Hizb {{n}}",
     "juzStarts": "Início: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · versículo {{n}} de {{k}}",
-    "find": "Nome ou número de uma surata, uma palavra, um versículo como 2:255 ou um número de página",
-    "go": "Ir"
+    "go": "Ir",
+    "find": "Nome ou número de uma surata, uma palavra, um versículo como 2:255 ou um número de página"
   },
   "search": {
     "placeholder": "Pesquise uma palavra, uma surata ou um número de versículo",
@@ -123,8 +123,6 @@
     "noMatch": "Nenhum resultado"
   },
   "player": {
-    "toAyah": "Ir para o versículo",
-    "position": "Posição na recitação",
     "choose": "Escolher um recitador",
     "MURATTAL": "Murattal",
     "MUJAWWAD": "Mujawwad",
@@ -145,7 +143,9 @@
     "listeningOnly": "Apenas para ouvir — o texto mostrado é a riwaya de Hafs de Asim",
     "wholeSurahs": "Esta recitação toca apenas suratas inteiras.",
     "streamingOnly": "Apenas online: o download aguarda a permissão da fonte.",
-    "from": "Do versículo"
+    "from": "Do versículo",
+    "toAyah": "Ir para o versículo",
+    "position": "Posição na recitação"
   },
   "radio": {
     "live": "Em direto",
@@ -393,7 +393,8 @@
     "f48": "Os nomes do Profeta ﷺ",
     "f49": "Ética e conduta",
     "f50": "Boas maneiras islâmicas",
-    "f51": "Os sábios do islão"
+    "f51": "Os sábios do islão",
+    "f52": "Dicionário de árabe"
   },
   "directions": {
     "suhuf": "As primeiras folhas",
@@ -534,6 +535,27 @@
     "print": "Imprimir",
     "copied": "Copiado",
     "copyFailed": "Não foi possível copiar"
+  },
+  "dictionary": {
+    "placeholder": "Procure uma raiz, uma palavra ou uma frase",
+    "books": "Livros",
+    "allBooks": "Todos os livros",
+    "browse": "Explorar por raiz",
+    "root": "Raiz",
+    "inTitle": "Título da entrada",
+    "inText": "No texto",
+    "inWords": "As palavras, separadas, no texto",
+    "inferred": "Esta raiz foi deduzida, não está escrita no livro e pode estar errada.",
+    "place": "Volume {{v}}, página {{p}}",
+    "entries": "Entradas: {{n}}",
+    "died": "m. {{y}} H",
+    "sameRoot": "A mesma raiz neste livro",
+    "previous": "Entrada anterior",
+    "next": "Próxima entrada",
+    "ayahNote": "Os versículos dentro de uma entrada estão como no livro, que pode citar outra leitura que não a do mushaf. Para ler o Alcorão, use o mushaf.",
+    "arabicOnly": "Os livros estão em árabe; os textos são mostrados tal como são.",
+    "files": "Os ficheiros dos livros foram reunidos por",
+    "notLoaded": "Os livros do dicionário ainda não foram carregados no servidor."
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

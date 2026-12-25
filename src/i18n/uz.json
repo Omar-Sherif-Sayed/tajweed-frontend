@@ -73,8 +73,8 @@
     "hizb": "{{n}}-hizb",
     "juzStarts": "Boshlanishi: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · {{k}} oyatdan {{n}}-oyat",
-    "find": "Sura nomi yoki raqami, so‘z, 2:255 kabi oyat yoki sahifa raqami",
-    "go": "O‘tish"
+    "go": "O‘tish",
+    "find": "Sura nomi yoki raqami, so‘z, 2:255 kabi oyat yoki sahifa raqami"
   },
   "search": {
     "placeholder": "Soʻz, sura yoki oyat raqamini qidiring",
@@ -123,8 +123,6 @@
     "noMatch": "Hech narsa topilmadi"
   },
   "player": {
-    "toAyah": "Oyatga o‘tish",
-    "position": "Tilovatdagi joy",
     "choose": "Qorini tanlang",
     "MURATTAL": "Murattal",
     "MUJAWWAD": "Mujavvad",
@@ -145,7 +143,9 @@
     "listeningOnly": "Faqat tinglash uchun — ko‘rsatilgan matn Hafs an Osim rivoyatida",
     "wholeSurahs": "Bu tilovat faqat to‘liq suralarni ijro etadi.",
     "streamingOnly": "Faqat onlayn: yuklab olish manbaning ruxsatini kutmoqda.",
-    "from": "Oyatdan"
+    "from": "Oyatdan",
+    "toAyah": "Oyatga o‘tish",
+    "position": "Tilovatdagi joy"
   },
   "radio": {
     "live": "Jonli",
@@ -393,7 +393,8 @@
     "f48": "Paygʻambar ﷺ ismlari",
     "f49": "Axloq va xulq",
     "f50": "Islomiy odoblar",
-    "f51": "Islom olimlari"
+    "f51": "Islom olimlari",
+    "f52": "Arab tili lugʻati"
   },
   "directions": {
     "suhuf": "Ilk sahifalar",
@@ -534,6 +535,27 @@
     "print": "Chop etish",
     "copied": "Nusxalandi",
     "copyFailed": "Nusxalab boʻlmadi"
+  },
+  "dictionary": {
+    "placeholder": "Oʻzak, soʻz yoki gapni qidiring",
+    "books": "Kitoblar",
+    "allBooks": "Barcha kitoblar",
+    "browse": "Oʻzak boʻyicha koʻrish",
+    "root": "Oʻzak",
+    "inTitle": "Maqola sarlavhasi",
+    "inText": "Matn ichida",
+    "inWords": "Soʻzlar matnda alohida-alohida",
+    "inferred": "Bu oʻzak taxminiy, kitobda yozilmagan va xato boʻlishi mumkin.",
+    "place": "{{v}}-jild, {{p}}-bet",
+    "entries": "Maqolalar: {{n}}",
+    "died": "v. {{y}} h.",
+    "sameRoot": "Shu kitobdagi ayni oʻzak",
+    "previous": "Oldingi maqola",
+    "next": "Keyingi maqola",
+    "ayahNote": "Maqola ichidagi oyatlar kitobda qanday boʻlsa, shunday berilgan; kitob mushafdagidan boshqa qiroatni keltirishi mumkin. Qurʼon oʻqish uchun mushafdan foydalaning.",
+    "arabicOnly": "Kitoblar arab tilida; matnlari oʻz holicha koʻrsatiladi.",
+    "files": "Kitoblar fayllari manbasi",
+    "notLoaded": "Lugʻat kitoblari hali serverga yuklanmagan."
   },
   "book_b": "Sahihi Buxoriy {{n}}",
   "book_m": "Sahihi Muslim {{n}}",

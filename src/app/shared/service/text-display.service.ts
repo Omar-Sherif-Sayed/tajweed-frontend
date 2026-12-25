@@ -2,7 +2,7 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { LocalStore } from './local-store';
 
 /** The sections of religious texts (never the Quran itself) that have the text tools. */
-export type TextSection = 'adhkar' | 'hadith' | 'tafsir' | 'virtues';
+export type TextSection = 'adhkar' | 'dictionary' | 'hadith' | 'tafsir' | 'virtues';
 
 /**
  * The sections whose tashkeel can be hidden: only those where every Quran passage is marked, so that it keeps its

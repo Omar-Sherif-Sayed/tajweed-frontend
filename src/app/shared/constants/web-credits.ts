@@ -75,6 +75,12 @@ export const CONTENT_SITES: readonly WebCredit[] = [
     licence: 'Quran Foundation developer terms',
     url: 'https://quran.foundation',
   },
+  {
+    name: 'خزانة المعاجم — khizanat-almaajim (samt-qa)',
+    use: 'the files of the Arabic dictionary’s eight classical books',
+    licence: 'CC BY 4.0 (the collection); the books are in the public domain',
+    url: 'https://github.com/samt-qa/khizanat-almaajim',
+  },
   { name: 'mp3quran.net', use: 'recitations, ayah timings, radio', licence: 'mp3quran.net terms', url: 'https://mp3quran.net' },
   { name: 'EveryAyah.com', use: 'recitations, ayah by ayah (streaming)', licence: 'credited; permission requested', url: 'https://everyayah.com' },
   { name: 'OpenStreetMap', use: 'nearby mosques', licence: 'ODbL 1.0', url: 'https://www.openstreetmap.org/copyright' },

@@ -73,8 +73,8 @@
     "hizb": "Hizb {{n}}",
     "juzStarts": "Mulai: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · ayat {{n}} dari {{k}}",
-    "find": "Nama atau nomor surah, sebuah kata, ayat seperti 2:255, atau nomor halaman",
-    "go": "Buka"
+    "go": "Buka",
+    "find": "Nama atau nomor surah, sebuah kata, ayat seperti 2:255, atau nomor halaman"
   },
   "search": {
     "placeholder": "Cari kata, surah, atau nomor ayat",
@@ -123,8 +123,6 @@
     "noMatch": "Tidak ada yang cocok"
   },
   "player": {
-    "toAyah": "Ke ayat ini",
-    "position": "Posisi dalam tilawah",
     "choose": "Pilih qari",
     "MURATTAL": "Murattal",
     "MUJAWWAD": "Mujawwad",
@@ -145,7 +143,9 @@
     "listeningOnly": "Hanya untuk didengar — teks yang ditampilkan riwayat Hafs dari Ashim",
     "wholeSurahs": "Bacaan ini hanya memutar surah utuh.",
     "streamingOnly": "Hanya streaming: unduhan menunggu izin sumber.",
-    "from": "Dari ayat"
+    "from": "Dari ayat",
+    "toAyah": "Ke ayat ini",
+    "position": "Posisi dalam tilawah"
   },
   "radio": {
     "live": "Langsung",
@@ -393,7 +393,8 @@
     "f48": "Nama-nama Nabi ﷺ",
     "f49": "Akhlak dan perilaku",
     "f50": "Adab-adab syar'i",
-    "f51": "Ulama Islam"
+    "f51": "Ulama Islam",
+    "f52": "Kamus bahasa Arab"
   },
   "directions": {
     "suhuf": "Lembaran pertama",
@@ -534,6 +535,27 @@
     "print": "Cetak",
     "copied": "Disalin",
     "copyFailed": "Gagal menyalin"
+  },
+  "dictionary": {
+    "placeholder": "Cari akar kata, kata, atau kalimat",
+    "books": "Kitab",
+    "allBooks": "Semua kitab",
+    "browse": "Telusuri menurut akar kata",
+    "root": "Akar kata",
+    "inTitle": "Judul entri",
+    "inText": "Di dalam teks",
+    "inWords": "Kata-kata terpisah di dalam teks",
+    "inferred": "Akar kata ini hasil penyimpulan, tidak tertulis di kitab, dan mungkin salah.",
+    "place": "Jilid {{v}}, halaman {{p}}",
+    "entries": "Entri: {{n}}",
+    "died": "w. {{y}} H",
+    "sameRoot": "Akar kata yang sama di kitab ini",
+    "previous": "Entri sebelumnya",
+    "next": "Entri berikutnya",
+    "ayahNote": "Ayat di dalam entri ditampilkan seperti di kitabnya; kitab bisa mengutip qiraah lain selain yang ada di mushaf. Untuk membaca Al-Qur’an, gunakan mushaf.",
+    "arabicOnly": "Kitab-kitab ini berbahasa Arab; teksnya ditampilkan apa adanya.",
+    "files": "Berkas kitab dihimpun oleh",
+    "notLoaded": "Kitab-kitab kamus belum dimuat di server."
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

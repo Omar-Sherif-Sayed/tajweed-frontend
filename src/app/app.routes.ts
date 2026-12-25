@@ -71,6 +71,11 @@ export const routes: Routes = [
         path: 'adhkar/:chapter',
         loadComponent: () => import('@component/adhkar/adhkar-chapter').then((m) => m.AdhkarChapterComponent),
       },
+      { path: 'dictionary', loadComponent: () => import('@component/dictionary/dictionary').then((m) => m.DictionaryComponent) },
+      {
+        path: 'dictionary/:book/:number',
+        loadComponent: () => import('@component/dictionary/dictionary-entry').then((m) => m.DictionaryEntryComponent),
+      },
       { path: 'misbaha', loadComponent: () => import('@component/misbaha/misbaha').then((m) => m.MisbahaComponent) },
       { path: 'mosques', loadComponent: () => import('@component/mosques/mosques').then((m) => m.MosquesComponent) },
       { path: 'settings', loadComponent: () => import('@component/settings/settings').then((m) => m.SettingsComponent) },
