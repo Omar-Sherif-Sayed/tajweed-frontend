@@ -1,23 +1,22 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { DtoSurah } from '@shared/schema/response/quran';
 import { localNumber, surahMeaning, surahName } from '@shared/utils/quran-text';
-import { ButtonComponent } from '@shared/component/general/button/button';
 import { ToggleGroupComponent } from '@shared/component/general/toggle-group/toggle-group';
-import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
+import { IndexSearchComponent } from './index-search';
 
 /**
  * The index of the mushaf (F2, AGENTS.md §8.1): the 114 surahs with Makki / Madani, their ayahs and first page, the 30
- * juz with where they start, and «go to page». From the backend's `/v1/surahs` and `/v1/juzs` (Tanzil's metadata).
+ * juz with where they start, and the search of both, of the pages and of the ayahs. From the backend's `/v1/surahs` and `/v1/juzs` (Tanzil's metadata).
  */
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-quran-index',
-  imports: [TranslatePipe, RouterLink, ButtonComponent, ToggleGroupComponent, TextFieldComponent],
+  imports: [TranslatePipe, RouterLink, ToggleGroupComponent, IndexSearchComponent],
   templateUrl: './quran-index.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -28,14 +27,14 @@ export class QuranIndexComponent {
   /** The interface language. */
   protected readonly settings = inject(SettingsService);
 
-  /** Opens the reader. */
-  private readonly router = inject(Router);
+  /** What the address asks to search (`?q=`). */
+  readonly q = input<string>();
+
+  /** Whether something is being searched: its results take the index's place. */
+  protected readonly searching = signal(false);
 
   /** The tab shown. */
   protected readonly tab = signal<'surahs' | 'juzs'>('surahs');
-
-  /** The page typed in «go to page». */
-  protected readonly pageInput = signal('');
 
   /** The surahs. */
   protected readonly surahs = injectQuery(() => ({
@@ -49,7 +48,7 @@ export class QuranIndexComponent {
     queryKey: ['juzs'],
     queryFn: () => this.quran.getJuzs(),
     staleTime: Infinity,
-    enabled: this.tab() === 'juzs',
+    enabled: this.tab() === 'juzs' || this.searching(),
   }));
 
   /** The interface language's code. */
@@ -84,13 +83,5 @@ export class QuranIndexComponent {
    */
   protected num(n: number): string {
     return localNumber(n, this.lang());
-  }
-
-  /** Opens the typed page of the mushaf. */
-  protected async goToPage(): Promise<void> {
-    const page = Number(this.pageInput());
-    if (Number.isInteger(page) && page >= 1 && page <= 604) {
-      await this.router.navigate(['/', this.lang(), 'quran', 'page', page]);
-    }
   }
 }

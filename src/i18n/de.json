@@ -73,7 +73,7 @@
     "hizb": "Hizb {{n}}",
     "juzStarts": "Beginn: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · Vers {{n}} von {{k}}",
-    "goToPage": "Zur Seite",
+    "find": "Name oder Nummer einer Sure, ein Wort, ein Vers wie 2:255 oder eine Seitenzahl",
     "go": "Los"
   },
   "search": {
@@ -123,6 +123,7 @@
     "noMatch": "Keine Treffer"
   },
   "player": {
+    "toAyah": "Zum Vers",
     "position": "Position in der Rezitation",
     "choose": "Rezitator wählen",
     "MURATTAL": "Murattal",

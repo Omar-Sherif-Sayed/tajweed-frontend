@@ -73,7 +73,7 @@
     "hizb": "{{n}}-hizb",
     "juzStarts": "Boshlanishi: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · {{k}} oyatdan {{n}}-oyat",
-    "goToPage": "Sahifaga o‘tish",
+    "find": "Sura nomi yoki raqami, so‘z, 2:255 kabi oyat yoki sahifa raqami",
     "go": "O‘tish"
   },
   "search": {
@@ -123,6 +123,7 @@
     "noMatch": "Hech narsa topilmadi"
   },
   "player": {
+    "toAyah": "Oyatga o‘tish",
     "position": "Tilovatdagi joy",
     "choose": "Qorini tanlang",
     "MURATTAL": "Murattal",

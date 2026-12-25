@@ -73,7 +73,7 @@
     "hizb": "히즙 {{n}}",
     "juzStarts": "시작: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · {{k}}개 중 {{n}}번째 아야",
-    "goToPage": "쪽으로 이동",
+    "find": "장의 이름이나 번호, 단어, 2:255 같은 절, 또는 쪽 번호",
     "go": "이동"
   },
   "search": {
@@ -123,6 +123,7 @@
     "noMatch": "일치하는 항목이 없습니다"
   },
   "player": {
+    "toAyah": "절로 이동",
     "position": "낭송 재생 위치",
     "choose": "낭송자 선택",
     "MURATTAL": "무랏탈",

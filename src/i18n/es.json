@@ -73,7 +73,7 @@
     "hizb": "Hizb {{n}}",
     "juzStarts": "Empieza: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · aleya {{n}} de {{k}}",
-    "goToPage": "Ir a la página",
+    "find": "Nombre o número de una sura, una palabra, una aleya como 2:255 o un número de página",
     "go": "Ir"
   },
   "search": {
@@ -123,6 +123,7 @@
     "noMatch": "No hay coincidencias"
   },
   "player": {
+    "toAyah": "Ir a la aleya",
     "position": "Posición en la recitación",
     "choose": "Elige un recitador",
     "MURATTAL": "Murattal",

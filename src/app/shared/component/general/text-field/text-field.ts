@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, output, viewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, output, viewChild } from '@angular/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { SettingsService } from '@shared/service/settings.service';
@@ -13,6 +13,8 @@ import { IconComponent } from '../icon/icon';
  *
  * In Arabic a number field shows and takes «١٢٣» (the author, 2026-12-25). The browser's own number field writes 0 – 9 only
  * and refuses the digits of an Arabic keyboard, so there it is a text field; the page still receives 0 – 9.
+ *
+ * What a visitor types in the server's page before the application has started is kept.
  */
 @Component({
   selector: 'tj-text-field',
@@ -119,6 +121,25 @@ export class TextFieldComponent {
 
   /** The value in the digits of the interface. */
   protected readonly shown = computed(() => (this.arabicNumber() ? localDigits(String(this.value() ?? ''), 'ar') : this.value()));
+
+  /** The host, which holds the server's field when the application starts on it. */
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  /** Keeps what was typed before the application started: the first drawing would put the empty value back. */
+  constructor() {
+    const early = this.host.nativeElement.querySelector?.<HTMLInputElement | HTMLTextAreaElement>('input, textarea');
+    if (!early) {
+      return;
+    }
+    const typed = early.value === early.defaultValue ? '' : early.value;
+    afterNextRender(() => {
+      const field = this.field()?.nativeElement;
+      if (typed && field && !field.value) {
+        field.value = typed;
+        field.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
+  }
 
   /** Puts the keyboard's focus in the field (a search box opened by the visitor). */
   focus(): void {

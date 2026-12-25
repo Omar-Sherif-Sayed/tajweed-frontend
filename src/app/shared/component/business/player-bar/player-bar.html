@@ -7,7 +7,13 @@
       <tj-seek-bar class="mx-auto max-w-5xl px-4 pt-1.5" [surahName]="surahTitle()" />
     }
     <div class="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2.5">
-      <tj-icon [name]="now.kind === 'radio' ? 'radio' : 'ear'" class="size-6 text-dot" />
+      @if (recited()) {
+        <!-- Loaded only once something is recited: the button brings its tooltip with it. -->
+        @defer {
+          <tj-icon-button class="md:hidden" icon="book" [label]="'player.toAyah' | translate" (pressed)="toAyah()" />
+        }
+      }
+      <tj-icon [name]="now.kind === 'radio' ? 'radio' : 'ear'" class="size-6 text-dot" [class.max-md:hidden]="recited()" />
       <div class="min-w-0 flex-1">
         <p class="truncate text-sm font-bold text-ink">
           @if (now.kind === 'recitation' && !listeningOnly()) {
@@ -28,6 +34,11 @@
           <p class="text-xs text-dot">{{ 'player.listeningOnly' | translate }}</p>
         }
       </div>
+      @if (recited()) {
+        <tj-button class="max-md:hidden" (pressed)="toAyah()">
+          {{ 'player.toAyah' | translate }}
+        </tj-button>
+      }
       @if (player.status() === 'playing' || player.status() === 'loading' || player.status() === 'reconnecting') {
         <tj-button (pressed)="player.pause()">
           {{ 'player.pause' | translate }}

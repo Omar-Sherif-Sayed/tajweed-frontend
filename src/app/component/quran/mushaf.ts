@@ -16,6 +16,7 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { DtoAyah, DtoPage, DtoSurah } from '@shared/schema/response/quran';
+import { AyahFocusService } from '@shared/service/ayah-focus.service';
 import { PlayerService } from '@shared/service/audio/player.service';
 import { QcfFontsService } from '@shared/service/qcf-fonts.service';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
@@ -82,6 +83,9 @@ export class MushafComponent {
 
   /** The player, for the playing ayah. */
   private readonly player = inject(PlayerService);
+
+  /** The ayah to be shown: the recited one, or one found in the index. */
+  private readonly focus = inject(AyahFocusService);
 
   /** Opens another page. */
   private readonly router = inject(Router);
@@ -171,6 +175,9 @@ export class MushafComponent {
   /** The ayah under the pointer, as `surah:ayah` — highlighted whole, across its lines and pages. */
   protected readonly hovered = signal<string | null>(null);
 
+  /** The ayah opened from the index's search, as `surah:ayah` — tinted until another page is opened. */
+  private readonly found = signal<string | null>(null);
+
   /** The playing ayah, when the player follows the text (Hafs only). */
   protected readonly playing = computed(() => {
     const now = this.player.now();
@@ -198,6 +205,16 @@ export class MushafComponent {
         if (this.browser && p.data?.qcf) {
           this.fonts.load(p.page);
         }
+      }
+    });
+    afterRenderEffect(() => {
+      const wanted = this.focus.wanted();
+      const root = this.spread()?.nativeElement;
+      this.pages().forEach((p) => this.fonts.ready(p.page));
+      const words = wanted && root?.querySelector<HTMLElement>(`[data-ayah="${wanted.surah}:${wanted.ayah}"]`);
+      if (wanted && words) {
+        this.found.set(wanted.mark ? `${wanted.surah}:${wanted.ayah}` : null);
+        this.focus.bring(() => words);
       }
     });
     afterRenderEffect(() => {
@@ -291,6 +308,16 @@ export class MushafComponent {
   }
 
   /**
+   * An ayah as `surah:ayah`.
+   *
+   * @param a the ayah
+   * @returns the key
+   */
+  protected key(a: DtoAyah): string {
+    return `${a.surahNumber}:${a.number}`;
+  }
+
+  /**
    * The tint of an ayah's marker (F25), the playing ayah's highlight, or the hovered ayah's — the whole ayah on every
    * line it takes, its number too (the author, 2026-12-01: not only the line under the pointer).
    *
@@ -298,11 +325,11 @@ export class MushafComponent {
    * @returns the CSS colour, or `null`
    */
   protected background(a: DtoAyah): string | null {
-    const key = `${a.surahNumber}:${a.number}`;
+    const key = this.key(a);
     if (this.playing() === key) {
       return 'var(--t-secondsoft)';
     }
-    if (this.hovered() === key) {
+    if (this.hovered() === key || this.found() === key) {
       return 'var(--t-dotsoft)';
     }
     const colour = this.reading.markerColour(a.surahNumber, a.number);
@@ -325,7 +352,7 @@ export class MushafComponent {
    * @param a the ayah, or `null` when the pointer leaves it
    */
   protected hover(a: DtoAyah | null): void {
-    this.hovered.set(a ? `${a.surahNumber}:${a.number}` : null);
+    this.hovered.set(a ? this.key(a) : null);
   }
 
   /**
@@ -346,6 +373,7 @@ export class MushafComponent {
    * @param step pages to move (negative = back)
    */
   protected async turn(step: number): Promise<void> {
+    this.found.set(null);
     const to = Math.min(604, Math.max(1, (Math.abs(step) === 2 ? this.right() : this.current()) + step));
     await this.router.navigate(['/', this.lang(), 'quran', 'page', to]);
   }

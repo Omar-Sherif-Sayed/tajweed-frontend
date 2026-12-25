@@ -1,0 +1,95 @@
+<form class="flex flex-wrap items-end gap-3" role="search" (submit)="$event.preventDefault(); submit()">
+  <div class="design-search min-w-0 grow basis-64">
+    <span class="design-hint" aria-hidden="true">{{ 'quran.find' | translate }}</span>
+    <tj-text-field
+      type="search"
+      name="q"
+      icon="search"
+      autocomplete="off"
+      [label]="'quran.find' | translate"
+      [placeholder]="'quran.find' | translate"
+      [value]="typed()"
+      (valueChange)="typed.set($event)"
+    />
+  </div>
+  <tj-button variant="filled" type="submit" class="mb-1">{{ 'nav.search' | translate }}</tj-button>
+</form>
+
+@if (typed().trim()) {
+  @if (surahsFound().length || matches().page || juz()) {
+    <ul class="design-grid mt-4">
+      @for (s of surahsFound(); track s.number) {
+        <li>
+          <a [routerLink]="['/', lang(), 'quran', 'page', s.startPage]" class="design-row h-full">
+            <span class="design-number">{{ num(s.number) }}</span>
+            <span class="min-w-0 flex-1">
+              <span class="design-name block">{{ nameOf(s.number) }}</span>
+              <span class="design-meta">
+                {{ 'quran.indexLine' | translate: { type: ((s.revelationType === 'MECCAN' ? 'quran.makki' : 'quran.madani') | translate), n: num(s.ayahCount) } }}
+              </span>
+            </span>
+            <span class="design-meta max-w-[25%]">{{ 'quran.page' | translate: { n: num(s.startPage) } }}</span>
+          </a>
+        </li>
+      }
+      @if (matches().page; as p) {
+        <li>
+          <a [routerLink]="['/', lang(), 'quran', 'page', p]" class="design-row h-full">
+            <span class="design-name">{{ 'quran.page' | translate: { n: num(p) } }}</span>
+          </a>
+        </li>
+      }
+      @if (juz(); as j) {
+        <li>
+          <a [routerLink]="['/', lang(), 'quran', 'page', j.startPage]" class="design-row h-full">
+            <span class="min-w-0 flex-1">
+              <span class="design-name block">{{ 'quran.juz' | translate: { n: num(j.number) } }}</span>
+              <span class="design-meta">
+                {{ 'quran.juzStarts' | translate: { name: nameOf(j.startSurahNumber), s: num(j.startSurahNumber), a: num(j.startAyahNumber) } }}
+              </span>
+            </span>
+            <span class="design-meta max-w-[25%]">{{ 'quran.page' | translate: { n: num(j.startPage) } }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (matches().words) {
+    @if (waiting()) {
+      <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+    } @else if (found.isError()) {
+      <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+    } @else if (found.data(); as f) {
+      @if (f.ayah; as a) {
+        <a [routerLink]="['/', lang(), 'quran', 'page', a.page]" class="design-row mt-4 flex-col" (click)="show(a)">
+          <span class="text-sm font-bold text-dot">{{ 'search.openAyah' | translate }} · {{ nameOf(a.surahNumber) }} {{ num(a.number) }}</span>
+          <span class="mt-1 block font-quran text-xl leading-loose text-ink" lang="ar" dir="rtl">{{ a.text }}</span>
+        </a>
+      }
+      @if (f.total > 0) {
+        <h2 class="design-section">{{ 'search.results' | translate: { n: num(f.total) } }}</h2>
+        <ol>
+          @for (hit of f.hits; track hit.ayah.id) {
+            <li>
+              <a [routerLink]="['/', lang(), 'quran', 'page', hit.ayah.page]" class="design-row flex-col" (click)="show(hit.ayah)">
+                <span class="design-meta">{{ nameOf(hit.ayah.surahNumber) }} · {{ 'quran.page' | translate: { n: num(hit.ayah.page) } }}</span>
+                <span class="w-full text-start font-quran text-xl leading-loose text-ink" lang="ar" dir="rtl"
+                  >@for (w of words(hit); track $index; let last = $last) {<span [class.bg-dotsoft]="w.matched" [class.rounded]="w.matched">{{ w.text }}</span>{{ last ? '' : ' ' }}}<span class="ayah-number">{{ mushaf(hit.ayah.number) }}</span></span
+                >
+              </a>
+            </li>
+          }
+        </ol>
+        @if (f.total > f.hits.length) {
+          <p class="mt-3">
+            <a [routerLink]="['/', lang(), 'search']" [queryParams]="{ q: query() }" class="design-chip">{{ 'search.more' | translate }}</a>
+          </p>
+        }
+      }
+    }
+  }
+  @if (nothing()) {
+    <p class="mt-4 text-sm text-muted" role="status">{{ 'search.noResults' | translate }}</p>
+  }
+}

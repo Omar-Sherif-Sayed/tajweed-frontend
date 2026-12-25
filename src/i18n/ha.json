@@ -73,7 +73,7 @@
     "hizb": "Hizbi {{n}}",
     "juzStarts": "Farawa: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · aya {{n}} cikin {{k}}",
-    "goToPage": "Je zuwa shafi",
+    "find": "Sunan sura ko lambarta, kalma, aya kamar 2:255, ko lambar shafi",
     "go": "Je"
   },
   "search": {
@@ -123,6 +123,7 @@
     "noMatch": "Babu wanda ya dace"
   },
   "player": {
+    "toAyah": "Je zuwa ayar",
     "position": "Wurin da ake cikin karatun",
     "choose": "Zaɓi makaranci",
     "MURATTAL": "Murattal",

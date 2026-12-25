@@ -73,7 +73,7 @@
     "hizb": "Hizb {{n}}",
     "juzStarts": "Início: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · versículo {{n}} de {{k}}",
-    "goToPage": "Ir para a página",
+    "find": "Nome ou número de uma surata, uma palavra, um versículo como 2:255 ou um número de página",
     "go": "Ir"
   },
   "search": {
@@ -123,6 +123,7 @@
     "noMatch": "Nenhum resultado"
   },
   "player": {
+    "toAyah": "Ir para o versículo",
     "position": "Posição na recitação",
     "choose": "Escolher um recitador",
     "MURATTAL": "Murattal",

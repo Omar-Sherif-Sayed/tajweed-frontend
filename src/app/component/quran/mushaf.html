@@ -24,9 +24,10 @@
   <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
 }
 
-<div class="mt-4 grid gap-5 lg:grid-cols-[14rem_1fr]">
-  <aside class="hidden lg:block">
-    <tj-mushaf-juz-list [juz]="juz()" [juzs]="juzs.data()" [surahs]="surahs.data()" [current]="currentSurah()" />
+<!-- The pages alone give the row its height: the list beside them scrolls inside it, however many surahs the juz has. -->
+<div class="mt-4 grid gap-5 lg:grid-cols-[14rem_minmax(0,1fr)]">
+  <aside class="relative hidden lg:block">
+    <tj-mushaf-juz-list class="absolute inset-0 flex flex-col" [juz]="juz()" [juzs]="juzs.data()" [surahs]="surahs.data()" [current]="currentSurah()" />
   </aside>
 
   <div #spread class="spread" dir="rtl">
@@ -114,6 +115,7 @@
                   class="ayah"
                   role="button"
                   tabindex="0"
+                  [attr.data-ayah]="key(r.ayah)"
                   [style.background-color]="background(r.ayah)"
                   (mouseenter)="hover(r.ayah)"
                   (mouseleave)="hover(null)"
@@ -141,6 +143,7 @@
                 class="ayah"
                 role="button"
                 tabindex="0"
+                [attr.data-ayah]="key(s.ayah)"
                 [style.background-color]="background(s.ayah)"
                 (mouseenter)="hover(s.ayah)"
                 (mouseleave)="hover(null)"

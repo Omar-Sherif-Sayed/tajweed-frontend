@@ -5,17 +5,10 @@ import { injectInfiniteQuery, injectQuery } from '@tanstack/angular-query-experi
 import { DtoSearchHit } from '@shared/schema/response/quran';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { SettingsService } from '@shared/service/settings.service';
+import { hitWords, HitWord } from '@shared/utils/index-search';
 import { localNumber, mushafNumber, surahName } from '@shared/utils/quran-text';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
-
-/** One word of a found ayah, and whether it matched. */
-interface Word {
-  /** The word, as in the ayah's text. */
-  readonly text: string;
-  /** Whether it is tinted. */
-  readonly matched: boolean;
-}
 
 /**
  * Quran search (F16, AGENTS.md §8.1): one box for a word with or without tashkeel, a surah's name or number, or an ayah
@@ -85,9 +78,8 @@ export class SearchComponent {
    * @param hit the hit
    * @returns the words
    */
-  protected words(hit: DtoSearchHit): Word[] {
-    const all = hit.matchedWords.length === 0;
-    return hit.ayah.text.split(' ').map((text, i) => ({ text, matched: all || hit.matchedWords.includes(i) }));
+  protected words(hit: DtoSearchHit): HitWord[] {
+    return hitWords(hit);
   }
 
   /**

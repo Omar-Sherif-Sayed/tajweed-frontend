@@ -73,7 +73,7 @@
     "hizb": "希兹卜{{n}}",
     "juzStarts": "起始:{{name}} {{s}}:{{a}}",
     "position": "{{name}} · 第{{n}}节，共{{k}}节",
-    "goToPage": "转到页码",
+    "find": "章名或章号、词语、如 2:255 的节，或页码",
     "go": "前往"
   },
   "search": {
@@ -123,6 +123,7 @@
     "noMatch": "没有匹配项"
   },
   "player": {
+    "toAyah": "前往该节",
     "position": "诵读位置",
     "choose": "选择诵读者",
     "MURATTAL": "慢诵",

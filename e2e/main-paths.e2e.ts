@@ -145,18 +145,53 @@ test('both short design links honour the saved direction and previewing another 
   await expect(page.locator('tj-not-found')).toBeVisible();
 });
 
-test('numbers are «١٢٣» in Arabic only, and a number field takes them from either keyboard', async ({ page }) => {
+test('numbers are «١٢٣» in Arabic only, and the index takes a page from either keyboard', async ({ page }) => {
   await page.goto('/ar/quran');
   const row = page.locator('tj-quran-index .design-row').nth(17);
   await expect(row).toContainText('١١٠');
   expect(await page.locator('main').innerText()).not.toMatch(/[0-9]/);
   await expect(page.locator('header')).toContainText(/[٠-٩]:[٠-٩]{2}/);
-  await page.locator('#go-page').pressSequentially('٢9٣');
-  await expect(page.locator('#go-page')).toHaveValue('٢٩٣');
-  await page.locator('#go-page').press('Enter');
+  await page.getByRole('searchbox').fill('٢9٣');
+  await expect(page.locator('tj-index-search .design-row')).toHaveText('الصفحة ٢٩٣');
+  await page.getByRole('searchbox').press('Enter');
   await expect(page).toHaveURL(/\/ar\/quran\/page\/293$/);
   await page.goto('/en/quran');
   await expect(page.locator('tj-quran-index .design-row').nth(17)).toContainText('110');
+});
+
+test('the index finds a surah, its number, an ayah and words, and opens a found ayah tinted on its page', async ({ page }) => {
+  await page.goto('/ar/quran');
+  const box = page.getByRole('searchbox');
+  const rows = page.locator('tj-index-search .design-row');
+  await box.fill('سورة البقره');
+  await expect(rows.first()).toContainText('٢٨٦');
+  await box.fill('٣٠');
+  await expect(rows).toHaveCount(3);
+  await box.fill('الرحمن الرحيم');
+  await expect(page.locator('tj-index-search ol a')).toHaveCount(5);
+  await expect(page).toHaveURL(/\?q=/);
+  await box.fill('٢:٢٥٥');
+  await expect(rows).toHaveCount(1);
+  await rows.first().click();
+  await expect(page).toHaveURL(/\/ar\/quran\/page\/42$/);
+  const ayah = page.locator('[data-ayah="2:255"]').first();
+  await expect(ayah).toHaveCSS('background-color', /^rgb\(/);
+  await expect(ayah).toBeInViewport();
+  await page.goBack();
+  await expect(box).toHaveValue('٢:٢٥٥');
+});
+
+test('a page keeps its size beside a juz of 2 surahs and a juz of 37', async ({ page }) => {
+  await page.setViewportSize({ width: 1680, height: 950 });
+  const sizes: string[] = [];
+  for (const n of [5, 583]) {
+    await page.goto(`/ar/quran/page/${n}`);
+    await expect(page.locator('aside li').first()).toBeVisible();
+    await expect(page.locator('.mpage .ml.text').first()).toBeVisible();
+    const box = (await page.locator('.mpage').first().boundingBox())!;
+    sizes.push(`${Math.round(box.width)} x ${Math.round(box.height)}`);
+  }
+  expect(sizes[1]).toBe(sizes[0]);
 });
 
 test('a printed page has its 15 lines, and the surah band reads «سورة الأعراف»', async ({ page }) => {
@@ -295,4 +330,13 @@ test('the seek bar is plain first, then the wave of the recording, and a press o
   await expect.poll(async () => Number(await bar.getAttribute('aria-valuenow'))).toBeGreaterThanOrEqual(89);
   await bar.press('Home');
   await expect.poll(async () => Number(await bar.getAttribute('aria-valuenow'))).toBeLessThan(10);
+  // From the reciters' page to the ayah being recited, and again after the reader has scrolled away from it.
+  const button = page.getByRole('button', { name: 'اذهب إلى الآية' });
+  await button.click();
+  await expect(page).toHaveURL(/\/ar\/quran\/page\/\d+$/);
+  const recited = page.locator('[data-ayah][style*="secondsoft"]').first();
+  await expect(recited).toBeInViewport();
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await button.click();
+  await expect(recited).toBeInViewport();
 });

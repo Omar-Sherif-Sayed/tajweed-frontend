@@ -166,7 +166,8 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   page have one size: when a line is wider than the page, the whole page is drawn a little smaller; each
   line is justified to the page's width (container units), and a line wider than the page is drawn smaller
   (`fitLines`). Two pages on a computer (odd on the right), one on a phone; the arrow keys turn the pages (left =
-  forward). The index, the juz list and «go to page» open this view; the surah view stays as «بالسورة».
+  forward). The list beside them scrolls inside the pages' height: a page keeps one size
+  whatever the juz (2026-12-25). The index, its search and the juz list open this view; the surah view stays as «بالسورة».
 - **The study tools** (2026-11-27; `StudyService`, the arithmetic in `shared/utils/study.ts` with its spec):
   memorisation (F30, `/hifz` — a range with repeat, its words hidden and shown by a tap, the ranges kept with the
   design's review schedule: today, after 1, 3 and 7 days), the khatma (F31, `/khatma` — the 604 pages shared over
@@ -259,6 +260,10 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   browser downloaded) against the running site (`E2E_BASE_URL`, default `http://localhost:4201`, with the backend):
   the home and «كل الأقسام», a printed page's 15 lines and its surah band, the juz list, search, a searchable list,
   the reciters' search, playback through a broken source (F11) and prayer times. Not in CI yet (it needs the backend).
+- **The index's search** (`component/quran/index-search`; 2026-12-25): what names a surah, a page or a juz is read by `shared/utils/index-search.ts`
+  (tested alone) while typing; the ayahs come from the backend once typing rests. The query is kept in `?q=`.
+- **Going to an ayah** (`AyahFocusService`): the player bar's button and the index's results ask for it; the mushaf and the reader bring it in sight after
+  the router's own scrolling. The player bar is in the first load: a control that brings Material's tooltip belongs in a `@defer` there.
 - **The seek bar** (`component/business/seek-bar`): `seek-bar-shape.ts` is the geometry (tested alone), the component the pointer, the keys and the
   asking for the loudness. An SVG drawn left to right and mirrored in a right-to-left page. `PlayerService.stretch` is the part shown (the surah or the
   range), `seek(ms)` moves. Plain lines until the backend answers `READY`; never an invented wave.
@@ -331,7 +336,7 @@ pages 3 – 4; no line wider than its page (two drawn 0.96 and 0.995 em); an aya
 26 tests (with the playback rules — source order, retry rounds and waits, three-digit addresses, 114 → 1, the ayah from
 the timings — and the prayer rules: the method by time zone, the data file's values, Isha 90 min after Maghrib in Umm
 al-Qura, the next prayer, the Qibla bearing); `ng build` 712 kB. In the browser: home with the Hijri date
-(16 Jumada al-Akhirah 1448 on 2026-11-26) and the time; the index (114 surahs, 30 juz, go to page); the reader opening at
+(16 Jumada al-Akhirah 1448 on 2026-11-26) and the time; the index (114 surahs, 30 juz, one search); the reader opening at
 2:255 with the page and juz marks; a marker tinting 103:1 and its number; a range 103:1 played and stopped at its end
 (7.2 s); surah 103 played with the ayah highlighted from the timings; the source broken mid-play → «جارٍ إعادة الاتصال…»,
 then resumed at 9.8 s on the same source; search «الصبر» (4 results, the words tinted) and `2:255`; the reciter picker

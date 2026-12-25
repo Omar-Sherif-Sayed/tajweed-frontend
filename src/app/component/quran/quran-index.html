@@ -1,28 +1,7 @@
 <h1 class="design-title">{{ 'quran.index' | translate }}</h1>
 <p class="design-sub">{{ 'quran.indexSub' | translate }}</p>
 
-<div class="mt-4 flex flex-wrap items-center gap-2">
-  <tj-toggle-group
-    [options]="[{ value: 'surahs', label: '', key: 'quran.surahs' }, { value: 'juzs', label: '', key: 'quran.juzs' }]"
-    [value]="tab()"
-    [label]="'quran.index' | translate"
-    (valueChange)="tab.set($any($event))"
-  />
-  <form class="flex flex-wrap items-center sm:ms-auto gap-2 text-sm" (submit)="$event.preventDefault(); goToPage()">
-    <label for="go-page" class="text-muted">{{ 'quran.goToPage' | translate }}</label>
-    <tj-text-field
-      fieldId="go-page"
-      type="number"
-      min="1"
-      max="604"
-      inputmode="numeric"
-      class="w-24"
-      [value]="pageInput()"
-      (valueChange)="pageInput.set($event)"
-    />
-    <tj-button type="submit">{{ 'quran.go' | translate }}</tj-button>
-  </form>
-</div>
+<tj-index-search [q]="q()" [surahs]="surahs.data() ?? []" [juzs]="juzs.data() ?? []" (searching)="searching.set($event)" />
 
 @if (surahs.isError()) {
   <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
@@ -30,7 +9,19 @@
   <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
 }
 
-@if (tab() === 'surahs') {
+@if (!searching()) {
+  <tj-toggle-group
+    class="mt-4 block"
+    [options]="[{ value: 'surahs', label: '', key: 'quran.surahs' }, { value: 'juzs', label: '', key: 'quran.juzs' }]"
+    [value]="tab()"
+    [label]="'quran.index' | translate"
+    (valueChange)="tab.set($any($event))"
+  />
+}
+
+@if (searching()) {
+  <!-- The results take the index's place. -->
+} @else if (tab() === 'surahs') {
   <ul class="design-grid mt-4">
     @for (s of surahs.data() ?? []; track s.number) {
       <li>

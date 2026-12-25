@@ -73,7 +73,7 @@
     "hizb": "Hizb {{n}}",
     "juzStarts": "Başlangıç: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · Ayet {{n}} / {{k}}",
-    "goToPage": "Sayfaya git",
+    "find": "Sure adı veya numarası, bir kelime, 2:255 gibi bir ayet ya da sayfa numarası",
     "go": "Git"
   },
   "search": {
@@ -123,6 +123,7 @@
     "noMatch": "Eşleşen sonuç yok"
   },
   "player": {
+    "toAyah": "Ayete git",
     "position": "Tilavetteki konum",
     "choose": "Kâri seçin",
     "MURATTAL": "Murattal",

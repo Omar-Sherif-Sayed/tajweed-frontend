@@ -73,7 +73,7 @@
     "hizb": "Hizbu {{n}}",
     "juzStarts": "Inaanza: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · aya {{n}} kati ya {{k}}",
-    "goToPage": "Nenda ukurasa",
+    "find": "Jina au namba ya sura, neno, aya kama 2:255, au namba ya ukurasa",
     "go": "Nenda"
   },
   "search": {
@@ -123,6 +123,7 @@
     "noMatch": "Hakuna kinacholingana"
   },
   "player": {
+    "toAyah": "Nenda kwenye aya",
     "position": "Mahali katika kisomo",
     "choose": "Chagua msomaji",
     "MURATTAL": "Murattal",

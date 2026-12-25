@@ -73,7 +73,7 @@
     "hizb": "Hizb {{n}}",
     "juzStarts": "Mulai: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · ayat {{n}} dari {{k}}",
-    "goToPage": "Buka halaman",
+    "find": "Nama atau nomor surah, sebuah kata, ayat seperti 2:255, atau nomor halaman",
     "go": "Buka"
   },
   "search": {
@@ -123,6 +123,7 @@
     "noMatch": "Tidak ada yang cocok"
   },
   "player": {
+    "toAyah": "Ke ayat ini",
     "position": "Posisi dalam tilawah",
     "choose": "Pilih qari",
     "MURATTAL": "Murattal",

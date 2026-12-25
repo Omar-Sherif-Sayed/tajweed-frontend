@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { DtoAyah } from '@shared/schema/response/quran';
+import { AyahFocusService } from '@shared/service/ayah-focus.service';
 import { PlayerService } from '@shared/service/audio/player.service';
 import { RecitationChoice } from '@shared/service/audio/recitation-choice';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
@@ -82,6 +83,9 @@ export class ReaderComponent {
 
   /** The recitations. */
   private readonly reciters = inject(ReciterService);
+
+  /** The ayah to be shown, asked from the player bar. */
+  private readonly focus = inject(AyahFocusService);
 
   /** The page. */
   private readonly document = inject(DOCUMENT);
@@ -261,6 +265,12 @@ export class ReaderComponent {
       }
       if (tafsir) {
         this.selected.set(data.ayahs.find((a) => a.number === target) ?? null);
+      }
+    });
+    effect(() => {
+      const wanted = this.focus.wanted();
+      if (this.browser && this.data.data() && wanted?.surah === this.number()) {
+        this.focus.bring(() => this.document.getElementById(`ayah-${wanted.ayah}`));
       }
     });
     effect(() => {

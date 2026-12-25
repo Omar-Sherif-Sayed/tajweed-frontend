@@ -73,7 +73,7 @@
     "hizb": "Hizb {{n}}",
     "juzStarts": "Starts: {{name}} {{s}}:{{a}}",
     "position": "{{name}} · Ayah {{n}} of {{k}}",
-    "goToPage": "Go to page",
+    "find": "A surah's name or number, a word, an ayah such as 2:255, or a page number",
     "go": "Go"
   },
   "search": {
@@ -123,6 +123,7 @@
     "noMatch": "Nothing matches"
   },
   "player": {
+    "toAyah": "Go to the ayah",
     "position": "Position in the recitation",
     "choose": "Choose a reciter",
     "MURATTAL": "Murattal",
