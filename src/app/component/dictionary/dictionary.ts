@@ -67,11 +67,10 @@ export class DictionaryComponent {
   /** The chosen books. */
   protected readonly chosen = computed(() => (this.books() ?? '').split(',').filter((c) => c));
 
-  /** The books. */
+  /** The books. Asked again after the usual minute: they may arrive while the application is open. */
   protected readonly list = injectQuery(() => ({
     queryKey: ['dictionaries'],
     queryFn: () => this.service.getDictionaries(),
-    staleTime: 60 * 60 * 1000,
   }));
 
   /** The answers, page after page. */
