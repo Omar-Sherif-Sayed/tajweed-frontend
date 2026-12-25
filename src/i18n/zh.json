@@ -547,6 +547,15 @@
     "inWords": "各词分散在正文中",
     "inferred": "此词根为推断所得，书中并未写明，可能有误。",
     "place": "第{{v}}卷，第{{p}}页",
+    "group": {
+      "language": "语言词典",
+      "gharib": "古兰经与圣训的生僻词",
+      "terms": "术语",
+      "topics": "主题与词义辨析",
+      "colloquial": "口语"
+    },
+    "choose": "选择书籍",
+    "volume": "第{{v}}卷",
     "entries": "词条：{{n}}",
     "died": "卒于回历{{y}}年",
     "sameRoot": "本书中的同一词根",

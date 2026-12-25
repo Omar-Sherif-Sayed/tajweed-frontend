@@ -10,7 +10,7 @@
   @if (tabs().length > 1) {
     <nav class="mt-5" [attr.aria-label]="('dictionary.root' | translate) + ' ' + e.roots.join('، ')">
       <ul class="flex gap-2 max-sm:-mx-3 max-sm:overflow-x-auto max-sm:px-3 max-sm:pb-1 sm:flex-wrap">
-        @for (t of tabs(); track t.dictionary) {
+        @for (t of shownTabs(); track t.dictionary) {
           <li class="shrink-0 whitespace-nowrap">
             <a
               [routerLink]="['/', lang(), 'dictionary', t.dictionary, t.number]"
@@ -21,6 +21,11 @@
               lang="ar"
               >{{ t.title }}</a
             >
+          </li>
+        }
+        @if (shownTabs().length < tabs().length) {
+          <li class="shrink-0 whitespace-nowrap">
+            <tj-button [expanded]="false" (pressed)="everyTab.set(true)">{{ 'dictionary.allBooks' | translate }} ({{ tabCount() }})</tj-button>
           </li>
         }
       </ul>
@@ -39,10 +44,12 @@
     @if (e.rootInferred) {
       <p class="design-meta">{{ 'dictionary.inferred' | translate }}</p>
     }
-    <div [style.zoom]="display.scale()" class="mt-4">
-      <p class="whitespace-pre-line text-start text-xl leading-loose text-ink" lang="ar" dir="rtl"
-        >@for (p of pieces(); track $index) {<span [class.bg-dotsoft]="p.found" [class.rounded]="p.found">{{ p.text }}</span>}</p
-      >
+    <div [style.zoom]="display.scale()" class="mt-4 space-y-3" lang="ar" dir="rtl">
+      @for (pieces of paragraphs(); track $index) {
+        <p class="text-justify text-xl leading-loose text-ink"
+          >@for (p of pieces; track $index) {<span [class.bg-dotsoft]="p.found" [class.rounded]="p.found">{{ p.text }}</span>}</p
+        >
+      }
     </div>
   </article>
 
@@ -76,7 +83,7 @@
 
   <p class="design-meta mt-6">{{ 'dictionary.ayahNote' | translate }}</p>
   <p class="design-meta mt-2">
-    <a [href]="e.dictionary.sourceUrl" rel="noopener" target="_blank" class="underline"><bdi lang="ar">{{ e.dictionary.publisher | localDigits: lang() }}</bdi></a>
+    <a [href]="e.dictionary.sourceUrl" rel="noopener" target="_blank" class="underline"><bdi lang="ar">{{ e.dictionary.publisher || e.dictionary.title | localDigits: lang() }}</bdi></a>
     · <a [href]="report()" rel="noopener" class="underline">{{ 'common.report' | translate }}</a>
   </p>
 }

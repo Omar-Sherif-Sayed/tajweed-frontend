@@ -1,9 +1,14 @@
 import { DtoCredit } from './credit';
 
+/** The kind of a book of the dictionary (`DictionaryCategory`). */
+export type DictionaryCategory = 'LANGUAGE' | 'GHARIB' | 'TERMS' | 'TOPICS' | 'COLLOQUIAL';
+
 /** A book of the dictionary (`DtoDictionary`). */
 export interface DtoDictionary {
   /** Its code, used in the addresses. */
   readonly code: string;
+  /** Its kind. */
+  readonly category: DictionaryCategory;
   /** Its title. */
   readonly title: string;
   /** Its author. */
@@ -50,8 +55,8 @@ export interface DtoDictionaryHit {
   readonly rootInferred: boolean;
   /** The volume. */
   readonly volume: number;
-  /** The page. */
-  readonly page: number;
+  /** The page; none where the source does not give it. */
+  readonly page: number | null;
   /** Where the search was found. */
   readonly match: 'ROOT' | 'HEAD' | 'TEXT' | 'WORDS';
   /** A part of its text. */
@@ -109,8 +114,8 @@ export interface DtoDictionaryEntry {
   readonly section: boolean;
   /** The volume. */
   readonly volume: number;
-  /** The page. */
-  readonly page: number;
+  /** The page; none where the source does not give it. */
+  readonly page: number | null;
   /** The chapter. */
   readonly chapter: string;
   /** Its text, as the book has it. */

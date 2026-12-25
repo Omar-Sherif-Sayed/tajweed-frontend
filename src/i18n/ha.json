@@ -547,6 +547,15 @@
     "inWords": "Kalmomin a rarrabe cikin rubutu",
     "inferred": "An kintata wannan tushe ne, ba a rubuta shi a littafin ba, kuma yana iya zama kuskure.",
     "place": "Mujalladi {{v}}, shafi {{p}}",
+    "group": {
+      "language": "Ƙamusoshin harshe",
+      "gharib": "Kalmomin da ba a saba da su ba na Alƙurani da hadisi",
+      "terms": "Kalmomin ilimi",
+      "topics": "Batutuwa da bambancin ma’ana",
+      "colloquial": "Harshen yau da kullum"
+    },
+    "choose": "Zaɓi littattafai",
+    "volume": "Mujalladi {{v}}",
     "entries": "Kalmomi: {{n}}",
     "died": "ya rasu {{y}} H",
     "sameRoot": "Tushe guda a wannan littafi",

@@ -547,6 +547,15 @@
     "inWords": "As palavras, separadas, no texto",
     "inferred": "Esta raiz foi deduzida, não está escrita no livro e pode estar errada.",
     "place": "Volume {{v}}, página {{p}}",
+    "group": {
+      "language": "Língua",
+      "gharib": "Palavras raras do Alcorão e do hadith",
+      "terms": "Termos",
+      "topics": "Temas e matizes",
+      "colloquial": "Fala cotidiana"
+    },
+    "choose": "Escolher livros",
+    "volume": "Volume {{v}}",
     "entries": "Entradas: {{n}}",
     "died": "m. {{y}} H",
     "sameRoot": "A mesma raiz neste livro",

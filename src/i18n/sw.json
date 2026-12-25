@@ -547,6 +547,15 @@
     "inWords": "Maneno yakiwa mbalimbali katika maandishi",
     "inferred": "Mzizi huu umekisiwa, haukuandikwa kitabuni, na unaweza kuwa na kosa.",
     "place": "Juzuu {{v}}, ukurasa {{p}}",
+    "group": {
+      "language": "Kamusi za lugha",
+      "gharib": "Maneno adimu ya Kurani na hadithi",
+      "terms": "Istilahi",
+      "topics": "Mada na tofauti za maana",
+      "colloquial": "Lugha ya mazungumzo"
+    },
+    "choose": "Chagua vitabu",
+    "volume": "Juzuu {{v}}",
     "entries": "Maingizo: {{n}}",
     "died": "alifariki {{y}} H",
     "sameRoot": "Mzizi uleule katika kitabu hiki",

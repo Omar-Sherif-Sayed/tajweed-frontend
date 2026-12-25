@@ -547,6 +547,15 @@
     "inWords": "Soʻzlar matnda alohida-alohida",
     "inferred": "Bu oʻzak taxminiy, kitobda yozilmagan va xato boʻlishi mumkin.",
     "place": "{{v}}-jild, {{p}}-bet",
+    "group": {
+      "language": "Til lugʻatlari",
+      "gharib": "Qurʼon va hadisdagi kam uchraydigan soʻzlar",
+      "terms": "Atamalar",
+      "topics": "Mavzular va maʼno farqlari",
+      "colloquial": "Soʻzlashuv tili"
+    },
+    "choose": "Kitob tanlash",
+    "volume": "{{v}}-jild",
     "entries": "Maqolalar: {{n}}",
     "died": "v. {{y}} h.",
     "sameRoot": "Shu kitobdagi ayni oʻzak",

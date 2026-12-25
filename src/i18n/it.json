@@ -547,6 +547,15 @@
     "inWords": "Le parole, separate, nel testo",
     "inferred": "Questa radice è stata dedotta, non è scritta nel libro e può essere errata.",
     "place": "Volume {{v}}, pagina {{p}}",
+    "group": {
+      "language": "Lingua",
+      "gharib": "Parole rare del Corano e degli hadith",
+      "terms": "Termini",
+      "topics": "Argomenti e sfumature",
+      "colloquial": "Lingua parlata"
+    },
+    "choose": "Scegli i libri",
+    "volume": "Volume {{v}}",
     "entries": "Voci: {{n}}",
     "died": "m. {{y}} E.",
     "sameRoot": "La stessa radice in questo libro",

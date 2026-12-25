@@ -547,6 +547,15 @@
     "inWords": "Les mots, séparés, dans le texte",
     "inferred": "Cette racine a été déduite ; elle n’est pas écrite dans le livre et peut être erronée.",
     "place": "Volume {{v}}, page {{p}}",
+    "group": {
+      "language": "Langue",
+      "gharib": "Mots rares du Coran et du hadith",
+      "terms": "Termes",
+      "topics": "Thèmes et nuances",
+      "colloquial": "Langue parlée"
+    },
+    "choose": "Choisir des livres",
+    "volume": "Volume {{v}}",
     "entries": "Entrées : {{n}}",
     "died": "m. {{y}} H",
     "sameRoot": "La même racine dans ce livre",

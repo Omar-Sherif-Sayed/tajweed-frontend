@@ -547,6 +547,15 @@
     "inWords": "본문에 흩어진 단어들",
     "inferred": "이 어근은 추정한 것으로 책에 적혀 있지 않으며 틀릴 수 있습니다.",
     "place": "{{v}}권 {{p}}쪽",
+    "group": {
+      "language": "언어 사전",
+      "gharib": "꾸란과 하디스의 드문 낱말",
+      "terms": "용어",
+      "topics": "주제와 뜻의 차이",
+      "colloquial": "일상어"
+    },
+    "choose": "책 고르기",
+    "volume": "{{v}}권",
     "entries": "표제어: {{n}}",
     "died": "히즈라력 {{y}}년 별세",
     "sameRoot": "이 책의 같은 어근",

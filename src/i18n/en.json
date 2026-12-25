@@ -547,6 +547,15 @@
     "inWords": "The words, apart, in the text",
     "inferred": "This root was inferred, not written in the book, and may be wrong.",
     "place": "Volume {{v}}, page {{p}}",
+    "group": {
+      "language": "Language",
+      "gharib": "Rare words of the Quran and hadith",
+      "terms": "Terms",
+      "topics": "Subjects and shades of meaning",
+      "colloquial": "Everyday speech"
+    },
+    "choose": "Choose books",
+    "volume": "Volume {{v}}",
     "entries": "Entries: {{n}}",
     "died": "d. {{y}} AH",
     "sameRoot": "The same root in this book",

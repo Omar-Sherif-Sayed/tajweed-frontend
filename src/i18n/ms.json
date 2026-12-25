@@ -547,6 +547,15 @@
     "inWords": "Kata-kata terpisah dalam teks",
     "inferred": "Akar kata ini disimpulkan, tidak tertulis dalam kitab, dan mungkin salah.",
     "place": "Jilid {{v}}, halaman {{p}}",
+    "group": {
+      "language": "Kamus bahasa",
+      "gharib": "Kata jarang dalam al-Quran dan hadis",
+      "terms": "Istilah",
+      "topics": "Tema dan perbezaan makna",
+      "colloquial": "Bahasa pasar"
+    },
+    "choose": "Pilih kitab",
+    "volume": "Jilid {{v}}",
     "entries": "Entri: {{n}}",
     "died": "w. {{y}} H",
     "sameRoot": "Akar kata yang sama dalam kitab ini",

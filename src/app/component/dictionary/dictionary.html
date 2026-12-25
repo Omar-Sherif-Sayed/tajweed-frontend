@@ -29,16 +29,35 @@
 
     @if (query()) {
       <div class="mt-4 flex gap-2 max-sm:-mx-3 max-sm:overflow-x-auto max-sm:px-3 max-sm:pb-1 sm:flex-wrap" role="group" [attr.aria-label]="'dictionary.books' | translate">
-        <tj-button class="shrink-0 whitespace-nowrap" [selected]="!chosen().length" (pressed)="choose(null)">{{ 'dictionary.allBooks' | translate }}</tj-button>
-        @for (b of d.dictionaries; track b.code) {
-          <tj-button class="shrink-0 whitespace-nowrap" [selected]="chosen().includes(b.code)" (pressed)="choose(b.code)">
-            <bdi lang="ar">{{ b.title }}</bdi>
-            @if (countOf(b.code); as n) {
-              <span class="ms-1 text-sm">({{ num(n) }})</span>
-            }
+        <tj-button class="shrink-0 whitespace-nowrap" [selected]="!chosen().length && !shownKind()" (pressed)="choose(null)">{{ 'dictionary.allBooks' | translate }}</tj-button>
+        @for (g of found(); track g.category) {
+          <tj-button class="shrink-0 whitespace-nowrap" [selected]="shownKind() === g.category" (pressed)="chooseKind(g.category)">
+            {{ g.label | translate }}
+            <span class="ms-1 text-sm">({{ num(g.count) }})</span>
           </tj-button>
         }
+        <tj-button class="shrink-0 whitespace-nowrap" variant="text" [expanded]="picking()" (pressed)="picking.set(!picking())">
+          {{ 'dictionary.choose' | translate }}
+          @if (chosen().length) {
+            <span class="ms-1 text-sm">({{ num(chosen().length) }})</span>
+          }
+        </tj-button>
       </div>
+      @if (picking()) {
+        <div class="mt-3 rounded-2xl border border-border bg-surface p-4">
+          @for (g of found(); track g.category) {
+            <h3 class="design-meta mt-3 first:mt-0" [id]="'kind-' + g.category">{{ g.label | translate }}</h3>
+            <div class="mt-2 flex flex-wrap gap-2" role="group" [attr.aria-labelledby]="'kind-' + g.category">
+              @for (b of g.books; track b.code) {
+                <tj-button [selected]="chosen().includes(b.code)" (pressed)="choose(b.code)">
+                  <bdi lang="ar">{{ b.title }}</bdi>
+                  <span class="ms-1 text-sm">({{ num(b.count) }})</span>
+                </tj-button>
+              }
+            </div>
+          }
+        </div>
+      }
 
       @if (results.isPending()) {
         <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
@@ -56,7 +75,7 @@
               <a [routerLink]="['/', lang(), 'dictionary', hit.dictionary, hit.number]" [queryParams]="{ q: query() }" class="design-row flex-col">
                 <span class="flex w-full flex-wrap items-baseline justify-between gap-x-4">
                   <span class="design-name" lang="ar" dir="rtl">{{ hit.head }}</span>
-                  <span class="design-meta"><bdi lang="ar">{{ titleOf(hit.dictionary) }}</bdi> · {{ 'dictionary.place' | translate: { v: num(hit.volume), p: num(hit.page) } }} · {{ hit.foundIn | translate }}</span>
+                  <span class="design-meta"><bdi lang="ar">{{ titleOf(hit.dictionary) }}</bdi> · {{ (hit.page === null ? 'dictionary.volume' : 'dictionary.place') | translate: { v: num(hit.volume), p: num(hit.page ?? 0) } }} · {{ hit.foundIn | translate }}</span>
                 </span>
                 <span class="w-full text-start text-lg leading-loose text-ink" lang="ar" dir="rtl"
                   >{{ hit.cutBefore ? '… ' : '' }}@for (p of hit.pieces; track $index) {<span [class.bg-dotsoft]="p.found" [class.rounded]="p.found">{{ p.text }}</span>}{{ hit.cutAfter ? ' …' : '' }}</span
@@ -107,20 +126,23 @@
 
       <section>
         <h2 class="design-section">{{ 'dictionary.books' | translate }}</h2>
+        @for (g of shelves(); track g.category) {
+        <h3 class="design-name mt-5 mb-2">{{ g.label | translate }}</h3>
         <ul class="design-grid">
-          @for (b of d.dictionaries; track b.code) {
+          @for (b of g.books; track b.code) {
             <li class="design-row">
               <span class="min-w-0 flex-1">
                 <bdi class="design-name block" lang="ar">{{ b.title }}</bdi>
                 <span class="design-meta"><bdi lang="ar">{{ b.author }}</bdi> ({{ 'dictionary.died' | translate: { y: num(b.deathYearHijri) } }})</span>
                 <span class="design-meta">
-                  <a [href]="b.sourceUrl" rel="noopener" target="_blank" class="underline"><bdi lang="ar">{{ b.publisher + (b.edition ? '، ' + b.edition : '') | localDigits: lang() }}</bdi></a>
+                  <a [href]="b.sourceUrl" rel="noopener" target="_blank" class="underline"><bdi lang="ar">{{ b.printed | localDigits: lang() }}</bdi></a>
                 </span>
               </span>
               <span class="design-meta">{{ 'dictionary.entries' | translate: { n: num(b.entryCount) } }}</span>
             </li>
           }
         </ul>
+        }
       </section>
     }
     <p class="design-meta mt-6">

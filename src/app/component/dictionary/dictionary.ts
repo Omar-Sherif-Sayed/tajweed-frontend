@@ -1,11 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectInfiniteQuery, injectQuery, keepPreviousData } from '@tanstack/angular-query-experimental';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 import { LocalDigitsPipe } from '@shared/pipes/local-digits.pipe';
-import { DtoDictionaryHit } from '@shared/schema/response/dictionary';
+import { DictionaryCategory, DtoDictionaryHit, DtoDictionarySearch } from '@shared/schema/response/dictionary';
 import { DictionaryService } from '@shared/service/integration/dictionary/dictionary.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
@@ -21,6 +21,31 @@ const FOUND_IN: Record<DtoDictionaryHit['match'], string> = {
   TEXT: 'dictionary.inText',
   WORDS: 'dictionary.inWords',
 };
+
+/** A kind of books. */
+interface BookKind {
+  /** Its code. */
+  readonly category: DictionaryCategory;
+  /** Its name's text key. */
+  readonly label: string;
+}
+
+/** The counts of a search. */
+interface CountsOf {
+  /** The search. */
+  readonly q: string;
+  /** Each book's results, once they are here. */
+  readonly counts: DtoDictionarySearch['counts'] | null;
+}
+
+/** The kinds of books, in the order they are shown, with their names' text keys. */
+const KINDS: readonly BookKind[] = [
+  { category: 'LANGUAGE', label: 'dictionary.group.language' },
+  { category: 'GHARIB', label: 'dictionary.group.gharib' },
+  { category: 'TERMS', label: 'dictionary.group.terms' },
+  { category: 'TOPICS', label: 'dictionary.group.topics' },
+  { category: 'COLLOQUIAL', label: 'dictionary.group.colloquial' },
+];
 
 /**
  * The Arabic dictionary (F52): one box for a root, a word or a sentence in all the books or the chosen ones, the found
@@ -40,6 +65,9 @@ export class DictionaryComponent {
 
   /** The codes of the chosen books, separated by commas (`?books=`); none for all. */
   readonly books = input<string>();
+
+  /** The kind of books searched in (`?kind=`), when no book is chosen. */
+  readonly kind = input<string>();
 
   /** The letter whose roots are listed (`?letter=`). */
   readonly letter = input<string>();
@@ -68,6 +96,12 @@ export class DictionaryComponent {
   /** The chosen books. */
   protected readonly chosen = computed(() => (this.books() ?? '').split(',').filter((c) => c));
 
+  /** The kind in the address, when it is one of the kinds and no book is chosen. */
+  protected readonly shownKind = computed(() => (this.chosen().length ? null : (KINDS.find((k) => k.category === this.kind())?.category ?? null)));
+
+  /** Whether the list of books to choose from is open. */
+  protected readonly picking = signal(false);
+
   /** The books. Asked again after the usual minute: they may arrive while the application is open. */
   protected readonly list = injectQuery(() => ({
     queryKey: ['dictionaries'],
@@ -80,17 +114,53 @@ export class DictionaryComponent {
    */
   protected readonly creditName = computed(() => (this.list.data()?.credit.name ?? '').replace(') ', ')\u200f '));
 
+  /** The books by kind, each with its edition in one line. */
+  protected readonly shelves = computed(() =>
+    KINDS.map((k) => ({
+      ...k,
+      books: (this.list.data()?.dictionaries ?? [])
+        .filter((b) => b.category === k.category)
+        .map((b) => ({ ...b, printed: [b.publisher, b.edition].filter((x) => x).join('، ') || new URL(b.sourceUrl).host })),
+    })).filter((k) => k.books.length),
+  );
+
+  /** The books searched in: the chosen ones, or those of the chosen kind; none for all. */
+  private readonly searched = computed(() => {
+    const kind = this.shownKind();
+    return kind ? (this.shelves().find((k) => k.category === kind)?.books ?? []).map((b) => b.code) : this.chosen();
+  });
+
   /** The answers, page after page. */
   protected readonly results = injectInfiniteQuery(() => ({
-    queryKey: ['dictionary-search', this.query(), this.chosen()],
-    queryFn: ({ pageParam }) => this.service.search(this.query(), this.chosen(), pageParam),
+    queryKey: ['dictionary-search', this.query(), this.searched()],
+    queryFn: ({ pageParam }) => this.service.search(this.query(), this.searched(), pageParam),
     initialPageParam: 0,
     getNextPageParam: (last) => ((last.page + 1) * last.size < last.total ? last.page + 1 : undefined),
-    enabled: this.query().length > 0,
+    enabled: this.query().length > 0 && (!this.shownKind() || this.searched().length > 0),
   }));
 
   /** The first page, with the total and the count of each book. */
   protected readonly first = computed(() => this.results.data()?.pages[0] ?? null);
+
+  /** The results of each book for the search, kept while other books are chosen: they do not depend on the choice. */
+  private readonly counts = linkedSignal<CountsOf, ReadonlyMap<string, number>>({
+    source: () => ({ q: this.query(), counts: this.first()?.counts ?? null }),
+    computation: ({ q, counts }, before) =>
+      counts ? new Map(counts.map((c) => [c.dictionary, c.count])) : before?.source.q === q ? before.value : new Map(),
+  });
+
+  /** The kinds with results, and their books with results or chosen. */
+  protected readonly found = computed(() =>
+    this.shelves()
+      .map((k) => ({
+        ...k,
+        count: k.books.reduce((sum, b) => sum + (this.counts().get(b.code) ?? 0), 0),
+        books: k.books
+          .map((b) => ({ ...b, count: this.counts().get(b.code) ?? 0 }))
+          .filter((b) => b.count || this.chosen().includes(b.code)),
+      }))
+      .filter((k) => k.books.length || k.category === this.shownKind()),
+  );
 
   /** Every result so far, each with its snippet cut for tinting. */
   protected readonly hits = computed(() =>
@@ -126,7 +196,16 @@ export class DictionaryComponent {
   protected choose(code: string | null): void {
     const now = this.chosen();
     const next = code === null ? [] : now.includes(code) ? now.filter((c) => c !== code) : [...now, code];
-    this.go({ books: next.length ? next.join(',') : null });
+    this.go({ books: next.length ? next.join(',') : null, kind: null });
+  }
+
+  /**
+   * Searches in the books of one kind, or in all again when it was chosen already.
+   *
+   * @param category the kind
+   */
+  protected chooseKind(category: DictionaryCategory): void {
+    this.go({ books: null, kind: this.shownKind() === category ? null : category });
   }
 
   /**
@@ -137,16 +216,6 @@ export class DictionaryComponent {
    */
   protected titleOf(code: string): string {
     return this.list.data()?.dictionaries.find((d) => d.code === code)?.title ?? code;
-  }
-
-  /**
-   * How many results a book has.
-   *
-   * @param code its code
-   * @returns the count, or `null` without a search
-   */
-  protected countOf(code: string): number | null {
-    return this.query() ? (this.first()?.counts.find((c) => c.dictionary === code)?.count ?? null) : null;
   }
 
   /**

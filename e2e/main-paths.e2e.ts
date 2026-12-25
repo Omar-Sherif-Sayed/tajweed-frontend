@@ -226,6 +226,10 @@ test('the dictionary finds a root in every book, a sentence inside a text, and k
   await box.fill('طلب العلم');
   await box.press('Enter');
   await expect(rows.first().locator('.bg-dotsoft').first()).toHaveText(/^ط\S+ \S+$/);
+  // One kind of books, then one book from the list.
+  await page.getByRole('button', { name: /^غريب القرآن والحديث/ }).click();
+  await expect(rows.first()).toHaveAttribute('href', /\/dictionary\/(?!lisan|qamus)/);
+  await page.getByRole('button', { name: 'اختيار كتب' }).click();
   await page.getByRole('button', { name: /^القاموس المحيط/ }).click();
   await expect(rows.first()).toHaveAttribute('href', /\/dictionary\/qamus\//);
   await rows.first().click();
@@ -234,18 +238,21 @@ test('the dictionary finds a root in every book, a sentence inside a text, and k
   // The same root in the other books, one press away.
   await page.locator('tj-dictionary-entry nav').first().getByRole('link', { name: 'لسان العرب' }).click();
   await expect(page).toHaveURL(/\/dictionary\/lisan\/\d+/);
+  // A long entry is shown in paragraphs.
+  expect(await page.locator('tj-dictionary-entry article p.text-justify').count()).toBeGreaterThan(3);
   await page.goBack();
   await page.goBack();
   await expect(box).toHaveValue('طلب العلم');
 });
 
 test('the dictionary puts the root a word comes from first, and writes the editions in Arabic digits', async ({ page }) => {
-  await page.goto('/ar/dictionary?q=غفار');
-  await expect(page.locator('tj-dictionary ol a .design-name').first()).toHaveText('غفر');
+  await page.goto('/ar/dictionary?q=الصابرين');
+  await expect(page.locator('tj-dictionary ol a .design-name').first()).toHaveText('صبر');
   await page.goto('/ar/dictionary');
-  const books = page.locator('tj-dictionary .design-grid');
+  const books = page.locator('tj-dictionary section').last();
   await expect(books).toContainText('١٤١٤');
   await expect(books).not.toContainText(/[0-9]/);
+  await expect(books.getByRole('heading', { level: 3 })).toHaveCount(5);
 });
 
 test('the dictionary opens by a letter and a root, and an unknown entry says so', async ({ page }) => {

@@ -547,6 +547,15 @@
     "inWords": "Kelimeler metinde ayrı ayrı",
     "inferred": "Bu kök çıkarımla bulunmuştur, kitapta yazmaz ve yanlış olabilir.",
     "place": "Cilt {{v}}, sayfa {{p}}",
+    "group": {
+      "language": "Dil sözlükleri",
+      "gharib": "Kur’an ve hadisin nadir kelimeleri",
+      "terms": "Terimler",
+      "topics": "Konular ve anlam farkları",
+      "colloquial": "Günlük dil"
+    },
+    "choose": "Kitap seç",
+    "volume": "Cilt {{v}}",
     "entries": "Madde: {{n}}",
     "died": "ö. {{y}} H",
     "sameRoot": "Bu kitapta aynı kök",

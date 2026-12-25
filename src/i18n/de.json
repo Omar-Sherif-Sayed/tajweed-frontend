@@ -547,6 +547,15 @@
     "inWords": "Die Wörter einzeln im Text",
     "inferred": "Diese Wurzel wurde erschlossen, steht nicht im Buch und kann falsch sein.",
     "place": "Band {{v}}, Seite {{p}}",
+    "group": {
+      "language": "Sprache",
+      "gharib": "Seltene Wörter in Koran und Hadith",
+      "terms": "Fachbegriffe",
+      "topics": "Sachgebiete und Bedeutungsunterschiede",
+      "colloquial": "Umgangssprache"
+    },
+    "choose": "Bücher auswählen",
+    "volume": "Band {{v}}",
     "entries": "Einträge: {{n}}",
     "died": "gest. {{y}} n. H.",
     "sameRoot": "Dieselbe Wurzel in diesem Buch",
