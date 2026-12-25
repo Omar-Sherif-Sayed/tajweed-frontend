@@ -76,7 +76,7 @@
 
   <p class="design-meta mt-6">{{ 'dictionary.ayahNote' | translate }}</p>
   <p class="design-meta mt-2">
-    <a [href]="e.dictionary.sourceUrl" rel="noopener" target="_blank" class="underline"><bdi lang="ar">{{ e.dictionary.publisher }}</bdi></a>
+    <a [href]="e.dictionary.sourceUrl" rel="noopener" target="_blank" class="underline"><bdi lang="ar">{{ e.dictionary.publisher | localDigits: lang() }}</bdi></a>
     · <a [href]="report()" rel="noopener" class="underline">{{ 'common.report' | translate }}</a>
   </p>
 }

@@ -114,7 +114,7 @@
                 <bdi class="design-name block" lang="ar">{{ b.title }}</bdi>
                 <span class="design-meta"><bdi lang="ar">{{ b.author }}</bdi> ({{ 'dictionary.died' | translate: { y: num(b.deathYearHijri) } }})</span>
                 <span class="design-meta">
-                  <a [href]="b.sourceUrl" rel="noopener" target="_blank" class="underline"><bdi lang="ar">{{ b.publisher }}{{ b.edition ? '، ' + b.edition : '' }}</bdi></a>
+                  <a [href]="b.sourceUrl" rel="noopener" target="_blank" class="underline"><bdi lang="ar">{{ b.publisher + (b.edition ? '، ' + b.edition : '') | localDigits: lang() }}</bdi></a>
                 </span>
               </span>
               <span class="design-meta">{{ 'dictionary.entries' | translate: { n: num(b.entryCount) } }}</span>
@@ -125,7 +125,7 @@
     }
     <p class="design-meta mt-6">
       {{ 'dictionary.files' | translate }}
-      <a [href]="d.credit.url" rel="noopener" target="_blank" class="underline"><bdi>{{ d.credit.name }}</bdi></a> (<bdi>{{ d.credit.terms }}</bdi>)
+      <a [href]="d.credit.url" rel="noopener" target="_blank" class="underline"><span class="[unicode-bidi:isolate]">{{ creditName() }}</span></a> (<bdi>{{ d.credit.terms }}</bdi>)
     </p>
   }
 }

@@ -239,6 +239,15 @@ test('the dictionary finds a root in every book, a sentence inside a text, and k
   await expect(box).toHaveValue('طلب العلم');
 });
 
+test('the dictionary puts the root a word comes from first, and writes the editions in Arabic digits', async ({ page }) => {
+  await page.goto('/ar/dictionary?q=غفار');
+  await expect(page.locator('tj-dictionary ol a .design-name').first()).toHaveText('غفر');
+  await page.goto('/ar/dictionary');
+  const books = page.locator('tj-dictionary .design-grid');
+  await expect(books).toContainText('١٤١٤');
+  await expect(books).not.toContainText(/[0-9]/);
+});
+
 test('the dictionary opens by a letter and a root, and an unknown entry says so', async ({ page }) => {
   await page.goto('/ar/dictionary?letter=ك');
   await page.locator('tj-dictionary').getByRole('link', { name: 'كتب', exact: true }).click();

@@ -4,6 +4,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { injectInfiniteQuery, injectQuery, keepPreviousData } from '@tanstack/angular-query-experimental';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
+import { LocalDigitsPipe } from '@shared/pipes/local-digits.pipe';
 import { DtoDictionaryHit } from '@shared/schema/response/dictionary';
 import { DictionaryService } from '@shared/service/integration/dictionary/dictionary.service';
 import { SettingsService } from '@shared/service/settings.service';
@@ -29,7 +30,7 @@ const FOUND_IN: Record<DtoDictionaryHit['match'], string> = {
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-dictionary',
-  imports: [TranslatePipe, RouterLink, ButtonComponent, TextFieldComponent],
+  imports: [TranslatePipe, RouterLink, ButtonComponent, TextFieldComponent, LocalDigitsPipe],
   templateUrl: './dictionary.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -72,6 +73,12 @@ export class DictionaryComponent {
     queryKey: ['dictionaries'],
     queryFn: () => this.service.getDictionaries(),
   }));
+
+  /**
+   * The name of the project the files come from, as its licence asks for it. An invisible right-to-left mark after the
+   * bracket keeps its Arabic and Latin parts in order on a page written from the right.
+   */
+  protected readonly creditName = computed(() => (this.list.data()?.credit.name ?? '').replace(') ', ')\u200f '));
 
   /** The answers, page after page. */
   protected readonly results = injectInfiniteQuery(() => ({

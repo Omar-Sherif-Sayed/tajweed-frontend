@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
+import { LocalDigitsPipe } from '@shared/pipes/local-digits.pipe';
 import { DtoDictionaryLink } from '@shared/schema/response/dictionary';
 import { DictionaryService } from '@shared/service/integration/dictionary/dictionary.service';
 import { SettingsService } from '@shared/service/settings.service';
@@ -17,7 +18,7 @@ import { textPieces } from '@shared/utils/text-pieces';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-dictionary-entry',
-  imports: [TranslatePipe, RouterLink, TextToolbarComponent],
+  imports: [TranslatePipe, RouterLink, TextToolbarComponent, LocalDigitsPipe],
   templateUrl: './dictionary-entry.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
