@@ -17,7 +17,7 @@ no login, no tracking.
 > Adhkar, the misbaha, hadith, virtues, kids, Zakat, the sources, about and privacy share the look too.
 > While a surah plays, a seek bar shows the recording's loudness cut by the ayahs; a press or a drag goes to an ayah,
 > and a button opens the page of the ayah being recited. The index searches surahs, ayahs, words, pages and juz.
-> The Arabic dictionary searches eight classical books by root, word or sentence, and opens the same root in each of them.
+> The Arabic dictionary searches 53 classical books by root, word or sentence, and opens the same root in each of them.
 > The Quran includes the index and **the printed pages — two pages like an open mushaf, the 1405H lines, framed and ornamented as printed, in the King Fahd Complex's letter shapes (QCF V1, Quran fonts provided by Quran Foundation)** — and the reader by surah, ayah markers, the actions on an ayah or a range, its tafsirs; Quran search;
 > recitation with the reciter picker and uninterrupted playback (one surah, a range with repeat, or to the end and
 > again from Al-Fatihah); Quran radio; hadith (HadeethEnc, and the collections from sunnah.com); prayer times, the last third of the night, the Qibla and the
