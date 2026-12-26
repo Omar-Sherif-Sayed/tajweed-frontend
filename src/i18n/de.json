@@ -613,7 +613,9 @@
     "f17": "Alles, was die App benutzt, woher es kommt und seine Lizenz.\nSehen Sie in einem Text einen Fehler, drücken Sie auf seiner Seite [common.report].",
     "f19": "Jede Farbgestaltung und der Vers oder Hadith, nach dem ihre Farben benannt sind. Es ist eine Gestaltungswahl, keine Auslegung.\nWählen Sie eine Gestaltung und berühren Sie einen Punkt der Zeichnung, um die Farbe daraus zu sehen.",
     "f15": "Der Entwickler der App, ihre Version und die Quellen ihres Inhalts.\nDie Seite [how.title] erklärt es mit Zeichnungen und Zahlen.",
-    "f53": "Diese Seite: alle Bereiche erklärt."
+    "f53": "Diese Seite: alle Bereiche erklärt.",
+    "f23": "Die Bittgebete aus Koran und Sunna aus dem Buch «ad-Dua min al-Kitab was-Sunna», wie gedruckt, auf Arabisch.\nWählen Sie [d6_from_quran] oder [d6_from_sunnah], oder öffnen Sie ein Kapitel.\nSuchen Sie nach einem Wort oder einer Nummer.\nAuf der Karte einer Aya: Eine Taste spielt sie mit Ihrem Rezitator ab, der Name der Sure öffnet sie im Mushaf.",
+    "f38": "Die Kapitel von «al-Iladsch bir-Ruqa min al-Kitab was-Sunna», wie gedruckt, in der Reihenfolge des Buches, auf Arabisch.\nWählen Sie ein Kapitel oder suchen Sie danach.\nAuf der Karte einer Aya: Eine Taste spielt sie mit Ihrem Rezitator ab, der Name der Sure öffnet sie im Mushaf.\nWo das Buch eine Anzahl nennt, gibt es einen Kreis zum Zählen."
   },
   "study": {
     "noMeanings": "Keines der beiden Bücher erklärt ein Wort dieses Verses."
@@ -656,6 +658,14 @@
     "languages": "Sprachen der Oberfläche",
     "chartHadith": "Hadithe aus jedem Buch in der App",
     "chartEntries": "Wörterbucheinträge nach Art des Buches"
+  },
+  "dua": {
+    "book": "Das gedruckte Buch",
+    "onShamela": "Das Buch in al-Maktaba asch-Schamila",
+    "search": "In diesem Kapitel suchen",
+    "all": "Alle",
+    "page": "Seite {{n}}",
+    "notice": "Eine Stiftung (Waqf) für Allah: Der Verfasser – Allah erbarme sich seiner – erlaubte, das Buch kostenlos zu drucken und zu verbreiten, ohne Kürzung, Zusatz oder Änderung. Der Text ist der der oben genannten Ausgabe; die Ayat stammen aus dem Mushaf-Text (Tanzil)."
   },
   "book_b": "Sahih al-Buchari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

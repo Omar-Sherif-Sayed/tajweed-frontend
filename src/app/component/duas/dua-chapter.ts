@@ -1,0 +1,216 @@
+import { isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, PLATFORM_ID, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { injectQuery } from '@tanstack/angular-query-experimental';
+import { AdhkarTextComponent } from '@shared/component/business/adhkar-text/adhkar-text';
+import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
+import { ChoiceComponent } from '@shared/component/general/choice/choice';
+import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
+import { ToggleGroupComponent, ToggleOption } from '@shared/component/general/toggle-group/toggle-group';
+import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
+import { DtoAdhkarQuran } from '@shared/schema/response/adhkar';
+import { DtoDuaChapter, DtoDuaItem, DuaBookCode } from '@shared/schema/response/dua';
+import { PlayerService } from '@shared/service/audio/player.service';
+import { RecitationChoice } from '@shared/service/audio/recitation-choice';
+import { DuaService } from '@shared/service/integration/dua/dua.service';
+import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
+import { SettingsService } from '@shared/service/settings.service';
+import { TextDisplayService } from '@shared/service/text-display.service';
+import { adhkarPlainText } from '@shared/utils/adhkar-text';
+import { localNumber, mushafNumber, reportLink } from '@shared/utils/quran-text';
+import { DuaOrigin, isSaid, originOf, shownItems } from './dua-items';
+
+/**
+ * One chapter of the duas (F23) or the ruqyah (F38), as printed: its paragraphs and points as text, and every dua, ayah
+ * or dhikr in a card with its takhrij, copy, share and print. An ayah's card plays it in the reciter the visitor chose
+ * and opens it in the reader; where the book states a count, a counter. The chapter of the duas has a search and a
+ * filter: from the Quran, from the Sunnah (the author, 2026-11-20).
+ */
+@Component({
+  host: { class: 'design-page' },
+  selector: 'tj-dua-chapter',
+  imports: [
+    TranslatePipe,
+    RouterLink,
+    AdhkarTextComponent,
+    TextToolbarComponent,
+    TextFieldComponent,
+    ToggleGroupComponent,
+    ChoiceComponent,
+    TashkeelPipe,
+  ],
+  templateUrl: './dua-chapter.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class DuaChapterComponent {
+  /** The book, from the route. */
+  readonly book = input.required<DuaBookCode>();
+
+  /** The chapter's place in the book, from the address. */
+  readonly chapter = input.required<string>();
+
+  /** The part asked for in the address: `quran` or `sunnah`. */
+  readonly from = input<string | undefined>();
+
+  /** The books. */
+  private readonly duas = inject(DuaService);
+
+  /** The interface language. */
+  private readonly settings = inject(SettingsService);
+
+  /** The one player. */
+  private readonly player = inject(PlayerService);
+
+  /** The recitations. */
+  private readonly reciters = inject(ReciterService);
+
+  /** The recitation the visitor chose. */
+  private readonly choice = inject(RecitationChoice);
+
+  /** How the visitor reads the texts: the tashkeel and the size. */
+  protected readonly display = inject(TextDisplayService);
+
+  /** Whether the page runs in a browser (for the vibration). */
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+
+  /** Whether the texts show their tashkeel. */
+  protected readonly shown = computed(() => this.display.shown('duas'));
+
+  /** The section's path. */
+  protected readonly path = computed(() => (this.book() === 'RUQYAH_KITAB_SUNNAH' ? 'ruqyah' : 'duas'));
+
+  /** The chapter's place in the book. */
+  protected readonly number = computed(() => Number(this.chapter()));
+
+  /** The chapter. */
+  protected readonly data = injectQuery(() => ({
+    queryKey: ['dua-chapter', this.book(), this.number()],
+    queryFn: () => this.duas.getChapter(this.book(), this.number()),
+    staleTime: 24 * 60 * 60 * 1000,
+  }));
+
+  /** The filter: what the address asks for, until the visitor chooses. */
+  protected readonly origin = linkedSignal<DuaOrigin>(() => {
+    const from = this.from();
+    return from === 'quran' || from === 'sunnah' ? from : 'all';
+  });
+
+  /** What the visitor typed. */
+  protected readonly query = signal('');
+
+  /** Whether the chapter holds duas of both origins — then it has the filter and the search. */
+  protected readonly filtered = computed(() => {
+    const items = this.data.data()?.items.filter((i) => i.number !== null && isSaid(i)) ?? [];
+    return this.path() === 'duas' && items.some((i) => originOf(i) === 'quran') && items.some((i) => originOf(i) === 'sunnah');
+  });
+
+  /** The items shown. */
+  protected readonly items = computed(() => {
+    const items = this.data.data()?.items ?? [];
+    return this.filtered() ? shownItems(items, this.origin(), this.query()) : items;
+  });
+
+  /** The filter's choices. */
+  protected readonly origins: readonly ToggleOption[] = [
+    { value: 'all', label: '', key: 'dua.all' },
+    { value: 'quran', label: '', key: 'd6_from_quran' },
+    { value: 'sunnah', label: '', key: 'd6_from_sunnah' },
+  ];
+
+  /** How many times are left of each counted item, by its place. */
+  private readonly left = signal<Readonly<Record<number, number>>>({});
+
+  /** The interface language's code. */
+  protected readonly lang = computed(() => this.settings.preferences().lang);
+
+  /** The link that reports a mistake in this chapter. */
+  protected readonly report = computed(() => reportLink(`${this.path()} ${this.number()}`));
+
+  /** Whether an item gets a card. */
+  protected readonly said = isSaid;
+
+  /**
+   * The visitor's choice of the filter.
+   *
+   * @param value the choice
+   */
+  protected choose(value: string | number): void {
+    this.origin.set(value as DuaOrigin);
+  }
+
+  /**
+   * How many times are left of an item.
+   *
+   * @param i the item
+   * @returns the number
+   */
+  protected leftOf(i: DtoDuaItem): number {
+    return this.left()[i.position] ?? i.repeatCount ?? 0;
+  }
+
+  /**
+   * Counts one; a press after the last begins the count again.
+   *
+   * @param i the item
+   */
+  protected tap(i: DtoDuaItem): void {
+    const left = this.leftOf(i) > 0 ? this.leftOf(i) - 1 : (i.repeatCount ?? 0);
+    this.left.update((all) => ({ ...all, [i.position]: left }));
+    if (left === 0 && this.browser && 'vibrate' in navigator) {
+      navigator.vibrate(120);
+    }
+  }
+
+  /**
+   * Plays the ayahs of a passage in the recitation the visitor chose.
+   *
+   * @param q the passage
+   */
+  protected async listen(q: DtoAdhkarQuran): Promise<void> {
+    const recitation = await this.reciters.getRecitation(this.choice.id());
+    await this.player.playRecitation({ recitation, surah: q.surah, mode: 'range', from: q.ayahFrom, to: q.ayahTo });
+  }
+
+  /**
+   * A passage's reference as the mushaf writes it.
+   *
+   * @param q the passage
+   * @returns e.g. «البقرة ١٢٧»
+   */
+  protected reference(q: DtoAdhkarQuran): string {
+    return `${q.surahName} ${mushafNumber(q.ayahFrom)}${q.ayahTo === q.ayahFrom ? '' : '–' + mushafNumber(q.ayahTo)}`;
+  }
+
+  /**
+   * An item as copied or shared: its words with the Tanzil words of its passages.
+   *
+   * @param i the item
+   * @returns plain text
+   */
+  protected copyText(i: DtoDuaItem): string {
+    return adhkarPlainText(i.body);
+  }
+
+  /**
+   * The source under a copied item: the book, the item's number and page, and the book's takhrij.
+   *
+   * @param c the chapter
+   * @param i the item
+   * @returns the source lines
+   */
+  protected copySource(c: DtoDuaChapter, i: DtoDuaItem): string {
+    const notes = i.body.footnotes.map((f, k) => `(${mushafNumber(k + 1)}) ${f.text}`);
+    return [`«${c.source.title}» — ${c.source.author} · ص ${mushafNumber(i.page)}`, ...notes].join('\n');
+  }
+
+  /**
+   * A number in the interface language.
+   *
+   * @param n the number
+   * @returns the number, formatted
+   */
+  protected num(n: number): string {
+    return localNumber(n, this.lang());
+  }
+}

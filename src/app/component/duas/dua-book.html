@@ -1,0 +1,49 @@
+<h1 class="design-title">{{ (ruqyah() ? 'feature.f38' : 'feature.f23') | translate }}</h1>
+
+@if (books.isPending()) {
+  <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (books.isError()) {
+  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (data(); as d) {
+  <p class="design-sub"><bdi lang="ar">«{{ d.source.title }}» — {{ d.source.author }}</bdi></p>
+
+  @if (ruqyah()) {
+    <tj-text-field
+      type="search"
+      icon="search"
+      class="block max-w-xl"
+      [label]="'adhkar.search' | translate"
+      [placeholder]="'adhkar.search' | translate"
+      [value]="query()"
+      (valueChange)="query.set($event)"
+    />
+  } @else {
+    <nav class="flex flex-wrap gap-2" [attr.aria-label]="'feature.f23' | translate">
+      <a [routerLink]="['/', lang(), 'duas', duasChapter]" [queryParams]="{ from: 'quran' }" class="design-chip">{{ 'd6_from_quran' | translate }}</a>
+      <a [routerLink]="['/', lang(), 'duas', duasChapter]" [queryParams]="{ from: 'sunnah' }" class="design-chip">{{ 'd6_from_sunnah' | translate }}</a>
+    </nav>
+  }
+
+  <ul class="design-grid mt-4">
+    @for (c of shown(); track c.number) {
+      <li>
+        <a [routerLink]="['/', lang(), path(), c.number]" class="design-row h-full">
+          <span class="design-number">{{ num(c.number) }}</span>
+          <span class="design-name min-w-0 flex-1" lang="ar" dir="rtl">{{ c.title }}</span>
+          @if (c.itemCount > 1) {
+            <span class="design-meta">{{ num(c.itemCount) }}</span>
+          }
+        </a>
+      </li>
+    } @empty {
+      <li class="text-sm text-muted">{{ 'common.noMatch' | translate }}</li>
+    }
+  </ul>
+
+  <section>
+    <h2 class="design-section">{{ 'dua.book' | translate }}</h2>
+    <p lang="ar" dir="rtl">«{{ d.source.title }}» — {{ d.source.author }}، {{ d.source.edition }}</p>
+    <p class="mt-3"><a [href]="d.source.sourceUrl" rel="noopener" target="_blank" class="design-chip">{{ 'dua.onShamela' | translate }}</a></p>
+    <p class="mt-4 text-sm text-muted">{{ 'dua.notice' | translate }}</p>
+  </section>
+}

@@ -613,7 +613,9 @@
     "f17": "Semua yang dipakai aplikasi, asalnya, dan lisensinya.\nJika Anda melihat kesalahan pada suatu teks, tekan [common.report] di halamannya.",
     "f19": "Setiap rancangan warna, dan ayat atau hadis asal nama warnanya. Ini pilihan desain, bukan tafsir.\nPilih rancangan, lalu sentuh titik pada gambar untuk melihat warna yang diambil darinya.",
     "f15": "Pengembang aplikasi, versinya, dan sumber isinya.\nHalaman [how.title] menjelaskannya dengan gambar dan angka.",
-    "f53": "Halaman ini: penjelasan semua bagian."
+    "f53": "Halaman ini: penjelasan semua bagian.",
+    "f23": "Doa dari Al-Qur’an dan Sunnah dari buku «ad-Du’a min al-Kitab was-Sunnah», sesuai cetakannya, dalam bahasa Arab.\nPilih [d6_from_quran] atau [d6_from_sunnah], atau buka salah satu bab.\nCari doa dengan kata atau nomornya.\nDi kartu ayat: satu tombol memutarnya dengan qari pilihan Anda, dan nama surah membukanya di mushaf.",
+    "f38": "Bab-bab buku «al-‘Ilaj bir-Ruqa min al-Kitab was-Sunnah», sesuai cetakan dan urutannya, dalam bahasa Arab.\nPilih bab, atau cari.\nDi kartu ayat: satu tombol memutarnya dengan qari pilihan Anda, dan nama surah membukanya di mushaf.\nBila buku menyebut jumlah, ada lingkaran untuk menghitung."
   },
   "study": {
     "noMeanings": "Kedua kitab tidak menjelaskan kata dari ayat ini."
@@ -656,6 +658,14 @@
     "languages": "Bahasa antarmuka",
     "chartHadith": "Hadis dari setiap kitab yang ada di aplikasi",
     "chartEntries": "Entri kamus menurut jenis buku"
+  },
+  "dua": {
+    "book": "Buku cetaknya",
+    "onShamela": "Bukunya di al-Maktabah asy-Syamilah",
+    "search": "Cari dalam bab ini",
+    "all": "Semua",
+    "page": "Halaman {{n}}",
+    "notice": "Wakaf karena Allah: penulis, semoga Allah merahmatinya, mengizinkan buku ini dicetak dan disebarkan secara gratis tanpa pengurangan, penambahan, atau perubahan. Teks di sini sesuai edisi yang disebut di atas; ayat-ayat dari teks mushaf (Tanzil)."
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

@@ -613,7 +613,9 @@
     "f17": "Tutto ciò che l’applicazione usa, da dove viene e la sua licenza.\nSe vedi un errore in un testo, premi [common.report] nella sua pagina.",
     "f19": "Ogni combinazione di colori, e il versetto o l’hadith da cui prende i nomi. È una scelta di design, non un’interpretazione.\nScegli una combinazione, poi tocca un punto del disegno per vedere il colore che ne viene.",
     "f15": "Lo sviluppatore dell’applicazione, la sua versione e le fonti del contenuto.\nLa pagina [how.title] lo spiega con disegni e numeri.",
-    "f53": "Questa pagina: tutte le sezioni spiegate."
+    "f53": "Questa pagina: tutte le sezioni spiegate.",
+    "f23": "Le suppliche del Corano e della Sunna dal libro «ad-Dua min al-Kitab was-Sunnah», come stampato, in arabo.\nScegli [d6_from_quran] o [d6_from_sunnah], oppure apri un capitolo del libro.\nCerca una supplica per parola o per numero.\nSulla scheda di un versetto: un pulsante lo riproduce con il tuo recitatore, e il nome della sura lo apre nel mushaf.",
+    "f38": "I capitoli di «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», come stampato, nell’ordine del libro, in arabo.\nScegli un capitolo, o cercalo.\nSulla scheda di un versetto: un pulsante lo riproduce con il tuo recitatore, e il nome della sura lo apre nel mushaf.\nDove il libro indica un numero, c’è un cerchio per contare."
   },
   "study": {
     "noMeanings": "Nessuno dei due libri spiega una parola di questo versetto."
@@ -656,6 +658,14 @@
     "languages": "Lingue dell'interfaccia",
     "chartHadith": "Hadith di ogni libro presenti nell'applicazione",
     "chartEntries": "Voci del dizionario per tipo di libro"
+  },
+  "dua": {
+    "book": "Il libro stampato",
+    "onShamela": "Il libro in al-Maktaba al-Shamela",
+    "search": "Cerca in questo capitolo",
+    "all": "Tutte",
+    "page": "Pagina {{n}}",
+    "notice": "Waqf per Allah: l'autore, che Allah abbia misericordia di lui, ha permesso di stampare e diffondere il libro gratuitamente, senza togliere, aggiungere o cambiare nulla. Il testo è quello dell'edizione indicata sopra; i versetti sono dal testo del mushaf (Tanzil)."
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

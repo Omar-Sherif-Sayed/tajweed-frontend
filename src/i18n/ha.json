@@ -613,7 +613,9 @@
     "f17": "Duk abin da manhajar take amfani da shi, inda ya fito, da lasisinsa.\nIdan ka ga kuskure a wani rubutu, danna [common.report] a shafinsa.",
     "f19": "Kowane tsarin launi, da aya ko hadisin da aka sa wa launukansa suna da kalmominsa. Zaɓin tsari ne, ba tafsiri ba.\nZaɓi tsari, sannan taɓa ɗigo a kan zane don ganin launin da aka ɗauko daga gare shi.",
     "f15": "Mai haɓaka manhajar, sigarta da tushen abubuwan cikinta.\nShafin [how.title] yana bayyana haka da zane da lambobi.",
-    "f53": "Wannan shafi: bayanin duk sassan."
+    "f53": "Wannan shafi: bayanin duk sassan.",
+    "f23": "Addu’o’in Alƙur’ani da Sunna daga littafin «ad-Dua min al-Kitab was-Sunnah», kamar yadda aka buga shi, da Larabci.\nZaɓi [d6_from_quran] ko [d6_from_sunnah], ko buɗe wani babi na littafin.\nNemo addu’a da kalma ko da lambarta.\nA katin aya: maɓalli yana kunna ta da muryar makarancin da ka zaɓa, sunan sura kuma yana buɗe ta a Mushafi.",
+    "f38": "Babukan littafin «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», kamar yadda aka buga shi, bisa tsarinsa, da Larabci.\nZaɓi babi, ko nema shi.\nA katin aya: maɓalli yana kunna ta da muryar makarancin da ka zaɓa, sunan sura kuma yana buɗe ta a Mushafi.\nInda littafin ya faɗi adadi, akwai da’irar ƙirgawa."
   },
   "study": {
     "noMeanings": "Babu ɗaya daga cikin littattafan biyu da ya bayyana wata kalma ta wannan aya."
@@ -656,6 +658,14 @@
     "languages": "Harsunan manhajar",
     "chartHadith": "Hadisan kowane littafi da ke cikin manhajar",
     "chartEntries": "Shigarwar ƙamus bisa nau'in littafi"
+  },
+  "dua": {
+    "book": "Littafin da aka buga",
+    "onShamela": "Littafin a al-Maktaba al-Shamela",
+    "search": "Nemo a wannan babi",
+    "all": "Duka",
+    "page": "Shafi na {{n}}",
+    "notice": "Wakafi saboda Allah: marubucin, Allah Ya jikansa, ya yarda a buga littafin a kuma yada shi kyauta ba tare da ragi, kari ko canji ba. Rubutun nan kamar yadda yake a bugun da aka ambata a sama; ayoyin daga rubutun Mushafi (Tanzil)."
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

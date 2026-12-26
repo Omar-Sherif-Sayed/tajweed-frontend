@@ -318,11 +318,50 @@ test('the meanings of an ayah’s difficult words are under its words, as their 
   await expect(page).toHaveURL(new RegExp(`/ar/dictionary/qutayba/${books[1].meanings[0].entry}$`));
 });
 
+test('the duas are filtered by where they come from and searched, and an ayah of theirs opens in the reader', async ({ page }) => {
+  await page.goto('/ar');
+  await page.locator('tj-home .directory').getByRole('link', { name: 'الأدعية' }).click();
+  await expect(page).toHaveURL(/\/ar\/duas$/);
+  await expect(page.locator('tj-dua-book ul li')).toHaveCount(6);
+  await page.locator('tj-dua-book').getByRole('link', { name: 'من القرآن' }).click();
+  const items = page.locator('tj-dua-chapter ol[aria-label] > li');
+  await expect(items).toHaveCount(48);
+  await page.getByRole('radio', { name: 'من السنة' }).click();
+  await expect(items).toHaveCount(101);
+  await page.getByRole('radio', { name: 'الكل' }).click();
+  // The 149 duas with the book's opening and closing lines; a search is by a word without its tashkeel, or by a number.
+  await expect(items).toHaveCount(151);
+  await page.getByRole('searchbox').fill('السميع العليم');
+  await expect(items.first()).toContainText('البقرة ١٢٧');
+  await items.first().getByRole('link').click();
+  await expect(page).toHaveURL(/\/ar\/quran\/2\?ayah=127$/);
+});
+
+test('the ruqyah keeps its book’s order, plays an ayah in the chosen recitation and counts what the book counts', async ({ page }) => {
+  await page.route('**/*.mp3', (route) => route.abort());
+  await page.goto('/ar/ruqyah');
+  await expect(page.locator('tj-dua-book ul li')).toHaveCount(19);
+  await page.getByRole('searchbox').fill('السحر');
+  await page.locator('tj-dua-book ul').getByRole('link').first().click();
+  await expect(page).toHaveURL(/\/ar\/ruqyah\/2$/);
+  const chapter = page.locator('tj-dua-chapter');
+  await expect(chapter.locator('li h2').first()).toBeVisible();
+  const counted = chapter.locator('li', { hasText: 'العدد في الكتاب' }).first();
+  await expect(counted.locator('[aria-live]')).toHaveText('٧');
+  await counted.getByRole('button', { name: 'المس للعدّ' }).click();
+  await expect(counted.locator('[aria-live]')).toHaveText('٦');
+  await chapter.getByRole('button', { name: /^تشغيل البقرة ٢٥٥/ }).click();
+  await expect(page.getByRole('button', { name: 'اذهب إلى الآية' })).toBeVisible();
+  // The book, its edition and the way to report a mistake are under every chapter.
+  await expect(chapter).toContainText('مطبعة سفير');
+  await expect(chapter.getByRole('link', { name: 'أبلغ عن خطأ' })).toHaveAttribute('href', /ruqyah/);
+});
+
 test('the guide explains every working section and opens it', async ({ page }) => {
   await page.goto('/ar/settings');
   await page.locator('tj-settings').getByRole('link', { name: 'دليل الاستخدام' }).click();
   await expect(page).toHaveURL(/\/ar\/guide$/);
-  await expect(page.locator('tj-guide article')).toHaveCount(35);
+  await expect(page.locator('tj-guide article')).toHaveCount(37);
   // The steps call a button what the pages call it.
   await expect(page.locator('#f34')).toContainText('ثم معاني الكلمات: تظهر المعاني');
   await expect(page.locator('tj-guide')).not.toContainText('[');

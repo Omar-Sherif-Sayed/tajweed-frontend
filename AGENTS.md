@@ -212,6 +212,10 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   passage — **the ayahs from Tanzil in the Quran font, never the book's letters**. The virtues page (F29) adds a section
   «من «حصن المسلم»» — the book's 52 virtues, each linked to its dhikr. Both sources (the Sheikh's site and sunnah.com)
   are named on every adhkar page and on the Sources page.
+- **The duas and the ruqyah** (F23 `/duas`, F38 `/ruqyah`, each with `/:chapter`; 2026-12-26): one pair of pages, `component/duas/dua-book` and `dua-chapter`, for both
+  books; the route's `data.book` says which. Words that are said (`isSaid` in `dua-items.ts`: they open with « or ﴿, or have a count) get a card with copy, share, print and,
+  for an ayah, a button that plays it in the visitor's recitation and a link to the reader; points and paragraphs are plain text. The chapter of the duas has the filter
+  «من القرآن / من السنة» (`?from=quran`) and a search. The texts are drawn by `tj-adhkar-text`, and only as printed.
 - **The translation of the meanings** (2026-12-01): in the surah reader, a «translation of the meanings» button (kept on
   the device) shows each ayah's translation in the interface language under the Arabic text — never in its place —
   from `/v1/surahs/{n}/translations`, and under it the source. **Since 2026-12-18 two sources** (the author: a
@@ -303,7 +307,7 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   wrappers (rule 6).
 - **Tashkeel and the text tools** (2026-12-09, the author — like HadeethEnc's hadith card): a religious text can be read
   without its tashkeel **only where every Quran passage in it is marked** — today the adhkar and the virtues of «حصن
-  المسلم» (`SWITCHABLE` in `TextDisplayService`), and even there **a dhikr said in the Quran's own words keeps its
+  المسلم», the duas and the ruqyah (`SWITCHABLE` in `TextDisplayService`), and even there **a dhikr said in the Quran's own words keeps its
   tashkeel** (the author, 2026-12-09: «لو في شيء مش متأكد فيه تشكل أو لا سيبه بالتشكيل»): the backend's
   `quranWording` flag (four Quran words in a row outside ﴿ ﴾ — 62 of the 267 adhkar, e.g. «لا إله إلا أنت سبحانك إني
   كنت من الظالمين») makes `tj-adhkar-text` keep every mark and say why (`text.keptQuran`); a missing flag (an older

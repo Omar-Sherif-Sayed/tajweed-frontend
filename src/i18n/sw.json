@@ -613,7 +613,9 @@
     "f17": "Kila kitu programu inachotumia, kilikotoka, na leseni yake.\nUkiona kosa katika maandishi, bonyeza [common.report] kwenye ukurasa wake.",
     "f19": "Kila muundo wa rangi, na aya au hadithi ambayo rangi zake zimeitwa kwa maneno yake. Ni chaguo la usanifu, si tafsiri.\nChagua muundo, kisha gusa nukta kwenye mchoro uone rangi iliyotokana nayo.",
     "f15": "Msanidi wa programu, toleo lake na vyanzo vya maudhui yake.\nUkurasa [how.title] unaeleza hayo kwa michoro na nambari.",
-    "f53": "Ukurasa huu: maelezo ya sehemu zote."
+    "f53": "Ukurasa huu: maelezo ya sehemu zote.",
+    "f23": "Dua za Qur’ani na Sunna kutoka kitabu «ad-Dua min al-Kitab was-Sunnah», kama kilivyochapishwa, kwa Kiarabu.\nChagua [d6_from_quran] au [d6_from_sunnah], au fungua mlango wa kitabu.\nTafuta dua kwa neno au kwa namba.\nKwenye kadi ya aya: kitufe huicheza kwa msomaji uliyemchagua, na jina la sura huifungua katika msahafu.",
+    "f38": "Milango ya kitabu «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», kama kilivyochapishwa, kwa mpangilio wake, kwa Kiarabu.\nChagua mlango, au utafute.\nKwenye kadi ya aya: kitufe huicheza kwa msomaji uliyemchagua, na jina la sura huifungua katika msahafu.\nPale kitabu kinapotaja idadi, kuna duara la kuhesabu."
   },
   "study": {
     "noMeanings": "Hakuna kati ya vitabu viwili kinachoeleza neno la aya hii."
@@ -656,6 +658,14 @@
     "languages": "Lugha za programu",
     "chartHadith": "Hadithi za kila kitabu zilizomo kwenye programu",
     "chartEntries": "Maingizo ya kamusi kwa aina ya kitabu"
+  },
+  "dua": {
+    "book": "Kitabu kilichochapishwa",
+    "onShamela": "Kitabu katika al-Maktaba al-Shamela",
+    "search": "Tafuta katika mlango huu",
+    "all": "Zote",
+    "page": "Ukurasa {{n}}",
+    "notice": "Wakfu kwa ajili ya Allah: mwandishi, Allah amrehemu, aliruhusu kitabu kichapishwe na kusambazwa bure bila kupunguza, kuongeza wala kubadilisha. Maandishi hapa ni kama ya toleo lililotajwa hapo juu; aya ni kutoka maandishi ya msahafu (Tanzil)."
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

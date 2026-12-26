@@ -613,7 +613,9 @@
     "f17": "Everything the app uses, where it came from, and its licence.\nIf you see a mistake in any text, press [common.report] on its page.",
     "f19": "Each colour design, and the ayah or hadith its colours are named after. It is a design choice, not an interpretation.\nChoose a design, then touch a point on the drawing to see the colour taken from it.",
     "f15": "The app's developer, its version and the sources of its content.\nThe page [how.title] explains it in drawings and numbers.",
-    "f53": "This page: every section explained."
+    "f53": "This page: every section explained.",
+    "f23": "The duas of the Quran and the Sunnah from «ad-Dua min al-Kitab was-Sunnah», as printed, in Arabic.\nChoose [d6_from_quran] or [d6_from_sunnah], or open a chapter of the book.\nSearch the duas by a word or by number.\nOn an ayah’s card: a button plays it in the reciter you chose, and the surah’s name opens it in the mushaf.",
+    "f38": "The chapters of «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», as printed, in the book’s order, in Arabic.\nChoose a chapter, or search for one.\nOn an ayah’s card: a button plays it in the reciter you chose, and the surah’s name opens it in the mushaf.\nWhere the book states a count, there is a circle to count."
   },
   "study": {
     "noMeanings": "Neither book explains a word of this ayah."
@@ -656,6 +658,14 @@
     "languages": "Interface languages",
     "chartHadith": "Hadiths in the application from each book",
     "chartEntries": "Dictionary entries by kind of book"
+  },
+  "dua": {
+    "book": "The printed book",
+    "onShamela": "The book in al-Maktaba al-Shamela",
+    "search": "Search in this chapter",
+    "all": "All",
+    "page": "Page {{n}}",
+    "notice": "An endowment for Allah: the author, may Allah have mercy on him, allowed the book to be printed and distributed free of charge without deletion, addition or change. The text here is as in the edition named above; the ayahs are from the mushaf text (Tanzil)."
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

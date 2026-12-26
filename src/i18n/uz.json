@@ -613,7 +613,9 @@
     "f17": "Ilova ishlatadigan hamma narsa, qayerdan kelgani va litsenziyasi.\nBiror matnda xato koʻrsangiz, uning sahifasida [common.report] tugmasini bosing.",
     "f19": "Har bir rang dizayni va ranglari nomi olingan oyat yoki hadis. Bu dizayn tanlovi, tafsir emas.\nDizaynni tanlang, soʻng undan olingan rangni koʻrish uchun rasmdagi nuqtaga teging.",
     "f15": "Ilova ishlab chiquvchisi, versiyasi va mazmunining manbalari.\n[how.title] sahifasi buni chizmalar va sonlar bilan tushuntiradi.",
-    "f53": "Bu sahifa: barcha boʻlimlar izohi."
+    "f53": "Bu sahifa: barcha boʻlimlar izohi.",
+    "f23": "«ad-Duo minal-Kitob vas-Sunna» kitobidan Qurʼon va Sunnat duolari, bosilganidek, arab tilida.\n[d6_from_quran] yoki [d6_from_sunnah] ni tanlang yoki kitobning bir bobini oching.\nDuoni soʻz yoki raqami boʻyicha qidiring.\nOyat kartasida: tugma uni siz tanlagan qori ovozida eshittiradi, sura nomi esa mushafda ochadi.",
+    "f38": "«al-Iloj bir-ruqo minal-Kitob vas-Sunna» kitobining boblari, bosilganidek, kitob tartibida, arab tilida.\nBobni tanlang yoki qidiring.\nOyat kartasida: tugma uni siz tanlagan qori ovozida eshittiradi, sura nomi esa mushafda ochadi.\nKitobda son aytilgan joyda sanash uchun doira bor."
   },
   "study": {
     "noMeanings": "Ikkala kitobda ham bu oyatning biror soʻzi izohlanmagan."
@@ -656,6 +658,14 @@
     "languages": "Interfeys tillari",
     "chartHadith": "Ilovada mavjud har bir kitobdagi hadislar",
     "chartEntries": "Kitob turiga koʻra lugʻat maqolalari"
+  },
+  "dua": {
+    "book": "Bosma kitob",
+    "onShamela": "Kitob «al-Maktaba ash-Shomila»da",
+    "search": "Shu bobdan qidirish",
+    "all": "Barchasi",
+    "page": "{{n}}-sahifa",
+    "notice": "Alloh uchun vaqf: muallif, Alloh uni rahmat qilsin, kitobni hech narsa qisqartirmay, qo‘shmay va o‘zgartirmay bepul chop etish va tarqatishga ruxsat bergan. Bu yerdagi matn yuqorida nomi aytilgan nashrdagidek; oyatlar mushaf matnidan (Tanzil)."
   },
   "book_b": "Sahihi Buxoriy {{n}}",
   "book_m": "Sahihi Muslim {{n}}",

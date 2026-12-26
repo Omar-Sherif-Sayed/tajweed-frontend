@@ -613,7 +613,9 @@
     "f17": "Semua yang digunakan aplikasi, dari mana asalnya, dan lesennya.\nJika anda melihat kesilapan dalam teks, tekan [common.report] pada halamannya.",
     "f19": "Setiap reka bentuk warna, dan ayat atau hadis asal nama warnanya. Ia pilihan reka bentuk, bukan tafsiran.\nPilih reka bentuk, kemudian sentuh titik pada lukisan untuk melihat warna yang diambil daripadanya.",
     "f15": "Pembangun aplikasi, versinya dan sumber kandungannya.\nHalaman [how.title] menerangkannya dengan lukisan dan angka.",
-    "f53": "Halaman ini: penerangan semua bahagian."
+    "f53": "Halaman ini: penerangan semua bahagian.",
+    "f23": "Doa daripada al-Quran dan Sunnah daripada buku «ad-Du’a min al-Kitab was-Sunnah», seperti dicetak, dalam bahasa Arab.\nPilih [d6_from_quran] atau [d6_from_sunnah], atau buka satu bab buku.\nCari doa dengan perkataan atau nombornya.\nPada kad ayat: satu butang memainkannya dengan qari pilihan anda, dan nama surah membukanya dalam mushaf.",
+    "f38": "Bab-bab buku «al-‘Ilaj bir-Ruqa min al-Kitab was-Sunnah», seperti dicetak, mengikut susunan buku, dalam bahasa Arab.\nPilih bab, atau cari.\nPada kad ayat: satu butang memainkannya dengan qari pilihan anda, dan nama surah membukanya dalam mushaf.\nDi tempat buku menyebut bilangan, ada bulatan untuk mengira."
   },
   "study": {
     "noMeanings": "Kedua-dua kitab tidak menerangkan perkataan daripada ayat ini."
@@ -656,6 +658,14 @@
     "languages": "Bahasa antara muka",
     "chartHadith": "Hadis daripada setiap kitab yang ada dalam aplikasi",
     "chartEntries": "Entri kamus mengikut jenis buku"
+  },
+  "dua": {
+    "book": "Buku cetakannya",
+    "onShamela": "Buku ini di al-Maktabah al-Syamilah",
+    "search": "Cari dalam bab ini",
+    "all": "Semua",
+    "page": "Halaman {{n}}",
+    "notice": "Wakaf kerana Allah: penulis, semoga Allah merahmatinya, membenarkan buku ini dicetak dan disebarkan secara percuma tanpa pengurangan, penambahan atau perubahan. Teks di sini mengikut edisi yang disebut di atas; ayat-ayat daripada teks mushaf (Tanzil)."
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

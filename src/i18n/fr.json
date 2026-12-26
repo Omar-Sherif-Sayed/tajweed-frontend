@@ -613,7 +613,9 @@
     "f17": "Tout ce que l’application utilise, son origine et sa licence.\nSi vous voyez une erreur dans un texte, appuyez sur [common.report] sur sa page.",
     "f19": "Chaque palette de couleurs, et le verset ou le hadith dont elle prend les noms. C’est un choix de design, pas une interprétation.\nChoisissez une palette, puis touchez un point du dessin pour voir la couleur qui en vient.",
     "f15": "Le développeur de l’application, sa version et les sources de son contenu.\nLa page [how.title] l’explique en dessins et en chiffres.",
-    "f53": "Cette page : toutes les sections expliquées."
+    "f53": "Cette page : toutes les sections expliquées.",
+    "f23": "Les invocations du Coran et de la Sunna, du livre « ad-Dua min al-Kitab was-Sunnah », telles qu’imprimées, en arabe.\nChoisissez [d6_from_quran] ou [d6_from_sunnah], ou ouvrez un chapitre du livre.\nCherchez une invocation par mot ou par numéro.\nSur la carte d’un verset : un bouton le fait écouter avec votre récitateur, et le nom de la sourate l’ouvre dans le mushaf.",
+    "f38": "Les chapitres de « al-Ilaj bir-Ruqa min al-Kitab was-Sunnah », tels qu’imprimés, dans l’ordre du livre, en arabe.\nChoisissez un chapitre, ou cherchez-en un.\nSur la carte d’un verset : un bouton le fait écouter avec votre récitateur, et le nom de la sourate l’ouvre dans le mushaf.\nLà où le livre indique un nombre, un cercle permet de compter."
   },
   "study": {
     "noMeanings": "Aucun des deux livres n’explique un mot de ce verset."
@@ -656,6 +658,14 @@
     "languages": "Langues de l’interface",
     "chartHadith": "Hadiths de chaque livre présents dans l’application",
     "chartEntries": "Entrées du dictionnaire par type de livre"
+  },
+  "dua": {
+    "book": "Le livre imprimé",
+    "onShamela": "Le livre dans al-Maktaba al-Shamela",
+    "search": "Chercher dans ce chapitre",
+    "all": "Toutes",
+    "page": "Page {{n}}",
+    "notice": "Waqf pour Allah : l'auteur, qu'Allah lui fasse miséricorde, a permis d'imprimer et de diffuser le livre gratuitement, sans suppression, ajout ni modification. Le texte est celui de l'édition nommée ci-dessus ; les versets sont tirés du texte du mushaf (Tanzil)."
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

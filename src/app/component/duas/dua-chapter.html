@@ -1,0 +1,102 @@
+<nav class="mb-5"><a [routerLink]="['/', lang(), path()]" class="design-chip">{{ 'adhkar.all' | translate }}</a></nav>
+
+@if (data.isPending()) {
+  <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (data.isError()) {
+  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (data.data(); as c) {
+  <h1 class="design-title" lang="ar" dir="rtl">{{ c.title }}</h1>
+  @if (lang() !== 'ar') {
+    <p class="design-sub">{{ 'dictionary.arabicOnly' | translate }}</p>
+  }
+  <tj-text-toolbar class="mt-3" section="duas" tools="reading" />
+
+  @if (filtered()) {
+    <div class="mt-4 space-y-3">
+      <tj-text-field
+        type="search"
+        icon="search"
+        class="block max-w-xl"
+        [label]="'dua.search' | translate"
+        [placeholder]="'dua.search' | translate"
+        [value]="query()"
+        (valueChange)="query.set($event)"
+      />
+      <tj-toggle-group [options]="origins" [value]="origin()" [label]="'feature.f23' | translate" (valueChange)="choose($event)" />
+    </div>
+  }
+
+  @if (c.intro; as intro) {
+    <section class="mt-4 border-t border-border pt-4">
+      <div [style.zoom]="display.scale()"><tj-adhkar-text [body]="intro" [tashkeel]="shown()" /></div>
+    </section>
+  }
+
+  <ol class="mt-4 space-y-4" [attr.aria-label]="c.title">
+    @for (i of items(); track i.position) {
+      @if (i.heading) {
+        <li><h2 class="design-section" lang="ar" dir="rtl">
+          <tj-adhkar-text [body]="i.body" [tashkeel]="shown()" size="base" />
+        </h2></li>
+      } @else if (!said(i)) {
+        <li class="flex gap-3" dir="rtl">
+          @if (i.number !== null) {
+            <span class="design-number shrink-0">{{ num(i.number) }}</span>
+          }
+          <div class="min-w-0 flex-1" [style.zoom]="display.scale()"><tj-adhkar-text [body]="i.body" [tashkeel]="shown()" /></div>
+        </li>
+      } @else {
+        <li data-print-card class="rounded-2xl border border-border bg-surface p-4 sm:p-6">
+          <div class="mb-2 flex flex-wrap items-center gap-x-3 border-b border-border pb-1">
+            @if (i.number !== null) {
+              <span class="design-number">{{ num(i.number) }}</span>
+            }
+            <span class="text-sm text-muted">{{ 'dua.page' | translate: { n: num(i.page) } }}</span>
+            <tj-text-toolbar class="ms-auto" section="duas" tools="card" [text]="copyText(i)" [source]="copySource(c, i)" />
+          </div>
+          <div [style.zoom]="display.scale()"><tj-adhkar-text [body]="i.body" [tashkeel]="shown()" /></div>
+          @if (i.body.quran.length > 0 || i.repeatCount !== null) {
+            <div class="mt-4 flex flex-wrap items-center gap-2 print:hidden">
+              @for (q of i.body.quran; track q.occurrence) {
+                <tj-choice look="design-chip" [framed]="false" [label]="('common.play' | translate) + ' ' + reference(q)" (pressed)="listen(q)">
+                  {{ 'common.play' | translate }}
+                </tj-choice>
+                <a [routerLink]="['/', lang(), 'quran', q.surah]" [queryParams]="{ ayah: q.ayahFrom }" class="design-chip" lang="ar">{{ reference(q) }}</a>
+              }
+              @if (i.repeatCount !== null) {
+                <span class="text-sm"><span class="me-1 text-muted">{{ 'adhkar.repeat' | translate }}:</span> <span class="font-semibold" lang="ar">«{{ i.repeatText! | tashkeel: shown() }}»</span></span>
+                <tj-choice
+                  look="ms-auto grid size-14 place-items-center rounded-full bg-primary text-onprimary shadow-sm select-none active:scale-95"
+                  [framed]="false"
+                  [label]="'adhkar.tap' | translate"
+                  (pressed)="tap(i)"
+                >
+                  <span class="font-heading text-xl font-bold" aria-live="polite">{{ leftOf(i) > 0 ? num(leftOf(i)) : '✓' }}</span>
+                </tj-choice>
+              }
+            </div>
+          }
+        </li>
+      }
+    } @empty {
+      @if (filtered()) {
+        <li class="text-sm text-muted">{{ 'common.noMatch' | translate }}</li>
+      }
+    }
+  </ol>
+
+  <nav class="mt-6 flex flex-wrap justify-between gap-2">
+    @if (c.previous !== null) {
+      <a [routerLink]="['/', lang(), path(), c.previous]" class="design-chip">{{ 'adhkar.previousChapter' | translate }}</a>
+    } @else {
+      <span></span>
+    }
+    @if (c.next !== null) {
+      <a [routerLink]="['/', lang(), path(), c.next]" class="design-chip">{{ 'adhkar.nextChapter' | translate }}</a>
+    }
+  </nav>
+  <p class="design-meta mt-6">
+    <a [href]="c.source.sourceUrl" rel="noopener" target="_blank" class="underline" lang="ar">«{{ c.source.title }}» — {{ c.source.author }}، {{ c.source.edition }}</a>
+    · <a [href]="report()" rel="noopener" class="underline">{{ 'common.report' | translate }}</a>
+  </p>
+}

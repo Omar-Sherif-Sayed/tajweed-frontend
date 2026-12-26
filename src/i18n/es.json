@@ -613,7 +613,9 @@
     "f17": "Todo lo que usa la aplicación, de dónde viene y su licencia.\nSi ves un error en un texto, pulsa [common.report] en su página.",
     "f19": "Cada diseño de colores, y la aleya o el hadiz del que toman sus nombres. Es una elección de diseño, no una interpretación.\nElige un diseño y toca un punto del dibujo para ver el color que sale de él.",
     "f15": "El desarrollador de la aplicación, su versión y las fuentes de su contenido.\nLa página [how.title] lo explica con dibujos y números.",
-    "f53": "Esta página: todas las secciones explicadas."
+    "f53": "Esta página: todas las secciones explicadas.",
+    "f23": "Las súplicas del Corán y la Sunna del libro «ad-Dua min al-Kitab was-Sunnah», como está impreso, en árabe.\nElige [d6_from_quran] o [d6_from_sunnah], o abre un capítulo del libro.\nBusca una súplica por palabra o por número.\nEn la tarjeta de una aleya: un botón la reproduce con tu recitador, y el nombre de la sura la abre en el mushaf.",
+    "f38": "Los capítulos de «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», como está impreso, en su orden, en árabe.\nElige un capítulo, o búscalo.\nEn la tarjeta de una aleya: un botón la reproduce con tu recitador, y el nombre de la sura la abre en el mushaf.\nDonde el libro indica un número, hay un círculo para contar."
   },
   "study": {
     "noMeanings": "Ninguno de los dos libros explica una palabra de esta aleya."
@@ -656,6 +658,14 @@
     "languages": "Idiomas de la interfaz",
     "chartHadith": "Hadices de cada libro que hay en la aplicación",
     "chartEntries": "Entradas del diccionario por tipo de libro"
+  },
+  "dua": {
+    "book": "El libro impreso",
+    "onShamela": "El libro en al-Maktaba al-Shamela",
+    "search": "Buscar en este capítulo",
+    "all": "Todas",
+    "page": "Página {{n}}",
+    "notice": "Waqf por Allah: el autor, que Allah tenga misericordia de él, permitió imprimir y difundir el libro gratuitamente, sin quitar, añadir ni cambiar nada. El texto es el de la edición indicada arriba; las aleyas, del texto del mushaf (Tanzil)."
   },
   "book_b": "Sahih al-Bujari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

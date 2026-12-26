@@ -27,10 +27,16 @@ export class TextToolbarComponent {
   readonly section = input.required<TextSection>();
 
   /** The text, HTML or plain, as stored — for copy and share. */
-  readonly text = input.required<string>();
+  readonly text = input('');
 
   /** Its source (book, number, site), added under the copied or shared text. */
   readonly source = input('');
+
+  /**
+   * Which tools are shown: all; `reading` — the tashkeel and the size, once above a long list; `card` — copy, share and
+   * print, on each card of that list.
+   */
+  readonly tools = input<'all' | 'reading' | 'card'>('all');
 
   /** How the visitor reads the texts. */
   protected readonly display = inject(TextDisplayService);

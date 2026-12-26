@@ -79,8 +79,8 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
     sections: [
       { id: 'f12', state: 'ready', path: 'adhkar' },
       { id: 'f24', state: 'ready', path: 'misbaha' },
-      { id: 'f23', state: 'waiting', reason: 'permission' },
-      { id: 'f38', state: 'waiting', reason: 'edition' },
+      { id: 'f23', state: 'ready', path: 'duas' },
+      { id: 'f38', state: 'ready', path: 'ruqyah' },
     ],
   },
   {

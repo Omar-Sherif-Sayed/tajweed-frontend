@@ -58,6 +58,12 @@ export const CONTENT_SITES: readonly WebCredit[] = [
     url: 'https://binwahaf.com/ar/book/854/',
   },
   {
+    name: 'الدعاء من الكتاب والسنة · العلاج بالرقى من الكتاب والسنة \u2014 Sa\u2019id ibn Ali ibn Wahf al-Qahtani',
+    use: 'the duas and the ruqyah \u2014 the text of the printed editions, read on al-Maktaba al-Shamela',
+    licence: 'the author\u2019s printed notice: free to print and distribute, unchanged',
+    url: 'https://shamela.ws/book/30900',
+  },
+  {
     name: 'sunnah.com',
     use: 'the hadith collections; Hisn al-Muslim compared and linked',
     licence: 'sunnah.com API terms',
