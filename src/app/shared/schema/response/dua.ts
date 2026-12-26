@@ -1,7 +1,7 @@
 import { DtoAdhkarText } from '@shared/schema/response/adhkar';
 
 /** The books of duas, ruqyah and the Names of Allah by their code in the backend's addresses. */
-export type DuaBookCode = 'DUA_KITAB_SUNNAH' | 'RUQYAH_KITAB_SUNNAH' | 'ASMA_SHARH';
+export type DuaBookCode = 'DUA_KITAB_SUNNAH' | 'RUQYAH_KITAB_SUNNAH' | 'ASMA_SHARH' | 'ASMA_ZAJJAJ' | 'ASMA_KHATTABI';
 
 /** The printed book a text comes from (`DtoDuaSource`) — shown with every answer. */
 export interface DtoDuaSource {
@@ -17,7 +17,7 @@ export interface DtoDuaSource {
   readonly edition: string;
   /** Where that edition can be read. */
   readonly sourceUrl: string;
-  /** What the author's own notice allows. */
+  /** What allows its text to be used: the author's own notice, or a licence. */
   readonly notice: string;
 }
 
@@ -27,15 +27,15 @@ export interface DtoDuaChapterSummary {
   readonly number: number;
   /** Its title as printed. */
   readonly title: string;
-  /** Its first page in the printed edition. */
-  readonly page: number;
+  /** Its first page in the printed edition, or `null` when its text names none. */
+  readonly page: number | null;
   /** How many numbered duas or points it holds. */
   readonly itemCount: number;
 }
 
 /** One of the Names of Allah as the book lists it (`DtoDuaName`). */
 export interface DtoDuaName {
-  /** The book's own number, from 1 to 99. */
+  /** The book's own number, from 1 to 99 or 100. */
   readonly number: number;
   /** The Name as the title of its entry writes it. */
   readonly name: string;
@@ -67,8 +67,8 @@ export interface DtoDuaItem {
   readonly number: number | null;
   /** Whether it is a heading of the book inside the chapter. */
   readonly heading: boolean;
-  /** Its page in the printed edition. */
-  readonly page: number;
+  /** Its page in the printed edition, or `null` when its text names none. */
+  readonly page: number | null;
   /** Its text with its footnotes and Quran passages. */
   readonly body: DtoAdhkarText;
   /** How many times it is said, or `null` when the book gives no single count. */
@@ -83,8 +83,8 @@ export interface DtoDuaChapter {
   readonly number: number;
   /** Its title. */
   readonly title: string;
-  /** Its first page. */
-  readonly page: number;
+  /** Its first page, or `null`. */
+  readonly page: number | null;
   /** Its own text when it is prose, or the footnote of its title, or `null`. */
   readonly intro: DtoAdhkarText | null;
   /** Its duas, points, paragraphs and headings, in order. */

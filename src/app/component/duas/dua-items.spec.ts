@@ -1,5 +1,5 @@
 import { DtoDuaItem } from '@shared/schema/response/dua';
-import { isSaid, originOf, shownItems, shownNames } from './dua-items';
+import { chosenNameBook, isSaid, originOf, shownItems, shownNames } from './dua-items';
 
 /**
  * An item (placeholder words, not the book's).
@@ -26,6 +26,13 @@ const ITEMS = [
 ];
 
 describe('dua items', () => {
+  it('takes the book of the Names the address asks for, and only there', () => {
+    expect(chosenNameBook('ASMA_SHARH', 'zajjaj')).toBe('ASMA_ZAJJAJ');
+    expect(chosenNameBook('ASMA_SHARH', 'khattabi')).toBe('ASMA_KHATTABI');
+    expect(['', 'all', 'tirmidhi', 'toString', undefined].map((l) => chosenNameBook('ASMA_SHARH', l))).toEqual(Array(5).fill('ASMA_SHARH'));
+    expect(chosenNameBook('RUQYAH_KITAB_SUNNAH', 'zajjaj')).toBe('RUQYAH_KITAB_SUNNAH');
+  });
+
   it('knows a dua of the Quran by its passage', () => {
     expect(ITEMS.slice(1).map(originOf)).toEqual(['quran', 'sunnah', 'sunnah']);
   });

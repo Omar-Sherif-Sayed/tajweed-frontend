@@ -19,7 +19,7 @@ import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService } from '@shared/service/text-display.service';
 import { adhkarPlainText } from '@shared/utils/adhkar-text';
 import { localNumber, mushafNumber, reportLink } from '@shared/utils/quran-text';
-import { DUA_SECTIONS, DuaOrigin, isSaid, originOf, shownItems } from './dua-items';
+import { chosenNameBook, DUA_SECTIONS, DuaOrigin, isSaid, originOf, shownItems } from './dua-items';
 
 /**
  * One chapter of the duas (F23), the ruqyah (F38) or the Names of Allah (F39), as printed: its paragraphs and points as
@@ -53,6 +53,9 @@ export class DuaChapterComponent {
   /** The part asked for in the address: `quran` or `sunnah`. */
   readonly from = input<string | undefined>();
 
+  /** The book of the Names asked for in the address (`?list=`), al-Qahtani's without it. */
+  readonly list = input<string | undefined>();
+
   /** The books. */
   private readonly duas = inject(DuaService);
 
@@ -80,16 +83,22 @@ export class DuaChapterComponent {
   /** The section's path. */
   protected readonly path = computed(() => DUA_SECTIONS[this.book()].path);
 
-  /** Whether this is the book of the Names: an explanation, with no words to be said. */
-  protected readonly explains = computed(() => this.book() === 'ASMA_SHARH');
+  /** Whether this is a book of the Names: an explanation, with no words to be said. */
+  protected readonly explains = computed(() => this.path() === 'names');
+
+  /** The book shown. */
+  private readonly code = computed(() => chosenNameBook(this.book(), this.list()));
+
+  /** What the links to the book's other pages keep in the address. */
+  protected readonly keep = computed(() => ({ list: this.code() === this.book() ? null : this.list() }));
 
   /** The chapter's place in the book. */
   protected readonly number = computed(() => Number(this.chapter()));
 
   /** The chapter. */
   protected readonly data = injectQuery(() => ({
-    queryKey: ['dua-chapter', this.book(), this.number()],
-    queryFn: () => this.duas.getChapter(this.book(), this.number()),
+    queryKey: ['dua-chapter', this.code(), this.number()],
+    queryFn: () => this.duas.getChapter(this.code(), this.number()),
     staleTime: 24 * 60 * 60 * 1000,
   }));
 
@@ -128,7 +137,7 @@ export class DuaChapterComponent {
   protected readonly lang = computed(() => this.settings.preferences().lang);
 
   /** The link that reports a mistake in this chapter. */
-  protected readonly report = computed(() => reportLink(`${this.path()} ${this.number()}`));
+  protected readonly report = computed(() => reportLink(`${this.path()} ${this.keep().list ?? ''} ${this.number()}`.replace('  ', ' ')));
 
   /**
    * Whether an item gets a card.
@@ -211,7 +220,8 @@ export class DuaChapterComponent {
    */
   protected copySource(c: DtoDuaChapter, i: DtoDuaItem): string {
     const notes = i.body.footnotes.map((f, k) => `(${mushafNumber(k + 1)}) ${f.text}`);
-    return [`«${c.source.title}» — ${c.source.author} · ص ${mushafNumber(i.page)}`, ...notes].join('\n');
+    const page = i.page === null ? '' : ` · ص ${mushafNumber(i.page)}`;
+    return [`«${c.source.title}» — ${c.source.author}${page}`, ...notes].join('\n');
   }
 
   /**

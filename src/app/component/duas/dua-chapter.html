@@ -1,4 +1,4 @@
-<nav class="mb-5"><a [routerLink]="['/', lang(), path()]" class="design-chip">{{ 'adhkar.all' | translate }}</a></nav>
+<nav class="mb-5"><a [routerLink]="['/', lang(), path()]" [queryParams]="keep()" class="design-chip">{{ 'adhkar.all' | translate }}</a></nav>
 
 @if (data.isPending()) {
   <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
@@ -60,7 +60,9 @@
             @if (i.number !== null) {
               <span class="design-number">{{ num(i.number) }}</span>
             }
-            <span class="text-sm text-muted">{{ 'dua.page' | translate: { n: num(i.page) } }}</span>
+            @if (i.page !== null) {
+              <span class="text-sm text-muted">{{ 'dua.page' | translate: { n: num(i.page) } }}</span>
+            }
             <tj-text-toolbar class="ms-auto" section="duas" tools="card" [text]="copyText(i)" [source]="copySource(c, i)" />
           </div>
           <div [style.zoom]="display.scale()"><tj-adhkar-text [body]="i.body" [tashkeel]="shown()" /></div>
@@ -96,16 +98,19 @@
 
   <nav class="mt-6 flex flex-wrap justify-between gap-2">
     @if (c.previous !== null) {
-      <a [routerLink]="['/', lang(), path(), c.previous]" class="design-chip">{{ 'adhkar.previousChapter' | translate }}</a>
+      <a [routerLink]="['/', lang(), path(), c.previous]" [queryParams]="keep()" class="design-chip">{{ 'adhkar.previousChapter' | translate }}</a>
     } @else {
       <span></span>
     }
     @if (c.next !== null) {
-      <a [routerLink]="['/', lang(), path(), c.next]" class="design-chip">{{ 'adhkar.nextChapter' | translate }}</a>
+      <a [routerLink]="['/', lang(), path(), c.next]" [queryParams]="keep()" class="design-chip">{{ 'adhkar.nextChapter' | translate }}</a>
     }
   </nav>
   <p class="design-meta mt-6">
     <a [href]="c.source.sourceUrl" rel="noopener" target="_blank" class="underline" lang="ar">«{{ c.source.title }}» — {{ c.source.author }}، {{ c.source.edition }}</a>
     · <a [href]="report()" rel="noopener" class="underline">{{ 'common.report' | translate }}</a>
   </p>
+  @if (keep().list) {
+    <p class="design-meta mt-2">{{ 'names.openiti' | translate }}</p>
+  }
 }

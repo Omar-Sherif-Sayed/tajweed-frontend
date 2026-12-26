@@ -620,7 +620,7 @@
     "f53": "Ukurasa huu: maelezo ya sehemu zote.",
     "f23": "Dua za Qur’ani na Sunna kutoka kitabu «ad-Dua min al-Kitab was-Sunnah», kama kilivyochapishwa, kwa Kiarabu.\nChagua [d6_from_quran] au [d6_from_sunnah], au fungua mlango wa kitabu.\nTafuta dua kwa neno au kwa namba.\nKwenye kadi ya aya: kitufe huicheza kwa msomaji uliyemchagua, na jina la sura huifungua katika msahafu.",
     "f38": "Milango ya kitabu «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», kama kilivyochapishwa, kwa mpangilio wake, kwa Kiarabu.\nChagua mlango, au utafute.\nKwenye kadi ya aya: kitufe huicheza kwa msomaji uliyemchagua, na jina la sura huifungua katika msahafu.\nPale kitabu kinapotaja idadi, kuna duara la kuhesabu.",
-    "f39": "Majina ya Allah na maelezo yake kutoka kitabu «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah», kama kilivyochapishwa, kwa mpangilio na namba za kitabu, kwa Kiarabu.\nJuu ya Majina chagua kitabu, au [dictionary.allBooks].\nTafuta Jina, au namba yake.\nBonyeza Jina usome maelezo na dalili zake. Chini ya aya ya maandishi, jina la sura hufungua aya ya Qurani katika msahafu.\nChini ya Majina, [names.rest]: utangulizi, milango na fatwa."
+    "f39": "Majina ya Allah na maelezo yake kutoka vitabu vitatu, kila kimoja kwa mpangilio na namba zake, kwa Kiarabu: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» cha al-Qahtani, «Tafsir Asma’ Allah al-Husna» cha az-Zajjaj na «Sha’n ad-Du‘a’» cha al-Khattabi (sehemu yake ya Majina).\nJuu ya Majina chagua kitabu, au [dictionary.allBooks].\nTafuta Jina, au namba yake.\nBonyeza Jina usome maelezo na dalili zake. Chini ya aya ya maandishi, jina la sura hufungua aya ya Qurani katika msahafu.\nChini ya Majina, [names.rest]: utangulizi, milango na fatwa."
   },
   "study": {
     "noMeanings": "Hakuna kati ya vitabu viwili kinachoeleza neno la aya hii."
@@ -674,6 +674,7 @@
   },
   "names": {
     "search": "Tafuta Jina au namba yake",
+    "openiti": "Maandishi ni kutoka mkusanyiko wa OpenITI, kwa leseni ya CC BY-NC-SA 4.0, bila maelezo ya mhariri; aya ni kutoka maandishi ya msahafu (Tanzil).",
     "rest": "Sehemu nyingine ya kitabu"
   },
   "book_b": "Sahih al-Bukhari {{n}}",

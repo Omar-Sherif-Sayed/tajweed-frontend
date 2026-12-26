@@ -114,8 +114,12 @@ export class IndexSearchComponent implements OnInit {
         return;
       }
       const rest = setTimeout(() => {
-        this.query.set(typed);
-        void this.router.navigate([], { queryParams: { q: typed || null }, replaceUrl: true });
+        // A result opened meanwhile goes first: writing the address now would cancel it.
+        if (this.router.currentNavigation()) {
+          this.query.set(typed);
+        } else {
+          void this.keep(typed);
+        }
       }, REST);
       onCleanup(() => clearTimeout(rest));
     });
@@ -128,6 +132,16 @@ export class IndexSearchComponent implements OnInit {
     this.query.set(q);
   }
 
+  /**
+   * Searches what is typed and keeps it in the address.
+   *
+   * @param q what is typed
+   */
+  private async keep(q: string): Promise<void> {
+    this.query.set(q);
+    await this.router.navigate([], { queryParams: { q: q || null }, replaceUrl: true });
+  }
+
   /** Enter: opens the ayah or the page when that is the one thing named, otherwise every result of the search. */
   protected async submit(): Promise<void> {
     const q = this.typed().trim();
@@ -135,6 +149,10 @@ export class IndexSearchComponent implements OnInit {
     const quran = ['/', this.lang(), 'quran', 'page'];
     if (!q) {
       return;
+    }
+    if (q !== this.query()) {
+      // Enter came before the typing rested: the address is written first, so that it does not cancel what is opened.
+      await this.keep(q);
     }
     const pages = [...m.surahs.map((s) => s.startPage), ...(m.page ? [m.page] : []), ...(this.juz() ? [this.juz()!.startPage] : [])];
     if (!m.words) {

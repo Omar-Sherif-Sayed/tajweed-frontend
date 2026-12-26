@@ -620,7 +620,7 @@
     "f53": "Bu sayfa: bütün bölümlerin açıklaması.",
     "f23": "«ed-Duâ mine’l-Kitâb ve’s-Sünne» kitabından Kur’an ve Sünnet duaları, basıldığı gibi, Arapça.\n[d6_from_quran] veya [d6_from_sunnah] seçin ya da kitaptan bir bölüm açın.\nDuayı kelimeyle veya numarasıyla arayın.\nAyet kartında: düğme onu seçtiğiniz kâriden dinletir, sure adı da mushafta açar.",
     "f38": "«el-İlâc bi’r-Rukâ mine’l-Kitâb ve’s-Sünne» kitabının bölümleri, basıldığı gibi, kitabın sırasıyla, Arapça.\nBir bölüm seçin veya arayın.\nAyet kartında: düğme onu seçtiğiniz kâriden dinletir, sure adı da mushafta açar.\nKitabın sayı belirttiği yerde saymak için bir daire vardır.",
-    "f39": "«Şerhu Esmâillâhi’l-Hüsnâ fî Dav’i’l-Kitâb ve’s-Sünne» kitabından Allah’ın isimleri ve açıklamaları, basıldığı gibi, kitabın sırası ve numaralarıyla, Arapça.\nİsimlerin üstünden kitabı veya [dictionary.allBooks] seçeneğini seçin.\nBir isim veya numarasını arayın.\nBir isme basınca açıklaması ve delilleri açılır. Paragrafın altındaki sure adı ayeti mushafta açar.\nİsimlerin altında [names.rest]: önsöz, bölümler ve fetvalar."
+    "f39": "Allah’ın isimleri ve açıklamaları üç kitaptan, her kitap kendi sırası ve numaralarıyla, Arapça: Kahtânî’nin «Şerhu Esmâillâhi’l-Hüsnâ fî Dav’i’l-Kitâb ve’s-Sünne», Zeccâc’ın «Tefsîru Esmâillâhi’l-Hüsnâ» ve Hattâbî’nin «Şe’nü’d-Duâ» kitabı (isimlerle ilgili bölümü).\nİsimlerin üstünden kitabı veya [dictionary.allBooks] seçeneğini seçin.\nBir isim veya numarasını arayın.\nBir isme basınca açıklaması ve delilleri açılır. Paragrafın altındaki sure adı ayeti mushafta açar.\nİsimlerin altında [names.rest]: önsöz, bölümler ve fetvalar."
   },
   "study": {
     "noMeanings": "İki kitapta da bu ayetin bir kelimesi açıklanmıyor."
@@ -674,6 +674,7 @@
   },
   "names": {
     "search": "Bir isim veya numarasını arayın",
+    "openiti": "Metin, CC BY-NC-SA 4.0 lisansıyla OpenITI derleminden, tahkik edenin notları olmadan alınmıştır; ayetler mushaf metninden (Tanzil) alınmıştır.",
     "rest": "Kitabın geri kalanı"
   },
   "book_b": "Sahîh-i Buhârî {{n}}",

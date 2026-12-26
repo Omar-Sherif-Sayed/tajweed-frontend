@@ -52,6 +52,12 @@ export const WEB_LIBRARIES: readonly WebCredit[] = [
  */
 export const CONTENT_SITES: readonly WebCredit[] = [
   {
+    name: 'OpenITI corpus 2025.1.9 — تفسير أسماء الله الحسنى (الزجاج) · شأن الدعاء (الخطابي)',
+    use: 'the Names of Allah — the books’ text without the editor’s notes',
+    licence: 'CC BY-NC-SA 4.0',
+    url: 'https://doi.org/10.5281/zenodo.17767721',
+  },
+  {
     name: 'Hisn al-Muslim — Sa\u2019id ibn Ali ibn Wahf al-Qahtani (official site)',
     use: 'adhkar and their virtues — the text and tashkeel of the book',
     licence: 'the author\u2019s printed notice: free to print and distribute, unchanged',

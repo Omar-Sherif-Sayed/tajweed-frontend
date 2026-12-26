@@ -195,6 +195,9 @@ public/paintings/              GENERATED watercolours, three widths per theme an
 - **The reciter of the memorisation** (F30, 2026-12-26): `RecitationChoice.hifzId`, apart from the one chosen for listening and following it until chosen; only
   whole recitations in Hafs that can play from an ayah to an ayah.
 - **The Names in several books** (F39, `/names?list=tirmidhi|ibnmajah|all`; 2026-12-26): `component/duas/name-lists`, from the hadith itself, not numbered, with the hadith and its grades below.
+  Since 2026-12-27 also `?list=zajjaj|khattabi` (`NAME_BOOKS` in `dua-items.ts`): books that explain the Names, each in its own order and numbers; `/names/:chapter` and its links keep `list`. Only the
+  books the backend has are offered. Their pages show the licence line `names.openiti` (required by CC BY-NC-SA), and a page number only where the text has one.
+- **The index's search** writes `?q=` 300 ms after the typing rests: never while a page is being opened, and Enter writes it first — otherwise it cancelled the page (2026-12-27).
 - **Worship and the area around** (2026-11-29): the virtues (F29, `/virtues` — HadeethEnc's own virtue categories,
   `shared/utils/virtues.ts`; each hadith with HadeethEnc's Arabic grade, only sahih and hasan listed); the blessed days
   (F35, `/islamic-days` — the next date of each in the Umm al-Qura calendar with the visitor's adjustment, linked to

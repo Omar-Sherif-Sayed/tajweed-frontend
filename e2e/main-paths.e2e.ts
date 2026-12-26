@@ -504,6 +504,27 @@ test('the Names of Allah are also listed as two books of hadith have them, one o
   await expect(page.locator('tj-name-lists section').first().locator('ul li')).toHaveCount(1);
 });
 
+test('the Names of Allah are explained by three books, each in its own order, one or all together', { tag: '@content' }, async ({ page }) => {
+  await page.goto('/ar/names');
+  await page.getByRole('button', { name: 'شأن الدعاء' }).click();
+  await expect(page).toHaveURL(/list=khattabi/);
+  const names = page.locator('tj-dua-book ol a');
+  await expect(names).toHaveCount(100);
+  await expect(page.locator('tj-dua-book')).toContainText('CC BY-NC-SA 4.0');
+  // A Name opens in the book chosen, and so do the pages after it and the way back.
+  await names.nth(4).click();
+  const chapter = page.locator('tj-dua-chapter');
+  await expect(chapter.locator('h1')).toHaveText('القدوس');
+  await expect(chapter).toContainText('الخطابي');
+  await chapter.getByRole('link', { name: 'الباب التالي' }).click();
+  await expect(chapter.locator('h1')).toHaveText('السلام');
+  await expect(page).toHaveURL(/list=khattabi/);
+  await page.goto('/ar/names?list=all');
+  await expect(page.locator('tj-dua-book > ol')).toHaveCount(3);
+  await page.getByRole('searchbox').fill('القدوس');
+  await expect(names).toHaveCount(3);
+});
+
 test('the reciter of the memorisation is chosen on its page and kept', async ({ page }) => {
   await page.goto('/ar/hifz');
   const reciter = page.getByRole('button', { name: 'القارئ' });

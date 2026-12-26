@@ -620,7 +620,7 @@
     "f53": "Cette page : toutes les sections expliquées.",
     "f23": "Les invocations du Coran et de la Sunna, du livre « ad-Dua min al-Kitab was-Sunnah », telles qu’imprimées, en arabe.\nChoisissez [d6_from_quran] ou [d6_from_sunnah], ou ouvrez un chapitre du livre.\nCherchez une invocation par mot ou par numéro.\nSur la carte d’un verset : un bouton le fait écouter avec votre récitateur, et le nom de la sourate l’ouvre dans le mushaf.",
     "f38": "Les chapitres de « al-Ilaj bir-Ruqa min al-Kitab was-Sunnah », tels qu’imprimés, dans l’ordre du livre, en arabe.\nChoisissez un chapitre, ou cherchez-en un.\nSur la carte d’un verset : un bouton le fait écouter avec votre récitateur, et le nom de la sourate l’ouvre dans le mushaf.\nLà où le livre indique un nombre, un cercle permet de compter.",
-    "f39": "Les Noms d’Allah et leur explication, tirés de « Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah », tels qu’imprimés, dans l’ordre et la numérotation du livre, en arabe.\nAu-dessus des Noms, choisissez le livre, ou [dictionary.allBooks].\nCherchez un Nom, ou son numéro.\nTouchez un Nom pour lire son explication et ses preuves. Sous un paragraphe, le nom de la sourate ouvre le verset dans le mushaf.\nSous les Noms, [names.rest] : l’introduction, les chapitres et les fatwas."
+    "f39": "Les Noms d’Allah et leur explication dans trois livres, chacun avec son ordre et sa numérotation, en arabe : « Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah » d’al-Qahtani, « Tafsir Asma’ Allah al-Husna » d’az-Zajjaj et « Sha’n ad-Du‘a’ » d’al-Khattabi (sa partie sur les Noms).\nAu-dessus des Noms, choisissez le livre, ou [dictionary.allBooks].\nCherchez un Nom, ou son numéro.\nTouchez un Nom pour lire son explication et ses preuves. Sous un paragraphe, le nom de la sourate ouvre le verset dans le mushaf.\nSous les Noms, [names.rest] : l’introduction, les chapitres et les fatwas."
   },
   "study": {
     "noMeanings": "Aucun des deux livres n’explique un mot de ce verset."
@@ -674,6 +674,7 @@
   },
   "names": {
     "search": "Chercher un Nom ou son numéro",
+    "openiti": "Le texte vient du corpus OpenITI, sous licence CC BY-NC-SA 4.0, sans les notes de l’éditeur ; les versets sont tirés du texte du mushaf (Tanzil).",
     "rest": "Le reste du livre"
   },
   "book_b": "Sahih al-Bukhari {{n}}",

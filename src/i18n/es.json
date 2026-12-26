@@ -620,7 +620,7 @@
     "f53": "Esta página: todas las secciones explicadas.",
     "f23": "Las súplicas del Corán y la Sunna del libro «ad-Dua min al-Kitab was-Sunnah», como está impreso, en árabe.\nElige [d6_from_quran] o [d6_from_sunnah], o abre un capítulo del libro.\nBusca una súplica por palabra o por número.\nEn la tarjeta de una aleya: un botón la reproduce con tu recitador, y el nombre de la sura la abre en el mushaf.",
     "f38": "Los capítulos de «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», como está impreso, en su orden, en árabe.\nElige un capítulo, o búscalo.\nEn la tarjeta de una aleya: un botón la reproduce con tu recitador, y el nombre de la sura la abre en el mushaf.\nDonde el libro indica un número, hay un círculo para contar.",
-    "f39": "Los Nombres de Allah y su explicación, del libro «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah», como está impreso, en su orden y numeración, en árabe.\nEncima de los Nombres elige el libro, o [dictionary.allBooks].\nBusca un Nombre, o su número.\nPulsa un Nombre para ver su explicación y sus pruebas. Bajo un párrafo, el nombre de la sura abre la aleya en el mushaf.\nBajo los Nombres, [names.rest]: la introducción, los capítulos y las fetuas."
+    "f39": "Los Nombres de Allah y su explicación en tres libros, cada uno con su orden y numeración, en árabe: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» de al-Qahtani, «Tafsir Asma’ Allah al-Husna» de al-Zajjaj y «Sha’n ad-Du‘a’» de al-Jattabi (su parte sobre los Nombres).\nEncima de los Nombres elige el libro, o [dictionary.allBooks].\nBusca un Nombre, o su número.\nPulsa un Nombre para ver su explicación y sus pruebas. Bajo un párrafo, el nombre de la sura abre la aleya en el mushaf.\nBajo los Nombres, [names.rest]: la introducción, los capítulos y las fetuas."
   },
   "study": {
     "noMeanings": "Ninguno de los dos libros explica una palabra de esta aleya."
@@ -674,6 +674,7 @@
   },
   "names": {
     "search": "Buscar un Nombre o su número",
+    "openiti": "El texto es del corpus OpenITI, con licencia CC BY-NC-SA 4.0, sin las notas del editor; las aleyas son del texto del mushaf (Tanzil).",
     "rest": "El resto del libro"
   },
   "book_b": "Sahih al-Bujari {{n}}",

@@ -620,7 +620,7 @@
     "f53": "Bu sahifa: barcha boʻlimlar izohi.",
     "f23": "«ad-Duo minal-Kitob vas-Sunna» kitobidan Qurʼon va Sunnat duolari, bosilganidek, arab tilida.\n[d6_from_quran] yoki [d6_from_sunnah] ni tanlang yoki kitobning bir bobini oching.\nDuoni soʻz yoki raqami boʻyicha qidiring.\nOyat kartasida: tugma uni siz tanlagan qori ovozida eshittiradi, sura nomi esa mushafda ochadi.",
     "f38": "«al-Iloj bir-ruqo minal-Kitob vas-Sunna» kitobining boblari, bosilganidek, kitob tartibida, arab tilida.\nBobni tanlang yoki qidiring.\nOyat kartasida: tugma uni siz tanlagan qori ovozida eshittiradi, sura nomi esa mushafda ochadi.\nKitobda son aytilgan joyda sanash uchun doira bor.",
-    "f39": "«Sharhu asmoillohil-husna fi zovil-Kitob vas-Sunna» kitobidan Allohning ismlari va ularning sharhi, bosilganidek, kitob tartibi va raqamlarida, arab tilida.\nIsmlar ustida kitobni tanlang yoki [dictionary.allBooks].\nIsm yoki uning raqamini qidiring.\nIsmni bossangiz, sharhi va dalillari ochiladi. Xatboshi ostidagi sura nomi oyatni mushafda ochadi.\nIsmlar ostida [names.rest]: muqaddima, boblar va fatvolar."
+    "f39": "Allohning ismlari va ularning sharhi uch kitobdan, har biri o‘z tartibi va raqamlarida, arab tilida: al-Qahtoniyning «Sharhu asmoillohil-husna fi zovil-Kitob vas-Sunna», az-Zajjojning «Tafsiru asmoillohil-husna» va al-Xattobiyning «Sha’nud-duo» kitobi (ismlar haqidagi qismi).\nIsmlar ustida kitobni tanlang yoki [dictionary.allBooks].\nIsm yoki uning raqamini qidiring.\nIsmni bossangiz, sharhi va dalillari ochiladi. Xatboshi ostidagi sura nomi oyatni mushafda ochadi.\nIsmlar ostida [names.rest]: muqaddima, boblar va fatvolar."
   },
   "study": {
     "noMeanings": "Ikkala kitobda ham bu oyatning biror soʻzi izohlanmagan."
@@ -674,6 +674,7 @@
   },
   "names": {
     "search": "Ism yoki uning raqamini qidiring",
+    "openiti": "Matn OpenITI korpusidan, CC BY-NC-SA 4.0 litsenziyasi bilan, muharrir izohlarisiz; oyatlar mushaf matnidan (Tanzil).",
     "rest": "Kitobning qolgan qismi"
   },
   "book_b": "Sahihi Buxoriy {{n}}",

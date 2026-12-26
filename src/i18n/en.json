@@ -620,7 +620,7 @@
     "f53": "This page: every section explained.",
     "f23": "The duas of the Quran and the Sunnah from «ad-Dua min al-Kitab was-Sunnah», as printed, in Arabic.\nChoose [d6_from_quran] or [d6_from_sunnah], or open a chapter of the book.\nSearch the duas by a word or by number.\nOn an ayah’s card: a button plays it in the reciter you chose, and the surah’s name opens it in the mushaf.",
     "f38": "The chapters of «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», as printed, in the book’s order, in Arabic.\nChoose a chapter, or search for one.\nOn an ayah’s card: a button plays it in the reciter you chose, and the surah’s name opens it in the mushaf.\nWhere the book states a count, there is a circle to count.",
-    "f39": "The Names of Allah and their explanation from «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah», as printed, in the book’s order and numbers, in Arabic.\nAbove the Names choose the book, or [dictionary.allBooks].\nSearch for a Name, or its number.\nPress a Name for its explanation and evidence. Under a paragraph, the surah’s name opens the ayah in the mushaf.\nBelow the Names, [names.rest]: the introduction, the chapters and the fatwas."
+    "f39": "The Names of Allah and their explanation from three books, each in its own order and numbers, in Arabic: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» by al-Qahtani, «Tafsir Asma’ Allah al-Husna» by al-Zajjaj and «Sha’n ad-Du‘a’» by al-Khattabi (its part on the Names).\nAbove the Names choose the book, or [dictionary.allBooks].\nSearch for a Name, or its number.\nPress a Name for its explanation and evidence. Under a paragraph, the surah’s name opens the ayah in the mushaf.\nBelow the Names, [names.rest]: the introduction, the chapters and the fatwas."
   },
   "study": {
     "noMeanings": "Neither book explains a word of this ayah."
@@ -674,6 +674,7 @@
   },
   "names": {
     "search": "Search for a Name or its number",
+    "openiti": "The text is from the OpenITI corpus, under the CC BY-NC-SA 4.0 licence, without the editor’s notes; the ayahs are from the mushaf text (Tanzil).",
     "rest": "The rest of the book"
   },
   "book_b": "Sahih al-Bukhari {{n}}",

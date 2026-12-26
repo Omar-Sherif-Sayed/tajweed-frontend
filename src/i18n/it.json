@@ -620,7 +620,7 @@
     "f53": "Questa pagina: tutte le sezioni spiegate.",
     "f23": "Le suppliche del Corano e della Sunna dal libro «ad-Dua min al-Kitab was-Sunnah», come stampato, in arabo.\nScegli [d6_from_quran] o [d6_from_sunnah], oppure apri un capitolo del libro.\nCerca una supplica per parola o per numero.\nSulla scheda di un versetto: un pulsante lo riproduce con il tuo recitatore, e il nome della sura lo apre nel mushaf.",
     "f38": "I capitoli di «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», come stampato, nell’ordine del libro, in arabo.\nScegli un capitolo, o cercalo.\nSulla scheda di un versetto: un pulsante lo riproduce con il tuo recitatore, e il nome della sura lo apre nel mushaf.\nDove il libro indica un numero, c’è un cerchio per contare.",
-    "f39": "I Nomi di Allah e la loro spiegazione dal libro «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah», come stampato, nell’ordine e con i numeri del libro, in arabo.\nSopra i Nomi scegli il libro, o [dictionary.allBooks].\nCerca un Nome, o il suo numero.\nPremi un Nome per leggerne la spiegazione e le prove. Sotto un paragrafo, il nome della sura apre il versetto nel mushaf.\nSotto i Nomi, [names.rest]: l’introduzione, i capitoli e le fatwa."
+    "f39": "I Nomi di Allah e la loro spiegazione da tre libri, ognuno con il suo ordine e i suoi numeri, in arabo: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» di al-Qahtani, «Tafsir Asma’ Allah al-Husna» di al-Zajjaj e «Sha’n ad-Du‘a’» di al-Khattabi (la parte sui Nomi).\nSopra i Nomi scegli il libro, o [dictionary.allBooks].\nCerca un Nome, o il suo numero.\nPremi un Nome per leggerne la spiegazione e le prove. Sotto un paragrafo, il nome della sura apre il versetto nel mushaf.\nSotto i Nomi, [names.rest]: l’introduzione, i capitoli e le fatwa."
   },
   "study": {
     "noMeanings": "Nessuno dei due libri spiega una parola di questo versetto."
@@ -674,6 +674,7 @@
   },
   "names": {
     "search": "Cerca un Nome o il suo numero",
+    "openiti": "Il testo è del corpus OpenITI, con licenza CC BY-NC-SA 4.0, senza le note del curatore; i versetti sono dal testo del mushaf (Tanzil).",
     "rest": "Il resto del libro"
   },
   "book_b": "Sahih al-Bukhari {{n}}",

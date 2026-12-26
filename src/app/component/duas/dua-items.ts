@@ -15,7 +15,26 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
   DUA_KITAB_SUNNAH: { path: 'duas', title: 'feature.f23' },
   RUQYAH_KITAB_SUNNAH: { path: 'ruqyah', title: 'feature.f38' },
   ASMA_SHARH: { path: 'names', title: 'feature.f39' },
+  ASMA_ZAJJAJ: { path: 'names', title: 'feature.f39' },
+  ASMA_KHATTABI: { path: 'names', title: 'feature.f39' },
 };
+
+/** The books that explain the Names beside the first one, by their name in the address (`?list=`), in the order they are shown. */
+export const NAME_BOOKS: Readonly<Record<string, DuaBookCode>> = {
+  zajjaj: 'ASMA_ZAJJAJ',
+  khattabi: 'ASMA_KHATTABI',
+};
+
+/**
+ * The book a page of the Names shows: the one the address asks for, else the section's own.
+ *
+ * @param book the section's book, from the route
+ * @param list what the address asks for (`?list=`)
+ * @returns the book
+ */
+export function chosenNameBook(book: DuaBookCode, list: string | undefined): DuaBookCode {
+  return book === 'ASMA_SHARH' && list !== undefined && Object.hasOwn(NAME_BOOKS, list) ? NAME_BOOKS[list] : book;
+}
 
 /** Which duas are shown (the author, 2026-11-20): all, those from the Quran, or those from the Sunnah. */
 export type DuaOrigin = 'all' | 'quran' | 'sunnah';
