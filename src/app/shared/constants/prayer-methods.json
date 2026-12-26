@@ -1,6 +1,6 @@
 {
   "about": "The default prayer-time method of each country (P2-D1), as data shared by the web, Android and iPhone (prayer-methods.md, 'Rules this sets for the clients'). Every method except the fallback was read from its official body's own timetable — see prayer-methods.md for the source, the days read and the measured values. A country not listed uses the fallback, and the screen says so. Adding a country is a change to this file only. The clients build each method from these values (angles, interval, minutes) — not from the Adhan library's presets, which add a minute to Dhuhr for some methods that the official timetables do not show.",
-  "updated": "2026-11-26",
+  "updated": "2026-12-26",
   "fallback": "MWL",
   "methods": {
     "MWL": {
@@ -50,6 +50,63 @@
         "dhuhr": 1
       },
       "source": "MUIS — its timetable on data.gov.sg, all of 2025 read"
+    },
+    "UAE": {
+      "fajrAngle": 18,
+      "ishaAngle": 18,
+      "adjustments": {
+        "fajr": -1,
+        "sunrise": -4,
+        "dhuhr": 2,
+        "maghrib": 3
+      },
+      "source": "Sheikh Zayed Grand Mosque Centre, the Hijri calendar of Abu Dhabi — https://www.szgmc.gov.ae/en/visit-the-mosque/hijri-calendar, 311 days of 1446 AH read in three cities"
+    },
+    "Qatar": {
+      "fajrAngle": 18,
+      "ishaInterval": 90,
+      "adjustments": {
+        "fajr": -1,
+        "dhuhr": 1,
+        "asr": 1,
+        "maghrib": 3,
+        "isha": 3
+      },
+      "source": "Qatar Calendar House — https://www.qatarch.com/cal, 81 days of 1447 and 1448 AH read"
+    },
+    "Oman": {
+      "fajrAngle": 18,
+      "ishaAngle": 18,
+      "adjustments": {
+        "dhuhr": 5,
+        "asr": 5,
+        "maghrib": 5
+      },
+      "source": "Ministry of Endowments and Religious Affairs — https://www.mara.gov.om/arabic/calendar_page2.asp, all of 2026 read (Muscat)"
+    },
+    "Tunisia": {
+      "fajrAngle": 18,
+      "ishaAngle": 18,
+      "adjustments": {
+        "fajr": -1,
+        "dhuhr": 7,
+        "maghrib": 3,
+        "isha": 1
+      },
+      "source": "National Institute of Meteorology — https://www.meteo.tn, 36 days of 2026 read (Bizerte)"
+    },
+    "Indonesia": {
+      "fajrAngle": 20,
+      "ishaAngle": 18,
+      "adjustments": {
+        "fajr": 2,
+        "sunrise": -3,
+        "dhuhr": 4,
+        "asr": 2,
+        "maghrib": 3,
+        "isha": 2
+      },
+      "source": "Ministry of Religious Affairs, SIHAT — https://bimasislam.kemenag.go.id/jadwal-sholat, all of 2026 read (Jakarta)"
     }
   },
   "countries": {
@@ -57,7 +114,12 @@
     "EG": "Egypt",
     "TR": "Turkey",
     "MY": "Malaysia",
-    "SG": "Singapore"
+    "SG": "Singapore",
+    "AE": "UAE",
+    "QA": "Qatar",
+    "OM": "Oman",
+    "TN": "Tunisia",
+    "ID": "Indonesia"
   },
   "timeZones": {
     "about": "The device's IANA time zone suggests its country when no city is chosen (read on the device, never sent anywhere). Only the zones of the countries above.",
@@ -67,6 +129,14 @@
     "Asia/Istanbul": "TR",
     "Asia/Kuala_Lumpur": "MY",
     "Asia/Kuching": "MY",
-    "Asia/Singapore": "SG"
+    "Asia/Singapore": "SG",
+    "Asia/Dubai": "AE",
+    "Asia/Qatar": "QA",
+    "Asia/Muscat": "OM",
+    "Africa/Tunis": "TN",
+    "Asia/Jakarta": "ID",
+    "Asia/Pontianak": "ID",
+    "Asia/Makassar": "ID",
+    "Asia/Jayapura": "ID"
   }
 }
