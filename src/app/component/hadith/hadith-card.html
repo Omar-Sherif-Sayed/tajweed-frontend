@@ -1,13 +1,20 @@
 @let h = hadith();
 <div data-print-card class="rounded-2xl border border-border bg-surface p-4 sm:p-6">
-  <tj-text-toolbar class="mb-3 border-b border-border pb-2" section="hadith" [text]="copyText()" [source]="copySource()" />
+  <tj-text-toolbar class="mb-3 border-b border-border pb-2" section="hadith" [text]="copyText()" [source]="copySource()" [vocalised]="!printed()" />
   @if (query() || placed()) {
     <p class="mb-1">
       <a [routerLink]="['/', lang(), 'hadith', 'collections', place().collection, place().book.number]" class="font-bold text-ink underline" [attr.lang]="placeLang()">{{ placeName() }}</a>
     </p>
   }
-  @if (h.number) {
-    <p class="text-sm font-bold text-muted">{{ 'hadith.number' | translate: { n: h.number | localDigits: lang() } }}</p>
+  @if (h.number || h.page) {
+    <p class="text-sm text-muted">
+      @if (h.number) {
+        <span class="font-bold">{{ 'hadith.number' | translate: { n: h.number | localDigits: lang() } }}</span>
+      }
+      @if (h.page) {
+        <span [class.ms-3]="h.number">{{ 'dua.page' | translate: { n: h.page + '' | localDigits: lang() } }}</span>
+      }
+    </p>
   }
   <div class="mt-2 grid gap-4" [class.lg:grid-cols-2]="texts().length > 1" [style.zoom]="display.scale()">
     @for (t of texts(); track t.language) {
@@ -15,7 +22,11 @@
         @if (t.chapterTitle) {
           <h2 class="text-sm font-bold text-ink">{{ t.chapterTitle | tashkeel: marks(t.language) }}</h2>
         }
-        <div class="mt-1 leading-8 text-ink" [class.text-lg]="t.language === 'ar'" [innerHTML]="body(t)"></div>
+        @if (printed(); as text) {
+          <tj-adhkar-text class="mt-1 block text-lg" [body]="text" size="base" [query]="query()" />
+        } @else {
+          <div class="mt-1 leading-8 text-ink" [class.text-lg]="t.language === 'ar'" [innerHTML]="body(t)"></div>
+        }
         @if (t.grades.length) {
           <dl class="mt-2 space-y-0.5 text-sm">
             @for (g of t.grades; track $index) {
@@ -43,5 +54,5 @@
       }
     </dl>
   }
-  <p class="mt-3 text-sm"><a [href]="h.sourceUrl" rel="noopener" target="_blank" class="text-muted underline">{{ 'hadith.onSunnahCom' | translate }}</a></p>
+  <p class="mt-3 text-sm"><a [href]="h.sourceUrl" rel="noopener" target="_blank" class="text-muted underline">{{ (printed() ? 'dua.onShamela' : 'hadith.onSunnahCom') | translate }}</a></p>
 </div>

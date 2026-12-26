@@ -10,17 +10,18 @@ import { HadithBooksComponent } from './hadith-books';
 import { HadithCardComponent } from './hadith-card';
 import { HadithResultsComponent } from './hadith-results';
 import { HadithSearchBoxComponent } from './hadith-search-box';
+import { HadithSourceComponent } from './hadith-source';
 import { chosenTitle } from './hadith-titles';
 
 /**
- * The books of hadith (F13) from sunnah.com: the collections (`/hadith/collections`), the books of one
+ * The books of hadith (F13), from sunnah.com and, after them, those of their own editions: the collections (`/hadith/collections`), the books of one
  * (`…/:name`), and the hadiths of a book (`…/:name/:book`), each drawn by `HadithCardComponent`. Each of the three has
- * its own search (`?q=`). Every screen names sunnah.com.
+ * its own search (`?q=`). Every screen names whose text it is.
  */
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-hadith-collections',
-  imports: [TranslatePipe, RouterLink, ButtonComponent, HadithBooksComponent, HadithCardComponent, HadithResultsComponent, HadithSearchBoxComponent],
+  imports: [TranslatePipe, RouterLink, ButtonComponent, HadithBooksComponent, HadithCardComponent, HadithResultsComponent, HadithSearchBoxComponent, HadithSourceComponent],
   templateUrl: './hadith-collections.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

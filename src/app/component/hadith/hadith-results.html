@@ -105,5 +105,8 @@
       </tj-button>
     }
     <p class="design-meta mt-6"><a [href]="f.credit.url" rel="noopener" class="underline">{{ f.credit.name }}</a></p>
+    @if (own()) {
+      <p class="design-meta mt-2">{{ 'names.openiti' | translate }}</p>
+    }
   }
 }

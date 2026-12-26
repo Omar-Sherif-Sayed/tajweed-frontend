@@ -1,26 +1,30 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { AdhkarTextComponent } from '@shared/component/business/adhkar-text/adhkar-text';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { LocalDigitsPipe } from '@shared/pipes/local-digits.pipe';
 import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
+import { DtoAdhkarText } from '@shared/schema/response/adhkar';
 import { DtoCollectionHadith, DtoCollectionHadithText, DtoHadithPlace } from '@shared/schema/response/hadith';
 import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService } from '@shared/service/text-display.service';
+import { adhkarPlainText } from '@shared/utils/adhkar-text';
 import { markFound } from '@shared/utils/highlight';
 import { displayHtml } from '@shared/utils/tashkeel';
 import { gradesBesideEnglish } from './hadith-grades';
 import { chosenTitle } from './hadith-titles';
 
 /**
- * One hadith of sunnah.com's collections, whole and as sunnah.com gives it: the Arabic, and for an interface in another
+ * One hadith of a collection, whole. Of a book of its own edition: its Arabic text, plain, the Quran in it from the mushaf's
+ * text, its number and page as printed, and no grade, since the book gives none. Of sunnah.com, as sunnah.com gives it: the Arabic, and for an interface in another
  * language the English beside it, with every grade and the scholar who gave it, its text tools and its page there. In a
  * search it also says where it stands, and the words found are tinted. A grade given only beside the English is shown
  * under the Arabic alone too.
  */
 @Component({
   selector: 'tj-hadith-card',
-  imports: [LocalDigitsPipe, TranslatePipe, RouterLink, TextToolbarComponent, TashkeelPipe],
+  imports: [AdhkarTextComponent, LocalDigitsPipe, TranslatePipe, RouterLink, TextToolbarComponent, TashkeelPipe],
   templateUrl: './hadith-card.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -51,6 +55,12 @@ export class HadithCardComponent {
     this.lang() === 'ar' ? this.hadith().texts.filter((t) => t.language === 'ar') : this.hadith().texts,
   );
 
+  /** The text of a book of its own edition, with its Quran passages; null for sunnah.com's hadiths. */
+  protected readonly printed = computed<DtoAdhkarText | null>(() => {
+    const t = this.hadith().texts.find((x) => x.quran);
+    return t ? { text: t.body, footnotes: [], quran: t.quran!, quranWording: false } : null;
+  });
+
   /** The grades the Arabic text shown alone would lack. */
   protected readonly otherGrades = computed(() => (this.lang() === 'ar' ? gradesBesideEnglish(this.hadith().texts) : []));
 
@@ -66,9 +76,12 @@ export class HadithCardComponent {
   protected readonly placeLang = computed(() => chosenTitle(this.place().titleAr, this.place().titleEn, this.lang()).lang);
 
   /** The hadith as copied or shared: its texts, the Arabic first. */
-  protected readonly copyText = computed(() => this.texts().map((t) => t.body).join('<p></p>'));
+  protected readonly copyText = computed(() => {
+    const own = this.printed();
+    return own ? adhkarPlainText(own) : this.texts().map((t) => t.body).join('<p></p>');
+  });
 
-  /** The source under a copied hadith: the collection, the book, the number, its grades and its page on sunnah.com. */
+  /** The source under a copied hadith: the collection, the book, the number, its grades and its address. */
   protected readonly copySource = computed(() => {
     const grades = [...this.texts().flatMap((t) => t.grades), ...this.otherGrades()]
       .map((g) => (g.gradedBy ? `${g.grade} — ${g.gradedBy}` : g.grade));

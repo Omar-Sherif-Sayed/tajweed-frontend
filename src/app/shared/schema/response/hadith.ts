@@ -1,3 +1,4 @@
+import { DtoAdhkarQuran } from './adhkar';
 import { DtoCredit } from './credit';
 
 /** A word and its meaning, as HadeethEnc gives it (`DtoWordMeaning`). */
@@ -98,9 +99,23 @@ export interface DtoHadithPage {
   readonly credit: DtoCredit;
 }
 
-/** One of sunnah.com's hadith collections (`DtoHadithCollection`). */
+/** The printed edition of a collection that is not sunnah.com's (`DtoHadithEdition`). */
+export interface DtoHadithEdition {
+  /** The book's author. */
+  readonly author: string;
+  /** Who narrates it from him, or null. */
+  readonly narrator: string | null;
+  /** The edition the text follows. */
+  readonly edition: string;
+  /** The page of its copy. */
+  readonly sourceUrl: string;
+  /** Its licence, and what was left out of it. */
+  readonly notice: string;
+}
+
+/** A hadith collection: one of sunnah.com's, or a book of its own edition (`DtoHadithCollection`). */
 export interface DtoHadithCollection {
-  /** sunnah.com's name of it (`bukhari`), used in the paths. */
+  /** Its name (`bukhari`, `muwatta-yahya`), used in the paths. */
   readonly name: string;
   /** Its Arabic title, or null. */
   readonly titleAr: string | null;
@@ -114,6 +129,8 @@ export interface DtoHadithCollection {
   readonly hadithCount: number;
   /** The hadiths sunnah.com says it has, or null. */
   readonly totalHadith: number | null;
+  /** Its edition when it is not sunnah.com's; null, or missing from an older backend, for sunnah.com's. */
+  readonly edition?: DtoHadithEdition | null;
 }
 
 /** The collections (`GET /v1/hadith-collections` — `DtoHadithCollections`). */
@@ -166,24 +183,28 @@ export interface DtoCollectionHadithText {
   readonly chapterNumber: string | null;
   /** The chapter's title, or null. */
   readonly chapterTitle: string | null;
-  /** The text (HTML as received). */
+  /** The text: sunnah.com's HTML as received, or a book's own plain text with its Quran between ﴿ ﴾. */
   readonly body: string;
   /** Every grade, in sunnah.com's order. */
   readonly grades: readonly DtoHadithGrade[];
   /** sunnah.com's id of this text, or null. */
   readonly urn: number | null;
+  /** The Quran passages of a plain text; null, or missing from an older backend, for sunnah.com's HTML. */
+  readonly quran?: readonly DtoAdhkarQuran[] | null;
 }
 
 /** A hadith of a collection (`DtoCollectionHadith`). */
 export interface DtoCollectionHadith {
-  /** Its number in the collection (a text: `1`, `8a`). */
-  readonly number: string;
+  /** Its number in the collection (a text: `1`, `8a`), or null when it has none. */
+  readonly number: string | null;
   /** Its chapter's id, or null. */
   readonly chapterKey: string | null;
   /** Its texts, Arabic first. */
   readonly texts: readonly DtoCollectionHadithText[];
-  /** Its page on sunnah.com. */
+  /** Its page on sunnah.com, or its book's page when the book is not sunnah.com's. */
   readonly sourceUrl: string;
+  /** Its page in the printed edition, or null. */
+  readonly page?: number | null;
 }
 
 /** Where a hadith stands: a book of a collection (`DtoHadithPlace`). */

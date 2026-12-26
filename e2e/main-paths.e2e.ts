@@ -491,6 +491,22 @@ test('the hadiths are searched in every book at once, in one book and among the 
   await expect(page.locator('tj-hadith-results a[href*="/hadith/"]').first()).toBeVisible();
 });
 
+test('the books of hadith of their own editions stand beside the others: read, searched, with their licence', { tag: '@content' }, async ({ page }) => {
+  await page.goto('/ar/hadith');
+  await expect(page.locator('tj-hadith-books')).toContainText('OpenITI');
+  await page.locator('tj-hadith-books a[href$="/hadith/collections/sunan-darimi"]').click();
+  await expect(page.locator('tj-hadith-source')).toContainText('OpenITI');
+  // The introduction has no number of its own: its address is 0.
+  await page.goto('/ar/hadith/collections/sunan-darimi/0');
+  const card = page.locator('tj-hadith-card').first();
+  await expect(card.locator('tj-adhkar-text')).toBeVisible();
+  await expect(card.locator('a[href^="https://shamela.ws/"]')).toBeVisible();
+  // Searched alone, by a hadith's number.
+  await page.goto('/ar/hadith/collections/muwatta-yahya?q=%D9%A1');
+  await expect(page.locator('tj-hadith-card').first()).toBeVisible();
+  await expect(page.locator('tj-hadith-results')).toContainText('OpenITI');
+});
+
 test('the Names of Allah are also listed as two books of hadith have them, one or all together', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/names');
   await page.getByRole('button', { name: 'جامع الترمذي' }).click();

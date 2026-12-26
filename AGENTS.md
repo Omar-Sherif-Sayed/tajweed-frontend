@@ -192,6 +192,9 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   (the text itself never changes). A hadith of a book is `hadith-card`: the text as received, its body as HTML (sunnah.com's markup, never edited), every
   grade with who gave it, its page on sunnah.com. An Arabic interface shows the Arabic text, any other every language received. **sunnah.com writes most
   grades beside the English text only** (al-Tirmidhi, al-Nasa'i, Ibn Majah, Ahmad): `hadith-grades.ts` shows them under the Arabic too — a hadith is never shown without its source's grade.
+- **The books of hadith of their own editions** (F13, 2026-12-27): Malik's Muwatta and al-Darimi are collections like the others, whose `edition` is not null. `tj-hadith-card` draws their plain
+  text with `tj-adhkar-text` (`texts[].quran` given), sunnah.com's HTML as before; `tj-hadith-source` closes a book's pages with its edition and the licence line `names.openiti`, which the list and the
+  search results also show when such a book is there. The introduction's address is `0`; a hadith may have no number; no grade is given, and the page says nothing in its place.
 - **The reciter of the memorisation** (F30, 2026-12-26): `RecitationChoice.hifzId`, apart from the one chosen for listening and following it until chosen; only
   whole recitations in Hafs that can play from an ayah to an ayah.
 - **The Names in several books** (F39, `/names?list=tirmidhi|ibnmajah|all`; 2026-12-26): `component/duas/name-lists`, from the hadith itself, not numbered, with the hadith and its grades below.

@@ -47,6 +47,11 @@ export class HadithBooksComponent {
     ].filter((g) => g.books.length);
   });
 
+  /** The books that are not sunnah.com's, for their licence; empty when there is none. */
+  protected readonly own = computed(() =>
+    (this.collections.data()?.collections ?? []).filter((c) => c.edition).map((c) => `«${c.titleAr}»`).join('، '),
+  );
+
   /**
    * A number in the interface language.
    *

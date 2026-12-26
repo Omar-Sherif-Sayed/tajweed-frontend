@@ -22,7 +22,7 @@ no login, no tracking.
 > Under an ayah's words, the meanings of the difficult ones, from two named books. `/guide` explains every section and how to use it, in the 22 languages.
 > The Quran includes the index and **the printed pages — two pages like an open mushaf, the 1405H lines, framed and ornamented as printed, in the King Fahd Complex's letter shapes (QCF V1, Quran fonts provided by Quran Foundation)** — and the reader by surah, ayah markers, the actions on an ayah or a range, its tafsirs; Quran search;
 > recitation with the reciter picker and uninterrupted playback (one surah, a range with repeat, or to the end and
-> again from Al-Fatihah); Quran radio; hadith (HadeethEnc, and the collections from sunnah.com); prayer times, the last third of the night, the Qibla and the
+> again from Al-Fatihah); Quran radio; hadith (HadeethEnc, and the collections from sunnah.com, Malik's Muwatta and al-Darimi); prayer times, the last third of the night, the Qibla and the
 > Hijri calendar, calculated on your device; memorisation, the khatma, notes, sharing an ayah, the prayer and fasting
 > tracker, kids, the Zakat calculator (Egypt's and Saudi Arabia's rulings side by side), the virtues, the blessed days,
 > the adhkar of «حصن المسلم» with a counter and of al-Nawawi's «الأذكار», searched in one book or both, the duas, the ruqyah and the 99 Names of Allah with their explanation, by the same author and in two older books, the misbaha, nearby mosques (OpenStreetMap), the translation of the meanings in 20 languages from QuranEnc and the Quran Foundation, side by side, each with its source, the adhkar and virtues readable without their tashkeel, every text with size, copy, share and print,

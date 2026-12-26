@@ -145,6 +145,9 @@ export class HadithResultsComponent {
     }),
   );
 
+  /** Whether a hadith shown is from a book that is not sunnah.com's, whose licence is then named. */
+  protected readonly own = computed(() => (this.books.data()?.pages ?? []).some((p) => p.hits.some((h) => h.hadith.texts.some((t) => t.quran))));
+
   /** The results of all the collections together. */
   protected readonly allBooks = computed(() => this.found().reduce((sum, c) => sum + c.count, 0));
 

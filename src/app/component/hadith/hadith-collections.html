@@ -37,7 +37,7 @@
         </li>
       }
     </ul>
-    <p class="design-meta mt-6"><a [href]="d.credit.url" rel="noopener" class="underline">{{ d.credit.name }}</a></p>
+    <tj-hadith-source class="mt-6 block" [collection]="d.collection" [credit]="d.credit" />
     }
   }
 } @else {
@@ -69,7 +69,7 @@
         {{ 'search.more' | translate }}
       </tj-button>
     }
-    <p class="design-meta mt-6"><a [href]="first.credit.url" rel="noopener" class="underline">{{ first.credit.name }}</a></p>
+    <tj-hadith-source class="mt-6 block" [collection]="first.collection" [credit]="first.credit" />
     }
   }
 }
