@@ -1,0 +1,11 @@
+# What the image does not need. The King Fahd page fonts stay out of every image (their terms): the server mounts them.
+.angular
+.git
+.github
+.idea
+dist
+e2e
+node_modules
+playwright-report
+public/qf-fonts
+test-results

@@ -1,5 +1,5 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, REQUEST } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '@environment/environment';
 import { BaseResponse } from '@shared/schema/response/general';
@@ -9,6 +9,9 @@ import { SettingsService } from '@shared/service/settings.service';
  * Calls the backend (`tajweed-backend/docs/api/client-guide.md`): `GET` only, `Accept-Language` from the visitor's
  * language, the envelope's `data` returned. During SSR the answers travel to the browser with the page (Angular's HTTP
  * transfer cache), so the browser does not ask again.
+ *
+ * On the server the visitor's address, as the reverse proxy gave it, is passed on, so that the backend's limit counts each
+ * visitor and not the web server for all of them. It is kept nowhere.
  */
 @Injectable({ providedIn: 'root' })
 export class ApiClient {
@@ -18,6 +21,9 @@ export class ApiClient {
   /** The visitor's language. */
   private readonly settings = inject(SettingsService);
 
+  /** The visitor's address behind the reverse proxy; only on the server (`NG_TRUST_PROXY_HEADERS`). */
+  private readonly visitor = inject(REQUEST, { optional: true })?.headers.get('x-forwarded-for');
+
   /**
    * One `GET`.
    *
@@ -26,7 +32,10 @@ export class ApiClient {
    * @returns the answer's `data`
    */
   get<T>(path: string): Promise<T> {
-    const headers = new HttpHeaders({ 'Accept-Language': this.settings.preferences().lang });
+    let headers = new HttpHeaders({ 'Accept-Language': this.settings.preferences().lang });
+    if (this.visitor) {
+      headers = headers.set('X-Forwarded-For', this.visitor);
+    }
     return firstValueFrom(this.http.get<BaseResponse<T>>(environment.apiUrl + path, { headers })).then((r) => r.data);
   }
 }

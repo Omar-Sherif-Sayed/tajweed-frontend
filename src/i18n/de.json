@@ -7,7 +7,7 @@
     "language": "Sprache · Language",
     "chooseLanguage": "Sprache wählen · Choose language",
     "nLanguages": "{{n}} Sprachen",
-    "deviceLanguage": "Sprache deines Geräts",
+    "deviceLanguage": "Sprache Ihres Geräts",
     "allLanguages": "Alle Sprachen",
     "searchLanguages": "Suchen: Deutsch, English, اردو…",
     "rightToLeft": "von rechts nach links",
@@ -17,8 +17,8 @@
     "night": "Nacht",
     "example": "Beispiel · Al-Fatiha",
     "start": "Los geht's",
-    "later": "Du kannst das später in den Einstellungen ändern",
-    "draft": "Übersetzung der Oberfläche durch das Projekt. Einen Fehler gefunden? Melde ihn auf GitHub."
+    "later": "Sie können das später in den Einstellungen ändern",
+    "draft": "Übersetzung der Oberfläche durch das Projekt. Einen Fehler gefunden? Melden Sie ihn auf GitHub."
   },
   "home": {
     "quran": "Koran",
@@ -27,7 +27,7 @@
     "continue": "Weiterlesen",
     "resume": "Fortsetzen",
     "hijriDate": "Hidschri-Datum",
-    "localTime": "Die Uhrzeit, wo du bist"
+    "localTime": "Die Uhrzeit, wo Sie sind"
   },
   "nav": {
     "quran": "Koran",
@@ -77,7 +77,7 @@
     "find": "Name oder Nummer einer Sure, ein Wort, ein Vers wie 2:255 oder eine Seitenzahl"
   },
   "search": {
-    "placeholder": "Suche ein Wort, eine Sure oder eine Versnummer",
+    "placeholder": "Suchen Sie ein Wort, eine Sure oder eine Versnummer",
     "results": "{{n}} Treffer",
     "kindWord": "Ein Wort, mit oder ohne Vokalzeichen",
     "kindSurah": "Name oder Nummer der Sure",
@@ -106,13 +106,13 @@
     "review": "Wiederholen",
     "memorise": "Auswendig lernen",
     "reflect": "Nachdenken",
-    "local": "Nur auf deinem Gerät gespeichert",
+    "local": "Nur auf Ihrem Gerät gespeichert",
     "tintNote": "Die Farbe umfasst den Vers und seine Nummer."
   },
   "common": {
     "report": "Fehler melden",
     "play": "Abspielen",
-    "device": "Nur auf deinem Gerät gespeichert",
+    "device": "Nur auf Ihrem Gerät gespeichert",
     "online": "Benötigt eine Internetverbindung",
     "noRemind": "Keine Erinnerung — die einzige Benachrichtigung ist der Adhan.",
     "close": "Schließen",
@@ -186,7 +186,7 @@
     "next": "Nächstes Gebet",
     "method": "Berechnungsmethode der Gebetszeiten",
     "asrTime": "Asr-Zeit",
-    "calcNote": "Die Zeiten werden auf deinem Gerät aus deinem Standort berechnet; dein Standort wird nie an einen Server gesendet. Die Methode richtet sich automatisch nach deinem Land, und du kannst sie ändern.",
+    "calcNote": "Die Zeiten werden auf Ihrem Gerät aus Ihrem Standort berechnet; Ihr Standort wird nie an einen Server gesendet. Die Methode richtet sich automatisch nach Ihrem Land, und Sie können sie ändern.",
     "lastThird": "Das letzte Drittel der Nacht",
     "lastThirdStarts": "Das letzte Drittel beginnt um",
     "lastThirdFrom": "Von Maghrib ({{a}}) bis Fadschr ({{b}})",
@@ -218,7 +218,7 @@
   },
   "hijri": {
     "adjust": "Korrektur: {{n}}",
-    "note": "Umm-al-Qura-Kalender. Verschiebe ihn um ein bis zwei Tage, passend zur Bekanntgabe deines Landes."
+    "note": "Umm-al-Qura-Kalender. Verschieben Sie ihn um ein bis zwei Tage, passend zur Bekanntgabe Ihres Landes."
   },
   "hifz": {
     "hide": "Wörter ausblenden, um sich zu prüfen",
@@ -228,7 +228,7 @@
     "from": "Ab Vers",
     "to": "Bis Vers",
     "keep": "Diesen Abschnitt habe ich auswendig gelernt",
-    "reveal": "Tippe auf ein verborgenes Wort, um es zu zeigen.",
+    "reveal": "Tippen Sie auf ein verborgenes Wort, um es zu zeigen.",
     "showWord": "Wort zeigen",
     "none": "Noch kein Abschnitt auswendig gelernt.",
     "next": "Nächste Wiederholung: {{d}}",
@@ -242,14 +242,14 @@
     "progress": "{{p}} % gelesen",
     "open": "Portion öffnen",
     "read": "Diese Portion habe ich gelesen",
-    "finished": "Die Khatma ist vollendet — möge Allah sie von dir annehmen",
+    "finished": "Die Khatma ist vollendet — möge Allah sie von Ihnen annehmen",
     "restart": "Neue Khatma beginnen",
     "start": "Khatma beginnen"
   },
   "notes": {
     "add": "Notiz hinzufügen",
-    "empty": "Noch keine Notizen. Füge eine über die Aktionen eines Verses hinzu (tippe auf den Vers).",
-    "placeholder": "Deine Notiz…",
+    "empty": "Noch keine Notizen. Fügen Sie eine über die Aktionen eines Verses hinzu (tippen Sie auf den Vers).",
+    "placeholder": "Ihre Notiz…",
     "save": "Speichern"
   },
   "share": {
@@ -563,7 +563,7 @@
     "choose": "Bücher auswählen",
     "volume": "Band {{v}}",
     "words": "Wortbedeutungen",
-    "wordsHint": "Tippe auf ein Wort, um seine Wurzel im Wörterbuch zu öffnen.",
+    "wordsHint": "Tippen Sie auf ein Wort, um seine Wurzel im Wörterbuch zu öffnen.",
     "inQuran": "Im Koran",
     "ayahCount": "Verse: {{n}}",
     "rootSource": "Die Wurzeln stammen aus dieser Quelle, einzelne können falsch sein:",
@@ -579,7 +579,7 @@
   },
   "guide": {
     "intro": "Was jeder Bereich bietet und wie man ihn benutzt. Drücken Sie auf den Namen eines Bereichs, um ihn zu öffnen.",
-    "f2": "Der Koran auf den Seiten des Mushafs von Medina oder Sure für Sure.\nWählen Sie im Verzeichnis eine Sure oder einen Dschuz, oder schreiben Sie den Namen einer Sure, einen Vers wie 2:255 oder eine Seitenzahl.\nBlättern Sie mit [reader.previousPage] und [reader.nextPage]; [reader.bySurah] zeigt die Sure als fortlaufenden Text.\nIn der Sure können Sie den Text vergrößern oder verkleinern, mit [actions.listen] zuhören und [reader.translation] anzeigen.",
+    "f2": "Der Koran auf den Seiten des Mushafs von Medina oder Sure für Sure.\nWählen Sie im Verzeichnis eine Sure oder einen Juz, oder schreiben Sie den Namen einer Sure, einen Vers wie 2:255 oder eine Seitenzahl.\nBlättern Sie mit [reader.previousPage] und [reader.nextPage]; [reader.bySurah] zeigt die Sure als fortlaufenden Text.\nIn der Sure können Sie den Text vergrößern oder verkleinern, mit [actions.listen] zuhören und [reader.translation] anzeigen.",
     "f16": "Findet ein Wort, eine Sure oder einen Vers.\nSchreiben Sie ein Wort mit oder ohne Taschkil, den Namen einer Sure oder eine Versnummer wie 2:255.\nDrücken Sie [search.openAyah], um den Vers an seiner Stelle zu lesen.",
     "f5": "Die Tafsire eines Verses, jeder unter dem Namen seines Buches und Verfassers.\nDrücken Sie im Mushaf auf den Vers, dann auf [actions.allTafsirs].",
     "f25": "Färben Sie einen Vers, um zu ihm zurückzukehren: zum Wiederholen, Auswendiglernen oder Nachdenken.\nDrücken Sie auf den Vers und wählen Sie unter [markers.title] eine Farbe.\n[actions.removeMarker] stellt ihn wieder her.",
@@ -677,7 +677,7 @@
   "d6_note_mountains": "Weiß, Rot und tiefes Schwarz — drei Farben aus einem Vers, mit dem höchsten Kontrast, für Sonnenlicht und schwache Augen.",
   "d6_note_sinwan": "Benachbarte Felder, mit einem Wasser getränkt: Palmen aus einer Wurzel und eine Palme für sich, eine Salzfläche, auf der nichts wächst, Saaten und Reben. Der Hintergrund hat die Farbe der Salzfläche, die Schaltflächen die der Traube, die Punkte die der roten Dattel, das Gebet das Grün der Palme.",
   "d6_open_tafsir": "Ihr Tafsir in der App",
-  "d6_points": "Tippe auf einen Punkt der Zeichnung, um die Farbe zu sehen, die von dort stammt.",
+  "d6_points": "Tippen Sie auf einen Punkt der Zeichnung, um die Farbe zu sehen, die von dort stammt.",
   "d6_surah": "Sure {{name}}",
   "d6_why_sub": "Jede Farbe ist nach einem Wort des Korans oder eines authentischen Hadith benannt.",
   "d7_note_taybah": "Taiba ist ein Name für Medina. Die Farben erinnern an die hohen Dattelpalmen der Stadt und ihre Früchte.",

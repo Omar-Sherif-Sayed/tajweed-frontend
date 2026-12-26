@@ -98,7 +98,7 @@
     "copy": "Copia il versetto",
     "copied": "Copiato",
     "to": "Fino al versetto",
-    "removeMarker": "Rimuovi il segno",
+    "removeMarker": "Rimuovi il segnalibro",
     "share": "Condividi come testo"
   },
   "markers": {
@@ -225,8 +225,8 @@
     "review": "Piano di ripasso",
     "progress": "Memorizzati: {{n}} di {{m}} versetti",
     "days": "Oggi · dopo 1 giorno · dopo 3 giorni · dopo 7 giorni",
-    "from": "Dall'ayah",
-    "to": "All'ayah",
+    "from": "Dal versetto",
+    "to": "Al versetto",
     "keep": "Ho memorizzato questo brano",
     "reveal": "Tocca una parola nascosta per mostrarla.",
     "showWord": "Mostra la parola",
@@ -248,7 +248,7 @@
   },
   "notes": {
     "add": "Aggiungi una nota",
-    "empty": "Ancora nessuna nota. Aggiungine una dalle azioni dell'ayah (tocca l'ayah).",
+    "empty": "Ancora nessuna nota. Aggiungine una dalle azioni del versetto (tocca il versetto).",
     "placeholder": "La tua nota…",
     "save": "Salva"
   },

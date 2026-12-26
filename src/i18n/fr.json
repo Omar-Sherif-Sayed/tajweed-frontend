@@ -98,7 +98,7 @@
     "copy": "Copier le verset",
     "copied": "Copié",
     "to": "Jusqu’au verset",
-    "removeMarker": "Retirer le marqueur",
+    "removeMarker": "Retirer le signet",
     "share": "Partager en texte"
   },
   "markers": {
@@ -225,8 +225,8 @@
     "review": "Plan de révision",
     "progress": "Mémorisés : {{n}} sur {{m}} versets",
     "days": "Aujourd'hui · après 1 jour · après 3 jours · après 7 jours",
-    "from": "De l'ayah",
-    "to": "À l'ayah",
+    "from": "Du verset",
+    "to": "Au verset",
     "keep": "J'ai mémorisé ce passage",
     "reveal": "Touchez un mot caché pour l'afficher.",
     "showWord": "Afficher le mot",
@@ -242,13 +242,13 @@
     "progress": "{{p}} % lu",
     "open": "Ouvrir la portion",
     "read": "J'ai lu cette portion",
-    "finished": "La khatma est achevée — qu'Allah l'accepte de toi",
+    "finished": "La khatma est achevée — qu'Allah l'accepte de vous",
     "restart": "Commencer une nouvelle khatma",
     "start": "Commencer la khatma"
   },
   "notes": {
     "add": "Ajouter une note",
-    "empty": "Aucune note pour l'instant. Ajoutez-en une depuis les actions de l'ayah (touchez l'ayah).",
+    "empty": "Aucune note pour l'instant. Ajoutez-en une depuis les actions du verset (touchez le verset).",
     "placeholder": "Votre note…",
     "save": "Enregistrer"
   },
@@ -597,7 +597,7 @@
     "f35": "Les prochaines dates des jours de mérite, comme Arafah, Achoura et les jours blancs.\nSous chaque jour se trouvent les thèmes de ses hadiths : appuyez sur l’un d’eux pour les lire.",
     "f37": "Marquez vos prières et vos jeûnes des sept derniers jours.\nAppuyez sur la case de la prière ou du jeûne à son jour ; appuyez encore pour l’effacer.\nCela ne quitte jamais votre appareil.",
     "f46": "Les mosquées autour de vous, avec la distance et la direction de chacune.\nIndiquez votre lieu. La première recherche dans une zone peut prendre une minute ou deux.\n[mosques.onOsm] ouvre la mosquée sur la carte.",
-    "f12": "Les invocations de « Hisn al-Muslim », comme dans le livre.\nChoisissez un chapitre, ou cherchez-en un.\nAppuyez sur le cercle pour compter ; quand le nombre est atteint, le dhikr suivant s’ouvre seul.\nAu-dessus du texte : tashkil, taille du texte, copie, partage et impression.",
+    "f12": "Les adhkar de « Hisn al-Muslim », comme dans le livre.\nChoisissez un chapitre, ou cherchez-en un.\nAppuyez sur le cercle pour compter ; quand le nombre est atteint, le dhikr suivant s’ouvre seul.\nAu-dessus du texte : tashkil, taille du texte, copie, partage et impression.",
     "f24": "Compte votre dhikr.\nChoisissez le nombre, puis appuyez sur le cercle à chaque dhikr. [misbaha.reset] recommence.",
     "f30": "Vous aide à mémoriser un passage du Coran et à le réviser.\nChoisissez la sourate, les versets et la répétition, puis [common.play].\nUtilisez [hifz.hide], puis appuyez sur un mot caché pour l’afficher.\n[hifz.keep] ajoute le passage au programme de révision ; après chaque révision, appuyez sur [hifz.reviewed].",
     "f31": "Répartit le mushaf sur les jours que vous choisissez.\nChoisissez le nombre de jours, puis appuyez sur [khatma.start].\nChaque jour : [khatma.open], lisez, puis [khatma.read].",

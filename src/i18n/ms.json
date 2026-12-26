@@ -84,7 +84,7 @@
     "kindAyah": "Nombor ayat, cth. 2:255",
     "noResults": "Tiada hasil.",
     "withTashkeel": "Anda menaip baris, jadi ia mesti sepadan.",
-    "more": "Lagi hasil",
+    "more": "Lebih banyak hasil",
     "openAyah": "Buka ayat"
   },
   "actions": {
@@ -558,7 +558,7 @@
       "gharib": "Kata jarang dalam al-Quran dan hadis",
       "terms": "Istilah",
       "topics": "Tema dan perbezaan makna",
-      "colloquial": "Bahasa pasar"
+      "colloquial": "Bahasa pertuturan harian"
     },
     "choose": "Pilih kitab",
     "volume": "Jilid {{v}}",

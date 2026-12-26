@@ -242,9 +242,9 @@
     "progress": "{{p}}% leído",
     "open": "Abrir la porción",
     "read": "He leído esta porción",
-    "finished": "El jatm está completo — que Allah lo acepte de ti",
-    "restart": "Empezar un nuevo jatm",
-    "start": "Empezar el jatm"
+    "finished": "La jatma está completa — que Allah la acepte de ti",
+    "restart": "Empezar una nueva jatma",
+    "start": "Empezar la jatma"
   },
   "notes": {
     "add": "Añadir una nota",
@@ -290,7 +290,7 @@
     "noInheritance": "No hay calculadora de herencia: la herencia necesita un sabio.",
     "intro": "La norma de cada organismo se muestra bajo su nombre, con sus fetuas; la aplicación no elige entre ellas.",
     "scope": "Solo para dinero y ahorros; el oro, las joyas, las mercancías y las deudas tienen sus propias normas en las fetuas.",
-    "prices": "Escriba los precios de hoy en su moneda; la aplicación no obtiene precios.",
+    "prices": "Escribe los precios de hoy en tu moneda; la aplicación no obtiene precios.",
     "gold21": "Un gramo de oro de 21 quilates",
     "gold24": "Un gramo de oro puro (24 quilates)",
     "silver": "Un gramo de plata pura",
@@ -301,7 +301,7 @@
     "saudiGrams": "Los gramos son los de Ibn Uzaimín y los seminarios sobre cuestiones actuales del zakat; el jeque Ibn Baz fijó el nisab del oro en 92 gramos.",
     "rate": "Cuando el dinero alcanza el nisab y pasa sobre él un año hégira completo: 2,5 %.",
     "nisab": "Nisab hoy",
-    "needPrices": "Escriba los precios de arriba para ver el nisab.",
+    "needPrices": "Escribe los precios de arriba para ver el nisab.",
     "below": "Por debajo del nisab — no se debe zakat.",
     "fatwas": "Las fetuas"
   },
@@ -471,7 +471,7 @@
     "languages": "La política de privacidad se publica en árabe e inglés."
   },
   "islamicDays": {
-    "note": "La próxima fecha de cada día en el calendario Umm al-Qura con su ajuste, y sus capítulos de hadices en HadeethEnc.",
+    "note": "La próxima fecha de cada día en el calendario Umm al-Qura con tu ajuste, y sus capítulos de hadices en HadeethEnc.",
     "ramadan": "El comienzo de Ramadán",
     "lastTen": "Las últimas diez noches de Ramadán",
     "eidFitr": "Eid al-Fitr",
@@ -484,8 +484,8 @@
     "friday": "El viernes"
   },
   "mosques": {
-    "privacy": "Su ubicación se queda en su dispositivo; a nuestro servidor solo se le piden los cuadros de alrededor (unos 110 km) y las distancias se miden aquí.",
-    "unavailable": "No se pueden leer las mezquitas ahora; inténtelo de nuevo en breve.",
+    "privacy": "Tu ubicación se queda en tu dispositivo; a nuestro servidor solo se le piden los cuadros de alrededor (unos 110 km) y las distancias se miden aquí.",
+    "unavailable": "No se pueden leer las mezquitas ahora; inténtalo de nuevo en breve.",
     "none": "No hay ninguna mezquita en OpenStreetMap alrededor de este lugar.",
     "unnamed": "Mezquita sin nombre en el mapa",
     "onOsm": "En OpenStreetMap",
@@ -521,7 +521,7 @@
     "page": "Página {{n}} de la edición del autor",
     "onSunnah": "Este dhikr en sunnah.com",
     "english": "Traducción inglesa de sunnah.com",
-    "tap": "Toque para contar",
+    "tap": "Toca para contar",
     "chapterDone": "Ha terminado los adhkar de este capítulo.",
     "next": "Dhikr siguiente",
     "previous": "Dhikr anterior",
@@ -606,7 +606,7 @@
     "f29": "Los méritos de la oración, las suras y el dhikr, solo de hadices auténticos.\nPulsa un tema para ver sus hadices, y un hadiz para leerlo entero.",
     "f52": "Diccionarios del árabe y libros sobre las palabras raras del Corán y del hadiz, tal como los escribieron sus autores.\nEscribe una raíz, una palabra o una frase, con o sin tashkil, y pulsa [common.search].\nBusca en todos los libros, en un tipo, o con [dictionary.choose].\n[dictionary.browse]: elige una letra y luego una raíz.\nLa entrada muestra las aleyas que tienen su raíz: pulsa una para abrirla.",
     "f41": "Suras cortas para escuchar y repetir, y las letras árabes.\nElige el recitador y pulsa una sura.",
-    "f42": "Calcula el azaque del dinero y los ahorros.\nEscribe los precios de hoy del oro y la plata, y luego lo que tienes.\nEl resultado sale bajo el nombre de cada institución de fetuas, con sus fetuas.",
+    "f42": "Calcula el zakat del dinero y los ahorros.\nEscribe los precios de hoy del oro y la plata, y luego lo que tienes.\nEl resultado sale bajo el nombre de cada institución de fetuas, con sus fetuas.",
     "f1": "La aplicación está en 22 idiomas.\nElige el tuyo en [nav.settings].",
     "f18": "Día o noche, y los colores que te gusten.\nEl sol o la luna de arriba cambia entre día y noche; los colores están en [nav.settings].",
     "f47": "No hay cuentas: un solo archivo guarda tus ajustes, marcas, notas y progreso.\nEn [nav.settings] pulsa [settings.export], y en el otro dispositivo [settings.import].",
@@ -673,7 +673,7 @@
   "d6_from_quran": "Del Corán",
   "d6_from_sunnah": "De la Sunna",
   "d6_logo": "El logotipo",
-  "d6_logo_note": "Un arco de luz que se eleva sobre el horizonte, con cinco rayos cortos: recuerda el alba (89:1, 81:18) y la primera luz de la revelación en Hira (Sahih al-Bujari 3). No contiene ninguna palabra del Corán ni ningún nombre de Al-lah.",
+  "d6_logo_note": "Un arco de luz que se eleva sobre el horizonte, con cinco rayos cortos: recuerda el alba (89:1, 81:18) y la primera luz de la revelación en Hira (Sahih al-Bujari 3). No contiene ninguna palabra del Corán ni ningún nombre de Allah.",
   "d6_note_mountains": "Blanco, rojo y negro intenso — tres colores de una sola aleya, con el mayor contraste, para la luz del sol y la vista débil.",
   "d6_note_sinwan": "Parcelas vecinas regadas con una misma agua: palmeras de una sola raíz y una palmera sola, un salitral donde nada crece, cultivos y vides. El fondo toma el color del salitral, los botones el de la uva, los puntos el del dátil rojo y la oración el verde de la palmera.",
   "d6_open_tafsir": "Su tafsir en la aplicación",

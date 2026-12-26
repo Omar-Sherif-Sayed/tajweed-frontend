@@ -54,6 +54,7 @@ others; Arabic, Urdu, Persian and Pashto are shown right to left.
 | `npx ng lint` | checks the code (0 errors; a comment on everything) |
 | `npx ng test --watch=false` | runs the unit tests |
 | `npx ng build` | builds the production version with its server (`dist/`) |
+| `docker build --build-arg API_URL=https://api.example.org -t tajweed-frontend .` | builds the production image; the whole server is in [`docs/deployment`](https://github.com/Omar-Sherif-Sayed/tajweed-docs/tree/main/docs/deployment) of `tajweed-docs` |
 | `node tools/sync-design.mjs` | copies the design's texts, colours, icons, design references and responsive paintings from `../tajweed-docs` |
 
 ## The plan and the rules

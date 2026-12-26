@@ -78,7 +78,7 @@ src/
   styles/fonts.css             the fonts of every page; styles/fonts/<code>.css: one script's fonts, loaded only with
                                its language (angular.json: bundleName font-<code>, inject false)
   i18n/<code>.json             GENERATED: the interface texts of the 22 languages
-  environments/                apiUrl: production (set at release) and development (http://localhost:8080)
+  environments/                apiUrl: production (a placeholder the Dockerfile replaces, API_URL) and development (http://localhost:8080)
   app/
     app.config.ts              zoneless, router, hydration, HttpClient on fetch, TanStack Query, ngx-translate
     app.config.server.ts       + server rendering;  app.routes.server.ts: every route rendered per request

@@ -188,7 +188,7 @@
     "asrTime": "İkindi vakti",
     "calcNote": "Vakitler cihazınızda konumunuza göre hesaplanır; konumunuz hiçbir zaman bir sunucuya gönderilmez. Yöntem ülkenize göre otomatik seçilir ve değiştirebilirsiniz.",
     "lastThird": "Gecenin son üçte biri",
-    "lastThirdStarts": "Son üçte bir başlar",
+    "lastThirdStarts": "Son üçte birin başlangıcı",
     "lastThirdFrom": "Akşam ({{a}}) ile sabah ({{b}}) arası",
     "useLocation": "Konumumu kullan",
     "noLocation": "Konum kullanılamıyor. Tarayıcıda izin verin veya aşağıya girin.",
@@ -209,7 +209,7 @@
     "asrStandard": "Şâfiî, Mâlikî ve Hanbelî",
     "asrHanafi": "Hanefî",
     "in": "{{h}} sa {{m}} dk sonra",
-    "choosePlace": "Konumunu seç"
+    "choosePlace": "Konumunuzu seçin"
   },
   "qibla": {
     "degrees": "kuzeyden {{d}}°",
@@ -223,7 +223,7 @@
   "hifz": {
     "hide": "Kendinizi sınamak için kelimeleri gizleyin",
     "review": "Tekrar takvimi",
-    "progress": "Ezberlenen: {{m}} ayetin {{n}}'i",
+    "progress": "Ezberlenen: {{n}} / {{m}} ayet",
     "days": "Bugün · 1 gün sonra · 3 gün sonra · 7 gün sonra",
     "from": "Başlangıç ayeti",
     "to": "Bitiş ayeti",
@@ -266,7 +266,7 @@
   },
   "virtues": {
     "only": "Yalnızca sahih hadisler, kelimesi kelimesine ve dereceleriyle; zayıf rivayetler alınmaz.",
-    "leftOut": "Kaynakça sahih veya hasen sayılmayan {{n}} hadis — çıkarıldı",
+    "leftOut": "Kaynağında sahih veya hasen sayılmayan {{n}} hadis — çıkarıldı",
     "hadeethEnc": "Nebevî Hadisler Ansiklopedisi’nden",
     "hisn": "«Hısnu’l-Müslim»den",
     "hisnNote": "Kitabın bildirdiği zikir faziletleri, kendi sözleri ve tahriciyle.",
