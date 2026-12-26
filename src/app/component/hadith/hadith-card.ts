@@ -1,0 +1,97 @@
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
+import { LocalDigitsPipe } from '@shared/pipes/local-digits.pipe';
+import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
+import { DtoCollectionHadith, DtoCollectionHadithText, DtoHadithPlace } from '@shared/schema/response/hadith';
+import { SettingsService } from '@shared/service/settings.service';
+import { TextDisplayService } from '@shared/service/text-display.service';
+import { markFound } from '@shared/utils/highlight';
+import { displayHtml } from '@shared/utils/tashkeel';
+import { gradesBesideEnglish } from './hadith-grades';
+import { chosenTitle } from './hadith-titles';
+
+/**
+ * One hadith of sunnah.com's collections, whole and as sunnah.com gives it: the Arabic, and for an interface in another
+ * language the English beside it, with every grade and the scholar who gave it, its text tools and its page there. In a
+ * search it also says where it stands, and the words found are tinted. A grade given only beside the English is shown
+ * under the Arabic alone too.
+ */
+@Component({
+  selector: 'tj-hadith-card',
+  imports: [LocalDigitsPipe, TranslatePipe, RouterLink, TextToolbarComponent, TashkeelPipe],
+  templateUrl: './hadith-card.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class HadithCardComponent {
+  /** The hadith. */
+  readonly hadith = input.required<DtoCollectionHadith>();
+
+  /** Its collection and book. */
+  readonly place = input.required<DtoHadithPlace>();
+
+  /** The search that found it, or nothing in a book's own list. */
+  readonly query = input('');
+
+  /** Whether it says where it stands without a search. */
+  readonly placed = input(false);
+
+  /** The interface language. */
+  private readonly settings = inject(SettingsService);
+
+  /** How the visitor reads the texts: the tashkeel and the size. */
+  protected readonly display = inject(TextDisplayService);
+
+  /** The interface language's code. */
+  protected readonly lang = computed(() => this.settings.preferences().lang);
+
+  /** The texts to show: the Arabic always; the others only for an interface not in Arabic. */
+  protected readonly texts = computed<readonly DtoCollectionHadithText[]>(() =>
+    this.lang() === 'ar' ? this.hadith().texts.filter((t) => t.language === 'ar') : this.hadith().texts,
+  );
+
+  /** The grades the Arabic text shown alone would lack. */
+  protected readonly otherGrades = computed(() => (this.lang() === 'ar' ? gradesBesideEnglish(this.hadith().texts) : []));
+
+  /** The collection and the book: «صحيح البخاري · كتاب الإيمان». */
+  protected readonly placeName = computed(() => {
+    const p = this.place();
+    return [chosenTitle(p.titleAr, p.titleEn, this.lang()).text, chosenTitle(p.book.nameAr, p.book.nameEn, this.lang()).text]
+      .filter((x) => x)
+      .join(' · ');
+  });
+
+  /** The language of {@link placeName}. */
+  protected readonly placeLang = computed(() => chosenTitle(this.place().titleAr, this.place().titleEn, this.lang()).lang);
+
+  /** The hadith as copied or shared: its texts, the Arabic first. */
+  protected readonly copyText = computed(() => this.texts().map((t) => t.body).join('<p></p>'));
+
+  /** The source under a copied hadith: the collection, the book, the number, its grades and its page on sunnah.com. */
+  protected readonly copySource = computed(() => {
+    const grades = [...this.texts().flatMap((t) => t.grades), ...this.otherGrades()]
+      .map((g) => (g.gradedBy ? `${g.grade} — ${g.gradedBy}` : g.grade));
+    return [[this.placeName(), this.hadith().number].filter((x) => x).join(' · '), ...grades, this.hadith().sourceUrl].join('\n');
+  });
+
+  /**
+   * Whether a text keeps its tashkeel: the English always; the Arabic follows the hadith section's switch.
+   *
+   * @param language the text's language
+   * @returns whether the marks are shown
+   */
+  protected marks(language: string): boolean {
+    return language !== 'ar' || this.display.shown('hadith');
+  }
+
+  /**
+   * A text as shown: with or without its tashkeel, the words found tinted (Angular still sanitises it).
+   *
+   * @param t the text
+   * @returns its HTML
+   */
+  protected body(t: DtoCollectionHadithText): string {
+    return markFound(displayHtml(t.body, this.marks(t.language)), this.query());
+  }
+}

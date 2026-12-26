@@ -1,0 +1,23 @@
+@if (collections.isPending()) {
+  <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (collections.isError()) {
+  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (collections.data(); as d) {
+  @if (d.collections.length === 0) {
+    <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'hadith.collectionsNotLoaded' | translate }}</p>
+  }
+  @for (g of groups(); track g.label) {
+    <h3 class="design-name mt-5 text-muted">{{ g.label | translate }}</h3>
+    <ul class="design-grid">
+      @for (c of g.books; track c.name) {
+        <li>
+          <a [routerLink]="['/', lang(), 'hadith', 'collections', c.name]" class="design-row h-full">
+            <span class="design-name min-w-0 flex-1" [attr.lang]="c.title.lang">{{ c.title.text }}</span>
+            <span class="design-meta">{{ num(c.count) }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  }
+  <p class="design-meta mt-3"><a [href]="d.credit.url" rel="noopener" class="underline">{{ d.credit.name }}</a></p>
+}

@@ -1,10 +1,10 @@
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { SelectComponent, SelectOption } from '@shared/component/general/select/select';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { DtoAyah } from '@shared/schema/response/quran';
 import { PlayerService } from '@shared/service/audio/player.service';
-import { RecitationChoice } from '@shared/service/audio/recitation-choice';
+import { DEFAULT_RECITATION, RecitationChoice } from '@shared/service/audio/recitation-choice';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
 import { SettingsService } from '@shared/service/settings.service';
@@ -26,7 +26,7 @@ interface DrawnAyah {
 }
 
 /**
- * Memorisation (F30, design 3): choose a range of a surah, listen to it with repeat in the chosen recitation, hide its
+ * Memorisation (F30, design 3): choose a range of a surah and a reciter, listen to it with repeat, hide its
  * words to test yourself (tap a hidden word to show it), and keep the ranges you memorised with a review schedule —
  * today, after 1, 3 and 7 days. The words are the Tanzil text as received (AGENTS.md §6.1); hiding only covers them.
  * Everything is kept on the device; no reminder.
@@ -51,8 +51,11 @@ export class HifzComponent {
   /** The player. */
   private readonly player = inject(PlayerService);
 
-  /** The chosen recitation. */
-  private readonly choice = inject(RecitationChoice);
+  /** The chosen recitations. */
+  protected readonly choice = inject(RecitationChoice);
+
+  /** The interface texts. */
+  private readonly texts = inject(TranslateService);
 
   /** The recitations. */
   private readonly reciters = inject(ReciterService);
@@ -121,6 +124,35 @@ export class HifzComponent {
     (this.surahs.data() ?? []).map((s) => ({ value: s.number, label: `${this.num(s.number)} · ${this.nameOf(s.number)}` })),
   );
 
+  /** The reciters. */
+  private readonly catalogue = injectQuery(() => ({
+    queryKey: ['reciters'],
+    queryFn: () => this.reciters.getReciters(),
+    staleTime: Infinity,
+  }));
+
+  /**
+   * The recitations that can be memorised from: in Hafs, as the text shown, with all the surahs, and playable from an ayah
+   * to an ayah (ayah files or timings) — «محمود خليل الحصري · معلّم».
+   */
+  protected readonly reciterOptions = computed<SelectOption[]>(() => {
+    const arabic = this.lang() === 'ar';
+    return (this.catalogue.data() ?? []).flatMap((r) =>
+      r.recitations
+        .filter((x) => !x.listeningOnly && x.complete && (x.hasTimings || x.provider === 'EVERYAYAH'))
+        .map((x) => ({
+          value: x.id,
+          label: `${arabic ? r.nameAr : r.nameEn} · ${x.style ? String(this.texts.instant(`player.${x.style}`)) : arabic ? x.nameAr : x.nameEn}`,
+        })),
+    );
+  });
+
+  /** The recitation heard: the one chosen for memorising, else the one chosen for listening when it can be, else the first. */
+  protected readonly recitation = computed(() => {
+    const known = new Set(this.reciterOptions().map((o) => o.value));
+    return [this.choice.hifzId(), this.choice.id()].find((id) => id !== null && known.has(id)) ?? DEFAULT_RECITATION;
+  });
+
   /** How many times the range is heard. */
   protected readonly repeatOptions = computed<SelectOption[]>(() =>
     [1, 3, 5, 10, 20].map((n) => ({ value: n, label: `× ${this.num(n)}` })),
@@ -173,7 +205,7 @@ export class HifzComponent {
 
   /** Plays the range in the chosen recitation, repeated. */
   protected async listen(): Promise<void> {
-    const recitation = await this.reciters.getRecitation(this.choice.id());
+    const recitation = await this.reciters.getRecitation(this.recitation());
     await this.player.playRecitation({ recitation, surah: this.surah(), mode: 'range', from: this.from(), to: this.to(), repeat: this.repeat() });
   }
 

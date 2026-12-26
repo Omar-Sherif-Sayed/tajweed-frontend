@@ -166,7 +166,11 @@
     "collectionsNotLoaded": "The books of hadith have not been loaded on the server yet.",
     "books": "Books",
     "number": "Hadith {{n}}",
-    "onSunnahCom": "Its page on sunnah.com"
+    "onSunnahCom": "Its page on sunnah.com",
+    "searchAll": "Search all the hadiths: a word, a sentence or a number",
+    "searchIn": "Search in: {{n}}",
+    "sixBooks": "The six books",
+    "otherBooks": "Other books"
   },
   "sources": {
     "sub": "Everything the app uses, and where it comes from",
@@ -599,10 +603,10 @@
     "f46": "The mosques around you, with the distance and direction of each.\nSet your place. The first search in an area may take a minute or two.\n[mosques.onOsm] opens the mosque on the map.",
     "f12": "The adhkar of «Hisn al-Muslim», as in the book.\nChoose a chapter, or search for one.\nPress the circle to count; when the number is complete, the next dhikr opens by itself.\nThe tools above the text: tashkeel, text size, copy, share and print.",
     "f24": "Counts your dhikr.\nChoose the number, then press the circle with each dhikr. [misbaha.reset] starts again.",
-    "f30": "Helps you memorise a passage of the Quran and review it.\nChoose the surah, the ayahs and the repetition, then [common.play].\nUse [hifz.hide], then press a hidden word to show it.\n[hifz.keep] adds the passage to the review schedule; after each review press [hifz.reviewed].",
+    "f30": "Helps you memorise a passage of the Quran and review it.\nChoose the surah, the ayahs, the reciter and the repetition, then [common.play].\nUse [hifz.hide], then press a hidden word to show it.\n[hifz.keep] adds the passage to the review schedule; after each review press [hifz.reviewed].",
     "f31": "Divides the mushaf over the days you choose.\nChoose the number of days, then press [khatma.start].\nEvery day: [khatma.open], read, then [khatma.read].",
     "f32": "Your own notes on the ayahs, on your device only.\nPress an ayah, then [notes.add]. All your notes are in this section.",
-    "f13": "The hadiths of the Prophet ﷺ with their source.\nIn [hadith.tabEncyclopedia] choose a category, then a hadith, to read its text, grade and explanation.\nIn [hadith.tabCollections] choose the collection, then the book.",
+    "f13": "The hadiths of the Prophet ﷺ with their source.\nIn [hadith.tabEncyclopedia] choose a category, then a hadith, to read its text, grade and explanation.\nIn [hadith.tabCollections] choose the collection, then the book.\n[hadith.searchAll].",
     "f29": "The virtues of prayer, surahs and dhikr, from authentic hadiths only.\nPress a subject to see its hadiths, then a hadith to read it in full.",
     "f52": "Dictionaries of Arabic and books on the rare words of the Quran and hadith, as their authors wrote them.\nType a root, a word or a sentence, with or without tashkeel, then press [common.search].\nSearch in all the books, in one kind, or with [dictionary.choose].\n[dictionary.browse]: choose a letter, then a root.\nAn entry shows the ayahs that have its root: press one to open it.",
     "f41": "Short surahs to listen to and repeat, and the Arabic letters.\nChoose the reciter, then press a surah.",
@@ -616,7 +620,7 @@
     "f53": "This page: every section explained.",
     "f23": "The duas of the Quran and the Sunnah from «ad-Dua min al-Kitab was-Sunnah», as printed, in Arabic.\nChoose [d6_from_quran] or [d6_from_sunnah], or open a chapter of the book.\nSearch the duas by a word or by number.\nOn an ayah’s card: a button plays it in the reciter you chose, and the surah’s name opens it in the mushaf.",
     "f38": "The chapters of «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», as printed, in the book’s order, in Arabic.\nChoose a chapter, or search for one.\nOn an ayah’s card: a button plays it in the reciter you chose, and the surah’s name opens it in the mushaf.\nWhere the book states a count, there is a circle to count.",
-    "f39": "The Names of Allah and their explanation from «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah», as printed, in the book’s order and numbers, in Arabic.\nSearch for a Name, or its number.\nPress a Name for its explanation and evidence. Under a paragraph, the surah’s name opens the ayah in the mushaf.\nBelow the Names, [names.rest]: the introduction, the chapters and the fatwas."
+    "f39": "The Names of Allah and their explanation from «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah», as printed, in the book’s order and numbers, in Arabic.\nAbove the Names choose the book, or [dictionary.allBooks].\nSearch for a Name, or its number.\nPress a Name for its explanation and evidence. Under a paragraph, the surah’s name opens the ayah in the mushaf.\nBelow the Names, [names.rest]: the introduction, the chapters and the fatwas."
   },
   "study": {
     "noMeanings": "Neither book explains a word of this ayah."

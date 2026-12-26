@@ -166,7 +166,11 @@
     "collectionsNotLoaded": "Vitabu vya hadithi bado havijapakiwa kwenye seva.",
     "books": "Vitabu",
     "number": "Hadithi {{n}}",
-    "onSunnahCom": "Ukurasa wake kwenye sunnah.com"
+    "onSunnahCom": "Ukurasa wake kwenye sunnah.com",
+    "searchAll": "Tafuta katika hadithi zote: neno, sentensi au namba",
+    "searchIn": "Tafuta katika: {{n}}",
+    "sixBooks": "Vitabu sita",
+    "otherBooks": "Vitabu vingine"
   },
   "sources": {
     "sub": "Kila kitu ambacho programu inatumia, na kinakotoka",
@@ -599,10 +603,10 @@
     "f46": "Misikiti iliyo karibu nawe, na umbali na mwelekeo wa kila mmoja.\nWeka mahali pako. Utafutaji wa kwanza katika eneo unaweza kuchukua dakika moja au mbili.\n[mosques.onOsm] hufungua msikiti kwenye ramani.",
     "f12": "Adhkari za «Hisnul Muslim», kama zilivyo kitabuni.\nChagua mlango, au utafute.\nBonyeza duara kuhesabu; idadi ikitimia, dhikri inayofuata hufunguka yenyewe.\nJuu ya maandishi: tashkili, ukubwa wa maandishi, kunakili, kushiriki na kuchapisha.",
     "f24": "Huhesabu dhikri zako.\nChagua idadi, kisha bonyeza duara kwa kila dhikri. [misbaha.reset] huanza upya.",
-    "f30": "Hukusaidia kuhifadhi sehemu ya Qur’ani na kuirejea.\nChagua sura, aya na marudio, kisha [common.play].\nTumia [hifz.hide], kisha bonyeza neno lililofichwa ulione.\n[hifz.keep] huongeza sehemu kwenye ratiba ya marejeo; baada ya kila marejeo bonyeza [hifz.reviewed].",
+    "f30": "Hukusaidia kuhifadhi sehemu ya Qur’ani na kuirejea.\nChagua sura, aya, msomaji na marudio, kisha [common.play].\nTumia [hifz.hide], kisha bonyeza neno lililofichwa ulione.\n[hifz.keep] huongeza sehemu kwenye ratiba ya marejeo; baada ya kila marejeo bonyeza [hifz.reviewed].",
     "f31": "Hugawa mus’haf kwa siku unazochagua.\nChagua idadi ya siku, kisha bonyeza [khatma.start].\nKila siku: [khatma.open], soma, kisha [khatma.read].",
     "f32": "Madokezo yako mwenyewe juu ya aya, kwenye kifaa chako tu.\nBonyeza aya, kisha [notes.add]. Madokezo yako yote yapo katika sehemu hii.",
-    "f13": "Hadithi za Mtume ﷺ pamoja na chanzo chake.\nKatika [hadith.tabEncyclopedia] chagua kundi, kisha hadithi, usome maandishi, daraja na maelezo yake.\nKatika [hadith.tabCollections] chagua mkusanyiko, kisha kitabu.",
+    "f13": "Hadithi za Mtume ﷺ pamoja na chanzo chake.\nKatika [hadith.tabEncyclopedia] chagua kundi, kisha hadithi, usome maandishi, daraja na maelezo yake.\nKatika [hadith.tabCollections] chagua mkusanyiko, kisha kitabu.\n[hadith.searchAll].",
     "f29": "Fadhila za sala, sura na dhikri, kutoka hadithi sahihi tu.\nBonyeza mada uone hadithi zake, kisha hadithi uisome yote.",
     "f52": "Kamusi za Kiarabu na vitabu vya maneno adimu ya Qur’ani na hadithi, kama waandishi wake walivyoandika.\nAndika mzizi, neno au sentensi, yenye tashkili au isiyo nayo, kisha bonyeza [common.search].\nTafuta katika vitabu vyote, katika aina moja, au kwa [dictionary.choose].\n[dictionary.browse]: chagua herufi, kisha mzizi.\nIngizo huonyesha aya zenye mzizi wake: bonyeza moja kuifungua.",
     "f41": "Sura fupi za kusikiliza na kurudia, na herufi za Kiarabu.\nChagua msomaji, kisha bonyeza sura.",
@@ -616,7 +620,7 @@
     "f53": "Ukurasa huu: maelezo ya sehemu zote.",
     "f23": "Dua za Qur’ani na Sunna kutoka kitabu «ad-Dua min al-Kitab was-Sunnah», kama kilivyochapishwa, kwa Kiarabu.\nChagua [d6_from_quran] au [d6_from_sunnah], au fungua mlango wa kitabu.\nTafuta dua kwa neno au kwa namba.\nKwenye kadi ya aya: kitufe huicheza kwa msomaji uliyemchagua, na jina la sura huifungua katika msahafu.",
     "f38": "Milango ya kitabu «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», kama kilivyochapishwa, kwa mpangilio wake, kwa Kiarabu.\nChagua mlango, au utafute.\nKwenye kadi ya aya: kitufe huicheza kwa msomaji uliyemchagua, na jina la sura huifungua katika msahafu.\nPale kitabu kinapotaja idadi, kuna duara la kuhesabu.",
-    "f39": "Majina ya Allah na maelezo yake kutoka kitabu «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah», kama kilivyochapishwa, kwa mpangilio na namba za kitabu, kwa Kiarabu.\nTafuta Jina, au namba yake.\nBonyeza Jina usome maelezo na dalili zake. Chini ya aya ya maandishi, jina la sura hufungua aya ya Qurani katika msahafu.\nChini ya Majina, [names.rest]: utangulizi, milango na fatwa."
+    "f39": "Majina ya Allah na maelezo yake kutoka kitabu «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah», kama kilivyochapishwa, kwa mpangilio na namba za kitabu, kwa Kiarabu.\nJuu ya Majina chagua kitabu, au [dictionary.allBooks].\nTafuta Jina, au namba yake.\nBonyeza Jina usome maelezo na dalili zake. Chini ya aya ya maandishi, jina la sura hufungua aya ya Qurani katika msahafu.\nChini ya Majina, [names.rest]: utangulizi, milango na fatwa."
   },
   "study": {
     "noMeanings": "Hakuna kati ya vitabu viwili kinachoeleza neno la aya hii."

@@ -166,7 +166,11 @@
     "collectionsNotLoaded": "Die Hadith-Sammlungen sind noch nicht auf dem Server geladen.",
     "books": "Bücher",
     "number": "Hadith {{n}}",
-    "onSunnahCom": "Seine Seite auf sunnah.com"
+    "onSunnahCom": "Seine Seite auf sunnah.com",
+    "searchAll": "In allen Hadithen suchen: ein Wort, ein Satz oder eine Nummer",
+    "searchIn": "Suchen in: {{n}}",
+    "sixBooks": "Die sechs Bücher",
+    "otherBooks": "Weitere Bücher"
   },
   "sources": {
     "sub": "Alles, was die App verwendet, und woher es stammt",
@@ -599,10 +603,10 @@
     "f46": "Die Moscheen in Ihrer Umgebung mit Entfernung und Richtung.\nGeben Sie Ihren Ort an. Die erste Suche in einer Gegend kann ein bis zwei Minuten dauern.\n[mosques.onOsm] öffnet die Moschee auf der Karte.",
     "f12": "Die Adhkar aus «Hisn al-Muslim», wie im Buch.\nWählen Sie ein Kapitel oder suchen Sie danach.\nDrücken Sie auf den Kreis, um zu zählen; ist die Zahl erreicht, öffnet sich der nächste Dhikr von selbst.\nÜber dem Text: Taschkil, Textgröße, Kopieren, Teilen und Drucken.",
     "f24": "Zählt Ihren Dhikr.\nWählen Sie die Zahl, dann drücken Sie bei jedem Dhikr auf den Kreis. [misbaha.reset] beginnt neu.",
-    "f30": "Hilft Ihnen, einen Abschnitt des Korans auswendig zu lernen und zu wiederholen.\nWählen Sie Sure, Verse und Wiederholung, dann [common.play].\nNutzen Sie [hifz.hide] und drücken Sie auf ein verborgenes Wort, um es zu sehen.\n[hifz.keep] nimmt den Abschnitt in den Wiederholungsplan auf; nach jeder Wiederholung drücken Sie [hifz.reviewed].",
+    "f30": "Hilft Ihnen, einen Abschnitt des Korans auswendig zu lernen und zu wiederholen.\nWählen Sie Sure, Verse, Rezitator und Wiederholung, dann [common.play].\nNutzen Sie [hifz.hide] und drücken Sie auf ein verborgenes Wort, um es zu sehen.\n[hifz.keep] nimmt den Abschnitt in den Wiederholungsplan auf; nach jeder Wiederholung drücken Sie [hifz.reviewed].",
     "f31": "Verteilt den Mushaf auf die Tage, die Sie wählen.\nWählen Sie die Zahl der Tage, dann drücken Sie [khatma.start].\nJeden Tag: [khatma.open], lesen, dann [khatma.read].",
     "f32": "Ihre eigenen Notizen zu den Versen, nur auf Ihrem Gerät.\nDrücken Sie auf einen Vers, dann auf [notes.add]. Alle Ihre Notizen sind in diesem Bereich.",
-    "f13": "Die Hadithe des Propheten ﷺ mit ihrer Quelle.\nUnter [hadith.tabEncyclopedia] wählen Sie eine Kategorie und einen Hadith, um Text, Grad und Erklärung zu lesen.\nUnter [hadith.tabCollections] wählen Sie die Sammlung, dann das Buch.",
+    "f13": "Die Hadithe des Propheten ﷺ mit ihrer Quelle.\nUnter [hadith.tabEncyclopedia] wählen Sie eine Kategorie und einen Hadith, um Text, Grad und Erklärung zu lesen.\nUnter [hadith.tabCollections] wählen Sie die Sammlung, dann das Buch.\n[hadith.searchAll].",
     "f29": "Die Vorzüge des Gebets, der Suren und des Dhikr, nur aus authentischen Hadithen.\nDrücken Sie auf ein Thema, um seine Hadithe zu sehen, dann auf einen Hadith, um ihn ganz zu lesen.",
     "f52": "Wörterbücher des Arabischen und Bücher über seltene Wörter in Koran und Hadith, wie ihre Verfasser sie schrieben.\nSchreiben Sie eine Wurzel, ein Wort oder einen Satz, mit oder ohne Taschkil, dann drücken Sie [common.search].\nSuchen Sie in allen Büchern, in einer Art oder mit [dictionary.choose].\n[dictionary.browse]: Wählen Sie einen Buchstaben, dann eine Wurzel.\nDer Eintrag zeigt die Verse mit seiner Wurzel: Drücken Sie auf einen, um ihn zu öffnen.",
     "f41": "Kurze Suren zum Hören und Nachsprechen, und die arabischen Buchstaben.\nWählen Sie den Rezitator, dann drücken Sie auf eine Sure.",
@@ -616,7 +620,7 @@
     "f53": "Diese Seite: alle Bereiche erklärt.",
     "f23": "Die Bittgebete aus Koran und Sunna aus dem Buch «ad-Dua min al-Kitab was-Sunna», wie gedruckt, auf Arabisch.\nWählen Sie [d6_from_quran] oder [d6_from_sunnah], oder öffnen Sie ein Kapitel.\nSuchen Sie nach einem Wort oder einer Nummer.\nAuf der Karte einer Aya: Eine Taste spielt sie mit Ihrem Rezitator ab, der Name der Sure öffnet sie im Mushaf.",
     "f38": "Die Kapitel von «al-Iladsch bir-Ruqa min al-Kitab was-Sunna», wie gedruckt, in der Reihenfolge des Buches, auf Arabisch.\nWählen Sie ein Kapitel oder suchen Sie danach.\nAuf der Karte einer Aya: Eine Taste spielt sie mit Ihrem Rezitator ab, der Name der Sure öffnet sie im Mushaf.\nWo das Buch eine Anzahl nennt, gibt es einen Kreis zum Zählen.",
-    "f39": "Die Namen Allahs und ihre Erklärung aus «Scharh Asma’ Allah al-Husna fi Dau’ al-Kitab was-Sunna», wie gedruckt, in Reihenfolge und Nummerierung des Buches, auf Arabisch.\nSuchen Sie einen Namen oder seine Nummer.\nTippen Sie auf einen Namen, um seine Erklärung und die Belege zu lesen. Unter einem Absatz öffnet der Name der Sure die Aya im Mushaf.\nUnter den Namen: [names.rest] – die Einleitung, die Kapitel und die Fatwas."
+    "f39": "Die Namen Allahs und ihre Erklärung aus «Scharh Asma’ Allah al-Husna fi Dau’ al-Kitab was-Sunna», wie gedruckt, in Reihenfolge und Nummerierung des Buches, auf Arabisch.\nÜber den Namen wählen Sie das Buch oder [dictionary.allBooks].\nSuchen Sie einen Namen oder seine Nummer.\nTippen Sie auf einen Namen, um seine Erklärung und die Belege zu lesen. Unter einem Absatz öffnet der Name der Sure die Aya im Mushaf.\nUnter den Namen: [names.rest] – die Einleitung, die Kapitel und die Fatwas."
   },
   "study": {
     "noMeanings": "Keines der beiden Bücher erklärt ein Wort dieses Verses."

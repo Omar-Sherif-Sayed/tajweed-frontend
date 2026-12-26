@@ -186,6 +186,84 @@ export interface DtoCollectionHadith {
   readonly sourceUrl: string;
 }
 
+/** Where a hadith stands: a book of a collection (`DtoHadithPlace`). */
+export interface DtoHadithPlace {
+  /** The collection's name, used in the paths. */
+  readonly collection: string;
+  /** Its Arabic title, or null. */
+  readonly titleAr: string | null;
+  /** Its English title, or null. */
+  readonly titleEn: string | null;
+  /** The book. */
+  readonly book: DtoHadithBook;
+}
+
+/** A hadith found, whole (`DtoHadithSearchHit`). */
+export interface DtoHadithSearchHit {
+  /** Its collection and book. */
+  readonly place: DtoHadithPlace;
+  /** The hadith. */
+  readonly hadith: DtoCollectionHadith;
+}
+
+/** How many hadiths of a collection a search found (`DtoHadithSearchCount`). */
+export interface DtoHadithSearchCount {
+  /** The collection's name. */
+  readonly collection: string;
+  /** The hadiths found in it. */
+  readonly count: number;
+}
+
+/** One page of a search in the collections (`GET /v1/hadith-collections/search` — `DtoHadithSearch`). */
+export interface DtoHadithSearch {
+  /** The hadiths: the words together first, then every word apart. */
+  readonly hits: readonly DtoHadithSearchHit[];
+  /** The books whose name answers the search; on the first page only. */
+  readonly books: readonly DtoHadithPlace[];
+  /** The results of each collection, whatever collection was chosen. */
+  readonly counts: readonly DtoHadithSearchCount[];
+  /** The page, from 0. */
+  readonly page: number;
+  /** The page's size. */
+  readonly size: number;
+  /** The hadiths found. */
+  readonly total: number;
+  /** sunnah.com's credit. */
+  readonly credit: DtoCredit;
+}
+
+/** The Names of Allah as one hadith lists them (`DtoHadithNameList`). */
+export interface DtoHadithNameList {
+  /** The hadith, whole, with its place. */
+  readonly source: DtoHadithSearchHit;
+  /** The Names, as the book writes them and in its order. */
+  readonly names: readonly string[];
+  /** The same narration in another book, with that book's grade. */
+  readonly alsoIn: readonly DtoHadithSearchHit[];
+}
+
+/** The hadiths that list the Names (`GET /v1/hadith-collections/names-of-allah` — `DtoHadithNameLists`). */
+export interface DtoHadithNameLists {
+  /** One for each hadith. */
+  readonly lists: readonly DtoHadithNameList[];
+  /** sunnah.com's credit. */
+  readonly credit: DtoCredit;
+}
+
+/** One page of a search in the encyclopedia (`GET /v1/hadiths/search` — `DtoHadithSummaryPage`). */
+export interface DtoHadithSummaryPage {
+  /** The hadiths. */
+  readonly hadiths: readonly DtoHadithSummary[];
+  /** The page, from 0. */
+  readonly page: number;
+  /** The page's size. */
+  readonly size: number;
+  /** The hadiths found. */
+  readonly total: number;
+  /** HadeethEnc's credit. */
+  readonly credit: DtoCredit;
+}
+
 /** One page of the hadiths of a book (`GET …/books/{book}/hadiths` — `DtoCollectionHadithPage`). */
 export interface DtoCollectionHadithPage {
   /** The collection. */

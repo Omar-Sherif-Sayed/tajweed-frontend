@@ -475,6 +475,48 @@ test('an empty hadith chapter is not offered, and says so when opened by its add
   await expect(page.locator('tj-hadith-categories [role="status"]')).toBeVisible();
 });
 
+test('the hadiths are searched in every book at once, in one book and among the topics', { tag: '@content' }, async ({ page }) => {
+  await page.goto('/ar/hadith');
+  const books = page.locator('tj-hadith-books a');
+  await expect(books.first()).toContainText('البخاري');
+  await page.getByRole('searchbox').first().fill('صيام رمضان');
+  await page.getByRole('searchbox').first().press('Enter');
+  await expect(page).toHaveURL(/\/ar\/hadith\?q=/);
+  await expect(page.locator('tj-hadith-card').first()).toBeVisible();
+  await expect(page.locator('tj-hadith-card mark.found').first()).toBeVisible();
+  // One book: its own search, by the hadith's number.
+  await page.goto('/ar/hadith/collections/muslim?q=%D9%A1');
+  await expect(page.locator('tj-hadith-card').first()).toContainText('صحيح مسلم');
+  await page.goto('/ar/hadith?q=%D8%B5%D9%8A%D8%A7%D9%85&show=topics');
+  await expect(page.locator('tj-hadith-results a[href*="/hadith/"]').first()).toBeVisible();
+});
+
+test('the Names of Allah are also listed as two books of hadith have them, one or all together', { tag: '@content' }, async ({ page }) => {
+  await page.goto('/ar/names');
+  await page.getByRole('button', { name: 'جامع الترمذي' }).click();
+  await expect(page).toHaveURL(/list=tirmidhi/);
+  await expect(page.locator('tj-name-lists ul').first().locator('li')).toHaveCount(99);
+  // The hadith itself is under its list, with its grade.
+  await expect(page.locator('tj-name-lists tj-hadith-card').first()).toContainText('ضعيف');
+  await page.getByRole('button', { name: 'كل الكتب' }).click();
+  await expect(page.locator('tj-name-lists section')).toHaveCount(2);
+  await page.getByRole('searchbox').fill('الصبور');
+  await expect(page.locator('tj-name-lists section').first().locator('ul li')).toHaveCount(1);
+});
+
+test('the reciter of the memorisation is chosen on its page and kept', async ({ page }) => {
+  await page.goto('/ar/hifz');
+  const reciter = page.getByRole('button', { name: 'القارئ' });
+  await reciter.click();
+  await page.locator('tj-select').getByRole('combobox').fill('الحصري');
+  const option = page.getByRole('option', { name: /الحصري/ }).first();
+  const name = (await option.innerText()).trim();
+  await option.click();
+  await expect(reciter).toContainText(name);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'القارئ' })).toContainText(name);
+});
+
 test('the Hijri date is written with the names of Hausa, Pashto and Uzbek, which the browser lacks', async ({ page }) => {
   for (const [lang, year] of [['ha', / AH$/], ['ps', /^[^A-Za-z0-9]+$/], ['uz', / hijriy$/]] as const) {
     await page.goto(`/${lang}/hijri`);

@@ -14,6 +14,10 @@
     <span class="text-muted">{{ 'hifz.to' | translate }}</span>
     <tj-text-field type="number" min="1" inputmode="numeric" class="w-24" [max]="count()" [label]="'hifz.to' | translate" [value]="to()" (committed)="setEnd('to', $event)" />
   </label>
+  <div class="flex min-w-0 max-w-full basis-72 flex-col gap-1">
+    <span class="text-muted">{{ 'player.reciter' | translate }}</span>
+    <tj-select [options]="reciterOptions()" [value]="recitation()" [label]="'player.reciter' | translate" (valueChange)="choice.chooseForHifz(+$event)" />
+  </div>
   <div class="flex flex-col gap-1">
     <span class="text-muted">{{ 'actions.repeat' | translate: { n: num(repeat()) } }}</span>
     <tj-select [options]="repeatOptions()" [value]="repeat()" (valueChange)="repeat.set(+$event)" />

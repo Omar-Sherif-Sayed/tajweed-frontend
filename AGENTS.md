@@ -186,11 +186,15 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   side, the app never choosing — the measures in `shared/utils/zakat.ts` (with its spec), the bodies and their fatwas
   (linked, never copied — their sites reserve their rights) in `shared/constants/zakat-bodies.ts`; no inheritance
   calculator.
-- **The hadith collections** (F13, `/hadith/collections`, 2026-12-07 — the author: every collection, every language
-  sunnah.com gives): two tabs on the hadith pages (HadeethEnc's encyclopedia, the collections); a collection's books,
-  a book's hadiths 20 at a time (`injectInfiniteQuery`); each text as received, its body as HTML (sunnah.com's own
-  markup, never edited), every grade with who gave it, a link to the hadith on sunnah.com and the credit. An Arabic
-  interface shows the Arabic text, any other shows every language received (`component/hadith/hadith-collections.ts`).
+- **The hadith page** (F13, `/hadith`; the author, 2026-12-26): one page for both sources — a search in everything, «كتب الحديث» (the six books first,
+  `hadith-books`), then «موسوعة الأحاديث» with its categories; the books, each book and each of its chapters (`/hadith/collections/…`) and an opened category
+  have their own search. Every search is in the address (`?q=`, `show=topics`, `from=`), its results in `hadith-results`, the words found tinted by `utils/highlight.ts`
+  (the text itself never changes). A hadith of a book is `hadith-card`: the text as received, its body as HTML (sunnah.com's markup, never edited), every
+  grade with who gave it, its page on sunnah.com. An Arabic interface shows the Arabic text, any other every language received. **sunnah.com writes most
+  grades beside the English text only** (al-Tirmidhi, al-Nasa'i, Ibn Majah, Ahmad): `hadith-grades.ts` shows them under the Arabic too — a hadith is never shown without its source's grade.
+- **The reciter of the memorisation** (F30, 2026-12-26): `RecitationChoice.hifzId`, apart from the one chosen for listening and following it until chosen; only
+  whole recitations in Hafs that can play from an ayah to an ayah.
+- **The Names in several books** (F39, `/names?list=tirmidhi|ibnmajah|all`; 2026-12-26): `component/duas/name-lists`, from the hadith itself, not numbered, with the hadith and its grades below.
 - **Worship and the area around** (2026-11-29): the virtues (F29, `/virtues` — HadeethEnc's own virtue categories,
   `shared/utils/virtues.ts`; each hadith with HadeethEnc's Arabic grade, only sahih and hasan listed); the blessed days
   (F35, `/islamic-days` — the next date of each in the Umm al-Qura calendar with the visitor's adjustment, linked to

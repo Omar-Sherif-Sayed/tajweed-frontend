@@ -5,37 +5,53 @@
 } @else if (books.isError()) {
   <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
 } @else if (data(); as d) {
-  <p class="design-sub"><bdi lang="ar">«{{ d.source.title }}» — {{ d.source.author }}</bdi></p>
+  @if (own()) {
+    <p class="design-sub"><bdi lang="ar">«{{ d.source.title }}» — {{ d.source.author }}</bdi></p>
+  }
 
   @if (book() === 'ASMA_SHARH') {
     @if (lang() !== 'ar') {
       <p class="design-sub">{{ 'dictionary.arabicOnly' | translate }}</p>
     }
+    <div class="mt-3 flex flex-wrap gap-2" role="group" [attr.aria-label]="'dictionary.books' | translate">
+      @for (o of listOptions(); track o.code) {
+        <tj-button [selected]="shownList() === o.code" (pressed)="chooseList(o.code)"><bdi [attr.lang]="o.lang">{{ o.key ? (o.key | translate) : o.title }}</bdi></tj-button>
+      }
+    </div>
     <tj-text-field
       type="search"
       icon="search"
-      class="block max-w-xl"
+      class="mt-3 block max-w-xl"
       [label]="'names.search' | translate"
       [placeholder]="'names.search' | translate"
       [value]="query()"
       (valueChange)="query.set($event)"
     />
-    <ol class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" [attr.aria-label]="section().title | translate">
-      @for (n of names(); track n.number) {
-        <li>
-          <a
-            [routerLink]="['/', lang(), section().path, n.chapter]"
-            class="flex h-full flex-col items-center gap-2 rounded-2xl border border-border bg-surface px-2 py-4 text-center hover:border-primary"
-          >
-            <span class="design-number">{{ num(n.number) }}</span>
-            <span class="my-auto font-heading text-xl leading-loose font-bold text-ink sm:text-2xl sm:leading-loose" lang="ar" dir="rtl">{{ n.name }}</span>
-          </a>
-        </li>
-      } @empty {
-        <li class="col-span-full text-sm text-muted">{{ 'common.noMatch' | translate }}</li>
-      }
-    </ol>
-    <h2 class="design-section">{{ 'names.rest' | translate }}</h2>
+    @if (shownList() === 'all') {
+      <h2 class="design-section" lang="ar">{{ d.source.title }}</h2>
+    }
+    @if (own() || shownList() === 'all') {
+      <ol class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" [attr.aria-label]="section().title | translate">
+        @for (n of names(); track n.number) {
+          <li>
+            <a
+              [routerLink]="['/', lang(), section().path, n.chapter]"
+              class="flex h-full flex-col items-center gap-2 rounded-2xl border border-border bg-surface px-2 py-4 text-center hover:border-primary"
+            >
+              <span class="design-number">{{ num(n.number) }}</span>
+              <span class="my-auto font-heading text-xl leading-loose font-bold text-ink sm:text-2xl sm:leading-loose" lang="ar" dir="rtl">{{ n.name }}</span>
+            </a>
+          </li>
+        } @empty {
+          <li class="col-span-full text-sm text-muted">{{ 'common.noMatch' | translate }}</li>
+        }
+      </ol>
+    }
+    @if (own()) {
+      <h2 class="design-section">{{ 'names.rest' | translate }}</h2>
+    } @else {
+      <tj-name-lists [book]="shownList()" [query]="query()" />
+    }
   } @else if (book() === 'RUQYAH_KITAB_SUNNAH') {
     <tj-text-field
       type="search"
@@ -53,26 +69,28 @@
     </nav>
   }
 
-  <ul class="design-grid mt-4">
-    @for (c of shown(); track c.number) {
-      <li>
-        <a [routerLink]="['/', lang(), section().path, c.number]" class="design-row h-full">
-          <span class="design-number">{{ num(c.number) }}</span>
-          <span class="design-name min-w-0 flex-1" lang="ar" dir="rtl">{{ c.title }}</span>
-          @if (c.itemCount > 1) {
-            <span class="design-meta">{{ num(c.itemCount) }}</span>
-          }
-        </a>
-      </li>
-    } @empty {
-      <li class="text-sm text-muted">{{ 'common.noMatch' | translate }}</li>
-    }
-  </ul>
+  @if (own()) {
+    <ul class="design-grid mt-4">
+      @for (c of shown(); track c.number) {
+        <li>
+          <a [routerLink]="['/', lang(), section().path, c.number]" class="design-row h-full">
+            <span class="design-number">{{ num(c.number) }}</span>
+            <span class="design-name min-w-0 flex-1" lang="ar" dir="rtl">{{ c.title }}</span>
+            @if (c.itemCount > 1) {
+              <span class="design-meta">{{ num(c.itemCount) }}</span>
+            }
+          </a>
+        </li>
+      } @empty {
+        <li class="text-sm text-muted">{{ 'common.noMatch' | translate }}</li>
+      }
+    </ul>
 
-  <section>
-    <h2 class="design-section">{{ 'dua.book' | translate }}</h2>
-    <p lang="ar" dir="rtl">«{{ d.source.title }}» — {{ d.source.author }}، {{ d.source.edition }}</p>
-    <p class="mt-3"><a [href]="d.source.sourceUrl" rel="noopener" target="_blank" class="design-chip">{{ 'dua.onShamela' | translate }}</a></p>
-    <p class="mt-4 text-sm text-muted">{{ 'dua.notice' | translate }}</p>
-  </section>
+    <section>
+      <h2 class="design-section">{{ 'dua.book' | translate }}</h2>
+      <p lang="ar" dir="rtl">«{{ d.source.title }}» — {{ d.source.author }}، {{ d.source.edition }}</p>
+      <p class="mt-3"><a [href]="d.source.sourceUrl" rel="noopener" target="_blank" class="design-chip">{{ 'dua.onShamela' | translate }}</a></p>
+      <p class="mt-4 text-sm text-muted">{{ 'dua.notice' | translate }}</p>
+    </section>
+  }
 }

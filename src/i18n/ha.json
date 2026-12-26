@@ -166,7 +166,11 @@
     "collectionsNotLoaded": "Ba a ɗora littattafan hadisi a sabar ba tukuna.",
     "books": "Littattafai",
     "number": "Hadisi {{n}}",
-    "onSunnahCom": "Shafinsa a sunnah.com"
+    "onSunnahCom": "Shafinsa a sunnah.com",
+    "searchAll": "Bincika cikin dukan hadisai: kalma, jimla ko lamba",
+    "searchIn": "Bincika cikin: {{n}}",
+    "sixBooks": "Littattafai shida",
+    "otherBooks": "Sauran littattafai"
   },
   "sources": {
     "sub": "Duk abin da manhajar ke amfani da shi, da inda ya fito",
@@ -599,10 +603,10 @@
     "f46": "Masallatan da ke kewaye da kai, da nisan kowanne da ɓangaren da yake.\nSaita wurinka. Bincike na farko a wani yanki na iya ɗaukar minti ɗaya ko biyu.\n[mosques.onOsm] yana buɗe masallacin a taswira.",
     "f12": "Zikirorin «Hisnul Muslim», kamar yadda suke a littafin.\nZaɓi babi, ko nema shi.\nDanna da’ira don ƙirgawa; idan adadin ya cika, zikiri na gaba yana buɗewa da kansa.\nA saman rubutu: wasali, girman rubutu, kwafewa, rabawa da bugawa.",
     "f24": "Yana ƙirga zikirinka.\nZaɓi adadi, sannan danna da’ira a kowane zikiri. [misbaha.reset] yana farawa daga farko.",
-    "f30": "Yana taimaka maka haddace wani ɓangare na Alƙur’ani da bitarsa.\nZaɓi sura, ayoyi da maimaitawa, sannan [common.play].\nYi amfani da [hifz.hide], sannan danna kalmar da aka ɓoye don ganinta.\n[hifz.keep] yana ƙara ɓangaren cikin jadawalin bita; bayan kowace bita danna [hifz.reviewed].",
+    "f30": "Yana taimaka maka haddace wani ɓangare na Alƙur’ani da bitarsa.\nZaɓi sura, ayoyi, makaranci da maimaitawa, sannan [common.play].\nYi amfani da [hifz.hide], sannan danna kalmar da aka ɓoye don ganinta.\n[hifz.keep] yana ƙara ɓangaren cikin jadawalin bita; bayan kowace bita danna [hifz.reviewed].",
     "f31": "Yana raba mushafi a kan kwanakin da ka zaɓa.\nZaɓi yawan kwanaki, sannan danna [khatma.start].\nKowace rana: [khatma.open], karanta, sannan [khatma.read].",
     "f32": "Bayananka na kanka a kan ayoyi, a na’urarka kawai.\nDanna aya, sannan [notes.add]. Duk bayananka suna cikin wannan sashe.",
-    "f13": "Hadisan Annabi ﷺ tare da tushensu.\nA [hadith.tabEncyclopedia] zaɓi rukuni, sannan hadisi, don karanta rubutunsa, darajarsa da bayaninsa.\nA [hadith.tabCollections] zaɓi tarin hadisai, sannan littafi.",
+    "f13": "Hadisan Annabi ﷺ tare da tushensu.\nA [hadith.tabEncyclopedia] zaɓi rukuni, sannan hadisi, don karanta rubutunsa, darajarsa da bayaninsa.\nA [hadith.tabCollections] zaɓi tarin hadisai, sannan littafi.\n[hadith.searchAll].",
     "f29": "Falalar salla, surori da zikiri, daga sahihan hadisai kawai.\nDanna batu don ganin hadisansa, sannan hadisi don karanta shi gaba ɗaya.",
     "f52": "Ƙamusoshin Larabci da littattafan baƙin kalmomin Alƙur’ani da hadisi, kamar yadda marubutansu suka rubuta.\nRubuta tushe, kalma ko jimla, mai wasali ko marar wasali, sannan danna [common.search].\nNema a duk littattafai, a nau’i ɗaya, ko da [dictionary.choose].\n[dictionary.browse]: zaɓi harafi, sannan tushe.\nShigarwa tana nuna ayoyin da ke da tushenta: danna ɗaya don buɗe ta.",
     "f41": "Gajerun surori don sauraro da maimaitawa, da haruffan Larabci.\nZaɓi makaranci, sannan danna sura.",
@@ -616,7 +620,7 @@
     "f53": "Wannan shafi: bayanin duk sassan.",
     "f23": "Addu’o’in Alƙur’ani da Sunna daga littafin «ad-Dua min al-Kitab was-Sunnah», kamar yadda aka buga shi, da Larabci.\nZaɓi [d6_from_quran] ko [d6_from_sunnah], ko buɗe wani babi na littafin.\nNemo addu’a da kalma ko da lambarta.\nA katin aya: maɓalli yana kunna ta da muryar makarancin da ka zaɓa, sunan sura kuma yana buɗe ta a Mushafi.",
     "f38": "Babukan littafin «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», kamar yadda aka buga shi, bisa tsarinsa, da Larabci.\nZaɓi babi, ko nema shi.\nA katin aya: maɓalli yana kunna ta da muryar makarancin da ka zaɓa, sunan sura kuma yana buɗe ta a Mushafi.\nInda littafin ya faɗi adadi, akwai da’irar ƙirgawa.",
-    "f39": "Sunayen Allah da bayaninsu daga littafin «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah», kamar yadda aka buga shi, bisa tsarinsa da lambobinsa, da Larabci.\nNemo Suna, ko lambarsa.\nDanna Suna don karanta bayaninsa da hujjojinsa. A ƙarƙashin sakin layi, sunan sura yana buɗe ayar a Mushafi.\nA ƙarƙashin Sunayen akwai [names.rest]: gabatarwa, babuka da fatawoyi."
+    "f39": "Sunayen Allah da bayaninsu daga littafin «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah», kamar yadda aka buga shi, bisa tsarinsa da lambobinsa, da Larabci.\nA saman Sunayen zaɓi littafi, ko [dictionary.allBooks].\nNemo Suna, ko lambarsa.\nDanna Suna don karanta bayaninsa da hujjojinsa. A ƙarƙashin sakin layi, sunan sura yana buɗe ayar a Mushafi.\nA ƙarƙashin Sunayen akwai [names.rest]: gabatarwa, babuka da fatawoyi."
   },
   "study": {
     "noMeanings": "Babu ɗaya daga cikin littattafan biyu da ya bayyana wata kalma ta wannan aya."

@@ -5,7 +5,10 @@ import {
   DtoHadithBooks,
   DtoHadithCategories,
   DtoHadithCollections,
+  DtoHadithNameLists,
   DtoHadithPage,
+  DtoHadithSearch,
+  DtoHadithSummaryPage,
 } from '@shared/schema/response/hadith';
 import { ApiClient } from '../api';
 
@@ -56,6 +59,51 @@ export class HadithService {
    */
   getCollections(): Promise<DtoHadithCollections> {
     return this.api.get<DtoHadithCollections>('/v1/hadith-collections');
+  }
+
+  /**
+   * Searches the collections: words in Arabic or in English, or a hadith's number.
+   *
+   * @param q what is searched for
+   * @param collection the collection searched in, or `null` for all
+   * @param book the number of its book searched in, or `null` for all
+   * @param page the page, from 0
+   * @returns the page
+   */
+  searchCollections(q: string, collection: string | null, book: string | null, page = 0): Promise<DtoHadithSearch> {
+    const params = new URLSearchParams({ q, page: String(page), size: '10' });
+    if (collection) {
+      params.set('collection', collection);
+    }
+    if (collection && book) {
+      params.set('book', book);
+    }
+    return this.api.get<DtoHadithSearch>(`/v1/hadith-collections/search?${params}`);
+  }
+
+  /**
+   * The Names of Allah as the narrations of al-Tirmidhi and Ibn Majah list them.
+   *
+   * @returns the lists, each with its hadith whole
+   */
+  getNameLists(): Promise<DtoHadithNameLists> {
+    return this.api.get<DtoHadithNameLists>('/v1/hadith-collections/names-of-allah');
+  }
+
+  /**
+   * Searches the encyclopedia's titles and hadiths, in Arabic and in the request's language.
+   *
+   * @param q the words
+   * @param category the category searched in, or `null` for all
+   * @param page the page, from 0
+   * @returns the page
+   */
+  searchEncyclopedia(q: string, category: number | null, page = 0): Promise<DtoHadithSummaryPage> {
+    const params = new URLSearchParams({ q, page: String(page) });
+    if (category !== null) {
+      params.set('category', String(category));
+    }
+    return this.api.get<DtoHadithSummaryPage>(`/v1/hadiths/search?${params}`);
   }
 
   /**

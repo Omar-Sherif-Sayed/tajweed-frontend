@@ -166,7 +166,11 @@
     "collectionsNotLoaded": "Hadis kitapları henüz sunucuya yüklenmedi.",
     "books": "Kitaplar",
     "number": "Hadis {{n}}",
-    "onSunnahCom": "sunnah.com'daki sayfası"
+    "onSunnahCom": "sunnah.com'daki sayfası",
+    "searchAll": "Tüm hadislerde ara: kelime, cümle veya hadis numarası",
+    "searchIn": "Şurada ara: {{n}}",
+    "sixBooks": "Altı kitap (Kütüb-i Sitte)",
+    "otherBooks": "Diğer kitaplar"
   },
   "sources": {
     "sub": "Uygulamanın kullandığı her şey ve nereden geldiği",
@@ -599,10 +603,10 @@
     "f46": "Çevrenizdeki camiler, her birinin uzaklığı ve yönü.\nYerinizi belirleyin. Bir bölgede ilk arama bir iki dakika sürebilir.\n[mosques.onOsm] camiyi haritada açar.",
     "f12": "«Hısnü’l-Müslim» zikirleri, kitapta olduğu gibi.\nBir bölüm seçin veya arayın.\nSaymak için daireye basın; sayı tamamlanınca sonraki zikir kendiliğinden açılır.\nMetnin üstünde: hareke, yazı boyutu, kopyalama, paylaşma ve yazdırma.",
     "f24": "Zikrinizi sayar.\nSayıyı seçin, sonra her zikirde daireye basın. [misbaha.reset] baştan başlatır.",
-    "f30": "Kur’an’dan bir bölümü ezberlemenize ve tekrar etmenize yardım eder.\nSureyi, ayetleri ve tekrarı seçin, sonra [common.play].\n[hifz.hide] düğmesini kullanın, gizli kelimeyi görmek için ona basın.\n[hifz.keep] bölümü tekrar programına ekler; her tekrardan sonra [hifz.reviewed] düğmesine basın.",
+    "f30": "Kur’an’dan bir bölümü ezberlemenize ve tekrar etmenize yardım eder.\nSureyi, ayetleri, kâriyi ve tekrarı seçin, sonra [common.play].\n[hifz.hide] düğmesini kullanın, gizli kelimeyi görmek için ona basın.\n[hifz.keep] bölümü tekrar programına ekler; her tekrardan sonra [hifz.reviewed] düğmesine basın.",
     "f31": "Mushafı seçtiğiniz günlere böler.\nGün sayısını seçin, sonra [khatma.start] düğmesine basın.\nHer gün: [khatma.open], okuyun, sonra [khatma.read].",
     "f32": "Ayetler üzerine kendi notlarınız, yalnızca cihazınızda.\nBir ayete, sonra [notes.add] düğmesine basın. Bütün notlarınız bu bölümdedir.",
-    "f13": "Peygamber’in ﷺ hadisleri, kaynaklarıyla.\n[hadith.tabEncyclopedia] içinde bir kategori ve hadis seçip metnini, derecesini ve açıklamasını okuyun.\n[hadith.tabCollections] içinde eseri, sonra kitabı seçin.",
+    "f13": "Peygamber’in ﷺ hadisleri, kaynaklarıyla.\n[hadith.tabEncyclopedia] içinde bir kategori ve hadis seçip metnini, derecesini ve açıklamasını okuyun.\n[hadith.tabCollections] içinde eseri, sonra kitabı seçin.\n[hadith.searchAll].",
     "f29": "Namazın, surelerin ve zikrin faziletleri, yalnızca sahih hadislerden.\nHadislerini görmek için konuya, tamamını okumak için hadise basın.",
     "f52": "Arapça sözlükler ve Kur’an ile hadisin nadir kelimelerine dair kitaplar, müelliflerinin yazdığı gibi.\nHarekeli veya harekesiz bir kök, kelime ya da cümle yazın, sonra [common.search] düğmesine basın.\nBütün kitaplarda, bir türde veya [dictionary.choose] ile arayın.\n[dictionary.browse]: bir harf, sonra bir kök seçin.\nMaddede kökünün geçtiği ayetler görünür: açmak için birine basın.",
     "f41": "Dinleyip tekrar etmek için kısa sureler ve Arap harfleri.\nKariyi seçin, sonra bir sureye basın.",
@@ -616,7 +620,7 @@
     "f53": "Bu sayfa: bütün bölümlerin açıklaması.",
     "f23": "«ed-Duâ mine’l-Kitâb ve’s-Sünne» kitabından Kur’an ve Sünnet duaları, basıldığı gibi, Arapça.\n[d6_from_quran] veya [d6_from_sunnah] seçin ya da kitaptan bir bölüm açın.\nDuayı kelimeyle veya numarasıyla arayın.\nAyet kartında: düğme onu seçtiğiniz kâriden dinletir, sure adı da mushafta açar.",
     "f38": "«el-İlâc bi’r-Rukâ mine’l-Kitâb ve’s-Sünne» kitabının bölümleri, basıldığı gibi, kitabın sırasıyla, Arapça.\nBir bölüm seçin veya arayın.\nAyet kartında: düğme onu seçtiğiniz kâriden dinletir, sure adı da mushafta açar.\nKitabın sayı belirttiği yerde saymak için bir daire vardır.",
-    "f39": "«Şerhu Esmâillâhi’l-Hüsnâ fî Dav’i’l-Kitâb ve’s-Sünne» kitabından Allah’ın isimleri ve açıklamaları, basıldığı gibi, kitabın sırası ve numaralarıyla, Arapça.\nBir isim veya numarasını arayın.\nBir isme basınca açıklaması ve delilleri açılır. Paragrafın altındaki sure adı ayeti mushafta açar.\nİsimlerin altında [names.rest]: önsöz, bölümler ve fetvalar."
+    "f39": "«Şerhu Esmâillâhi’l-Hüsnâ fî Dav’i’l-Kitâb ve’s-Sünne» kitabından Allah’ın isimleri ve açıklamaları, basıldığı gibi, kitabın sırası ve numaralarıyla, Arapça.\nİsimlerin üstünden kitabı veya [dictionary.allBooks] seçeneğini seçin.\nBir isim veya numarasını arayın.\nBir isme basınca açıklaması ve delilleri açılır. Paragrafın altındaki sure adı ayeti mushafta açar.\nİsimlerin altında [names.rest]: önsöz, bölümler ve fetvalar."
   },
   "study": {
     "noMeanings": "İki kitapta da bu ayetin bir kelimesi açıklanmıyor."

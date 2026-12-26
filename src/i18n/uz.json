@@ -166,7 +166,11 @@
     "collectionsNotLoaded": "Hadis to‘plamlari hali serverga yuklanmagan.",
     "books": "Kitoblar",
     "number": "Hadis {{n}}",
-    "onSunnahCom": "Uning sunnah.com dagi sahifasi"
+    "onSunnahCom": "Uning sunnah.com dagi sahifasi",
+    "searchAll": "Barcha hadislardan qidiring: so‘z, gap yoki hadis raqami",
+    "searchIn": "Shu yerdan qidiring: {{n}}",
+    "sixBooks": "Olti kitob",
+    "otherBooks": "Boshqa kitoblar"
   },
   "sources": {
     "sub": "Ilova foydalanadigan hamma narsa va uning qayerdan olingani",
@@ -599,10 +603,10 @@
     "f46": "Atrofingizdagi masjidlar, har birining masofasi va yoʻnalishi.\nJoyingizni belgilang. Hududdagi birinchi qidiruv bir-ikki daqiqa olishi mumkin.\n[mosques.onOsm] masjidni xaritada ochadi.",
     "f12": "«Hisnul muslim» zikrlari, kitobdagidek.\nBobni tanlang yoki qidiring.\nSanash uchun doirani bosing; son toʻlganda keyingi zikr oʻzi ochiladi.\nMatn ustida: harakat, matn oʻlchami, nusxa, ulashish va chop etish.",
     "f24": "Zikringizni sanaydi.\nSonni tanlang, soʻng har bir zikrda doirani bosing. [misbaha.reset] qaytadan boshlaydi.",
-    "f30": "Qurʼondan bir boʻlakni yodlash va takrorlashga yordam beradi.\nSura, oyatlar va takrorni tanlang, soʻng [common.play].\n[hifz.hide]dan foydalaning va yashirin soʻzni koʻrish uchun uni bosing.\n[hifz.keep] boʻlakni takrorlash jadvaliga qoʻshadi; har takrordan soʻng [hifz.reviewed] tugmasini bosing.",
+    "f30": "Qurʼondan bir boʻlakni yodlash va takrorlashga yordam beradi.\nSura, oyatlar, qori va takrorni tanlang, soʻng [common.play].\n[hifz.hide]dan foydalaning va yashirin soʻzni koʻrish uchun uni bosing.\n[hifz.keep] boʻlakni takrorlash jadvaliga qoʻshadi; har takrordan soʻng [hifz.reviewed] tugmasini bosing.",
     "f31": "Mushafni siz tanlagan kunlarga boʻladi.\nKunlar sonini tanlang, soʻng [khatma.start] tugmasini bosing.\nHar kuni: [khatma.open], oʻqing, soʻng [khatma.read].",
     "f32": "Oyatlarga oʻz qaydlaringiz, faqat qurilmangizda.\nOyatni, soʻng [notes.add] tugmasini bosing. Barcha qaydlaringiz shu boʻlimda.",
-    "f13": "Paygʻambar ﷺ hadislari, manbasi bilan.\n[hadith.tabEncyclopedia]da turkum va hadisni tanlab, matni, darajasi va sharhini oʻqing.\n[hadith.tabCollections]da toʻplamni, soʻng kitobni tanlang.",
+    "f13": "Paygʻambar ﷺ hadislari, manbasi bilan.\n[hadith.tabEncyclopedia]da turkum va hadisni tanlab, matni, darajasi va sharhini oʻqing.\n[hadith.tabCollections]da toʻplamni, soʻng kitobni tanlang.\n[hadith.searchAll].",
     "f29": "Namoz, suralar va zikr fazilatlari, faqat sahih hadislardan.\nHadislarini koʻrish uchun mavzuni, toʻliq oʻqish uchun hadisni bosing.",
     "f52": "Arab tili lugʻatlari hamda Qurʼon va hadisdagi kam uchraydigan soʻzlar kitoblari, mualliflari yozganidek.\nHarakatli yoki harakatsiz oʻzak, soʻz yoki jumlani yozing, soʻng [common.search] tugmasini bosing.\nBarcha kitoblarda, bir turda yoki [dictionary.choose] bilan qidiring.\n[dictionary.browse]: harfni, soʻng oʻzakni tanlang.\nMaqolada oʻzagi bor oyatlar koʻrinadi: ochish uchun birini bosing.",
     "f41": "Tinglab takrorlash uchun qisqa suralar va arab harflari.\nQorini tanlang, soʻng surani bosing.",
@@ -616,7 +620,7 @@
     "f53": "Bu sahifa: barcha boʻlimlar izohi.",
     "f23": "«ad-Duo minal-Kitob vas-Sunna» kitobidan Qurʼon va Sunnat duolari, bosilganidek, arab tilida.\n[d6_from_quran] yoki [d6_from_sunnah] ni tanlang yoki kitobning bir bobini oching.\nDuoni soʻz yoki raqami boʻyicha qidiring.\nOyat kartasida: tugma uni siz tanlagan qori ovozida eshittiradi, sura nomi esa mushafda ochadi.",
     "f38": "«al-Iloj bir-ruqo minal-Kitob vas-Sunna» kitobining boblari, bosilganidek, kitob tartibida, arab tilida.\nBobni tanlang yoki qidiring.\nOyat kartasida: tugma uni siz tanlagan qori ovozida eshittiradi, sura nomi esa mushafda ochadi.\nKitobda son aytilgan joyda sanash uchun doira bor.",
-    "f39": "«Sharhu asmoillohil-husna fi zovil-Kitob vas-Sunna» kitobidan Allohning ismlari va ularning sharhi, bosilganidek, kitob tartibi va raqamlarida, arab tilida.\nIsm yoki uning raqamini qidiring.\nIsmni bossangiz, sharhi va dalillari ochiladi. Xatboshi ostidagi sura nomi oyatni mushafda ochadi.\nIsmlar ostida [names.rest]: muqaddima, boblar va fatvolar."
+    "f39": "«Sharhu asmoillohil-husna fi zovil-Kitob vas-Sunna» kitobidan Allohning ismlari va ularning sharhi, bosilganidek, kitob tartibi va raqamlarida, arab tilida.\nIsmlar ustida kitobni tanlang yoki [dictionary.allBooks].\nIsm yoki uning raqamini qidiring.\nIsmni bossangiz, sharhi va dalillari ochiladi. Xatboshi ostidagi sura nomi oyatni mushafda ochadi.\nIsmlar ostida [names.rest]: muqaddima, boblar va fatvolar."
   },
   "study": {
     "noMeanings": "Ikkala kitobda ham bu oyatning biror soʻzi izohlanmagan."

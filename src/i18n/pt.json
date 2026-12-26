@@ -166,7 +166,11 @@
     "collectionsNotLoaded": "As coleções de hadiths ainda não foram carregadas no servidor.",
     "books": "Livros",
     "number": "Hadith {{n}}",
-    "onSunnahCom": "Sua página em sunnah.com"
+    "onSunnahCom": "Sua página em sunnah.com",
+    "searchAll": "Pesquisar em todos os hadiths: uma palavra, uma frase ou um número",
+    "searchIn": "Pesquisar em: {{n}}",
+    "sixBooks": "Os seis livros",
+    "otherBooks": "Outros livros"
   },
   "sources": {
     "sub": "Tudo o que a aplicação usa, e de onde vem",
@@ -599,10 +603,10 @@
     "f46": "As mesquitas à sua volta, com a distância e a direção de cada uma.\nIndique o seu lugar. A primeira pesquisa numa zona pode demorar um ou dois minutos.\n[mosques.onOsm] abre a mesquita no mapa.",
     "f12": "Os adhkar de «Hisn al-Muslim», como no livro.\nEscolha um capítulo, ou procure-o.\nToque no círculo para contar; ao completar o número, o dhikr seguinte abre-se sozinho.\nPor cima do texto: tashkil, tamanho, copiar, partilhar e imprimir.",
     "f24": "Conta o seu dhikr.\nEscolha o número e toque no círculo a cada dhikr. [misbaha.reset] recomeça.",
-    "f30": "Ajuda-o a memorizar uma passagem do Alcorão e a revê-la.\nEscolha a surata, os versículos e a repetição, e depois [common.play].\nUse [hifz.hide] e toque numa palavra escondida para a ver.\n[hifz.keep] junta a passagem ao plano de revisão; depois de cada revisão toque em [hifz.reviewed].",
+    "f30": "Ajuda-o a memorizar uma passagem do Alcorão e a revê-la.\nEscolha a surata, os versículos, o recitador e a repetição, e depois [common.play].\nUse [hifz.hide] e toque numa palavra escondida para a ver.\n[hifz.keep] junta a passagem ao plano de revisão; depois de cada revisão toque em [hifz.reviewed].",
     "f31": "Divide o mushaf pelos dias que escolher.\nEscolha o número de dias e toque em [khatma.start].\nTodos os dias: [khatma.open], leia, e depois [khatma.read].",
     "f32": "As suas próprias notas sobre os versículos, só no seu dispositivo.\nToque num versículo e depois em [notes.add]. Todas as suas notas estão nesta secção.",
-    "f13": "Os hadiths do Profeta ﷺ com a sua fonte.\nEm [hadith.tabEncyclopedia] escolha uma categoria e um hadith para ler o texto, o grau e a explicação.\nEm [hadith.tabCollections] escolha a coleção e depois o livro.",
+    "f13": "Os hadiths do Profeta ﷺ com a sua fonte.\nEm [hadith.tabEncyclopedia] escolha uma categoria e um hadith para ler o texto, o grau e a explicação.\nEm [hadith.tabCollections] escolha a coleção e depois o livro.\n[hadith.searchAll].",
     "f29": "Os méritos da oração, das suratas e do dhikr, só de hadiths autênticos.\nToque num tema para ver os seus hadiths, e num hadith para o ler inteiro.",
     "f52": "Dicionários do árabe e livros sobre as palavras raras do Alcorão e do hadith, tal como os seus autores os escreveram.\nEscreva uma raiz, uma palavra ou uma frase, com ou sem tashkil, e toque em [common.search].\nPesquise em todos os livros, num tipo, ou com [dictionary.choose].\n[dictionary.browse]: escolha uma letra e depois uma raiz.\nA entrada mostra os versículos com a sua raiz: toque num para o abrir.",
     "f41": "Suratas curtas para ouvir e repetir, e as letras árabes.\nEscolha o recitador e toque numa surata.",
@@ -616,7 +620,7 @@
     "f53": "Esta página: todas as secções explicadas.",
     "f23": "As súplicas do Alcorão e da Sunna do livro «ad-Dua min al-Kitab was-Sunnah», como impresso, em árabe.\nEscolha [d6_from_quran] ou [d6_from_sunnah], ou abra um capítulo do livro.\nProcure uma súplica por palavra ou por número.\nNo cartão de um versículo: um botão reproduz-o com o recitador escolhido, e o nome da surata abre-o no mushaf.",
     "f38": "Os capítulos de «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», como impresso, na ordem do livro, em árabe.\nEscolha um capítulo, ou procure-o.\nNo cartão de um versículo: um botão reproduz-o com o recitador escolhido, e o nome da surata abre-o no mushaf.\nOnde o livro indica um número, há um círculo para contar.",
-    "f39": "Os Nomes de Allah e a sua explicação, do livro «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah», como impresso, na ordem e com os números do livro, em árabe.\nProcure um Nome, ou o seu número.\nToque num Nome para ler a explicação e as provas. Sob um parágrafo, o nome da surata abre o versículo no mushaf.\nAbaixo dos Nomes, [names.rest]: a introdução, os capítulos e as fatwas."
+    "f39": "Os Nomes de Allah e a sua explicação, do livro «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah», como impresso, na ordem e com os números do livro, em árabe.\nAcima dos Nomes escolha o livro, ou [dictionary.allBooks].\nProcure um Nome, ou o seu número.\nToque num Nome para ler a explicação e as provas. Sob um parágrafo, o nome da surata abre o versículo no mushaf.\nAbaixo dos Nomes, [names.rest]: a introdução, os capítulos e as fatwas."
   },
   "study": {
     "noMeanings": "Nenhum dos dois livros explica uma palavra deste versículo."

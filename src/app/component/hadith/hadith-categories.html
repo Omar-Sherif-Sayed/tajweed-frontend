@@ -1,10 +1,3 @@
-<nav class="mb-4 flex flex-wrap gap-2" [attr.aria-label]="'nav.hadith' | translate">
-  <a [routerLink]="['/', lang(), 'hadith']" class="design-chip" aria-current="page">{{
-    'hadith.tabEncyclopedia' | translate
-  }}</a>
-  <a [routerLink]="['/', lang(), 'hadith', 'collections']" class="design-chip">{{ 'hadith.tabCollections' | translate }}</a>
-</nav>
-
 <h1 class="design-title">
   <a [routerLink]="['/', lang(), 'hadith']">{{ 'nav.hadith' | translate }}</a>
   @if (open(); as c) {
@@ -12,6 +5,18 @@
   }
 </h1>
 
+<tj-hadith-search-box [label]="boxLabel()" [value]="query()" (searched)="search($event)" />
+
+@if (query()) {
+  <tj-hadith-results [q]="query()" [scope]="openId() ? 'topics' : 'both'" [category]="openId()" [shown]="show()" [from]="from()" />
+} @else {
+@if (!openId()) {
+  <h2 class="design-section">{{ 'hadith.tabCollections' | translate }}</h2>
+  <tj-hadith-search-box [label]="'hadith.searchIn' | translate: { n: 'hadith.tabCollections' | translate }" (searched)="searchBooks($event)" />
+  <tj-hadith-books class="block" />
+  <h2 class="design-section">{{ 'hadith.tabEncyclopedia' | translate }}</h2>
+  <tj-hadith-search-box [label]="'hadith.searchIn' | translate: { n: 'hadith.tabEncyclopedia' | translate }" (searched)="searchTopics($event)" />
+}
 @if (categories.isPending()) {
   <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
 } @else if (categories.isError()) {
@@ -21,8 +26,10 @@
     <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'hadith.notLoaded' | translate }}</p>
   }
   @if (children().length) {
-    <h2 class="design-section">{{ 'hadith.categories' | translate }}</h2>
-    <ul class="design-grid">
+    @if (openId()) {
+      <h2 class="design-section">{{ 'hadith.categories' | translate }}</h2>
+    }
+    <ul class="design-grid mt-3">
       @for (c of children(); track c.id) {
         <li>
           <a
@@ -63,4 +70,5 @@
   }
 
   <p class="design-meta mt-6"><a [href]="d.credit.url" rel="noopener" class="underline">{{ d.credit.name }}</a></p>
+}
 }

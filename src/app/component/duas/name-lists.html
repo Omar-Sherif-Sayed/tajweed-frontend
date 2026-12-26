@@ -1,0 +1,29 @@
+@if (lists.isPending()) {
+  <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (lists.isError()) {
+  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else {
+  @for (l of shown(); track l.collection) {
+    <section [attr.aria-label]="l.title.text">
+      @if (book() === 'all') {
+        <h2 class="design-section" [attr.lang]="l.title.lang">{{ l.title.text }}</h2>
+      }
+      <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        @for (name of l.names; track $index) {
+          <li class="flex items-center justify-center rounded-2xl border border-border bg-surface px-2 py-4 text-center font-heading text-xl leading-loose font-bold text-ink sm:text-2xl sm:leading-loose" lang="ar" dir="rtl">{{ name }}</li>
+        } @empty {
+          <li class="col-span-full text-sm text-muted">{{ 'common.noMatch' | translate }}</li>
+        }
+      </ul>
+      @if (book() !== 'all') {
+        <h2 class="design-section">{{ 'hadith.text' | translate }}</h2>
+        <div class="space-y-4">
+          @for (hit of l.sources; track hit.place.collection) {
+            <tj-hadith-card [hadith]="hit.hadith" [place]="hit.place" [placed]="true" />
+          }
+        </div>
+        <p class="design-meta mt-6"><a [href]="l.credit.url" rel="noopener" class="underline">{{ l.credit.name }}</a></p>
+      }
+    </section>
+  }
+}

@@ -166,7 +166,11 @@
     "collectionsNotLoaded": "Las colecciones de hadices aún no se han cargado en el servidor.",
     "books": "Libros",
     "number": "Hadiz {{n}}",
-    "onSunnahCom": "Su página en sunnah.com"
+    "onSunnahCom": "Su página en sunnah.com",
+    "searchAll": "Buscar en todos los hadices: una palabra, una frase o un número",
+    "searchIn": "Buscar en: {{n}}",
+    "sixBooks": "Los seis libros",
+    "otherBooks": "Otros libros"
   },
   "sources": {
     "sub": "Todo lo que usa la aplicación y de dónde procede",
@@ -599,10 +603,10 @@
     "f46": "Las mezquitas a tu alrededor, con la distancia y la dirección de cada una.\nIndica tu lugar. La primera búsqueda en una zona puede tardar uno o dos minutos.\n[mosques.onOsm] abre la mezquita en el mapa.",
     "f12": "Los adhkar de «Hisn al-Muslim», como en el libro.\nElige un capítulo, o búscalo.\nPulsa el círculo para contar; al completar el número, el siguiente dhikr se abre solo.\nSobre el texto: tashkil, tamaño, copiar, compartir e imprimir.",
     "f24": "Cuenta tu dhikr.\nElige el número y pulsa el círculo con cada dhikr. [misbaha.reset] empieza de nuevo.",
-    "f30": "Te ayuda a memorizar un pasaje del Corán y a repasarlo.\nElige la sura, las aleyas y la repetición, y luego [common.play].\nUsa [hifz.hide] y pulsa una palabra oculta para verla.\n[hifz.keep] añade el pasaje al plan de repaso; después de cada repaso pulsa [hifz.reviewed].",
+    "f30": "Te ayuda a memorizar un pasaje del Corán y a repasarlo.\nElige la sura, las aleyas, el recitador y la repetición, y luego [common.play].\nUsa [hifz.hide] y pulsa una palabra oculta para verla.\n[hifz.keep] añade el pasaje al plan de repaso; después de cada repaso pulsa [hifz.reviewed].",
     "f31": "Reparte el mushaf en los días que elijas.\nElige el número de días y pulsa [khatma.start].\nCada día: [khatma.open], lee, y luego [khatma.read].",
     "f32": "Tus propias notas sobre las aleyas, solo en tu dispositivo.\nPulsa una aleya y luego [notes.add]. Todas tus notas están en esta sección.",
-    "f13": "Los hadices del Profeta ﷺ con su fuente.\nEn [hadith.tabEncyclopedia] elige una categoría y un hadiz para leer su texto, su grado y su explicación.\nEn [hadith.tabCollections] elige la colección y luego el libro.",
+    "f13": "Los hadices del Profeta ﷺ con su fuente.\nEn [hadith.tabEncyclopedia] elige una categoría y un hadiz para leer su texto, su grado y su explicación.\nEn [hadith.tabCollections] elige la colección y luego el libro.\n[hadith.searchAll].",
     "f29": "Los méritos de la oración, las suras y el dhikr, solo de hadices auténticos.\nPulsa un tema para ver sus hadices, y un hadiz para leerlo entero.",
     "f52": "Diccionarios del árabe y libros sobre las palabras raras del Corán y del hadiz, tal como los escribieron sus autores.\nEscribe una raíz, una palabra o una frase, con o sin tashkil, y pulsa [common.search].\nBusca en todos los libros, en un tipo, o con [dictionary.choose].\n[dictionary.browse]: elige una letra y luego una raíz.\nLa entrada muestra las aleyas que tienen su raíz: pulsa una para abrirla.",
     "f41": "Suras cortas para escuchar y repetir, y las letras árabes.\nElige el recitador y pulsa una sura.",
@@ -616,7 +620,7 @@
     "f53": "Esta página: todas las secciones explicadas.",
     "f23": "Las súplicas del Corán y la Sunna del libro «ad-Dua min al-Kitab was-Sunnah», como está impreso, en árabe.\nElige [d6_from_quran] o [d6_from_sunnah], o abre un capítulo del libro.\nBusca una súplica por palabra o por número.\nEn la tarjeta de una aleya: un botón la reproduce con tu recitador, y el nombre de la sura la abre en el mushaf.",
     "f38": "Los capítulos de «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», como está impreso, en su orden, en árabe.\nElige un capítulo, o búscalo.\nEn la tarjeta de una aleya: un botón la reproduce con tu recitador, y el nombre de la sura la abre en el mushaf.\nDonde el libro indica un número, hay un círculo para contar.",
-    "f39": "Los Nombres de Allah y su explicación, del libro «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah», como está impreso, en su orden y numeración, en árabe.\nBusca un Nombre, o su número.\nPulsa un Nombre para ver su explicación y sus pruebas. Bajo un párrafo, el nombre de la sura abre la aleya en el mushaf.\nBajo los Nombres, [names.rest]: la introducción, los capítulos y las fetuas."
+    "f39": "Los Nombres de Allah y su explicación, del libro «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah», como está impreso, en su orden y numeración, en árabe.\nEncima de los Nombres elige el libro, o [dictionary.allBooks].\nBusca un Nombre, o su número.\nPulsa un Nombre para ver su explicación y sus pruebas. Bajo un párrafo, el nombre de la sura abre la aleya en el mushaf.\nBajo los Nombres, [names.rest]: la introducción, los capítulos y las fetuas."
   },
   "study": {
     "noMeanings": "Ninguno de los dos libros explica una palabra de esta aleya."

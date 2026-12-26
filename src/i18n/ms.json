@@ -166,7 +166,11 @@
     "collectionsNotLoaded": "Kitab-kitab hadis belum dimuatkan di pelayan.",
     "books": "Kitab",
     "number": "Hadis {{n}}",
-    "onSunnahCom": "Halamannya di sunnah.com"
+    "onSunnahCom": "Halamannya di sunnah.com",
+    "searchAll": "Cari dalam semua hadis: perkataan, ayat atau nombor",
+    "searchIn": "Cari dalam: {{n}}",
+    "sixBooks": "Enam kitab",
+    "otherBooks": "Kitab lain"
   },
   "sources": {
     "sub": "Semua yang digunakan aplikasi, dan dari mana asalnya",
@@ -599,10 +603,10 @@
     "f46": "Masjid di sekeliling anda, dengan jarak dan arahnya.\nTetapkan tempat anda. Carian pertama di sesuatu kawasan mungkin mengambil seminit dua.\n[mosques.onOsm] membuka masjid pada peta.",
     "f12": "Zikir «Hisnul Muslim», seperti dalam bukunya.\nPilih bab, atau cari.\nTekan bulatan untuk mengira; apabila cukup bilangannya, zikir seterusnya terbuka sendiri.\nDi atas teks: baris, saiz teks, salin, kongsi dan cetak.",
     "f24": "Mengira zikir anda.\nPilih bilangan, kemudian tekan bulatan pada setiap zikir. [misbaha.reset] bermula semula.",
-    "f30": "Membantu anda menghafaz bahagian al-Quran dan mengulangnya.\nPilih surah, ayat dan ulangan, kemudian [common.play].\nGunakan [hifz.hide], kemudian tekan perkataan tersembunyi untuk melihatnya.\n[hifz.keep] menambah bahagian itu ke jadual ulangan; selepas setiap ulangan tekan [hifz.reviewed].",
+    "f30": "Membantu anda menghafaz bahagian al-Quran dan mengulangnya.\nPilih surah, ayat, qari dan ulangan, kemudian [common.play].\nGunakan [hifz.hide], kemudian tekan perkataan tersembunyi untuk melihatnya.\n[hifz.keep] menambah bahagian itu ke jadual ulangan; selepas setiap ulangan tekan [hifz.reviewed].",
     "f31": "Membahagikan mushaf mengikut bilangan hari pilihan anda.\nPilih bilangan hari, kemudian tekan [khatma.start].\nSetiap hari: [khatma.open], baca, kemudian [khatma.read].",
     "f32": "Nota anda sendiri pada ayat, hanya pada peranti anda.\nTekan ayat, kemudian [notes.add]. Semua nota anda ada dalam bahagian ini.",
-    "f13": "Hadis Nabi ﷺ dengan sumbernya.\nDalam [hadith.tabEncyclopedia] pilih kategori dan hadis untuk membaca teks, darjat dan huraiannya.\nDalam [hadith.tabCollections] pilih kitab hadis, kemudian bahagiannya.",
+    "f13": "Hadis Nabi ﷺ dengan sumbernya.\nDalam [hadith.tabEncyclopedia] pilih kategori dan hadis untuk membaca teks, darjat dan huraiannya.\nDalam [hadith.tabCollections] pilih kitab hadis, kemudian bahagiannya.\n[hadith.searchAll].",
     "f29": "Kelebihan solat, surah dan zikir, hanya daripada hadis sahih.\nTekan tajuk untuk melihat hadisnya, kemudian hadis untuk membacanya sepenuhnya.",
     "f52": "Kamus bahasa Arab dan kitab perkataan jarang dalam al-Quran dan hadis, seperti yang ditulis pengarangnya.\nTulis akar kata, perkataan atau ayat, dengan atau tanpa baris, kemudian tekan [common.search].\nCari dalam semua kitab, dalam satu jenis, atau dengan [dictionary.choose].\n[dictionary.browse]: pilih huruf, kemudian akar kata.\nEntri memaparkan ayat al-Quran yang ada akarnya: tekan satu untuk membukanya.",
     "f41": "Surah pendek untuk didengar dan diulang, dan huruf Arab.\nPilih qari, kemudian tekan surah.",
@@ -616,7 +620,7 @@
     "f53": "Halaman ini: penerangan semua bahagian.",
     "f23": "Doa daripada al-Quran dan Sunnah daripada buku «ad-Du’a min al-Kitab was-Sunnah», seperti dicetak, dalam bahasa Arab.\nPilih [d6_from_quran] atau [d6_from_sunnah], atau buka satu bab buku.\nCari doa dengan perkataan atau nombornya.\nPada kad ayat: satu butang memainkannya dengan qari pilihan anda, dan nama surah membukanya dalam mushaf.",
     "f38": "Bab-bab buku «al-‘Ilaj bir-Ruqa min al-Kitab was-Sunnah», seperti dicetak, mengikut susunan buku, dalam bahasa Arab.\nPilih bab, atau cari.\nPada kad ayat: satu butang memainkannya dengan qari pilihan anda, dan nama surah membukanya dalam mushaf.\nDi tempat buku menyebut bilangan, ada bulatan untuk mengira.",
-    "f39": "Nama-nama Allah dan huraiannya daripada buku «Syarh Asma’ Allah al-Husna fi Dhau’ al-Kitab was-Sunnah», seperti dicetak, mengikut susunan dan nombor buku, dalam bahasa Arab.\nCari nama, atau nombornya.\nTekan satu nama untuk membaca huraian dan dalilnya. Di bawah perenggan, nama surah membuka ayatnya dalam mushaf.\nDi bawah nama-nama itu, [names.rest]: mukadimah, bab-bab dan fatwa."
+    "f39": "Nama-nama Allah dan huraiannya daripada buku «Syarh Asma’ Allah al-Husna fi Dhau’ al-Kitab was-Sunnah», seperti dicetak, mengikut susunan dan nombor buku, dalam bahasa Arab.\nDi atas nama-nama, pilih kitabnya, atau [dictionary.allBooks].\nCari nama, atau nombornya.\nTekan satu nama untuk membaca huraian dan dalilnya. Di bawah perenggan, nama surah membuka ayatnya dalam mushaf.\nDi bawah nama-nama itu, [names.rest]: mukadimah, bab-bab dan fatwa."
   },
   "study": {
     "noMeanings": "Kedua-dua kitab tidak menerangkan perkataan daripada ayat ini."

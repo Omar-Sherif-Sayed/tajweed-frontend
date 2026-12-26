@@ -1,0 +1,109 @@
+@if (both()) {
+  <div class="mt-4 flex flex-wrap gap-2" role="group" [attr.aria-label]="'nav.hadith' | translate">
+    <tj-button [selected]="!topics()" (pressed)="go({ show: null })">
+      {{ 'hadith.tabCollections' | translate }}
+      @if (first(); as f) {
+        <span class="ms-1 text-sm">({{ num(allBooks()) }})</span>
+      }
+    </tj-button>
+    <tj-button [selected]="topics()" (pressed)="go({ show: 'topics', from: null })">
+      {{ 'hadith.tabEncyclopedia' | translate }}
+      @if (firstTopic(); as f) {
+        <span class="ms-1 text-sm">({{ num(f.total) }})</span>
+      }
+    </tj-button>
+  </div>
+}
+
+@if (topics()) {
+  @if (categories().length) {
+    <h2 class="design-section">{{ 'hadith.categories' | translate }}</h2>
+    <ul class="design-grid">
+      @for (c of categories(); track c.id) {
+        <li>
+          <a [routerLink]="['/', lang(), 'hadith']" [queryParams]="{ category: c.id }" class="design-row h-full">
+            <span class="design-name min-w-0 flex-1" [attr.lang]="c.titleLanguage">{{ c.title }}</span>
+            <span class="design-meta">{{ num(c.hadithCount) }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  }
+  @if (encyclopedia.isPending()) {
+    <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+  } @else if (encyclopedia.isError()) {
+    <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+  } @else if (firstTopic(); as f) {
+    <h2 class="design-section" role="status">{{ (f.total ? 'search.results' : 'search.noResults') | translate: { n: num(f.total) } }}</h2>
+    <ul>
+      @for (page of encyclopedia.data()?.pages ?? []; track page.page) {
+        @for (h of page.hadiths; track h.id) {
+          <li>
+            <a [routerLink]="['/', lang(), 'hadith', h.id]" class="design-row">
+              <span class="min-w-0 flex-1 text-ink" [attr.lang]="h.titleLanguage"
+                >@for (p of pieces(h.title); track $index) {<span [class.found]="p.found">{{ p.text }}</span>}</span
+              >
+              @if (h.grade) {
+                <span class="shrink-0 rounded-full bg-dotsoft px-3 py-1 text-sm" lang="ar">{{ h.grade }}</span>
+              }
+            </a>
+          </li>
+        }
+      }
+    </ul>
+    @if (encyclopedia.hasNextPage()) {
+      <tj-button class="mt-5 block" [disabled]="encyclopedia.isFetchingNextPage()" (pressed)="encyclopedia.fetchNextPage()">
+        {{ 'search.more' | translate }}
+      </tj-button>
+    }
+    <p class="design-meta mt-6"><a [href]="f.credit.url" rel="noopener" class="underline">{{ f.credit.name }}</a></p>
+  }
+} @else {
+  @if (!collection() && counts().length > 1) {
+    <div class="mt-3 flex gap-2 max-sm:-mx-3 max-sm:overflow-x-auto max-sm:px-3 max-sm:pb-1 sm:flex-wrap" role="group" [attr.aria-label]="'hadith.books' | translate">
+      <tj-button class="shrink-0 whitespace-nowrap" [selected]="!from()" (pressed)="go({ from: null })">{{ 'dictionary.allBooks' | translate }}</tj-button>
+      @for (c of counts(); track c.name) {
+        <tj-button class="shrink-0 whitespace-nowrap" [selected]="from() === c.name" (pressed)="go({ from: c.name })">
+          <bdi [attr.lang]="c.title.lang">{{ c.title.text }}</bdi>
+          <span class="ms-1 text-sm">({{ num(c.count) }})</span>
+        </tj-button>
+      }
+    </div>
+  }
+  @if (books.isPending()) {
+    <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+  } @else if (books.isError()) {
+    <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+  } @else if (first(); as f) {
+    @if (f.books.length) {
+      <h2 class="design-section">{{ 'hadith.books' | translate }}</h2>
+      <ul class="design-grid">
+        @for (p of f.books; track p.collection + p.book.number) {
+          <li>
+            <a [routerLink]="['/', lang(), 'hadith', 'collections', p.collection, p.book.number]" class="design-row h-full">
+              <span class="min-w-0 flex-1">
+                <span class="design-name block" [attr.lang]="title(p.book.nameAr, p.book.nameEn).lang">{{ title(p.book.nameAr, p.book.nameEn).text }}</span>
+                <span class="design-meta" [attr.lang]="title(p.titleAr, p.titleEn).lang">{{ title(p.titleAr, p.titleEn).text }}</span>
+              </span>
+              <span class="design-meta">{{ num(p.book.hadithCount) }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+    <h2 class="design-section" role="status">{{ (f.total ? 'search.results' : 'search.noResults') | translate: { n: num(f.total) } }}</h2>
+    <ol class="space-y-4">
+      @for (page of books.data()?.pages ?? []; track page.page) {
+        @for (hit of page.hits; track $index) {
+          <li><tj-hadith-card [hadith]="hit.hadith" [place]="hit.place" [query]="q()" /></li>
+        }
+      }
+    </ol>
+    @if (books.hasNextPage()) {
+      <tj-button class="mt-5 block" [disabled]="books.isFetchingNextPage()" (pressed)="books.fetchNextPage()">
+        {{ 'search.more' | translate }}
+      </tj-button>
+    }
+    <p class="design-meta mt-6"><a [href]="f.credit.url" rel="noopener" class="underline">{{ f.credit.name }}</a></p>
+  }
+}

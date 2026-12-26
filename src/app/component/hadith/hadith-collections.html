@@ -1,34 +1,12 @@
-<nav class="mb-4 flex flex-wrap gap-2" [attr.aria-label]="'nav.hadith' | translate">
-  <a [routerLink]="['/', lang(), 'hadith']" class="design-chip">{{ 'hadith.tabEncyclopedia' | translate }}</a>
-  <a [routerLink]="['/', lang(), 'hadith', 'collections']" class="design-chip" aria-current="page">{{
-    'hadith.tabCollections' | translate
-  }}</a>
-</nav>
+<p class="mb-4"><a [routerLink]="['/', lang(), 'hadith']" class="design-chip">{{ 'nav.hadith' | translate }}</a></p>
 
 @if (!name()) {
   <h1 class="design-title">{{ 'hadith.tabCollections' | translate }}</h1>
-  @if (collections.isPending()) {
-    <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-  } @else if (collections.isError()) {
-    <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
-  } @else if (collections.data(); as d) {
-    @if (d.collections.length === 0) {
-      <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'hadith.collectionsNotLoaded' | translate }}</p>
-    }
-    <ul class="design-grid">
-      @for (c of d.collections; track c.name) {
-        <li>
-          <a
-            [routerLink]="['/', lang(), 'hadith', 'collections', c.name]"
-            class="design-row h-full"
-          >
-            <span class="design-name min-w-0 flex-1" [attr.lang]="titleLang(c.titleAr, c.titleEn)">{{ title(c.titleAr, c.titleEn) }}</span>
-            <span class="design-meta">{{ num(c.hadithCount) }}</span>
-          </a>
-        </li>
-      }
-    </ul>
-    <p class="design-meta mt-6"><a [href]="d.credit.url" rel="noopener" class="underline">{{ d.credit.name }}</a></p>
+  <tj-hadith-search-box [label]="'hadith.searchIn' | translate: { n: 'hadith.tabCollections' | translate }" [value]="query()" (searched)="search($event)" />
+  @if (query()) {
+    <tj-hadith-results [q]="query()" scope="books" [from]="from()" />
+  } @else {
+    <tj-hadith-books class="block" />
   }
 } @else if (!book()) {
   @if (books.isPending()) {
@@ -41,6 +19,10 @@
       <span class="text-muted"> · </span>
       <span [attr.lang]="titleLang(d.collection.titleAr, d.collection.titleEn)">{{ title(d.collection.titleAr, d.collection.titleEn) }}</span>
     </h1>
+    <tj-hadith-search-box [label]="'hadith.searchIn' | translate: { n: title(d.collection.titleAr, d.collection.titleEn) }" [value]="query()" (searched)="search($event)" />
+    @if (query()) {
+      <tj-hadith-results [q]="query()" scope="books" [collection]="d.collection.name" />
+    } @else {
     <h2 class="design-section">{{ 'hadith.books' | translate }}</h2>
     <ul class="design-grid">
       @for (b of d.books; track b.number) {
@@ -56,6 +38,7 @@
       }
     </ul>
     <p class="design-meta mt-6"><a [href]="d.credit.url" rel="noopener" class="underline">{{ d.credit.name }}</a></p>
+    }
   }
 } @else {
   @if (hadiths.isPending()) {
@@ -70,36 +53,14 @@
       <span class="text-muted"> · </span>
       <span [attr.lang]="titleLang(first.book.nameAr, first.book.nameEn)">{{ title(first.book.nameAr, first.book.nameEn) }}</span>
     </h1>
+    <tj-hadith-search-box [label]="'hadith.searchIn' | translate: { n: title(first.book.nameAr, first.book.nameEn) }" [value]="query()" (searched)="search($event)" />
+    @if (query()) {
+      <tj-hadith-results [q]="query()" scope="books" [collection]="first.collection.name" [book]="first.book.number" />
+    } @else {
     <ol class="mt-4 space-y-4">
       @for (page of hadiths.data()?.pages ?? []; track page.page) {
-        @for (h of page.hadiths; track h.number) {
-          <li data-print-card class="rounded-2xl border border-border bg-surface p-4 sm:p-6">
-            <tj-text-toolbar class="mb-3 border-b border-border pb-2" section="hadith" [text]="copyText(h)" [source]="copySource(h)" />
-            <p class="text-sm font-bold text-muted">{{ 'hadith.number' | translate: { n: h.number | localDigits: settings.preferences().lang } }}</p>
-            <div class="mt-2 grid gap-4" [class.lg:grid-cols-2]="texts(h).length > 1" [style.zoom]="display.scale()">
-              @for (t of texts(h); track t.language) {
-                <article [attr.lang]="t.language" [attr.dir]="t.language === 'ar' ? 'rtl' : 'ltr'">
-                  @if (t.chapterTitle) {
-                    <h2 class="text-sm font-bold text-ink">{{ t.chapterTitle | tashkeel: marks(t.language) }}</h2>
-                  }
-                  <div class="mt-1 leading-8 text-ink" [class.text-lg]="t.language === 'ar'" [innerHTML]="t.body | tashkeelHtml: marks(t.language)"></div>
-                  @if (t.grades.length) {
-                    <dl class="mt-2 space-y-0.5 text-sm">
-                      @for (g of t.grades; track $index) {
-                        <div>
-                          <dt class="inline font-semibold">{{ g.grade }}</dt>
-                          @if (g.gradedBy) {
-                            <dd class="inline text-muted"> — {{ g.gradedBy }}</dd>
-                          }
-                        </div>
-                      }
-                    </dl>
-                  }
-                </article>
-              }
-            </div>
-            <p class="mt-3 text-sm"><a [href]="h.sourceUrl" rel="noopener" target="_blank" class="text-muted underline">{{ 'hadith.onSunnahCom' | translate }}</a></p>
-          </li>
+        @for (h of page.hadiths; track $index) {
+          <li><tj-hadith-card [hadith]="h" [place]="{ collection: first.collection.name, titleAr: first.collection.titleAr, titleEn: first.collection.titleEn, book: first.book }" /></li>
         }
       }
     </ol>
@@ -109,5 +70,6 @@
       </tj-button>
     }
     <p class="design-meta mt-6"><a [href]="first.credit.url" rel="noopener" class="underline">{{ first.credit.name }}</a></p>
+    }
   }
 }
