@@ -580,7 +580,7 @@
     "f25": "Weka rangi kwenye aya ili uirudie: kwa marejeo, kuhifadhi au kutafakari.\nBonyeza aya, kisha chagua rangi chini ya [markers.title].\n[actions.removeMarker] huirudisha ilivyokuwa.",
     "f26": "Yote unayoweza kufanya na aya, mahali pamoja.\nBonyeza aya yoyote kwenye mus’haf: iwekee rangi, isikilize pamoja na zinazofuata kwa kurudia, inakili, soma tafsiri zake na maana za maneno yake, au andika dokezo.",
     "f33": "Hutuma maandishi ya aya pamoja na sura na namba yake.\nBonyeza aya, kisha [actions.share]. Kama kifaa chako hakiwezi kushiriki, maandishi hunakiliwa ili uyabandike.",
-    "f34": "Hueleza maneno magumu ya aya kutoka vitabu viwili vilivyotajwa, kwa Kiarabu.\nBonyeza aya, kisha [dictionary.words]: maana huja chini ya maneno, na jina la kitabu cha pili hukifungua.\nBonyeza neno lolote kufungua mzizi wake katika kamusi.",
+    "f34": "Hueleza maneno magumu ya aya kutoka vitabu viwili vilivyotajwa, kwa Kiarabu.\nBonyeza aya, kisha [dictionary.words]: maana kutoka vitabu vyote viwili huja chini ya maneno, na jina la kitabu hukikunja.\nBonyeza neno lolote kufungua mzizi wake katika kamusi.",
     "f3": "Sikiliza Qur’ani kutoka kwa wasomaji wengi.\nChagua msomaji na sura, kisha bonyeza [common.play].\nChagua sura moja, sehemu ya aya, au kuendelea hadi mwisho wa mus’haf, na idadi ya marudio.\nKwenye upau wa chini, songa juu ya wimbi; [player.toAyah] hukupeleka kwenye aya inayosomwa.",
     "f4": "Visomo vya kufundishia: sikiliza, kisha rudia.\nVipo katika sehemu ya watoto, au chagua kisomo chenye [player.MUALLIM].",
     "f7": "Redio za Qur’ani, moja kwa moja.\nBonyeza redio kuisikiliza, na uisimamishe kwenye upau wa chini.",

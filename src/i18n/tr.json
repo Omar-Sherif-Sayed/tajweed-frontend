@@ -580,7 +580,7 @@
     "f25": "Tekrar, ezber veya tefekkür için dönmek istediğiniz ayeti renklendirin.\nAyete basın, sonra [markers.title] altından bir renk seçin.\n[actions.removeMarker] ayeti eski hâline getirir.",
     "f26": "Bir ayetle yapabileceğiniz her şey tek yerde.\nMushafta herhangi bir ayete basın: renklendirin, sonrakilerle birlikte tekrarlı dinleyin, kopyalayın, tefsirlerini ve kelimelerinin anlamlarını okuyun veya not yazın.",
     "f33": "Ayetin metnini suresi ve numarasıyla gönderir.\nAyete, sonra [actions.share] düğmesine basın. Cihazınız paylaşamıyorsa metin yapıştırmanız için kopyalanır.",
-    "f34": "Ayetin zor kelimelerini adı belirtilen iki kitaptan, Arapça olarak açıklar.\nAyete, sonra [dictionary.words] düğmesine basın: anlamlar kelimelerin altında çıkar, ikinci kitabın adı onu açar.\nBir kelimeye basınca kökü sözlükte açılır.",
+    "f34": "Ayetin zor kelimelerini adı belirtilen iki kitaptan, Arapça olarak açıklar.\nAyete, sonra [dictionary.words] düğmesine basın: iki kitabın anlamları kelimelerin altında çıkar, kitabın adı onu kapatır.\nBir kelimeye basınca kökü sözlükte açılır.",
     "f3": "Kur’an’ı pek çok kariden dinleyin.\nKariyi ve sureyi seçin, sonra [common.play] düğmesine basın.\nTek sure, ayet aralığı veya mushafın sonuna kadar devam etmeyi ve tekrar sayısını seçin.\nAlttaki çubukta dalga üzerinde ilerleyin; [player.toAyah] sizi okunan ayete götürür.",
     "f4": "Öğretim için okuyuşlar: dinleyin, sonra tekrar edin.\nÇocuklar bölümündedir veya [player.MUALLIM] yazan bir okuyuş seçin.",
     "f7": "Canlı Kur’an radyoları.\nDinlemek için radyoya basın; alttaki çubuktan durdurun.",

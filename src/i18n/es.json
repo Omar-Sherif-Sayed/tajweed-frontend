@@ -580,7 +580,7 @@
     "f25": "Colorea una aleya para volver a ella: para repasar, memorizar o reflexionar.\nPulsa la aleya y elige un color en [markers.title].\n[actions.removeMarker] la deja como estaba.",
     "f26": "Todo lo que puedes hacer con una aleya, en un solo lugar.\nPulsa cualquier aleya del mushaf: coloréala, escúchala con las siguientes y con repetición, cópiala, lee sus tafsires y el significado de sus palabras, o escribe una nota.",
     "f33": "Envía el texto de una aleya con su sura y su número.\nPulsa la aleya y luego [actions.share]. Si tu dispositivo no permite compartir, el texto se copia para que lo pegues.",
-    "f34": "Explica las palabras difíciles de una aleya según dos libros con nombre, en árabe.\nPulsa la aleya y luego [dictionary.words]: los significados salen bajo las palabras, y el nombre del segundo libro lo abre.\nPulsa una palabra para abrir su raíz en el diccionario.",
+    "f34": "Explica las palabras difíciles de una aleya según dos libros con nombre, en árabe.\nPulsa la aleya y luego [dictionary.words]: los significados de los dos libros salen bajo las palabras, y el nombre de un libro lo pliega.\nPulsa una palabra para abrir su raíz en el diccionario.",
     "f3": "Escucha el Corán de muchos recitadores.\nElige el recitador y la sura, y pulsa [common.play].\nElige una sura, un grupo de aleyas o seguir hasta el final del mushaf, y cuántas veces repetir.\nEn la barra inferior muévete por la onda; [player.toAyah] te lleva a la aleya que se recita.",
     "f4": "Recitaciones para aprender: escucha y repite.\nEstán en la sección de los niños, o elige una recitación marcada [player.MUALLIM].",
     "f7": "Radios del Corán en directo.\nPulsa una radio para escucharla y detenla desde la barra inferior.",

@@ -2,7 +2,9 @@ import { expect, test } from '@playwright/test';
 
 /*
  * The main paths of the web, in a real browser against a running site and backend (playwright.config.ts). Each test is
- * one thing a visitor does; the texts are the Arabic interface's.
+ * one thing a visitor does; the texts are the Arabic interface's. `@content` marks a test that reads a tafsir, a hadith, a
+ * dictionary or the meanings: they are in the author's database only, never on GitHub, so CI leaves these out
+ * (`--grep-invert @content`) and they run on his computer.
  */
 
 test('design 7 shows the painting, a place prompt and 28 destinations followed by the four Lives', async ({ page }) => {
@@ -74,7 +76,7 @@ test('Settings keeps language, night, direction and text display, including a fi
   await expect(tashkeel).not.toBeChecked();
 });
 
-test('the design reference reads the exact backend ayah, selects a colour and opens that ayah', async ({ page, request }) => {
+test('the design reference reads the exact backend ayah, selects a colour and opens that ayah', { tag: '@content' }, async ({ page, request }) => {
   const response = await request.get('http://localhost:8080/v1/surahs/48/ayahs/29');
   expect(response.ok()).toBe(true);
   const { data } = await response.json();
@@ -198,7 +200,9 @@ test('a printed page has its 15 lines, and the surah band reads «سورة ال�
   await page.goto('/ar/quran/page/151');
   const first = page.locator('section.mpage').first();
   await expect(first.locator('.mlines > *')).toHaveCount(15);
-  await expect(page.getByLabel('سورة الأعراف')).toBeVisible();
+  // Drawn with the Complex's font where it is there (it never goes to GitHub), written plainly where it is not.
+  const band = page.locator('.band');
+  await expect(band.getByLabel('سورة الأعراف').or(band.getByText('سورة الأعراف', { exact: true }))).toBeVisible();
 });
 
 test('the juz list beside the pages starts juz 13 with Yusuf from ayah 53', async ({ page }) => {
@@ -214,7 +218,7 @@ test('search finds a word written without tashkeel', async ({ page }) => {
   await expect(page.getByText(/نتيجة/)).toBeVisible();
 });
 
-test('the dictionary finds a root in every book, a sentence inside a text, and keeps the search on the way back', async ({ page }) => {
+test('the dictionary finds a root in every book, a sentence inside a text, and keeps the search on the way back', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/dictionary');
   const box = page.getByRole('searchbox');
   const rows = page.locator('tj-dictionary ol a');
@@ -245,7 +249,7 @@ test('the dictionary finds a root in every book, a sentence inside a text, and k
   await expect(box).toHaveValue('طلب العلم');
 });
 
-test('the dictionary puts the root a word comes from first, and writes the editions in Arabic digits', async ({ page }) => {
+test('the dictionary puts the root a word comes from first, and writes the editions in Arabic digits', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/dictionary?q=الصابرين');
   await expect(page.locator('tj-dictionary ol a .design-name').first()).toHaveText('صبر');
   await page.goto('/ar/dictionary');
@@ -255,7 +259,7 @@ test('the dictionary puts the root a word comes from first, and writes the editi
   await expect(books.getByRole('heading', { level: 3 })).toHaveCount(5);
 });
 
-test('the dictionary opens by a letter and a root, and an unknown entry says so', async ({ page }) => {
+test('the dictionary opens by a letter and a root, and an unknown entry says so', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/dictionary?letter=ك');
   await page.locator('tj-dictionary').getByRole('link', { name: 'كتب', exact: true }).click();
   await expect(page.locator('tj-dictionary-entry h1')).toBeVisible();
@@ -263,7 +267,7 @@ test('the dictionary opens by a letter and a root, and an unknown entry says so'
   await expect(page.getByText('لم يُعثر على شيء')).toBeVisible();
 });
 
-test('a word of an ayah opens its root in the dictionary, and the entry leads back to the ayahs of that root', async ({ page, request }) => {
+test('a word of an ayah opens its root in the dictionary, and the entry leads back to the ayahs of that root', { tag: '@content' }, async ({ page, request }) => {
   const ayah = (await (await request.get('http://localhost:8080/v1/surahs/24/ayahs/35')).json()).data;
   await page.goto('/ar/quran/24?ayah=35');
   await page.locator('#ayah-35').press('Enter');
@@ -284,7 +288,7 @@ test('a word of an ayah opens its root in the dictionary, and the entry leads ba
   await expect(page).toHaveURL(/\/ar\/quran\/\d+\?ayah=\d+$/);
 });
 
-test('the meanings of an ayah’s difficult words are under its words, as their books write them', async ({ page, request }) => {
+test('the meanings of an ayah’s difficult words are under its words, as their books write them', { tag: '@content' }, async ({ page, request }) => {
   const books = (await (await request.get('http://localhost:8080/v1/surahs/6/ayahs/94/meanings')).json()).data.books;
   expect(books.map((b: { /**
    *
@@ -304,11 +308,12 @@ test('the meanings of an ayah’s difficult words are under its words, as their 
   await expect(first).toContainText('زَالَ تَوَاصُلُكُمْ');
   await expect(first.getByRole('link', { name: 'QuranEnc.com' })).toBeVisible();
   await expect(first).toContainText('الإصدار');
-  // The second book is folded, and its entries open in the dictionary.
+  // The second book is open too; its name folds it, and its entries open in the dictionary.
   const second = page.locator('[data-meanings="qutayba"]');
+  await expect(second.locator('li')).toHaveCount(books[1].meanings.length);
+  await second.getByRole('button').click();
   await expect(second.locator('li')).toHaveCount(0);
   await second.getByRole('button').click();
-  await expect(second.locator('li')).toHaveCount(books[1].meanings.length);
   await second.locator('li').getByRole('link').first().click();
   await expect(page).toHaveURL(new RegExp(`/ar/dictionary/qutayba/${books[1].meanings[0].entry}$`));
 });
@@ -388,7 +393,7 @@ test('prayer times are calculated for the visitor\'s place', async ({ page }) =>
   await expect(page.getByText('الفجر').first()).toBeVisible();
 });
 
-test('an empty hadith chapter is not offered, and says so when opened by its address', async ({ page }) => {
+test('an empty hadith chapter is not offered, and says so when opened by its address', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/hadith?category=415');
   await expect(page.locator('tj-hadith-categories .design-row').first()).toBeVisible();
   await expect(page.locator('a[href*="category=721"]')).toHaveCount(0);

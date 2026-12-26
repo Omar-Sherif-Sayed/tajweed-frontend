@@ -580,7 +580,7 @@
     "f25": "Pinte um versículo para voltar a ele: para rever, memorizar ou refletir.\nToque no versículo e escolha uma cor em [markers.title].\n[actions.removeMarker] deixa-o como estava.",
     "f26": "Tudo o que pode fazer com um versículo, num só lugar.\nToque em qualquer versículo do mushaf: pinte-o, ouça-o com os seguintes e com repetição, copie-o, leia os seus tafsires e o significado das suas palavras, ou escreva uma nota.",
     "f33": "Envia o texto de um versículo com a sua sura e número.\nToque no versículo e depois em [actions.share]. Se o seu dispositivo não permitir partilhar, o texto é copiado para o colar.",
-    "f34": "Explica as palavras difíceis de um versículo segundo dois livros nomeados, em árabe.\nToque no versículo e depois em [dictionary.words]: os significados aparecem sob as palavras, e o nome do segundo livro abre-o.\nToque numa palavra para abrir a sua raiz no dicionário.",
+    "f34": "Explica as palavras difíceis de um versículo segundo dois livros nomeados, em árabe.\nToque no versículo e depois em [dictionary.words]: os significados dos dois livros aparecem sob as palavras, e o nome de um livro recolhe-o.\nToque numa palavra para abrir a sua raiz no dicionário.",
     "f3": "Ouça o Alcorão por muitos recitadores.\nEscolha o recitador e a sura e toque em [common.play].\nEscolha uma sura, um grupo de versículos ou continuar até ao fim do mushaf, e quantas vezes repetir.\nNa barra de baixo, mova-se pela onda; [player.toAyah] leva-o ao versículo recitado.",
     "f4": "Recitações para aprender: ouça e repita.\nEstão na secção das crianças, ou escolha uma recitação marcada [player.MUALLIM].",
     "f7": "Rádios do Alcorão em direto.\nToque numa rádio para a ouvir e pare-a na barra de baixo.",

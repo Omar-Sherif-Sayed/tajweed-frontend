@@ -11,7 +11,8 @@ export default defineConfig({
   timeout: 90_000,
   expect: { timeout: 20_000 },
   retries: 0,
-  reporter: 'list',
+  // On GitHub a failure is written on the run's page too, where it is read without signing in.
+  reporter: process.env['CI'] ? [['list'], ['github']] : 'list',
   use: {
     baseURL: process.env['E2E_BASE_URL'] ?? 'http://localhost:4201',
     channel: 'chrome',

@@ -580,7 +580,7 @@
     "f25": "Colour an ayah to come back to it: for review, memorising or reflection.\nPress the ayah, then choose a colour under [markers.title].\n[actions.removeMarker] puts it back as it was.",
     "f26": "Everything you can do with an ayah, in one place.\nPress any ayah in the mushaf: colour it, listen to it and the ayahs after it with repetition, copy it, read its tafsirs and the meanings of its words, or write a note on it.",
     "f33": "Sends the text of an ayah with its surah and number.\nPress the ayah, then [actions.share]. If your device cannot share, the text is copied so that you can paste it.",
-    "f34": "Explains the difficult words of an ayah from two named books, in Arabic.\nPress the ayah, then [dictionary.words]: the meanings come under the words, and the second book's name opens it.\nPress any word to open its root in the dictionary.",
+    "f34": "Explains the difficult words of an ayah from two named books, in Arabic.\nPress the ayah, then [dictionary.words]: the meanings from both books come under the words, and a book's name folds it.\nPress any word to open its root in the dictionary.",
     "f3": "Listen to the Quran from many reciters.\nChoose the reciter and the surah, then press [common.play].\nChoose one surah, a range of ayahs, or on to the end of the mushaf, and how many times to repeat.\nIn the bar below, move along the wave to another place; [player.toAyah] takes you to the ayah being recited.",
     "f4": "Recitations for teaching: listen, then repeat.\nFind them in the kids' section, or choose a recitation marked [player.MUALLIM].",
     "f7": "Quran radio stations, live.\nPress a station to listen, and stop it from the bar below.",

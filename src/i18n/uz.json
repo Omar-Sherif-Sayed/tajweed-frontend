@@ -580,7 +580,7 @@
     "f25": "Takrorlash, yodlash yoki tafakkur uchun qaytmoqchi boʻlgan oyatni ranglang.\nOyatni bosing, soʻng [markers.title] ostidan rang tanlang.\n[actions.removeMarker] uni avvalgi holiga qaytaradi.",
     "f26": "Oyat bilan qilish mumkin boʻlgan hamma ish bir joyda.\nMushafdagi istalgan oyatni bosing: ranglang, keyingilari bilan takrorlab tinglang, nusxa oling, tafsirlari va soʻzlarining maʼnolarini oʻqing yoki qayd yozing.",
     "f33": "Oyat matnini surasi va raqami bilan yuboradi.\nOyatni, soʻng [actions.share] tugmasini bosing. Qurilmangiz ulasha olmasa, matn joylashtirishingiz uchun nusxalanadi.",
-    "f34": "Oyatdagi qiyin soʻzlarni nomi aytilgan ikki kitobdan arab tilida tushuntiradi.\nOyatni, soʻng [dictionary.words] tugmasini bosing: maʼnolar soʻzlar ostida chiqadi, ikkinchi kitob nomi uni ochadi.\nSoʻzni bossangiz, uning oʻzagi lugʻatda ochiladi.",
+    "f34": "Oyatdagi qiyin soʻzlarni nomi aytilgan ikki kitobdan arab tilida tushuntiradi.\nOyatni, soʻng [dictionary.words] tugmasini bosing: ikkala kitobdagi maʼnolar soʻzlar ostida chiqadi, kitob nomi esa uni yigʻadi.\nSoʻzni bossangiz, uning oʻzagi lugʻatda ochiladi.",
     "f3": "Qurʼonni koʻplab qorilardan tinglang.\nQori va surani tanlang, soʻng [common.play] tugmasini bosing.\nBitta sura, oyatlar oraligʻi yoki mushaf oxirigacha davom etishni va takrorlar sonini tanlang.\nPastdagi panelda toʻlqin boʻylab suring; [player.toAyah] sizni oʻqilayotgan oyatga olib boradi.",
     "f4": "Taʼlim uchun tilovatlar: tinglang, soʻng takrorlang.\nUlar bolalar boʻlimida; yoki [player.MUALLIM] belgili tilovatni tanlang.",
     "f7": "Qurʼon radiolari jonli efirda.\nTinglash uchun radioni bosing, pastdagi paneldan toʻxtating.",

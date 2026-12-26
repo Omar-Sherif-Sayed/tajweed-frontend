@@ -1,5 +1,8 @@
 # tajweed-frontend CI: on every push and pull request to main — install, lint (0 errors, TSDoc everywhere), unit tests
-# (Vitest), and the production build with server-side rendering (strict templates).
+# (Vitest), and the production build with server-side rendering (strict templates); beside it, the end-to-end tests in
+# Chrome against tajweed-backend (its main branch) with a new database. What the migrations bring is there: the Quran, the
+# reciters, the radio. The tests marked @content need the texts of the author's database, which never go to GitHub: they
+# run on his computer. No secret is used, and the backend's syncs are off.
 name: CI
 
 on:
@@ -14,6 +17,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -24,3 +28,67 @@ jobs:
       - run: npx ng lint
       - run: npx ng test --watch=false
       - run: npx ng build
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: tajweed
+          POSTGRES_USER: tajweed
+          POSTGRES_PASSWORD: ci_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tajweed" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: Omar-Sherif-Sayed/tajweed-backend
+          path: backend
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the backend
+        working-directory: backend
+        run: ./gradlew bootJar --console=plain
+      - name: Start the backend and the site
+        env:
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/tajweed
+          SPRING_DATASOURCE_USERNAME: tajweed
+          SPRING_DATASOURCE_PASSWORD: ci_only
+          RATE_LIMIT_PER_MINUTE: '6000'
+          AUDIO_HEALTH_ENABLED: 'false'
+          WAVEFORM_ENABLED: 'false'
+          HADEETHENC_SYNC_ENABLED: 'false'
+          SUNNAH_SYNC_ENABLED: 'false'
+          QURANENC_SYNC_ENABLED: 'false'
+          QF_SYNC_ENABLED: 'false'
+        run: |
+          java -jar "$(ls backend/build/libs/*.jar | grep -v plain)" > backend.log 2>&1 &
+          npx ng serve --port 4201 > site.log 2>&1 &
+          for url in http://localhost:8080/v1/surahs http://localhost:4201/ar; do
+            timeout 240 bash -c "until curl -sf -o /dev/null $url; do sleep 2; done" || { echo "::error::no answer from $url"; tail -50 backend.log site.log; exit 1; }
+          done
+      - name: End-to-end tests
+        run: npx playwright test --grep-invert @content
+      - name: The logs and traces of a failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e
+          path: |
+            backend.log
+            site.log
+            test-results/
+          retention-days: 7

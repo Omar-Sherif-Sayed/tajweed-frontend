@@ -260,7 +260,10 @@ public/paintings/              GENERATED watercolours, three widths per theme an
 - **End-to-end tests** (2026-12-01): `npm run e2e` — Playwright in the installed Chrome (`channel: 'chrome'`, no
   browser downloaded) against the running site (`E2E_BASE_URL`, default `http://localhost:4201`, with the backend):
   the home and «كل الأقسام», a printed page's 15 lines and its surah band, the juz list, search, a searchable list,
-  the reciters' search, playback through a broken source (F11) and prayer times. Not in CI yet (it needs the backend).
+  the reciters' search, playback through a broken source (F11) and prayer times.
+  **On GitHub with every push** (2026-12-26, the job `e2e` of `.github/workflows/ci.yml`): a new database, the backend's `main`, the site on 4201.
+  A test that needs texts kept only in the author's database (dictionary, meanings, hadith, tafsir) carries `{ tag: '@content' }` and is left out there: run
+  the whole suite on this computer before such a change.
 - **The Arabic dictionary** (`component/dictionary`, F52; 2026-12-25): the address holds the state (`?q=`, `?letter=`), so going back brings the search
   back. The backend finds and says which characters to tint; `shared/utils/text-pieces.ts` cuts the text there (tested alone). Books are shown as they
   are, `lang="ar"`; on a phone the books are one row that scrolls sideways. An entry shows eight books, then «كل الكتب». A long entry is cut into
@@ -269,7 +272,7 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   that has a root to its entry (`shared/utils/ayah-words.ts`, tested alone: the text is cut at its spaces and never changed); an entry shows «في القرآن». Both
   name the Quranic Arabic Corpus with its link and say that a root may be wrong: its terms and our rule, never left out.
 - **The meanings of an ayah's words** (F34, 2026-12-26, [plan](../tajweed-docs/docs/plan/ayah-short-meaning-plan.md)): under those words in the same sheet, a book after
-  a book as the backend orders them (`service/integration/study`), text as received; the first open, the others folded; each with its source's link and version.
+  a book as the backend orders them (`service/integration/study`), text as received; all open (the author, 2026-12-26), a book's name folds it; each with its source's link and version.
 - **The user guide** (F53, `/guide`, 2026-12-26): every `ready` or `inside` section of `sections.ts` has a text `guide.f<n>` in the 22 languages: its first line says what
   it offers, each other line is a step. **A button is written by its key**, `[actions.share]`, never by its words: the page shows the interface's own name
   (`shared/utils/guide-text.ts`). Its spec fails when a working section has no guide or names a button that is gone: **a change to a feature changes its guide**.

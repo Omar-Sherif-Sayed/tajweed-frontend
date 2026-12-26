@@ -32,7 +32,7 @@ import { TextFieldComponent } from '@shared/component/general/text-field/text-fi
  * ayahs it quotes to be marked (al-Tabari writes some with no mark around them). «Word meanings» shows the ayah with
  * each word that has a root as a link to the dictionary (F52): the root is the Quranic Arabic Corpus's, a way into the
  * dictionary and not a statement about the ayah. Under them, the meanings of its difficult words (F34) from two books that name
- * the ayah themselves, each as its book writes it, with its name and source: the second is folded under the first.
+ * the ayah themselves, each as its book writes it, with its name and source: both open, and a book's name folds it.
  */
 @Component({
   selector: 'tj-ayah-actions',
@@ -93,7 +93,7 @@ export class AyahActionsComponent {
   /** Whether the words are shown with their way to the dictionary. */
   protected readonly showWords = signal(false);
 
-  /** The books of meanings the visitor opened or closed; before that, only the first is open. Forgotten with the ayah. */
+  /** The books of meanings the visitor closed or opened again; before that, all are open. Forgotten with the ayah. */
   private readonly foldedBook = linkedSignal<Record<string, boolean>>(() => (this.ayah(), {}));
 
   /** Whether the ayah was just copied. */
@@ -129,7 +129,7 @@ export class AyahActionsComponent {
 
   /** The books of meanings, each with whether it is open. */
   protected readonly meaningBooks = computed(() =>
-    (this.meanings.data()?.books ?? []).map((book, i) => ({ book, open: this.foldedBook()[book.code] ?? i === 0 })),
+    (this.meanings.data()?.books ?? []).map((book) => ({ book, open: this.foldedBook()[book.code] ?? true })),
   );
 
   /** The ayah's words, each with the entry it opens. */
