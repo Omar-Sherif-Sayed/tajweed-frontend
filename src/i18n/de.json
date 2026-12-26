@@ -615,7 +615,8 @@
     "f15": "Der Entwickler der App, ihre Version und die Quellen ihres Inhalts.\nDie Seite [how.title] erklärt es mit Zeichnungen und Zahlen.",
     "f53": "Diese Seite: alle Bereiche erklärt.",
     "f23": "Die Bittgebete aus Koran und Sunna aus dem Buch «ad-Dua min al-Kitab was-Sunna», wie gedruckt, auf Arabisch.\nWählen Sie [d6_from_quran] oder [d6_from_sunnah], oder öffnen Sie ein Kapitel.\nSuchen Sie nach einem Wort oder einer Nummer.\nAuf der Karte einer Aya: Eine Taste spielt sie mit Ihrem Rezitator ab, der Name der Sure öffnet sie im Mushaf.",
-    "f38": "Die Kapitel von «al-Iladsch bir-Ruqa min al-Kitab was-Sunna», wie gedruckt, in der Reihenfolge des Buches, auf Arabisch.\nWählen Sie ein Kapitel oder suchen Sie danach.\nAuf der Karte einer Aya: Eine Taste spielt sie mit Ihrem Rezitator ab, der Name der Sure öffnet sie im Mushaf.\nWo das Buch eine Anzahl nennt, gibt es einen Kreis zum Zählen."
+    "f38": "Die Kapitel von «al-Iladsch bir-Ruqa min al-Kitab was-Sunna», wie gedruckt, in der Reihenfolge des Buches, auf Arabisch.\nWählen Sie ein Kapitel oder suchen Sie danach.\nAuf der Karte einer Aya: Eine Taste spielt sie mit Ihrem Rezitator ab, der Name der Sure öffnet sie im Mushaf.\nWo das Buch eine Anzahl nennt, gibt es einen Kreis zum Zählen.",
+    "f39": "Die Namen Allahs und ihre Erklärung aus «Scharh Asma’ Allah al-Husna fi Dau’ al-Kitab was-Sunna», wie gedruckt, in Reihenfolge und Nummerierung des Buches, auf Arabisch.\nSuchen Sie einen Namen oder seine Nummer.\nTippen Sie auf einen Namen, um seine Erklärung und die Belege zu lesen. Unter einem Absatz öffnet der Name der Sure die Aya im Mushaf.\nUnter den Namen: [names.rest] – die Einleitung, die Kapitel und die Fatwas."
   },
   "study": {
     "noMeanings": "Keines der beiden Bücher erklärt ein Wort dieses Verses."
@@ -666,6 +667,10 @@
     "all": "Alle",
     "page": "Seite {{n}}",
     "notice": "Eine Stiftung (Waqf) für Allah: Der Verfasser – Allah erbarme sich seiner – erlaubte, das Buch kostenlos zu drucken und zu verbreiten, ohne Kürzung, Zusatz oder Änderung. Der Text ist der der oben genannten Ausgabe; die Ayat stammen aus dem Mushaf-Text (Tanzil)."
+  },
+  "names": {
+    "search": "Einen Namen oder seine Nummer suchen",
+    "rest": "Der übrige Teil des Buches"
   },
   "book_b": "Sahih al-Buchari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

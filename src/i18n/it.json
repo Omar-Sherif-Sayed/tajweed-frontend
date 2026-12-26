@@ -615,7 +615,8 @@
     "f15": "Lo sviluppatore dell’applicazione, la sua versione e le fonti del contenuto.\nLa pagina [how.title] lo spiega con disegni e numeri.",
     "f53": "Questa pagina: tutte le sezioni spiegate.",
     "f23": "Le suppliche del Corano e della Sunna dal libro «ad-Dua min al-Kitab was-Sunnah», come stampato, in arabo.\nScegli [d6_from_quran] o [d6_from_sunnah], oppure apri un capitolo del libro.\nCerca una supplica per parola o per numero.\nSulla scheda di un versetto: un pulsante lo riproduce con il tuo recitatore, e il nome della sura lo apre nel mushaf.",
-    "f38": "I capitoli di «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», come stampato, nell’ordine del libro, in arabo.\nScegli un capitolo, o cercalo.\nSulla scheda di un versetto: un pulsante lo riproduce con il tuo recitatore, e il nome della sura lo apre nel mushaf.\nDove il libro indica un numero, c’è un cerchio per contare."
+    "f38": "I capitoli di «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», come stampato, nell’ordine del libro, in arabo.\nScegli un capitolo, o cercalo.\nSulla scheda di un versetto: un pulsante lo riproduce con il tuo recitatore, e il nome della sura lo apre nel mushaf.\nDove il libro indica un numero, c’è un cerchio per contare.",
+    "f39": "I Nomi di Allah e la loro spiegazione dal libro «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah», come stampato, nell’ordine e con i numeri del libro, in arabo.\nCerca un Nome, o il suo numero.\nPremi un Nome per leggerne la spiegazione e le prove. Sotto un paragrafo, il nome della sura apre il versetto nel mushaf.\nSotto i Nomi, [names.rest]: l’introduzione, i capitoli e le fatwa."
   },
   "study": {
     "noMeanings": "Nessuno dei due libri spiega una parola di questo versetto."
@@ -666,6 +667,10 @@
     "all": "Tutte",
     "page": "Pagina {{n}}",
     "notice": "Waqf per Allah: l'autore, che Allah abbia misericordia di lui, ha permesso di stampare e diffondere il libro gratuitamente, senza togliere, aggiungere o cambiare nulla. Il testo è quello dell'edizione indicata sopra; i versetti sono dal testo del mushaf (Tanzil)."
+  },
+  "names": {
+    "search": "Cerca un Nome o il suo numero",
+    "rest": "Il resto del libro"
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

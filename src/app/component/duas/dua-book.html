@@ -1,4 +1,4 @@
-<h1 class="design-title">{{ (ruqyah() ? 'feature.f38' : 'feature.f23') | translate }}</h1>
+<h1 class="design-title">{{ section().title | translate }}</h1>
 
 @if (books.isPending()) {
   <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
@@ -7,7 +7,36 @@
 } @else if (data(); as d) {
   <p class="design-sub"><bdi lang="ar">«{{ d.source.title }}» — {{ d.source.author }}</bdi></p>
 
-  @if (ruqyah()) {
+  @if (book() === 'ASMA_SHARH') {
+    @if (lang() !== 'ar') {
+      <p class="design-sub">{{ 'dictionary.arabicOnly' | translate }}</p>
+    }
+    <tj-text-field
+      type="search"
+      icon="search"
+      class="block max-w-xl"
+      [label]="'names.search' | translate"
+      [placeholder]="'names.search' | translate"
+      [value]="query()"
+      (valueChange)="query.set($event)"
+    />
+    <ol class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" [attr.aria-label]="section().title | translate">
+      @for (n of names(); track n.number) {
+        <li>
+          <a
+            [routerLink]="['/', lang(), section().path, n.chapter]"
+            class="flex h-full flex-col items-center gap-2 rounded-2xl border border-border bg-surface px-2 py-4 text-center hover:border-primary"
+          >
+            <span class="design-number">{{ num(n.number) }}</span>
+            <span class="my-auto font-heading text-xl leading-loose font-bold text-ink sm:text-2xl sm:leading-loose" lang="ar" dir="rtl">{{ n.name }}</span>
+          </a>
+        </li>
+      } @empty {
+        <li class="col-span-full text-sm text-muted">{{ 'common.noMatch' | translate }}</li>
+      }
+    </ol>
+    <h2 class="design-section">{{ 'names.rest' | translate }}</h2>
+  } @else if (book() === 'RUQYAH_KITAB_SUNNAH') {
     <tj-text-field
       type="search"
       icon="search"
@@ -27,7 +56,7 @@
   <ul class="design-grid mt-4">
     @for (c of shown(); track c.number) {
       <li>
-        <a [routerLink]="['/', lang(), path(), c.number]" class="design-row h-full">
+        <a [routerLink]="['/', lang(), section().path, c.number]" class="design-row h-full">
           <span class="design-number">{{ num(c.number) }}</span>
           <span class="design-name min-w-0 flex-1" lang="ar" dir="rtl">{{ c.title }}</span>
           @if (c.itemCount > 1) {

@@ -1,5 +1,5 @@
 import { DtoDuaItem } from '@shared/schema/response/dua';
-import { isSaid, originOf, shownItems } from './dua-items';
+import { isSaid, originOf, shownItems, shownNames } from './dua-items';
 
 /**
  * An item (placeholder words, not the book's).
@@ -39,6 +39,13 @@ describe('dua items', () => {
   it('finds a dua by a word without its tashkeel, and by its number in Arabic digits', () => {
     expect(shownItems(ITEMS, 'all', 'كلمة').map((i) => i.number)).toEqual([2]);
     expect(shownItems(ITEMS, 'all', '٣').map((i) => i.number)).toEqual([3]);
+  });
+
+  it('finds a Name by its letters without tashkeel, and by its number', () => {
+    const names = [{ number: 1, name: 'أَوَّلٌ', chapter: 18 }, { number: 12, name: 'ثَانٍ', chapter: 24 }];
+    expect(shownNames(names, '')).toHaveLength(2);
+    expect(shownNames(names, 'اول').map((n) => n.number)).toEqual([1]);
+    expect(shownNames(names, '١٢').map((n) => n.number)).toEqual([12]);
   });
 
   it('gives a card to words that are said, not to a point, a heading or a paragraph', () => {

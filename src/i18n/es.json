@@ -615,7 +615,8 @@
     "f15": "El desarrollador de la aplicación, su versión y las fuentes de su contenido.\nLa página [how.title] lo explica con dibujos y números.",
     "f53": "Esta página: todas las secciones explicadas.",
     "f23": "Las súplicas del Corán y la Sunna del libro «ad-Dua min al-Kitab was-Sunnah», como está impreso, en árabe.\nElige [d6_from_quran] o [d6_from_sunnah], o abre un capítulo del libro.\nBusca una súplica por palabra o por número.\nEn la tarjeta de una aleya: un botón la reproduce con tu recitador, y el nombre de la sura la abre en el mushaf.",
-    "f38": "Los capítulos de «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», como está impreso, en su orden, en árabe.\nElige un capítulo, o búscalo.\nEn la tarjeta de una aleya: un botón la reproduce con tu recitador, y el nombre de la sura la abre en el mushaf.\nDonde el libro indica un número, hay un círculo para contar."
+    "f38": "Los capítulos de «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», como está impreso, en su orden, en árabe.\nElige un capítulo, o búscalo.\nEn la tarjeta de una aleya: un botón la reproduce con tu recitador, y el nombre de la sura la abre en el mushaf.\nDonde el libro indica un número, hay un círculo para contar.",
+    "f39": "Los Nombres de Allah y su explicación, del libro «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah», como está impreso, en su orden y numeración, en árabe.\nBusca un Nombre, o su número.\nPulsa un Nombre para ver su explicación y sus pruebas. Bajo un párrafo, el nombre de la sura abre la aleya en el mushaf.\nBajo los Nombres, [names.rest]: la introducción, los capítulos y las fetuas."
   },
   "study": {
     "noMeanings": "Ninguno de los dos libros explica una palabra de esta aleya."
@@ -666,6 +667,10 @@
     "all": "Todas",
     "page": "Página {{n}}",
     "notice": "Waqf por Allah: el autor, que Allah tenga misericordia de él, permitió imprimir y difundir el libro gratuitamente, sin quitar, añadir ni cambiar nada. El texto es el de la edición indicada arriba; las aleyas, del texto del mushaf (Tanzil)."
+  },
+  "names": {
+    "search": "Buscar un Nombre o su número",
+    "rest": "El resto del libro"
   },
   "book_b": "Sahih al-Bujari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

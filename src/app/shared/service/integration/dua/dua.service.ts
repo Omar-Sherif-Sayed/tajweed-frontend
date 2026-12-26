@@ -3,8 +3,8 @@ import { DtoDuaBooks, DtoDuaChapter, DuaBookCode } from '@shared/schema/response
 import { ApiClient } from '../api';
 
 /**
- * The backend's `duas` area (F23, F38): «الدعاء من الكتاب والسنة» and «العلاج بالرقى من الكتاب والسنة» by Sa'id ibn Ali ibn
- * Wahf al-Qahtani, as printed.
+ * The backend's `duas` area (F23, F38, F39): «الدعاء من الكتاب والسنة», «العلاج بالرقى من الكتاب والسنة» and «شرح أسماء الله
+ * الحسنى في ضوء الكتاب والسنة» by Sa'id ibn Ali ibn Wahf al-Qahtani, as printed.
  */
 @Injectable({ providedIn: 'root' })
 export class DuaService {

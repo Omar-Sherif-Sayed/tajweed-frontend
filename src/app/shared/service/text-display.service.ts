@@ -6,7 +6,7 @@ export type TextSection = 'adhkar' | 'dictionary' | 'duas' | 'hadith' | 'tafsir'
 
 /**
  * The sections whose tashkeel can be hidden: only those where every Quran passage is marked, so that it keeps its
- * marks — «حصن المسلم», the duas and the ruqyah (their passages come from Tanzil). Not yet the hadith and the tafsirs: checked on 2026-12-09,
+ * marks — «حصن المسلم», the duas, the ruqyah and the Names of Allah (their passages come from Tanzil). Not yet the hadith and the tafsirs: checked on 2026-12-09,
  * HadeethEnc and sunnah.com quote ayahs inside a hadith without brackets (e.g. HadeethEnc 3384, sunnah.com's story of
  * al-Khidr), and al-Tabari's tafsir writes ayahs fully vocalised with no mark around them; they keep their tashkeel
  * until the backend marks the Quran in them.

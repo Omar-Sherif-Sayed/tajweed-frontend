@@ -90,6 +90,7 @@ export const GUIDE_PICTURES: Readonly<Record<string, GuidePicture>> = {
   f12: [RING, { line: circle(60, 44, 28), mark: 'M60 16A28 28 0 1 1 36 58' }],
   f23: [{ line: box(16, 34, 40, 20) + box(64, 34, 40, 20), text: 'M72 44H96', mark: 'M24 44H48', press: [36, 44] }, { line: box(16, 12, 88, 64), text: 'M28 28H92M28 40H92M28 52H70', solid: circle(34, 66, 5), mark: 'M48 66H76' }],
   f38: [{ text: 'M16 18H104M16 34H104M16 70H104', mark: 'M16 52H104', press: [60, 52] }, { line: box(16, 12, 88, 64), text: 'M28 28H92M28 40H92M28 52H70', solid: circle(34, 66, 5), mark: 'M48 66H76' }],
+  f39: [{ line: box(16, 12, 26, 28) + box(47, 12, 26, 28) + box(78, 12, 26, 28) + box(16, 46, 26, 28) + box(78, 46, 26, 28), soft: box(47, 46, 26, 28), mark: 'M53 60H67', press: [60, 60] }, { line: box(16, 12, 88, 64), mark: 'M40 24H80', text: 'M28 38H92M28 50H92M28 62H70' }],
   f24: [RING, { line: circle(60, 44, 28), mark: 'M60 16A28 28 0 0 1 84 58' }],
   f30: [
     { text: 'M16 30H36M46 30H70M80 30H104M16 58H44M54 58H74M84 58H104' },

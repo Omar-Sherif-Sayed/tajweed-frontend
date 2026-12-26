@@ -615,7 +615,8 @@
     "f15": "Uygulamanın geliştiricisi, sürümü ve içeriğinin kaynakları.\n[how.title] sayfası bunu çizimler ve sayılarla anlatır.",
     "f53": "Bu sayfa: bütün bölümlerin açıklaması.",
     "f23": "«ed-Duâ mine’l-Kitâb ve’s-Sünne» kitabından Kur’an ve Sünnet duaları, basıldığı gibi, Arapça.\n[d6_from_quran] veya [d6_from_sunnah] seçin ya da kitaptan bir bölüm açın.\nDuayı kelimeyle veya numarasıyla arayın.\nAyet kartında: düğme onu seçtiğiniz kâriden dinletir, sure adı da mushafta açar.",
-    "f38": "«el-İlâc bi’r-Rukâ mine’l-Kitâb ve’s-Sünne» kitabının bölümleri, basıldığı gibi, kitabın sırasıyla, Arapça.\nBir bölüm seçin veya arayın.\nAyet kartında: düğme onu seçtiğiniz kâriden dinletir, sure adı da mushafta açar.\nKitabın sayı belirttiği yerde saymak için bir daire vardır."
+    "f38": "«el-İlâc bi’r-Rukâ mine’l-Kitâb ve’s-Sünne» kitabının bölümleri, basıldığı gibi, kitabın sırasıyla, Arapça.\nBir bölüm seçin veya arayın.\nAyet kartında: düğme onu seçtiğiniz kâriden dinletir, sure adı da mushafta açar.\nKitabın sayı belirttiği yerde saymak için bir daire vardır.",
+    "f39": "«Şerhu Esmâillâhi’l-Hüsnâ fî Dav’i’l-Kitâb ve’s-Sünne» kitabından Allah’ın isimleri ve açıklamaları, basıldığı gibi, kitabın sırası ve numaralarıyla, Arapça.\nBir isim veya numarasını arayın.\nBir isme basınca açıklaması ve delilleri açılır. Paragrafın altındaki sure adı ayeti mushafta açar.\nİsimlerin altında [names.rest]: önsöz, bölümler ve fetvalar."
   },
   "study": {
     "noMeanings": "İki kitapta da bu ayetin bir kelimesi açıklanmıyor."
@@ -666,6 +667,10 @@
     "all": "Tümü",
     "page": "Sayfa {{n}}",
     "notice": "Allah için vakıf: Yazar (Allah ona rahmet etsin) kitabın hiçbir şey çıkarılmadan, eklenmeden ve değiştirilmeden ücretsiz basılıp dağıtılmasına izin verdi. Metin yukarıda adı geçen baskıdaki gibidir; ayetler mushaf metninden (Tanzil) alınmıştır."
+  },
+  "names": {
+    "search": "Bir isim veya numarasını arayın",
+    "rest": "Kitabın geri kalanı"
   },
   "book_b": "Sahîh-i Buhârî {{n}}",
   "book_m": "Sahîh-i Müslim {{n}}",

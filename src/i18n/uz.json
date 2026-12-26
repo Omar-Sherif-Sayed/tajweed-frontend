@@ -615,7 +615,8 @@
     "f15": "Ilova ishlab chiquvchisi, versiyasi va mazmunining manbalari.\n[how.title] sahifasi buni chizmalar va sonlar bilan tushuntiradi.",
     "f53": "Bu sahifa: barcha boʻlimlar izohi.",
     "f23": "«ad-Duo minal-Kitob vas-Sunna» kitobidan Qurʼon va Sunnat duolari, bosilganidek, arab tilida.\n[d6_from_quran] yoki [d6_from_sunnah] ni tanlang yoki kitobning bir bobini oching.\nDuoni soʻz yoki raqami boʻyicha qidiring.\nOyat kartasida: tugma uni siz tanlagan qori ovozida eshittiradi, sura nomi esa mushafda ochadi.",
-    "f38": "«al-Iloj bir-ruqo minal-Kitob vas-Sunna» kitobining boblari, bosilganidek, kitob tartibida, arab tilida.\nBobni tanlang yoki qidiring.\nOyat kartasida: tugma uni siz tanlagan qori ovozida eshittiradi, sura nomi esa mushafda ochadi.\nKitobda son aytilgan joyda sanash uchun doira bor."
+    "f38": "«al-Iloj bir-ruqo minal-Kitob vas-Sunna» kitobining boblari, bosilganidek, kitob tartibida, arab tilida.\nBobni tanlang yoki qidiring.\nOyat kartasida: tugma uni siz tanlagan qori ovozida eshittiradi, sura nomi esa mushafda ochadi.\nKitobda son aytilgan joyda sanash uchun doira bor.",
+    "f39": "«Sharhu asmoillohil-husna fi zovil-Kitob vas-Sunna» kitobidan Allohning ismlari va ularning sharhi, bosilganidek, kitob tartibi va raqamlarida, arab tilida.\nIsm yoki uning raqamini qidiring.\nIsmni bossangiz, sharhi va dalillari ochiladi. Xatboshi ostidagi sura nomi oyatni mushafda ochadi.\nIsmlar ostida [names.rest]: muqaddima, boblar va fatvolar."
   },
   "study": {
     "noMeanings": "Ikkala kitobda ham bu oyatning biror soʻzi izohlanmagan."
@@ -666,6 +667,10 @@
     "all": "Barchasi",
     "page": "{{n}}-sahifa",
     "notice": "Alloh uchun vaqf: muallif, Alloh uni rahmat qilsin, kitobni hech narsa qisqartirmay, qo‘shmay va o‘zgartirmay bepul chop etish va tarqatishga ruxsat bergan. Bu yerdagi matn yuqorida nomi aytilgan nashrdagidek; oyatlar mushaf matnidan (Tanzil)."
+  },
+  "names": {
+    "search": "Ism yoki uning raqamini qidiring",
+    "rest": "Kitobning qolgan qismi"
   },
   "book_b": "Sahihi Buxoriy {{n}}",
   "book_m": "Sahihi Muslim {{n}}",

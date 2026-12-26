@@ -19,11 +19,11 @@ import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService } from '@shared/service/text-display.service';
 import { adhkarPlainText } from '@shared/utils/adhkar-text';
 import { localNumber, mushafNumber, reportLink } from '@shared/utils/quran-text';
-import { DuaOrigin, isSaid, originOf, shownItems } from './dua-items';
+import { DUA_SECTIONS, DuaOrigin, isSaid, originOf, shownItems } from './dua-items';
 
 /**
- * One chapter of the duas (F23) or the ruqyah (F38), as printed: its paragraphs and points as text, and every dua, ayah
- * or dhikr in a card with its takhrij, copy, share and print. An ayah's card plays it in the reciter the visitor chose
+ * One chapter of the duas (F23), the ruqyah (F38) or the Names of Allah (F39), as printed: its paragraphs and points as
+ * text — those of the Names with a link to each of their ayahs in the reader — and every dua, ayah or dhikr in a card with its takhrij, copy, share and print. An ayah's card plays it in the reciter the visitor chose
  * and opens it in the reader; where the book states a count, a counter. The chapter of the duas has a search and a
  * filter: from the Quran, from the Sunnah (the author, 2026-11-20).
  */
@@ -78,7 +78,10 @@ export class DuaChapterComponent {
   protected readonly shown = computed(() => this.display.shown('duas'));
 
   /** The section's path. */
-  protected readonly path = computed(() => (this.book() === 'RUQYAH_KITAB_SUNNAH' ? 'ruqyah' : 'duas'));
+  protected readonly path = computed(() => DUA_SECTIONS[this.book()].path);
+
+  /** Whether this is the book of the Names: an explanation, with no words to be said. */
+  protected readonly explains = computed(() => this.book() === 'ASMA_SHARH');
 
   /** The chapter's place in the book. */
   protected readonly number = computed(() => Number(this.chapter()));
@@ -127,8 +130,15 @@ export class DuaChapterComponent {
   /** The link that reports a mistake in this chapter. */
   protected readonly report = computed(() => reportLink(`${this.path()} ${this.number()}`));
 
-  /** Whether an item gets a card. */
-  protected readonly said = isSaid;
+  /**
+   * Whether an item gets a card.
+   *
+   * @param i the item
+   * @returns whether it is words to be said
+   */
+  protected said(i: DtoDuaItem): boolean {
+    return !this.explains() && isSaid(i);
+  }
 
   /**
    * The visitor's choice of the filter.

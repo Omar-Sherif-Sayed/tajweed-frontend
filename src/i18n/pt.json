@@ -615,7 +615,8 @@
     "f15": "O programador da aplicação, a sua versão e as fontes do seu conteúdo.\nA página [how.title] explica-o com desenhos e números.",
     "f53": "Esta página: todas as secções explicadas.",
     "f23": "As súplicas do Alcorão e da Sunna do livro «ad-Dua min al-Kitab was-Sunnah», como impresso, em árabe.\nEscolha [d6_from_quran] ou [d6_from_sunnah], ou abra um capítulo do livro.\nProcure uma súplica por palavra ou por número.\nNo cartão de um versículo: um botão reproduz-o com o recitador escolhido, e o nome da surata abre-o no mushaf.",
-    "f38": "Os capítulos de «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», como impresso, na ordem do livro, em árabe.\nEscolha um capítulo, ou procure-o.\nNo cartão de um versículo: um botão reproduz-o com o recitador escolhido, e o nome da surata abre-o no mushaf.\nOnde o livro indica um número, há um círculo para contar."
+    "f38": "Os capítulos de «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», como impresso, na ordem do livro, em árabe.\nEscolha um capítulo, ou procure-o.\nNo cartão de um versículo: um botão reproduz-o com o recitador escolhido, e o nome da surata abre-o no mushaf.\nOnde o livro indica um número, há um círculo para contar.",
+    "f39": "Os Nomes de Allah e a sua explicação, do livro «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah», como impresso, na ordem e com os números do livro, em árabe.\nProcure um Nome, ou o seu número.\nToque num Nome para ler a explicação e as provas. Sob um parágrafo, o nome da surata abre o versículo no mushaf.\nAbaixo dos Nomes, [names.rest]: a introdução, os capítulos e as fatwas."
   },
   "study": {
     "noMeanings": "Nenhum dos dois livros explica uma palavra deste versículo."
@@ -666,6 +667,10 @@
     "all": "Todas",
     "page": "Página {{n}}",
     "notice": "Waqf por Allah: o autor, que Allah tenha misericórdia dele, permitiu imprimir e distribuir o livro gratuitamente, sem cortes, acréscimos ou alterações. O texto é o da edição indicada acima; os versículos são do texto do mushaf (Tanzil)."
+  },
+  "names": {
+    "search": "Pesquisar um Nome ou o seu número",
+    "rest": "O resto do livro"
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

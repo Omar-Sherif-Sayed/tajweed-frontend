@@ -357,11 +357,31 @@ test('the ruqyah keeps its book’s order, plays an ayah in the chosen recitatio
   await expect(chapter.getByRole('link', { name: 'أبلغ عن خطأ' })).toHaveAttribute('href', /ruqyah/);
 });
 
+test('the 99 Names are found by a word or a number, and a Name opens its entry with its ayahs in the reader', async ({ page }) => {
+  await page.goto('/ar');
+  await page.locator('tj-home .directory').getByRole('link', { name: 'أسماء الله الحسنى' }).click();
+  await expect(page).toHaveURL(/\/ar\/names$/);
+  const names = page.locator('tj-dua-book ol a');
+  await expect(names).toHaveCount(99);
+  // The rest of the book: the list, the introduction, fourteen studies and the fatwas.
+  await expect(page.locator('tj-dua-book ul li')).toHaveCount(17);
+  await page.getByRole('searchbox').fill('الرحمن');
+  await expect(names).toHaveCount(1);
+  await page.getByRole('searchbox').fill('٩٩');
+  await expect(names).toHaveCount(1);
+  await page.getByRole('searchbox').fill('الرحمن');
+  await names.first().click();
+  const chapter = page.locator('tj-dua-chapter');
+  await expect(chapter.locator('h1')).toContainText(/الر/);
+  await chapter.locator('ol[aria-label]').getByRole('link').first().click();
+  await expect(page).toHaveURL(/\/ar\/quran\/\d+\?ayah=\d+$/);
+});
+
 test('the guide explains every working section and opens it', async ({ page }) => {
   await page.goto('/ar/settings');
   await page.locator('tj-settings').getByRole('link', { name: 'دليل الاستخدام' }).click();
   await expect(page).toHaveURL(/\/ar\/guide$/);
-  await expect(page.locator('tj-guide article')).toHaveCount(37);
+  await expect(page.locator('tj-guide article')).toHaveCount(38);
   // The steps call a button what the pages call it.
   await expect(page.locator('#f34')).toContainText('ثم معاني الكلمات: تظهر المعاني');
   await expect(page.locator('tj-guide')).not.toContainText('[');

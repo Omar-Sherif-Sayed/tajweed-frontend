@@ -8,14 +8,19 @@ import { DuaService } from '@shared/service/integration/dua/dua.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
 import { matchesSearch } from '@shared/utils/search-key';
+import { DUA_SECTIONS, shownNames } from './dua-items';
 
 /** The chapter of the duas themselves in «الدعاء من الكتاب والسنة». */
 const DUAS_CHAPTER = 6;
 
+/** The study of «شرح أسماء الله الحسنى» that is only a heading: what it holds are the entries of the Names themselves. */
+const NAMES_HEADING = 17;
+
 /**
- * The duas (F23) and the ruqyah (F38): a book by Sa'id ibn Ali ibn Wahf al-Qahtani, its chapters in its own order. The
- * duas open with their two parts — from the Quran, from the Sunnah (the author, 2026-11-20). Under the list: the book,
- * its edition and its notice.
+ * The duas (F23), the ruqyah (F38) and the Names of Allah (F39): a book by Sa'id ibn Ali ibn Wahf al-Qahtani, its chapters
+ * in its own order. The duas open with their two parts — from the Quran, from the Sunnah (the author, 2026-11-20); the
+ * Names with the 99 Names, each opening the chapter that explains it, then the rest of the book. Under the list: the
+ * book, its edition and its notice.
  */
 @Component({
   host: { class: 'design-page' },
@@ -34,11 +39,8 @@ export class DuaBookComponent {
   /** The interface language. */
   private readonly settings = inject(SettingsService);
 
-  /** Whether this is the ruqyah. */
-  protected readonly ruqyah = computed(() => this.book() === 'RUQYAH_KITAB_SUNNAH');
-
-  /** The section's path. */
-  protected readonly path = computed(() => (this.ruqyah() ? 'ruqyah' : 'duas'));
+  /** The section: its path and its title. */
+  protected readonly section = computed(() => DUA_SECTIONS[this.book()]);
 
   /** The chapter that holds the duas. */
   protected readonly duasChapter = DUAS_CHAPTER;
@@ -56,8 +58,18 @@ export class DuaBookComponent {
   /** This book. */
   protected readonly data = computed(() => this.books.data()?.books.find((b) => b.source.code === this.book()));
 
-  /** Its chapters that match the search. */
-  protected readonly shown = computed(() => (this.data()?.chapters ?? []).filter((c) => matchesSearch(c.title, this.query())));
+  /** The Names of Allah that match the search; none in the other books. */
+  protected readonly names = computed(() => shownNames(this.data()?.names ?? [], this.query()));
+
+  /** Its chapters: those that match the search or, beside the Names, the rest of the book. */
+  protected readonly shown = computed(() => {
+    const chapters = this.data()?.chapters ?? [];
+    if (this.book() !== 'ASMA_SHARH') {
+      return chapters.filter((c) => matchesSearch(c.title, this.query()));
+    }
+    const entries = new Set([NAMES_HEADING, ...(this.data()?.names ?? []).map((n) => n.chapter)]);
+    return chapters.filter((c) => !entries.has(c.number));
+  });
 
   /** The interface language's code. */
   protected readonly lang = computed(() => this.settings.preferences().lang);

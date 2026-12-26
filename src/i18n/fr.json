@@ -615,7 +615,8 @@
     "f15": "Le développeur de l’application, sa version et les sources de son contenu.\nLa page [how.title] l’explique en dessins et en chiffres.",
     "f53": "Cette page : toutes les sections expliquées.",
     "f23": "Les invocations du Coran et de la Sunna, du livre « ad-Dua min al-Kitab was-Sunnah », telles qu’imprimées, en arabe.\nChoisissez [d6_from_quran] ou [d6_from_sunnah], ou ouvrez un chapitre du livre.\nCherchez une invocation par mot ou par numéro.\nSur la carte d’un verset : un bouton le fait écouter avec votre récitateur, et le nom de la sourate l’ouvre dans le mushaf.",
-    "f38": "Les chapitres de « al-Ilaj bir-Ruqa min al-Kitab was-Sunnah », tels qu’imprimés, dans l’ordre du livre, en arabe.\nChoisissez un chapitre, ou cherchez-en un.\nSur la carte d’un verset : un bouton le fait écouter avec votre récitateur, et le nom de la sourate l’ouvre dans le mushaf.\nLà où le livre indique un nombre, un cercle permet de compter."
+    "f38": "Les chapitres de « al-Ilaj bir-Ruqa min al-Kitab was-Sunnah », tels qu’imprimés, dans l’ordre du livre, en arabe.\nChoisissez un chapitre, ou cherchez-en un.\nSur la carte d’un verset : un bouton le fait écouter avec votre récitateur, et le nom de la sourate l’ouvre dans le mushaf.\nLà où le livre indique un nombre, un cercle permet de compter.",
+    "f39": "Les Noms d’Allah et leur explication, tirés de « Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah », tels qu’imprimés, dans l’ordre et la numérotation du livre, en arabe.\nCherchez un Nom, ou son numéro.\nTouchez un Nom pour lire son explication et ses preuves. Sous un paragraphe, le nom de la sourate ouvre le verset dans le mushaf.\nSous les Noms, [names.rest] : l’introduction, les chapitres et les fatwas."
   },
   "study": {
     "noMeanings": "Aucun des deux livres n’explique un mot de ce verset."
@@ -666,6 +667,10 @@
     "all": "Toutes",
     "page": "Page {{n}}",
     "notice": "Waqf pour Allah : l'auteur, qu'Allah lui fasse miséricorde, a permis d'imprimer et de diffuser le livre gratuitement, sans suppression, ajout ni modification. Le texte est celui de l'édition nommée ci-dessus ; les versets sont tirés du texte du mushaf (Tanzil)."
+  },
+  "names": {
+    "search": "Chercher un Nom ou son numéro",
+    "rest": "Le reste du livre"
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

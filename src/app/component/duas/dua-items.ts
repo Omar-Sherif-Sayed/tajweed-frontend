@@ -1,6 +1,21 @@
-import { DtoDuaItem } from '@shared/schema/response/dua';
+import { DtoDuaItem, DtoDuaName, DuaBookCode } from '@shared/schema/response/dua';
 import { adhkarPlainText } from '@shared/utils/adhkar-text';
 import { matchesSearch } from '@shared/utils/search-key';
+
+/** Where a book is shown. */
+export interface DuaSection {
+  /** Its path under the language. */
+  readonly path: string;
+  /** The text key of its title. */
+  readonly title: string;
+}
+
+/** Each book's section. */
+export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
+  DUA_KITAB_SUNNAH: { path: 'duas', title: 'feature.f23' },
+  RUQYAH_KITAB_SUNNAH: { path: 'ruqyah', title: 'feature.f38' },
+  ASMA_SHARH: { path: 'names', title: 'feature.f39' },
+};
 
 /** Which duas are shown (the author, 2026-11-20): all, those from the Quran, or those from the Sunnah. */
 export type DuaOrigin = 'all' | 'quran' | 'sunnah';
@@ -47,4 +62,15 @@ export function shownItems(items: readonly DtoDuaItem[], origin: DuaOrigin, quer
       (origin === 'all' || originOf(i) === origin) &&
       matchesSearch(adhkarPlainText(i.body) + ' ' + i.number, query),
   );
+}
+
+/**
+ * The Names of Allah that match a search, by a word without its tashkeel or by the number.
+ *
+ * @param names the Names, in the book's order
+ * @param query what the visitor typed
+ * @returns those shown
+ */
+export function shownNames(names: readonly DtoDuaName[], query: string): readonly DtoDuaName[] {
+  return names.filter((n) => matchesSearch(`${n.name} ${n.number}`, query));
 }

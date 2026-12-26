@@ -64,6 +64,12 @@ export const CONTENT_SITES: readonly WebCredit[] = [
     url: 'https://shamela.ws/book/30900',
   },
   {
+    name: 'شرح أسماء الله الحسنى في ضوء الكتاب والسنة \u2014 Sa\u2019id ibn Ali ibn Wahf al-Qahtani',
+    use: 'the Names of Allah \u2014 the text of the printed edition, read on al-Maktaba al-Shamela and compared with the author\u2019s official site',
+    licence: 'the author\u2019s printed notice: free to print and distribute, unchanged',
+    url: 'https://shamela.ws/book/96493',
+  },
+  {
     name: 'sunnah.com',
     use: 'the hadith collections; Hisn al-Muslim compared and linked',
     licence: 'sunnah.com API terms',

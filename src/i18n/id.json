@@ -615,7 +615,8 @@
     "f15": "Pengembang aplikasi, versinya, dan sumber isinya.\nHalaman [how.title] menjelaskannya dengan gambar dan angka.",
     "f53": "Halaman ini: penjelasan semua bagian.",
     "f23": "Doa dari Al-Qur’an dan Sunnah dari buku «ad-Du’a min al-Kitab was-Sunnah», sesuai cetakannya, dalam bahasa Arab.\nPilih [d6_from_quran] atau [d6_from_sunnah], atau buka salah satu bab.\nCari doa dengan kata atau nomornya.\nDi kartu ayat: satu tombol memutarnya dengan qari pilihan Anda, dan nama surah membukanya di mushaf.",
-    "f38": "Bab-bab buku «al-‘Ilaj bir-Ruqa min al-Kitab was-Sunnah», sesuai cetakan dan urutannya, dalam bahasa Arab.\nPilih bab, atau cari.\nDi kartu ayat: satu tombol memutarnya dengan qari pilihan Anda, dan nama surah membukanya di mushaf.\nBila buku menyebut jumlah, ada lingkaran untuk menghitung."
+    "f38": "Bab-bab buku «al-‘Ilaj bir-Ruqa min al-Kitab was-Sunnah», sesuai cetakan dan urutannya, dalam bahasa Arab.\nPilih bab, atau cari.\nDi kartu ayat: satu tombol memutarnya dengan qari pilihan Anda, dan nama surah membukanya di mushaf.\nBila buku menyebut jumlah, ada lingkaran untuk menghitung.",
+    "f39": "Nama-nama Allah dan penjelasannya dari buku «Syarh Asma’ Allah al-Husna fi Dhau’ al-Kitab was-Sunnah», sesuai cetakan, urutan, dan nomornya, dalam bahasa Arab.\nCari nama, atau nomornya.\nTekan sebuah nama untuk membaca penjelasan dan dalilnya. Di bawah paragraf, nama surah membuka ayatnya di mushaf.\nDi bawah nama-nama itu, [names.rest]: pengantar, bab-bab, dan fatwa."
   },
   "study": {
     "noMeanings": "Kedua kitab tidak menjelaskan kata dari ayat ini."
@@ -666,6 +667,10 @@
     "all": "Semua",
     "page": "Halaman {{n}}",
     "notice": "Wakaf karena Allah: penulis, semoga Allah merahmatinya, mengizinkan buku ini dicetak dan disebarkan secara gratis tanpa pengurangan, penambahan, atau perubahan. Teks di sini sesuai edisi yang disebut di atas; ayat-ayat dari teks mushaf (Tanzil)."
+  },
+  "names": {
+    "search": "Cari nama atau nomornya",
+    "rest": "Bagian lain dari buku ini"
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

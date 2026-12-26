@@ -1,14 +1,14 @@
 import { DtoAdhkarText } from '@shared/schema/response/adhkar';
 
-/** The books of duas and ruqyah by their code in the backend's addresses. */
-export type DuaBookCode = 'DUA_KITAB_SUNNAH' | 'RUQYAH_KITAB_SUNNAH';
+/** The books of duas, ruqyah and the Names of Allah by their code in the backend's addresses. */
+export type DuaBookCode = 'DUA_KITAB_SUNNAH' | 'RUQYAH_KITAB_SUNNAH' | 'ASMA_SHARH';
 
 /** The printed book a text comes from (`DtoDuaSource`) — shown with every answer. */
 export interface DtoDuaSource {
   /** The book's code. */
   readonly code: DuaBookCode;
   /** What it holds. */
-  readonly kind: 'DUA' | 'RUQYAH';
+  readonly kind: 'DUA' | 'RUQYAH' | 'NAMES';
   /** Its title. */
   readonly title: string;
   /** Its author. */
@@ -33,12 +33,24 @@ export interface DtoDuaChapterSummary {
   readonly itemCount: number;
 }
 
+/** One of the Names of Allah as the book lists it (`DtoDuaName`). */
+export interface DtoDuaName {
+  /** The book's own number, from 1 to 99. */
+  readonly number: number;
+  /** The Name as the title of its entry writes it. */
+  readonly name: string;
+  /** The chapter that explains it; one chapter can explain several Names. */
+  readonly chapter: number;
+}
+
 /** A book with the list of its chapters (`DtoDuaBook`). */
 export interface DtoDuaBook {
   /** The book. */
   readonly source: DtoDuaSource;
   /** Its chapters, in order. */
   readonly chapters: readonly DtoDuaChapterSummary[];
+  /** The Names of Allah it explains; empty for the duas and the ruqyah. */
+  readonly names: readonly DtoDuaName[];
 }
 
 /** The books (`DtoDuaBooks`). */
