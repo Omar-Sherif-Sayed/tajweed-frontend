@@ -1,14 +1,14 @@
 import { DtoAdhkarText } from '@shared/schema/response/adhkar';
 
-/** The books of duas, ruqyah and the Names of Allah by their code in the backend's addresses. */
-export type DuaBookCode = 'DUA_KITAB_SUNNAH' | 'RUQYAH_KITAB_SUNNAH' | 'ASMA_SHARH' | 'ASMA_ZAJJAJ' | 'ASMA_KHATTABI';
+/** The books of duas, ruqyah, the Names of Allah and the adhkar by their code in the backend's addresses. */
+export type DuaBookCode = 'DUA_KITAB_SUNNAH' | 'RUQYAH_KITAB_SUNNAH' | 'ASMA_SHARH' | 'ASMA_ZAJJAJ' | 'ASMA_KHATTABI' | 'ADHKAR_NAWAWI';
 
 /** The printed book a text comes from (`DtoDuaSource`) — shown with every answer. */
 export interface DtoDuaSource {
   /** The book's code. */
   readonly code: DuaBookCode;
   /** What it holds. */
-  readonly kind: 'DUA' | 'RUQYAH' | 'NAMES';
+  readonly kind: 'DUA' | 'RUQYAH' | 'NAMES' | 'ADHKAR';
   /** Its title. */
   readonly title: string;
   /** Its author. */
@@ -27,6 +27,8 @@ export interface DtoDuaChapterSummary {
   readonly number: number;
   /** Its title as printed. */
   readonly title: string;
+  /** The part of the book it stands in, or `null` when the book has none there. */
+  readonly part: string | null;
   /** Its first page in the printed edition, or `null` when its text names none. */
   readonly page: number | null;
   /** How many numbered duas or points it holds. */
@@ -49,7 +51,7 @@ export interface DtoDuaBook {
   readonly source: DtoDuaSource;
   /** Its chapters, in order. */
   readonly chapters: readonly DtoDuaChapterSummary[];
-  /** The Names of Allah it explains; empty for the duas and the ruqyah. */
+  /** The Names of Allah it explains; empty for the other books. */
   readonly names: readonly DtoDuaName[];
 }
 
@@ -83,6 +85,8 @@ export interface DtoDuaChapter {
   readonly number: number;
   /** Its title. */
   readonly title: string;
+  /** The part of the book it stands in, or `null`. */
+  readonly part: string | null;
   /** Its first page, or `null`. */
   readonly page: number | null;
   /** Its own text when it is prose, or the footnote of its title, or `null`. */

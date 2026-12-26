@@ -5,11 +5,14 @@
 } @else if (data.isError()) {
   <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
 } @else if (data.data(); as c) {
+  @if (c.part && c.part !== c.title) {
+    <p class="design-meta" lang="ar" dir="rtl">{{ c.part }}</p>
+  }
   <h1 class="design-title" lang="ar" dir="rtl">{{ c.title }}</h1>
   @if (lang() !== 'ar') {
     <p class="design-sub">{{ 'dictionary.arabicOnly' | translate }}</p>
   }
-  <tj-text-toolbar class="mt-3" section="duas" tools="reading" />
+  <tj-text-toolbar class="mt-3" [section]="section()" tools="reading" [vocalised]="vocalised()" />
 
   @if (filtered()) {
     <div class="mt-4 space-y-3">
@@ -45,7 +48,7 @@
           }
           <div class="min-w-0 flex-1">
             <div [style.zoom]="display.scale()"><tj-adhkar-text [body]="i.body" [tashkeel]="shown()" /></div>
-            @if (explains() && i.body.quran.length > 0) {
+            @if ((explains() || path() === 'adhkar') && i.body.quran.length > 0) {
               <div class="mt-3 flex flex-wrap gap-2 print:hidden">
                 @for (q of i.body.quran; track q.occurrence) {
                   <a [routerLink]="['/', lang(), 'quran', q.surah]" [queryParams]="{ ayah: q.ayahFrom }" class="design-chip" lang="ar">{{ reference(q) }}</a>
@@ -63,7 +66,7 @@
             @if (i.page !== null) {
               <span class="text-sm text-muted">{{ 'dua.page' | translate: { n: num(i.page) } }}</span>
             }
-            <tj-text-toolbar class="ms-auto" section="duas" tools="card" [text]="copyText(i)" [source]="copySource(c, i)" />
+            <tj-text-toolbar class="ms-auto" [section]="section()" tools="card" [text]="copyText(i)" [source]="copySource(c, i)" />
           </div>
           <div [style.zoom]="display.scale()"><tj-adhkar-text [body]="i.body" [tashkeel]="shown()" /></div>
           @if (i.body.quran.length > 0 || i.repeatCount !== null) {

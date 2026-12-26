@@ -52,8 +52,8 @@ export const WEB_LIBRARIES: readonly WebCredit[] = [
  */
 export const CONTENT_SITES: readonly WebCredit[] = [
   {
-    name: 'OpenITI corpus 2025.1.9 — تفسير أسماء الله الحسنى (الزجاج) · شأن الدعاء (الخطابي)',
-    use: 'the Names of Allah — the books’ text without the editor’s notes',
+    name: 'OpenITI corpus 2025.1.9 — تفسير أسماء الله الحسنى (الزجاج) · شأن الدعاء (الخطابي) · الأذكار (النووي)',
+    use: 'the Names of Allah and the adhkar — the books’ text without the editor’s notes',
     licence: 'CC BY-NC-SA 4.0',
     url: 'https://doi.org/10.5281/zenodo.17767721',
   },

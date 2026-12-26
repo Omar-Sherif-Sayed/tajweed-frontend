@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { TranslatePipe } from '@ngx-translate/core';
 import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
 import { DtoAdhkarQuran, DtoAdhkarText } from '@shared/schema/response/adhkar';
-import { adhkarSegments } from '@shared/utils/adhkar-text';
+import { adhkarSegments, hasTashkeel } from '@shared/utils/adhkar-text';
+import { FoundPiece, foundPieces } from '@shared/utils/highlight';
 import { mushafNumber } from '@shared/utils/quran-text';
 
 /**
@@ -30,14 +31,30 @@ export class AdhkarTextComponent {
   /** The text's size: `lg` for a dhikr on its own page, `base` in a list. */
   readonly size = input<'lg' | 'base'>('lg');
 
+  /** The words searched, tinted in the book's own words; empty for none. */
+  readonly query = input('');
+
   /** Whether the text holds words of the Quran outside ﴿ ﴾ — a missing flag (an older backend) counts as yes. */
   protected readonly quranWording = computed(() => this.body().quranWording !== false);
 
   /** Whether the tashkeel is drawn: asked for, or kept because the text holds words of the Quran. */
   protected readonly vocalised = computed(() => this.tashkeel() || this.quranWording());
 
+  /** Whether to say that the tashkeel was kept: the visitor hides it, and there is one. */
+  protected readonly kept = computed(() => !this.tashkeel() && this.quranWording() && hasTashkeel(this.body()));
+
   /** The pieces, in reading order. */
   protected readonly segments = computed(() => adhkarSegments(this.body()));
+
+  /**
+   * The book's words cut at the words searched.
+   *
+   * @param text the words
+   * @returns the pieces
+   */
+  protected pieces(text: string): readonly FoundPiece[] {
+    return foundPieces(text, this.query());
+  }
 
   /**
    * A number as the book and the mushaf print it.

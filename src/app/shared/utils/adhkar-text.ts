@@ -1,4 +1,5 @@
 import { DtoAdhkarQuran, DtoAdhkarText } from '@shared/schema/response/adhkar';
+import { displayText } from './tashkeel';
 
 /** Words of the book, as printed. */
 export interface AdhkarWords {
@@ -64,6 +65,16 @@ export function adhkarSegments(body: DtoAdhkarText): AdhkarSegment[] {
     out.push({ kind: 'text', text: body.text.slice(last) });
   }
   return out;
+}
+
+/**
+ * Whether a text of a book, or a footnote of it, is written with a tashkeel that can be hidden: some books have none.
+ *
+ * @param body - the text
+ * @returns whether hiding the tashkeel changes anything
+ */
+export function hasTashkeel(body: DtoAdhkarText): boolean {
+  return [body.text, ...body.footnotes.map((f) => f.text)].some((t) => displayText(t, false) !== t);
 }
 
 /**

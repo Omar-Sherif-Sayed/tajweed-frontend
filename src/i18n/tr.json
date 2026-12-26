@@ -512,6 +512,7 @@
   },
   "adhkar": {
     "search": "Bölümlerde ara",
+    "searchAll": "Bölüm veya zikirlerde bir kelime arayın",
     "items": "Zikirler: {{n}}",
     "preface": "Yazarın önsözü",
     "sourcesTitle": "İki kaynak",
@@ -601,7 +602,7 @@
     "f35": "Arefe, Aşure ve eyyam-ı bîd gibi faziletli günlerin yaklaşan tarihleri.\nHer günün altında hadislerinin konuları vardır: okumak için birine basın.",
     "f37": "Son yedi günde kıldığınız namazları ve tuttuğunuz oruçları işaretleyin.\nİlgili günde namazın veya orucun kutusuna basın; silmek için yeniden basın.\nCihazınızdan asla çıkmaz.",
     "f46": "Çevrenizdeki camiler, her birinin uzaklığı ve yönü.\nYerinizi belirleyin. Bir bölgede ilk arama bir iki dakika sürebilir.\n[mosques.onOsm] camiyi haritada açar.",
-    "f12": "«Hısnü’l-Müslim» zikirleri, kitapta olduğu gibi.\nBir bölüm seçin veya arayın.\nSaymak için daireye basın; sayı tamamlanınca sonraki zikir kendiliğinden açılır.\nMetnin üstünde: hareke, yazı boyutu, kopyalama, paylaşma ve yazdırma.",
+    "f12": "Zikirler iki kitaptan, olduğu gibi, Arapça: Kahtânî’nin «Hısnü’l-Müslim»i ve Nevevî’nin «el-Ezkâr»ı.\nBölümlerin üstünde kitabı veya [dictionary.allBooks] seçeneğini seçin. «el-Ezkâr»ın bölümleri kısımlarının içindedir: açmak için kısma basın.\nBir kelime yazın: önce onu içeren bölümler, sonra zikirlerin kendisi görünür.\n«Hısnü’l-Müslim»de: saymak için daireye basın; sayı tamamlanınca sonraki zikir kendiliğinden açılır.\nMetnin üstünde: hareke, yazı boyutu, kopyalama, paylaşma ve yazdırma.",
     "f24": "Zikrinizi sayar.\nSayıyı seçin, sonra her zikirde daireye basın. [misbaha.reset] baştan başlatır.",
     "f30": "Kur’an’dan bir bölümü ezberlemenize ve tekrar etmenize yardım eder.\nSureyi, ayetleri, kâriyi ve tekrarı seçin, sonra [common.play].\n[hifz.hide] düğmesini kullanın, gizli kelimeyi görmek için ona basın.\n[hifz.keep] bölümü tekrar programına ekler; her tekrardan sonra [hifz.reviewed] düğmesine basın.",
     "f31": "Mushafı seçtiğiniz günlere böler.\nGün sayısını seçin, sonra [khatma.start] düğmesine basın.\nHer gün: [khatma.open], okuyun, sonra [khatma.read].",

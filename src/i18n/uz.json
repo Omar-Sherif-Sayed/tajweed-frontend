@@ -512,6 +512,7 @@
   },
   "adhkar": {
     "search": "Boblardan qidirish",
+    "searchAll": "Bob yoki zikrlardagi soʻzni qidiring",
     "items": "Zikrlar: {{n}}",
     "preface": "Muallif muqaddimasi",
     "sourcesTitle": "Ikki manba",
@@ -601,7 +602,7 @@
     "f35": "Arafa, Ashuro va oq kunlar kabi fazilatli kunlarning yaqin sanalari.\nHar bir kun ostida hadislarining mavzulari bor: oʻqish uchun birini bosing.",
     "f37": "Oxirgi yetti kunda oʻqigan namozlaringiz va tutgan roʻzalaringizni belgilang.\nOʻsha kundagi namoz yoki roʻza katagini bosing; olib tashlash uchun yana bosing.\nU qurilmangizdan chiqmaydi.",
     "f46": "Atrofingizdagi masjidlar, har birining masofasi va yoʻnalishi.\nJoyingizni belgilang. Hududdagi birinchi qidiruv bir-ikki daqiqa olishi mumkin.\n[mosques.onOsm] masjidni xaritada ochadi.",
-    "f12": "«Hisnul muslim» zikrlari, kitobdagidek.\nBobni tanlang yoki qidiring.\nSanash uchun doirani bosing; son toʻlganda keyingi zikr oʻzi ochiladi.\nMatn ustida: harakat, matn oʻlchami, nusxa, ulashish va chop etish.",
+    "f12": "Zikrlar ikki kitobdan, boricha, arab tilida: al-Qahtoniyning «Hisnul muslim»i va an-Navaviyning «al-Azkor»i.\nBoblar ustida kitobni tanlang yoki [dictionary.allBooks]. «al-Azkor» boblari uning qismlari ichida: ochish uchun qismni bosing.\nSoʻz yozing: avval u bor boblar, keyin zikrlarning oʻzi chiqadi.\n«Hisnul muslim»da: sanash uchun doirani bosing; son toʻlganda keyingi zikr oʻzi ochiladi.\nMatn ustida: harakat, matn oʻlchami, nusxa, ulashish va chop etish.",
     "f24": "Zikringizni sanaydi.\nSonni tanlang, soʻng har bir zikrda doirani bosing. [misbaha.reset] qaytadan boshlaydi.",
     "f30": "Qurʼondan bir boʻlakni yodlash va takrorlashga yordam beradi.\nSura, oyatlar, qori va takrorni tanlang, soʻng [common.play].\n[hifz.hide]dan foydalaning va yashirin soʻzni koʻrish uchun uni bosing.\n[hifz.keep] boʻlakni takrorlash jadvaliga qoʻshadi; har takrordan soʻng [hifz.reviewed] tugmasini bosing.",
     "f31": "Mushafni siz tanlagan kunlarga boʻladi.\nKunlar sonini tanlang, soʻng [khatma.start] tugmasini bosing.\nHar kuni: [khatma.open], oʻqing, soʻng [khatma.read].",

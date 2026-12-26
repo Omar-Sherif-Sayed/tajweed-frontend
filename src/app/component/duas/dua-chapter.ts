@@ -16,16 +16,16 @@ import { RecitationChoice } from '@shared/service/audio/recitation-choice';
 import { DuaService } from '@shared/service/integration/dua/dua.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
 import { SettingsService } from '@shared/service/settings.service';
-import { TextDisplayService } from '@shared/service/text-display.service';
-import { adhkarPlainText } from '@shared/utils/adhkar-text';
+import { TextDisplayService, TextSection } from '@shared/service/text-display.service';
+import { adhkarPlainText, hasTashkeel } from '@shared/utils/adhkar-text';
 import { localNumber, mushafNumber, reportLink } from '@shared/utils/quran-text';
-import { chosenNameBook, DUA_SECTIONS, DuaOrigin, isSaid, originOf, shownItems } from './dua-items';
+import { DUA_SECTIONS, DuaOrigin, isSaid, listedBook, originOf, shownItems } from './dua-items';
 
 /**
- * One chapter of the duas (F23), the ruqyah (F38) or the Names of Allah (F39), as printed: its paragraphs and points as
+ * One chapter of the duas (F23), the ruqyah (F38), the Names of Allah (F39) or al-Nawawi's adhkar (F12), as printed: its paragraphs and points as
  * text — those of the Names with a link to each of their ayahs in the reader — and every dua, ayah or dhikr in a card with its takhrij, copy, share and print. An ayah's card plays it in the reciter the visitor chose
  * and opens it in the reader; where the book states a count, a counter. The chapter of the duas has a search and a
- * filter: from the Quran, from the Sunnah (the author, 2026-11-20).
+ * filter: from the Quran, from the Sunnah (the author, 2026-11-20). In the adhkar every numbered hadith has its card.
  */
 @Component({
   host: { class: 'design-page' },
@@ -53,7 +53,7 @@ export class DuaChapterComponent {
   /** The part asked for in the address: `quran` or `sunnah`. */
   readonly from = input<string | undefined>();
 
-  /** The book of the Names asked for in the address (`?list=`), al-Qahtani's without it. */
+  /** The book asked for in the address (`?list=`): of the Names, al-Qahtani's without it; or of the adhkar. */
   readonly list = input<string | undefined>();
 
   /** The books. */
@@ -77,8 +77,17 @@ export class DuaChapterComponent {
   /** Whether the page runs in a browser (for the vibration). */
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
+  /** Whose tashkeel the visitor shows or hides here. */
+  protected readonly section = computed<TextSection>(() => (this.path() === 'adhkar' ? 'adhkar' : 'duas'));
+
   /** Whether the texts show their tashkeel. */
-  protected readonly shown = computed(() => this.display.shown('duas'));
+  protected readonly shown = computed(() => this.display.shown(this.section()));
+
+  /** Whether the chapter is written with a tashkeel. */
+  protected readonly vocalised = computed(() => {
+    const c = this.data.data();
+    return !!c && [...(c.intro ? [c.intro] : []), ...c.items.map((i) => i.body)].some(hasTashkeel);
+  });
 
   /** The section's path. */
   protected readonly path = computed(() => DUA_SECTIONS[this.book()].path);
@@ -87,10 +96,10 @@ export class DuaChapterComponent {
   protected readonly explains = computed(() => this.path() === 'names');
 
   /** The book shown. */
-  private readonly code = computed(() => chosenNameBook(this.book(), this.list()));
+  private readonly code = computed(() => listedBook(this.book(), this.list()) ?? this.book());
 
   /** What the links to the book's other pages keep in the address. */
-  protected readonly keep = computed(() => ({ list: this.code() === this.book() ? null : this.list() }));
+  protected readonly keep = computed(() => ({ list: listedBook(this.book(), this.list()) ? this.list() : null }));
 
   /** The chapter's place in the book. */
   protected readonly number = computed(() => Number(this.chapter()));
@@ -146,7 +155,7 @@ export class DuaChapterComponent {
    * @returns whether it is words to be said
    */
   protected said(i: DtoDuaItem): boolean {
-    return !this.explains() && isSaid(i);
+    return this.path() === 'adhkar' ? i.number !== null : !this.explains() && isSaid(i);
   }
 
   /**

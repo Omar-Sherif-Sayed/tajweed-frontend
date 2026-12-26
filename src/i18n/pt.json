@@ -512,6 +512,7 @@
   },
   "adhkar": {
     "search": "Pesquisar capítulos",
+    "searchAll": "Pesquisar um capítulo, ou uma palavra nos adhkar",
     "items": "Adhkar: {{n}}",
     "preface": "Prefácio do autor",
     "sourcesTitle": "As duas fontes",
@@ -601,7 +602,7 @@
     "f35": "As próximas datas dos dias de mérito, como Arafah, Ashura e os dias brancos.\nSob cada dia estão os temas dos seus hadiths: toque num para os ler.",
     "f37": "Marque o que rezou e jejuou nos últimos sete dias.\nToque na caixa da oração ou do jejum no seu dia; toque outra vez para a limpar.\nNunca sai do seu dispositivo.",
     "f46": "As mesquitas à sua volta, com a distância e a direção de cada uma.\nIndique o seu lugar. A primeira pesquisa numa zona pode demorar um ou dois minutos.\n[mosques.onOsm] abre a mesquita no mapa.",
-    "f12": "Os adhkar de «Hisn al-Muslim», como no livro.\nEscolha um capítulo, ou procure-o.\nToque no círculo para contar; ao completar o número, o dhikr seguinte abre-se sozinho.\nPor cima do texto: tashkil, tamanho, copiar, partilhar e imprimir.",
+    "f12": "Os adhkar de dois livros, tal como são, em árabe: «Hisn al-Muslim» de al-Qahtani e «al-Adhkar» de an-Nawawi.\nPor cima dos capítulos escolha o livro, ou [dictionary.allBooks]. Os capítulos de «al-Adhkar» estão dentro das suas partes: toque numa parte para a abrir.\nEscreva uma palavra: aparecem os capítulos que a contêm, depois os próprios adhkar.\nEm «Hisn al-Muslim»: toque no círculo para contar; ao completar o número, o dhikr seguinte abre-se sozinho.\nPor cima do texto: tashkil, tamanho, copiar, partilhar e imprimir.",
     "f24": "Conta o seu dhikr.\nEscolha o número e toque no círculo a cada dhikr. [misbaha.reset] recomeça.",
     "f30": "Ajuda-o a memorizar uma passagem do Alcorão e a revê-la.\nEscolha a surata, os versículos, o recitador e a repetição, e depois [common.play].\nUse [hifz.hide] e toque numa palavra escondida para a ver.\n[hifz.keep] junta a passagem ao plano de revisão; depois de cada revisão toque em [hifz.reviewed].",
     "f31": "Divide o mushaf pelos dias que escolher.\nEscolha o número de dias e toque em [khatma.start].\nTodos os dias: [khatma.open], leia, e depois [khatma.read].",

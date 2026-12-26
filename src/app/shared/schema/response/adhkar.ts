@@ -154,3 +154,45 @@ export interface DtoAdhkarVirtues {
   /** The book and its sources. */
   readonly source: DtoAdhkarSource;
 }
+
+/** How many texts of a book answer a search (`DtoAdhkarBookCount`). */
+export interface DtoAdhkarBookCount {
+  /** The book: `HISN_ALMUSLIM`, or its code among the books of duas. */
+  readonly book: string;
+  /** Its title. */
+  readonly title: string;
+  /** Its author. */
+  readonly author: string;
+  /** The texts found in it, whatever book was chosen. */
+  readonly count: number;
+}
+
+/** A dhikr, a hadith or a paragraph found, whole (`DtoAdhkarSearchHit`). */
+export interface DtoAdhkarSearchHit {
+  /** The book, as in {@link DtoAdhkarBookCount}. */
+  readonly book: string;
+  /** Its chapter's place in the book. */
+  readonly chapter: number;
+  /** Its chapter's title. */
+  readonly chapterTitle: string;
+  /** The book's own number, or `null`. */
+  readonly number: number | null;
+  /** Its page in the printed edition, or `null`. */
+  readonly page: number | null;
+  /** Its text with its footnotes and Quran passages. */
+  readonly body: DtoAdhkarText;
+}
+
+/** A page of what a search found in the books of adhkar (`DtoAdhkarSearch`). */
+export interface DtoAdhkarSearch {
+  /** The texts. */
+  readonly hits: readonly DtoAdhkarSearchHit[];
+  /** The page, from 0. */
+  readonly page: number;
+  /** The page's size. */
+  readonly size: number;
+  /** How many were found in the book chosen, or in all. */
+  readonly total: number;
+  /** The books that hold any. */
+  readonly counts: readonly DtoAdhkarBookCount[];
+}

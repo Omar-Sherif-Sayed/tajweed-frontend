@@ -512,6 +512,7 @@
   },
   "adhkar": {
     "search": "Tafuta milango",
+    "searchAll": "Tafuta mlango, au neno katika adhkari",
     "items": "Adhkar: {{n}}",
     "preface": "Utangulizi wa mwandishi",
     "sourcesTitle": "Vyanzo viwili",
@@ -601,7 +602,7 @@
     "f35": "Tarehe zijazo za siku zenye fadhila, kama Arafa, Ashura na siku nyeupe.\nChini ya kila siku kuna mada za hadithi zake: bonyeza moja uzisome.",
     "f37": "Weka alama kwa sala na saumu zako za siku saba zilizopita.\nBonyeza kisanduku cha sala au saumu katika siku yake; bonyeza tena kuifuta.\nHazitoki kamwe kwenye kifaa chako.",
     "f46": "Misikiti iliyo karibu nawe, na umbali na mwelekeo wa kila mmoja.\nWeka mahali pako. Utafutaji wa kwanza katika eneo unaweza kuchukua dakika moja au mbili.\n[mosques.onOsm] hufungua msikiti kwenye ramani.",
-    "f12": "Adhkari za «Hisnul Muslim», kama zilivyo kitabuni.\nChagua mlango, au utafute.\nBonyeza duara kuhesabu; idadi ikitimia, dhikri inayofuata hufunguka yenyewe.\nJuu ya maandishi: tashkili, ukubwa wa maandishi, kunakili, kushiriki na kuchapisha.",
+    "f12": "Adhkari kutoka vitabu viwili, kama zilivyo, kwa Kiarabu: «Hisnul Muslim» cha al-Qahtani na «al-Adhkar» cha an-Nawawi.\nJuu ya milango chagua kitabu, au [dictionary.allBooks]. Milango ya «al-Adhkar» iko ndani ya sehemu zake: bonyeza sehemu ili kuifungua.\nAndika neno: milango yenye neno hilo hutokea, kisha adhkari zenyewe.\nKatika «Hisnul Muslim»: bonyeza duara kuhesabu; idadi ikitimia, dhikri inayofuata hufunguka yenyewe.\nJuu ya maandishi: tashkili, ukubwa wa maandishi, kunakili, kushiriki na kuchapisha.",
     "f24": "Huhesabu dhikri zako.\nChagua idadi, kisha bonyeza duara kwa kila dhikri. [misbaha.reset] huanza upya.",
     "f30": "Hukusaidia kuhifadhi sehemu ya Qur’ani na kuirejea.\nChagua sura, aya, msomaji na marudio, kisha [common.play].\nTumia [hifz.hide], kisha bonyeza neno lililofichwa ulione.\n[hifz.keep] huongeza sehemu kwenye ratiba ya marejeo; baada ya kila marejeo bonyeza [hifz.reviewed].",
     "f31": "Hugawa mus’haf kwa siku unazochagua.\nChagua idadi ya siku, kisha bonyeza [khatma.start].\nKila siku: [khatma.open], soma, kisha [khatma.read].",

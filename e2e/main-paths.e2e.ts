@@ -525,6 +525,48 @@ test('the Names of Allah are explained by three books, each in its own order, on
   await expect(names).toHaveCount(3);
 });
 
+test('the adhkar are searched by a word in their texts, and the search stays on the way back', async ({ page }) => {
+  await page.goto('/ar/adhkar');
+  await page.getByRole('searchbox').fill('النشور');
+  await expect(page).toHaveURL(/q=/);
+  const found = page.locator('[data-found] > li');
+  await expect(found.first().locator('.found').first()).toBeVisible();
+  await found.first().getByRole('link').first().click();
+  await expect(page.locator('tj-adhkar-chapter h1')).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole('searchbox')).toHaveValue('النشور');
+  await expect(found.first()).toBeVisible();
+});
+
+test('the adhkar are read from two books, one or both, the second under its parts', { tag: '@content' }, async ({ page }) => {
+  await page.goto('/ar/adhkar');
+  await page.getByRole('button', { name: 'النووي' }).click();
+  await expect(page).toHaveURL(/list=nawawi/);
+  const book = page.locator('[data-book="nawawi"]');
+  await expect(book.locator('details')).toHaveCount(23);
+  await expect(page.locator('tj-adhkar-index')).toContainText('CC BY-NC-SA 4.0');
+  // A part opens; its chapter is of the book chosen, and so are the pages after it and the way back.
+  await book.locator('summary', { hasText: 'كتاب أذكار الصيام' }).click();
+  await book.locator('details[open] a').first().click();
+  const chapter = page.locator('tj-dua-chapter');
+  await expect(chapter).toContainText('كتاب أذكار الصيام');
+  await expect(chapter).toContainText('النووي');
+  await chapter.getByRole('link', { name: 'الباب التالي' }).click();
+  await expect(page).toHaveURL(/list=nawawi/);
+  await chapter.getByRole('link', { name: 'كل الأبواب' }).click();
+  await expect(book.locator('details')).toHaveCount(23);
+  // One search in both books.
+  await page.getByRole('button', { name: 'كل الكتب' }).click();
+  await page.getByRole('searchbox').fill('سبحان الله وبحمده');
+  await expect(page.getByRole('button', { name: /النووي.*\([٠-٩]+\)/ })).toBeVisible();
+  await expect(page.locator('[data-found]')).toContainText('حصن المسلم');
+  await page.getByRole('button', { name: 'نتائج أخرى' }).click();
+  await expect(page.locator('[data-found] a[href*="list=nawawi"]').first()).toBeVisible();
+  // The same address without the book's name is a chapter of «حصن المسلم».
+  await page.goto('/ar/adhkar/57');
+  await expect(page.locator('tj-adhkar-chapter h1')).toBeVisible();
+});
+
 test('the reciter of the memorisation is chosen on its page and kept', async ({ page }) => {
   await page.goto('/ar/hifz');
   const reciter = page.getByRole('button', { name: 'القارئ' });

@@ -2,7 +2,7 @@
   @for (s of segments(); track $index) {
     @switch (s.kind) {
       @case ('text') {
-        <span class="whitespace-pre-line">{{ s.text | tashkeel: vocalised() }}</span>
+        <span class="whitespace-pre-line">@for (p of pieces(s.text | tashkeel: vocalised()); track $index) {<span [class.found]="p.found">{{ p.text }}</span>}</span>
       }
       @case ('mark') {
         <sup class="mx-0.5 text-xs font-semibold text-dot">({{ num(s.index) }})</sup>
@@ -13,7 +13,7 @@
     }
   }
 </p>
-@if (!tashkeel() && quranWording()) {
+@if (kept()) {
   <p class="mt-1 text-xs text-muted">{{ 'text.keptQuran' | translate }}</p>
 }
 @if (footnotes() && body().footnotes.length > 0) {

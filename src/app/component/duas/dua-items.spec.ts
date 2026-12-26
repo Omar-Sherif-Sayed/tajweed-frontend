@@ -1,5 +1,5 @@
 import { DtoDuaItem } from '@shared/schema/response/dua';
-import { chosenNameBook, isSaid, originOf, shownItems, shownNames } from './dua-items';
+import { chapterParts, isSaid, listedBook, originOf, shownItems, shownNames } from './dua-items';
 
 /**
  * An item (placeholder words, not the book's).
@@ -26,11 +26,23 @@ const ITEMS = [
 ];
 
 describe('dua items', () => {
-  it('takes the book of the Names the address asks for, and only there', () => {
-    expect(chosenNameBook('ASMA_SHARH', 'zajjaj')).toBe('ASMA_ZAJJAJ');
-    expect(chosenNameBook('ASMA_SHARH', 'khattabi')).toBe('ASMA_KHATTABI');
-    expect(['', 'all', 'tirmidhi', 'toString', undefined].map((l) => chosenNameBook('ASMA_SHARH', l))).toEqual(Array(5).fill('ASMA_SHARH'));
-    expect(chosenNameBook('RUQYAH_KITAB_SUNNAH', 'zajjaj')).toBe('RUQYAH_KITAB_SUNNAH');
+  it('takes the book the address asks for, and only in its own section', () => {
+    expect(listedBook('ASMA_SHARH', 'zajjaj')).toBe('ASMA_ZAJJAJ');
+    expect(listedBook('ASMA_SHARH', 'khattabi')).toBe('ASMA_KHATTABI');
+    expect(['', 'all', 'tirmidhi', 'toString', undefined].map((l) => listedBook('ASMA_SHARH', l))).toEqual(Array(5).fill(undefined));
+    expect(listedBook('RUQYAH_KITAB_SUNNAH', 'zajjaj')).toBeUndefined();
+    expect(listedBook('ADHKAR_NAWAWI', 'nawawi')).toBe('ADHKAR_NAWAWI');
+    expect(listedBook('ADHKAR_NAWAWI', 'zajjaj')).toBeUndefined();
+  });
+
+  it('puts the chapters under their parts, and finds them by their title or their part’s', () => {
+    const chapter = (number: number, title: string, part: string | null) => ({ number, title, part, page: 1, itemCount: 0 });
+    const chapters = [chapter(1, 'أول', null), chapter(2, 'ثان', 'قسم أ'), chapter(3, 'ثالث', 'قسم أ'), chapter(4, 'رابع', 'قسم ب')];
+    const numbers = (query: string) => chapterParts(chapters, query).map((p) => [p.title, ...p.chapters.map((c) => c.number)]);
+    expect(numbers('')).toEqual([[null, 1], ['قسم أ', 2, 3], ['قسم ب', 4]]);
+    expect(numbers('ثالث')).toEqual([['قسم أ', 3]]);
+    expect(numbers('قسم')).toEqual([['قسم أ', 2, 3], ['قسم ب', 4]]);
+    expect(numbers('خامس')).toEqual([]);
   });
 
   it('knows a dua of the Quran by its passage', () => {

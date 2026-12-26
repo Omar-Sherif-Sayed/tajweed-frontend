@@ -219,6 +219,11 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   passage — **the ayahs from Tanzil in the Quran font, never the book's letters**. The virtues page (F29) adds a section
   «من «حصن المسلم»» — the book's 52 virtues, each linked to its dhikr. Both sources (the Sheikh's site and sunnah.com)
   are named on every adhkar page and on the Sources page.
+- **The adhkar in a second book** (F12, `/adhkar?list=nawawi|all`, `/adhkar/:chapter?list=nawawi`; 2026-12-27): al-Nawawi's «الأذكار», `ADHKAR_BOOKS` in `duas/dua-items.ts`. Its chapters
+  stand under their parts (`chapterParts`, a `<details>` each, open while something is typed), with their page and no number: ours would not be the print's. Its pages are
+  `dua-chapter`'s: the route is chosen by `canMatch` on `list`; without it the chapter is of «حصن المسلم». What is typed filters the chapters, and 300 ms later searches the texts (`?q=`)
+  in the book chosen or in both, with each book's number of results on its button. A book the backend does not have is not offered.
+- **A book without tashkeel** has no tashkeel switch (`hasTashkeel`, the toolbar's `vocalised`): al-Nawawi, al-Zajjaj, al-Khattabi.
 - **The duas and the ruqyah** (F23 `/duas`, F38 `/ruqyah`, each with `/:chapter`; 2026-12-26): one pair of pages, `component/duas/dua-book` and `dua-chapter`, for both
   books; the route's `data.book` says which. Words that are said (`isSaid` in `dua-items.ts`: they open with « or ﴿, or have a count) get a card with copy, share, print and,
   for an ayah, a button that plays it in the visitor's recitation and a link to the reader; points and paragraphs are plain text. The chapter of the duas has the filter

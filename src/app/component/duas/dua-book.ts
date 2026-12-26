@@ -9,7 +9,7 @@ import { DuaService } from '@shared/service/integration/dua/dua.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
 import { matchesSearch } from '@shared/utils/search-key';
-import { chosenNameBook, DUA_SECTIONS, NAME_BOOKS, shownNames } from './dua-items';
+import { DUA_SECTIONS, listedBook, NAME_BOOKS, shownNames } from './dua-items';
 import { NameListsComponent } from './name-lists';
 
 /** The chapter of the duas themselves in «الدعاء من الكتاب والسنة». */
@@ -117,7 +117,7 @@ export class DuaBookComponent {
   });
 
   /** The book shown: the section's own, or another that explains the Names. */
-  protected readonly data = computed(() => this.find(chosenNameBook(this.book(), this.shownList())));
+  protected readonly data = computed(() => this.find(listedBook(this.book(), this.shownList()) ?? this.book()));
 
   /** Whether one book is shown whole, and not a hadith's list or all the books together. */
   protected readonly own = computed(() => this.shownList() !== 'all' && !HADITH_LISTS.some((l) => l.code === this.shownList()));

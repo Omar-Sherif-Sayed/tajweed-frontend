@@ -1,4 +1,4 @@
-import { DtoDuaItem, DtoDuaName, DuaBookCode } from '@shared/schema/response/dua';
+import { DtoDuaChapterSummary, DtoDuaItem, DtoDuaName, DuaBookCode } from '@shared/schema/response/dua';
 import { adhkarPlainText } from '@shared/utils/adhkar-text';
 import { matchesSearch } from '@shared/utils/search-key';
 
@@ -17,6 +17,7 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
   ASMA_SHARH: { path: 'names', title: 'feature.f39' },
   ASMA_ZAJJAJ: { path: 'names', title: 'feature.f39' },
   ASMA_KHATTABI: { path: 'names', title: 'feature.f39' },
+  ADHKAR_NAWAWI: { path: 'adhkar', title: 'feature.f12' },
 };
 
 /** The books that explain the Names beside the first one, by their name in the address (`?list=`), in the order they are shown. */
@@ -25,15 +26,52 @@ export const NAME_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   khattabi: 'ASMA_KHATTABI',
 };
 
+/** The books of adhkar beside «حصن المسلم», by their name in the address (`?list=`), in the order they are shown. */
+export const ADHKAR_BOOKS: Readonly<Record<string, DuaBookCode>> = {
+  nawawi: 'ADHKAR_NAWAWI',
+};
+
 /**
- * The book a page of the Names shows: the one the address asks for, else the section's own.
+ * The book of a section that the address asks for by its name.
  *
  * @param book the section's book, from the route
  * @param list what the address asks for (`?list=`)
- * @returns the book
+ * @returns the book, or `undefined` when the section has none of that name
  */
-export function chosenNameBook(book: DuaBookCode, list: string | undefined): DuaBookCode {
-  return book === 'ASMA_SHARH' && list !== undefined && Object.hasOwn(NAME_BOOKS, list) ? NAME_BOOKS[list] : book;
+export function listedBook(book: DuaBookCode, list: string | undefined): DuaBookCode | undefined {
+  const books = book === 'ASMA_SHARH' ? NAME_BOOKS : book === 'ADHKAR_NAWAWI' ? ADHKAR_BOOKS : {};
+  return list !== undefined && Object.hasOwn(books, list) ? books[list] : undefined;
+}
+
+/** Chapters that follow each other in one part of their book. */
+export interface ChapterPart {
+  /** The part's title, or `null` for chapters that stand in none. */
+  readonly title: string | null;
+  /** Its chapters shown. */
+  readonly chapters: readonly DtoDuaChapterSummary[];
+}
+
+/**
+ * A book's chapters under its parts, in its order: those whose title, or whose part's title, answers a search.
+ *
+ * @param chapters the chapters
+ * @param query what the visitor typed
+ * @returns the parts that hold any
+ */
+export function chapterParts(chapters: readonly DtoDuaChapterSummary[], query: string): readonly ChapterPart[] {
+  const parts: ChapterPart[] = [];
+  for (const c of chapters) {
+    if (!matchesSearch(`${c.part ?? ''} ${c.title}`, query)) {
+      continue;
+    }
+    const last = parts.at(-1);
+    if (last && last.title === c.part) {
+      parts[parts.length - 1] = { ...last, chapters: [...last.chapters, c] };
+    } else {
+      parts.push({ title: c.part, chapters: [c] });
+    }
+  }
+  return parts;
 }
 
 /** Which duas are shown (the author, 2026-11-20): all, those from the Quran, or those from the Sunnah. */

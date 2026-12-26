@@ -1,5 +1,5 @@
 @if (tools() !== 'card') {
-  @if (display.switchable(section())) {
+  @if (vocalised() && display.switchable(section())) {
     <div class="rounded-full border border-border px-3 py-0.5" [class.border-dot]="shown()">
       <tj-switch [checked]="shown()" [label]="'text.tashkeel' | translate" (changed)="display.setSection(section(), $event)" />
     </div>

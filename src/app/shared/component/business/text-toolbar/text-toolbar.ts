@@ -38,6 +38,9 @@ export class TextToolbarComponent {
    */
   readonly tools = input<'all' | 'reading' | 'card'>('all');
 
+  /** Whether the text is written with a tashkeel: without one there is nothing to hide. */
+  readonly vocalised = input(true);
+
   /** How the visitor reads the texts. */
   protected readonly display = inject(TextDisplayService);
 

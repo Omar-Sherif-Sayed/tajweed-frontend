@@ -1,7 +1,8 @@
 import { inject } from '@angular/core';
+import { ADHKAR_BOOKS } from '@component/duas/dua-items';
 import { DIRECTIONS } from '@shared/constants/directions';
 import { SettingsService } from '@shared/service/settings.service';
-import { Routes } from '@angular/router';
+import { Router, Routes } from '@angular/router';
 import { FirstLaunchComponent } from '@component/onboarding/first-launch';
 import { NotFoundComponent } from '@component/not-found/not-found';
 import { MainLayoutComponent } from '@shared/layout/main-layout';
@@ -69,6 +70,13 @@ export const routes: Routes = [
       { path: 'virtues', loadComponent: () => import('@component/virtues/virtues').then((m) => m.VirtuesComponent) },
       { path: 'islamic-days', loadComponent: () => import('@component/islamic-days/islamic-days').then((m) => m.IslamicDaysComponent) },
       { path: 'adhkar', loadComponent: () => import('@component/adhkar/adhkar-index').then((m) => m.AdhkarIndexComponent) },
+      {
+        // A chapter of another book of adhkar, by its name in the address (`?list=nawawi`); without it, of «حصن المسلم».
+        path: 'adhkar/:chapter',
+        canMatch: [() => Object.hasOwn(ADHKAR_BOOKS, String(inject(Router).currentNavigation()?.extractedUrl.queryParams['list']))],
+        loadComponent: () => import('@component/duas/dua-chapter').then((m) => m.DuaChapterComponent),
+        data: { book: 'ADHKAR_NAWAWI' },
+      },
       {
         path: 'adhkar/:chapter',
         loadComponent: () => import('@component/adhkar/adhkar-chapter').then((m) => m.AdhkarChapterComponent),
