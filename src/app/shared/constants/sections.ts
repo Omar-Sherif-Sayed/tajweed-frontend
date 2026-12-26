@@ -1,5 +1,5 @@
 /**
- * Every section of the product (F1 – F52, `tajweed-docs/AGENTS.md` §2) in design 7's groups, with where it stands on
+ * Every section of the product (F1 – F53, `tajweed-docs/AGENTS.md` §2) in design 7's groups, with where it stands on
  * the web. The names come from the design (`feature.f<n>`); the state is ours, kept here so the home page, «كل
  * الأقسام» and the page of a section that is not ready yet never disagree.
  */
@@ -34,8 +34,8 @@ export interface SectionGroup {
  * The sections by group, in design 7's order. Waiting: tajweed (the King
  * Fahd Complex's «التجويد الميسر», letter 01d), the duas (a named book's chapters), offline listening
  * (EveryAyah), the Names of Allah (letters 03, 05), the guides (letter 13), ethics and manners (Dorar's key), the adhan
- * (recordings, letter 14); the books, the Lives, ruqyah, word meanings and the names of the Prophet ﷺ wait for their
- * editions.
+ * (recordings, letter 14); the books, the Lives, ruqyah and the names of the Prophet ﷺ wait for their
+ * editions. F34 is the word meanings alone until «أسباب النزول» has a book, and is named so (`tools/extra-texts.json`).
  */
 export const SECTION_GROUPS: readonly SectionGroup[] = [
   {
@@ -47,8 +47,8 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
       { id: 'f25', state: 'inside', path: 'quran' },
       { id: 'f26', state: 'inside', path: 'quran' },
       { id: 'f33', state: 'inside', path: 'quran' },
+      { id: 'f34', state: 'inside', path: 'quran' },
       { id: 'f6', state: 'waiting', reason: 'permission' },
-      { id: 'f34', state: 'waiting', reason: 'edition' },
     ],
   },
   {
@@ -120,6 +120,7 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
       { id: 'f47', state: 'inside', path: 'settings' },
       { id: 'f17', state: 'ready', path: 'sources' },
       { id: 'f19', state: 'ready', path: 'why' },
+      { id: 'f53', state: 'ready', path: 'guide' },
       { id: 'f15', state: 'ready', path: 'about' },
       { id: 'f43', state: 'phones' },
       { id: 'f44', state: 'phones' },

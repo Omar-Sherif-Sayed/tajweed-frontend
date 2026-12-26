@@ -268,6 +268,11 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   **To and from the Quran** (2026-12-26, [plan](../tajweed-docs/docs/plan/ayah-word-dictionary-plan.md)): «معاني الكلمات» in an ayah's sheet links each word
   that has a root to its entry (`shared/utils/ayah-words.ts`, tested alone: the text is cut at its spaces and never changed); an entry shows «في القرآن». Both
   name the Quranic Arabic Corpus with its link and say that a root may be wrong: its terms and our rule, never left out.
+- **The meanings of an ayah's words** (F34, 2026-12-26, [plan](../tajweed-docs/docs/plan/ayah-short-meaning-plan.md)): under those words in the same sheet, a book after
+  a book as the backend orders them (`service/integration/study`), text as received; the first open, the others folded; each with its source's link and version.
+- **The user guide** (F53, `/guide`, 2026-12-26): every `ready` or `inside` section of `sections.ts` has a text `guide.f<n>` in the 22 languages: its first line says what
+  it offers, each other line is a step. **A button is written by its key**, `[actions.share]`, never by its words: the page shows the interface's own name
+  (`shared/utils/guide-text.ts`). Its spec fails when a working section has no guide or names a button that is gone: **a change to a feature changes its guide**.
 - **The index's search** (`component/quran/index-search`; 2026-12-25): what names a surah, a page or a juz is read by `shared/utils/index-search.ts`
   (tested alone) while typing; the ayahs come from the backend once typing rests. The query is kept in `?q=`.
 - **Going to an ayah** (`AyahFocusService`): the player bar's button and the index's results ask for it; the mushaf and the reader bring it in sight after

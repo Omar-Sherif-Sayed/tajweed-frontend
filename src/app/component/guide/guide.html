@@ -1,0 +1,43 @@
+<h1 class="design-title">{{ 'feature.f53' | translate }}</h1>
+<p class="design-sub">{{ 'guide.intro' | translate }}</p>
+
+<nav class="mt-4 flex flex-wrap gap-2" [attr.aria-label]="'feature.f53' | translate">
+  @for (g of groups(); track g.id) {
+    <a [routerLink]="[]" [fragment]="g.id" class="design-chip">{{ 'sections.group.' + g.id | translate }}</a>
+  }
+  <a [routerLink]="[]" fragment="waiting" class="design-chip">{{ 'sections.waiting' | translate }}</a>
+</nav>
+
+@for (g of groups(); track g.id) {
+  <section [id]="g.id" class="scroll-mt-24">
+    <h2 class="design-section">{{ 'sections.group.' + g.id | translate }}</h2>
+    @for (e of g.sections; track e.section.id) {
+      <article [id]="e.section.id" class="scroll-mt-24 border-b border-border py-4 last:border-b-0">
+        <h3 class="font-heading text-lg font-bold text-ink">
+          <a [routerLink]="e.link" class="underline decoration-dot decoration-dotted decoration-1 underline-offset-4 hover:bg-dotsoft">{{ 'feature.' + e.section.id | translate }}</a>
+        </h3>
+        <p class="mt-1">@for (p of e.what; track $index) {@if (p.label) {<b class="text-ink">{{ p.text }}</b>} @else {{{ p.text }}}}</p>
+        @if (e.steps.length) {
+          <ul class="mt-2 list-disc space-y-1 ps-5 marker:text-dot">
+            @for (step of e.steps; track $index) {
+              <li>@for (p of step; track $index) {@if (p.label) {<b class="text-ink">{{ p.text }}</b>} @else {{{ p.text }}}}</li>
+            }
+          </ul>
+        }
+      </article>
+    }
+  </section>
+}
+
+<section id="waiting" class="scroll-mt-24">
+  <h2 class="design-section">{{ 'sections.waiting' | translate }}</h2>
+  <p class="text-sm text-muted">{{ 'sections.noUse' | translate }}</p>
+  <ul class="mt-2">
+    @for (s of others; track s.id) {
+      <li class="design-row">
+        <span class="design-name min-w-0 flex-1">{{ 'feature.' + s.id | translate }}</span>
+        <span class="design-meta">{{ (s.reason ? 'sections.reason.' + s.reason : 'sections.phones') | translate }}</span>
+      </li>
+    }
+  </ul>
+</section>

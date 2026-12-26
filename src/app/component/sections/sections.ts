@@ -6,7 +6,7 @@ import { SECTION_GROUPS, Section, sectionLink } from '@shared/constants/sections
 import { SettingsService } from '@shared/service/settings.service';
 
 /**
- * «كل الأقسام» (design 7): every section of the product F1 – F51 by group, each with where it stands on the web — its
+ * «كل الأقسام» (design 7): every section of the product F1 – F53 by group, each with where it stands on the web — its
  * page, the page that holds it, why it is not ready yet, or that it belongs to the phones.
  */
 @Component({

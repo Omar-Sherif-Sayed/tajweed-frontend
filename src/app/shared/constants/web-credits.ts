@@ -87,6 +87,12 @@ export const CONTENT_SITES: readonly WebCredit[] = [
     licence: 'GNU GPL; used unchanged, named and linked as its terms ask',
     url: 'https://corpus.quran.com',
   },
+  {
+    name: 'QuranEnc.com — معاني الكلمات، من كتاب السراج في بيان غريب القرآن',
+    use: 'the meanings of the difficult words under an ayah',
+    licence: 'free to use, unchanged and free of charge, with the source and version named',
+    url: 'https://quranenc.com/ar/browse/arabic_seraj',
+  },
   { name: 'mp3quran.net', use: 'recitations, ayah timings, radio', licence: 'mp3quran.net terms', url: 'https://mp3quran.net' },
   { name: 'EveryAyah.com', use: 'recitations, ayah by ayah (streaming)', licence: 'credited; permission requested', url: 'https://everyayah.com' },
   { name: 'OpenStreetMap', use: 'nearby mosques', licence: 'ODbL 1.0', url: 'https://www.openstreetmap.org/copyright' },

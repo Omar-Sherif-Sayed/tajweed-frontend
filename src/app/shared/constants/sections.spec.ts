@@ -29,9 +29,9 @@ describe('sections', () => {
     expect(findSection('f19')).toMatchObject({ state: 'ready', path: 'why' });
   });
 
-  it('lists every feature F1 – F52 exactly once', () => {
+  it('lists every feature F1 – F53 exactly once', () => {
     expect(all.map((s) => Number(s.id.slice(1))).sort((a, b) => a - b)).toEqual(
-      Array.from({ length: 52 }, (_, i) => i + 1),
+      Array.from({ length: 53 }, (_, i) => i + 1),
     );
   });
 

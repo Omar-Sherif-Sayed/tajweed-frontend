@@ -10,6 +10,7 @@ import { PlayerService } from '@shared/service/audio/player.service';
 import { RecitationChoice } from '@shared/service/audio/recitation-choice';
 import { DictionaryService } from '@shared/service/integration/dictionary/dictionary.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
+import { StudyContentService } from '@shared/service/integration/study/study-content.service';
 import { TafsirService } from '@shared/service/integration/tafsir/tafsir.service';
 import { MARKER_COLOURS, ReadingService } from '@shared/service/reading.service';
 import { SettingsService } from '@shared/service/settings.service';
@@ -30,7 +31,8 @@ import { TextFieldComponent } from '@shared/component/general/text-field/text-fi
  * hadith edition. Each tafsir has the text tools (size, copy, share, print); its tashkeel switch waits for the
  * ayahs it quotes to be marked (al-Tabari writes some with no mark around them). «Word meanings» shows the ayah with
  * each word that has a root as a link to the dictionary (F52): the root is the Quranic Arabic Corpus's, a way into the
- * dictionary and not a statement about the ayah.
+ * dictionary and not a statement about the ayah. Under them, the meanings of its difficult words (F34) from two books that name
+ * the ayah themselves, each as its book writes it, with its name and source: the second is folded under the first.
  */
 @Component({
   selector: 'tj-ayah-actions',
@@ -73,6 +75,9 @@ export class AyahActionsComponent {
   /** The dictionary, for the words' roots. */
   private readonly dictionary = inject(DictionaryService);
 
+  /** The meanings of the words. */
+  private readonly studyContent = inject(StudyContentService);
+
   /** The marker colours. */
   protected readonly colours = MARKER_COLOURS;
 
@@ -87,6 +92,9 @@ export class AyahActionsComponent {
 
   /** Whether the words are shown with their way to the dictionary. */
   protected readonly showWords = signal(false);
+
+  /** The books of meanings the visitor opened or closed; before that, only the first is open. Forgotten with the ayah. */
+  private readonly foldedBook = linkedSignal<Record<string, boolean>>(() => (this.ayah(), {}));
 
   /** Whether the ayah was just copied. */
   protected readonly copied = signal(false);
@@ -111,6 +119,18 @@ export class AyahActionsComponent {
     queryFn: () => this.dictionary.getAyahRoots(this.ayah().surahNumber, this.ayah().number),
     enabled: this.showWords(),
   }));
+
+  /** The meanings of its difficult words, loaded with them. */
+  protected readonly meanings = injectQuery(() => ({
+    queryKey: ['ayah-meanings', this.ayah().surahNumber, this.ayah().number],
+    queryFn: () => this.studyContent.getAyahMeanings(this.ayah().surahNumber, this.ayah().number),
+    enabled: this.showWords(),
+  }));
+
+  /** The books of meanings, each with whether it is open. */
+  protected readonly meaningBooks = computed(() =>
+    (this.meanings.data()?.books ?? []).map((book, i) => ({ book, open: this.foldedBook()[book.code] ?? i === 0 })),
+  );
 
   /** The ayah's words, each with the entry it opens. */
   protected readonly words = computed(() => ayahWords(this.ayah(), this.roots.data()?.words ?? []));
@@ -207,6 +227,16 @@ export class AyahActionsComponent {
     } catch {
       // the visitor closed the share sheet
     }
+  }
+
+  /**
+   * Opens or closes a book of meanings.
+   *
+   * @param code the book
+   * @param open whether it becomes open
+   */
+  protected foldBook(code: string, open: boolean): void {
+    this.foldedBook.update((f) => ({ ...f, [code]: open }));
   }
 
   /** Copies the ayah — its text exactly as received — with its reference. */

@@ -22,7 +22,7 @@ test('design 7 shows the painting, a place prompt and 28 destinations followed b
   await expect(page).toHaveURL(/\/ar\/sections$/);
   await expect(page.locator('tj-sections h1')).toHaveClass('sr-only');
   await expect(page.locator('tj-sections h2')).toHaveCount(9);
-  await expect(page.locator('tj-sections li')).toHaveCount(52);
+  await expect(page.locator('tj-sections li')).toHaveCount(53);
   await expect(page.locator('tj-sections tj-icon')).toHaveCount(0);
 });
 
@@ -282,6 +282,50 @@ test('a word of an ayah opens its root in the dictionary, and the entry leads ba
   await expect(quran.locator('li')).toHaveCount(20);
   await quran.getByRole('link').first().click();
   await expect(page).toHaveURL(/\/ar\/quran\/\d+\?ayah=\d+$/);
+});
+
+test('the meanings of an ayah’s difficult words are under its words, as their books write them', async ({ page, request }) => {
+  const books = (await (await request.get('http://localhost:8080/v1/surahs/6/ayahs/94/meanings')).json()).data.books;
+  expect(books.map((b: { /**
+   *
+   */
+  code: string }) => b.code)).toEqual(['seraj', 'qutayba']);
+  await page.goto('/ar/quran/6?ayah=94');
+  await page.locator('#ayah-94').press('Enter');
+  await page.getByRole('button', { name: 'معاني الكلمات' }).click();
+  const first = page.locator('[data-meanings="seraj"]');
+  await expect(first.locator('li')).toHaveText(books[0].meanings.map((m: { /**
+   *
+   */
+  phrase: string; /**
+   *
+   */
+  meaning: string }) => `${m.phrase}: ${m.meaning}`));
+  await expect(first).toContainText('زَالَ تَوَاصُلُكُمْ');
+  await expect(first.getByRole('link', { name: 'QuranEnc.com' })).toBeVisible();
+  await expect(first).toContainText('الإصدار');
+  // The second book is folded, and its entries open in the dictionary.
+  const second = page.locator('[data-meanings="qutayba"]');
+  await expect(second.locator('li')).toHaveCount(0);
+  await second.getByRole('button').click();
+  await expect(second.locator('li')).toHaveCount(books[1].meanings.length);
+  await second.locator('li').getByRole('link').first().click();
+  await expect(page).toHaveURL(new RegExp(`/ar/dictionary/qutayba/${books[1].meanings[0].entry}$`));
+});
+
+test('the guide explains every working section and opens it', async ({ page }) => {
+  await page.goto('/ar/settings');
+  await page.locator('tj-settings').getByRole('link', { name: 'دليل الاستخدام' }).click();
+  await expect(page).toHaveURL(/\/ar\/guide$/);
+  await expect(page.locator('tj-guide article')).toHaveCount(35);
+  // The steps call a button what the pages call it.
+  await expect(page.locator('#f34')).toContainText('ثم معاني الكلمات: تظهر المعاني');
+  await expect(page.locator('tj-guide')).not.toContainText('[');
+  await page.locator('tj-guide nav').getByRole('link', { name: 'العلم' }).click();
+  await expect(page).toHaveURL(/#know$/);
+  await expect(page.locator('#know')).toBeInViewport();
+  await page.locator('#f52').getByRole('link').click();
+  await expect(page).toHaveURL(/\/ar\/dictionary$/);
 });
 
 test('a drop-down list finds a surah by its name and by its number', async ({ page }) => {

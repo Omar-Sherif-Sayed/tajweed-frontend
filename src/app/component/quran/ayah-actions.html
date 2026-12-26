@@ -110,6 +110,43 @@
         <p class="mt-2 text-sm text-muted">{{ 'search.noResults' | translate }}</p>
       }
     }
+    @if (meanings.isPending()) {
+      <p class="mt-3 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+    } @else if (meanings.isError()) {
+      <p class="mt-3 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+    } @else {
+      @for (b of meaningBooks(); track b.book.code) {
+        <article [attr.data-meanings]="b.book.code" class="mt-3 rounded-xl border border-border bg-page p-3">
+          <tj-button variant="text" [expanded]="b.open" (pressed)="foldBook(b.book.code, !b.open)">
+            <bdi lang="ar">{{ b.book.title }}{{ b.book.author ? ' — ' + b.book.author : '' }}</bdi> ({{ num(b.book.meanings.length) }})
+          </tj-button>
+          @if (b.open) {
+            <ul class="mt-2 space-y-2 leading-8 text-ink" lang="ar" dir="rtl" [style.zoom]="display.scale()">
+              @for (m of b.book.meanings; track $index) {
+                <li class="whitespace-pre-line text-justify"
+                  >@if (m.phrase) {@if (m.entry) {<a
+                      [routerLink]="['/', lang(), 'dictionary', b.book.code, m.entry]"
+                      class="font-bold underline decoration-dot decoration-dotted decoration-1 underline-offset-4 hover:bg-dotsoft"
+                      >{{ m.phrase }}</a
+                    >} @else {<b>{{ m.phrase }}</b>}: }{{ m.meaning }}</li
+                >
+              }
+            </ul>
+            <p class="mt-2 text-xs text-muted">
+              {{ 'hadith.reference' | translate }}: <a [href]="b.book.credit.url" rel="noopener" target="_blank" class="underline"><bdi>{{ b.book.credit.name }}</bdi></a>
+              @if (b.book.version) {
+                · {{ 'reader.version' | translate: { v: b.book.version } }}
+              }
+              @if (lang() !== 'ar') {
+                · {{ 'dictionary.arabicOnly' | translate }}
+              }
+            </p>
+          }
+        </article>
+      } @empty {
+        <p class="mt-3 text-sm text-muted">{{ 'study.noMeanings' | translate }}</p>
+      }
+    }
   }
 
   @if (showTafsirs()) {
