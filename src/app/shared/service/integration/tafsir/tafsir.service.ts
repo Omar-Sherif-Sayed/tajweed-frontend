@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { DtoAyahTafsirs } from '@shared/schema/response/tafsir';
+import { DtoAyahTafsirs, DtoTafsirs } from '@shared/schema/response/tafsir';
 import { ApiClient } from '../api';
 
 /** The backend's `tafsir` area (F5, F26): the Quran Foundation's tafsirs, synced by the backend. */
@@ -7,6 +7,15 @@ import { ApiClient } from '../api';
 export class TafsirService {
   /** The backend. */
   private readonly api = inject(ApiClient);
+
+  /**
+   * The tafsirs.
+   *
+   * @returns the tafsirs, in order
+   */
+  getTafsirs(): Promise<DtoTafsirs> {
+    return this.api.get<DtoTafsirs>('/v1/tafsirs');
+  }
 
   /**
    * Every tafsir of an ayah — «read all its tafsirs» (F26).

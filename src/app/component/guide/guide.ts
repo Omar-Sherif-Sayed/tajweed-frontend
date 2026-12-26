@@ -6,6 +6,8 @@ import { startWith } from 'rxjs';
 import { SECTION_GROUPS, Section, sectionLink } from '@shared/constants/sections';
 import { SettingsService } from '@shared/service/settings.service';
 import { GuidePart, guideLines } from '@shared/utils/guide-text';
+import { GuidePictureComponent } from './guide-picture';
+import { GUIDE_PICTURES } from './guide-pictures';
 
 /** A section as the guide explains it. */
 interface ExplainedSection {
@@ -27,7 +29,7 @@ interface ExplainedSection {
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-guide',
-  imports: [TranslatePipe, RouterLink],
+  imports: [TranslatePipe, RouterLink, GuidePictureComponent],
   templateUrl: './guide.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -52,6 +54,9 @@ export class GuideComponent {
       sections: g.sections.filter((s) => s.state === 'ready' || s.state === 'inside').map((s) => this.explain(s)),
     })).filter((g) => g.sections.length > 0);
   });
+
+  /** The sections that have a drawing. */
+  protected readonly pictures = GUIDE_PICTURES;
 
   /** The sections that are not ready yet, or are only on the phones. */
   protected readonly others = SECTION_GROUPS.flatMap((g) => g.sections).filter((s) => s.state === 'waiting' || s.state === 'phones');

@@ -39,3 +39,9 @@ export interface DtoAyahTafsirs {
   /** «Quran data provided by Quran Foundation» — their terms. */
   readonly credit: DtoCredit;
 }
+
+/** The tafsirs the backend holds (`/v1/tafsirs`). */
+export interface DtoTafsirs {
+  /** The tafsirs, in order. */
+  readonly tafsirs: readonly DtoTafsir[];
+}

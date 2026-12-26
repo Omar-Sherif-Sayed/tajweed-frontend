@@ -333,6 +333,21 @@ test('the guide explains every working section and opens it', async ({ page }) =
   await expect(page).toHaveURL(/\/ar\/dictionary$/);
 });
 
+test('the page «how the application works» opens from the guide and counts the content from the backend', async ({ page, request }) => {
+  const reciters = (await (await request.get('http://localhost:8080/v1/reciters')).json()).data;
+  await page.goto('/ar/guide');
+  await expect(page.locator('#f26 tj-guide-picture svg')).toBeVisible();
+  await page.locator('tj-guide').getByRole('link', { name: 'كيف يعمل التطبيق' }).first().click();
+  await expect(page).toHaveURL(/\/ar\/how$/);
+  await expect(page.locator('tj-how-flow')).toHaveCount(3);
+  await expect(page.locator('tj-how dl > div').filter({ hasText: 'لغات الواجهة' })).toContainText('٢٢');
+  // A new database has no reciters yet; then their number is left out, never shown as zero.
+  const shown = reciters.length ? [`${new Intl.NumberFormat('ar-u-nu-arab').format(reciters.length)}`] : [];
+  await expect(page.locator('tj-how dl > div').filter({ hasText: 'القرّاء' }).locator('dd')).toHaveText(shown);
+  // Nothing is wider than the page.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
 test('a drop-down list finds a surah by its name and by its number', async ({ page }) => {
   await page.goto('/ar/recitation');
   const list = page.locator('tj-select').first();

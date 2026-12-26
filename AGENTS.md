@@ -276,6 +276,11 @@ public/paintings/              GENERATED watercolours, three widths per theme an
 - **The user guide** (F53, `/guide`, 2026-12-26): every `ready` or `inside` section of `sections.ts` has a text `guide.f<n>` in the 22 languages: its first line says what
   it offers, each other line is a step. **A button is written by its key**, `[actions.share]`, never by its words: the page shows the interface's own name
   (`shared/utils/guide-text.ts`). Its spec fails when a working section has no guide or names a button that is gone: **a change to a feature changes its guide**.
+  A section where something is pressed on one screen and the answer comes on another has a drawing beside its steps (`component/guide/guide-pictures.ts`): paths on a canvas
+  of 120 by 88, no words, mirrored right to left, and no two lines that cross into a plus.
+- **«How the application works»** (`/how`, 2026-12-26; from the guide and from About): the way of the content, of a recitation and of the prayer times in drawings (`how-flow.ts`), and the
+  content in numbers and bars (`how-bars.ts`, a table as well). **The numbers are counted from the backend's lists when the page opens**, never typed. A change to how one of
+  these works changes its texts, `how.*`.
 - **The index's search** (`component/quran/index-search`; 2026-12-25): what names a surah, a page or a juz is read by `shared/utils/index-search.ts`
   (tested alone) while typing; the ayahs come from the backend once typing rests. The query is kept in `?q=`.
 - **Going to an ayah** (`AyahFocusService`): the player bar's button and the index's results ask for it; the mushaf and the reader bring it in sight after

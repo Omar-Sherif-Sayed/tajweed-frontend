@@ -1,5 +1,6 @@
 import { SECTION_GROUPS } from '@shared/constants/sections';
 import { LANGUAGES } from '@shared/constants/languages';
+import { GUIDE_PICTURES } from '@component/guide/guide-pictures';
 import { guideLines } from './guide-text';
 
 /**
@@ -23,6 +24,14 @@ describe('the guide', () => {
         { text: ', then wait.', label: false },
       ],
     ]);
+  });
+
+  it('draws working sections only, each drawing with something on both screens', () => {
+    const working = SECTION_GROUPS.flatMap((g) => g.sections).filter((s) => s.state === 'ready' || s.state === 'inside');
+    for (const [id, screens] of Object.entries(GUIDE_PICTURES)) {
+      expect(working.map((s) => s.id)).toContain(id);
+      expect(screens.every((s) => Object.keys(s).length > 0), id).toBe(true);
+    }
   });
 
   it('explains every working section in every language, and names only buttons that exist', async () => {

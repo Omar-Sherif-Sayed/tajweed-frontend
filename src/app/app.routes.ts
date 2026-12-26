@@ -25,6 +25,7 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', loadComponent: () => import('@component/home/home').then((m) => m.HomeComponent) },
       { path: 'guide', loadComponent: () => import('@component/guide/guide').then((m) => m.GuideComponent) },
+      { path: 'how', loadComponent: () => import('@component/how/how').then((m) => m.HowComponent) },
       { path: 'about', loadComponent: () => import('@component/about/about').then((m) => m.AboutComponent) },
       { path: 'quran', loadComponent: () => import('@component/quran/quran-index').then((m) => m.QuranIndexComponent) },
       { path: 'quran/page/:page', loadComponent: () => import('@component/quran/mushaf').then((m) => m.MushafComponent) },

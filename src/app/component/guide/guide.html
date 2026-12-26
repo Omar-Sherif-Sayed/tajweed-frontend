@@ -1,5 +1,6 @@
 <h1 class="design-title">{{ 'feature.f53' | translate }}</h1>
 <p class="design-sub">{{ 'guide.intro' | translate }}</p>
+<p><a routerLink="../how" class="design-chip">{{ 'how.title' | translate }}</a></p>
 
 <nav class="mt-4 flex flex-wrap gap-2" [attr.aria-label]="'feature.f53' | translate">
   @for (g of groups(); track g.id) {
@@ -12,7 +13,8 @@
   <section [id]="g.id" class="scroll-mt-24">
     <h2 class="design-section">{{ 'sections.group.' + g.id | translate }}</h2>
     @for (e of g.sections; track e.section.id) {
-      <article [id]="e.section.id" class="scroll-mt-24 border-b border-border py-4 last:border-b-0">
+      <article [id]="e.section.id" class="scroll-mt-24 border-b border-border py-4 last:border-b-0 md:flex md:items-start md:justify-between md:gap-8">
+        <div class="min-w-0">
         <h3 class="font-heading text-lg font-bold text-ink">
           <a [routerLink]="e.link" class="underline decoration-dot decoration-dotted decoration-1 underline-offset-4 hover:bg-dotsoft">{{ 'feature.' + e.section.id | translate }}</a>
         </h3>
@@ -23,6 +25,10 @@
               <li>@for (p of step; track $index) {@if (p.label) {<b class="text-ink">{{ p.text }}</b>} @else {{{ p.text }}}}</li>
             }
           </ul>
+        }
+        </div>
+        @if (pictures[e.section.id]) {
+          <tj-guide-picture [section]="e.section.id" class="mt-3 max-w-72 md:mt-1 md:w-64 md:shrink-0" />
         }
       </article>
     }

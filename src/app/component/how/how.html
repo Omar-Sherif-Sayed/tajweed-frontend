@@ -1,0 +1,55 @@
+<h1 class="design-title">{{ 'how.title' | translate }}</h1>
+<p class="design-sub">{{ 'how.sub' | translate }}</p>
+
+<section>
+  <h2 class="design-section">{{ 'how.path' | translate }}</h2>
+  <tj-how-flow [stages]="path" />
+  <p class="mt-3"><a routerLink="../sources" class="design-chip">{{ 'nav.sources' | translate }}</a></p>
+</section>
+
+<section>
+  <h2 class="design-section">{{ 'how.private' | translate }}</h2>
+  <div class="grid gap-4 md:grid-cols-2">
+    @for (p of privacy; track p.title) {
+      <div class="rounded-2xl border p-4" [class]="$first ? 'border-dot bg-dotsoft' : 'border-dashed border-border'">
+        <h3 class="design-name flex items-center gap-2"><tj-icon [name]="p.icon" class="size-6" /> {{ p.title | translate }}</h3>
+        <p class="mt-1 text-sm">{{ p.text | translate }}</p>
+      </div>
+    }
+  </div>
+  <p class="mt-3"><a routerLink="../privacy" class="design-chip">{{ 'nav.privacy' | translate }}</a></p>
+</section>
+
+<section>
+  <h2 class="design-section">{{ 'how.sound' | translate }}</h2>
+  <tj-how-flow [stages]="sound" />
+</section>
+
+<section>
+  <h2 class="design-section">{{ 'how.times' | translate }}</h2>
+  <tj-how-flow [stages]="times" />
+</section>
+
+<section>
+  <h2 class="design-section">{{ 'how.numbers' | translate }}</h2>
+  <p class="text-sm text-muted">{{ 'how.numbersSub' | translate }}</p>
+  @if (unreachable()) {
+    <p class="mt-3 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+  }
+  <dl class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+    @for (c of counts(); track c.label) {
+      <div class="flex flex-col-reverse rounded-2xl border border-border bg-surface p-4 text-center">
+        <dt class="text-sm text-muted">{{ c.label | translate }}</dt>
+        <dd class="font-heading text-3xl font-bold text-ink">{{ c.shown }}</dd>
+      </div>
+    }
+  </dl>
+  @if (hadithRows(); as rows) {
+    <h3 class="design-name mt-6 mb-2">{{ 'how.chartHadith' | translate }}</h3>
+    <tj-how-bars [label]="'how.chartHadith' | translate" [rows]="rows" data-chart="hadith" />
+  }
+  @if (entryRows(); as rows) {
+    <h3 class="design-name mt-6 mb-2">{{ 'how.chartEntries' | translate }}</h3>
+    <tj-how-bars [label]="'how.chartEntries' | translate" [rows]="rows" data-chart="entries" />
+  }
+</section>
