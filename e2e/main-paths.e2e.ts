@@ -640,6 +640,20 @@ test('the adhkar are read in Ibn Taymiyyah’s book too, each text in its card',
   await expect(chapter).toContainText('ابن تيمية');
 });
 
+test('the adhkar are read in al-Nasa’i’s book too, in the order of its chapters', { tag: '@content' }, async ({ page }) => {
+  await page.goto('/ar/adhkar');
+  await page.getByRole('button', { name: 'عمل اليوم والليلة' }).click();
+  await expect(page).toHaveURL(/list=yawm/);
+  const book = page.locator('[data-book="yawm"]');
+  await expect(book.locator('li')).toHaveCount(380);
+  await book.getByRole('link').first().click();
+  const chapter = page.locator('tj-dua-chapter');
+  await expect(chapter).toContainText('النسائي');
+  await expect(chapter.locator('li[data-print-card]').first()).toBeVisible();
+  await chapter.getByRole('link', { name: 'الباب التالي' }).click();
+  await expect(page).toHaveURL(/adhkar\/2\?list=yawm/);
+});
+
 test('the duas are read from two books, one or both, and searched in their texts', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/duas');
   await page.getByRole('button', { name: 'الدعوات الكبير' }).click();

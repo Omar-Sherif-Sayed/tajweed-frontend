@@ -19,7 +19,7 @@ import { matchesSearch } from '@shared/utils/search-key';
  * The adhkar (F12, design 3 — like the Hisn al-Muslim application, the author's choice of 2026-11-20): every chapter
  * of «حصن المسلم», «فضل الذكر» first, searchable; the book's two sources — its author's official site and sunnah.com
  * (the author, 2026-12-07) — and its notice under the list. Beside it, al-Nawawi's «الأذكار» with its chapters under its
- * parts and Ibn Taymiyyah's «الكلم الطيب»; one book or all (`?list=`; the author, 2026-12-26: never one source). What is typed filters the chapters, then
+ * parts, Ibn Taymiyyah's «الكلم الطيب» and al-Nasa'i's «عمل اليوم والليلة»; one book or all (`?list=`; the author, 2026-12-26: never one source). What is typed filters the chapters, then
  * searches the texts of the book chosen, or of all; it stays in the address (`?q=`).
  */
 @Component({
