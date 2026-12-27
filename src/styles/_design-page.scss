@@ -86,9 +86,10 @@
   place-items: center;
   min-width: 2.4rem;
   height: 2.4rem;
+  padding-inline: .35rem; // a number of four digits widens the circle
   flex: none;
   border: 1px solid var(--t-border);
-  border-radius: 50%;
+  border-radius: 1.2rem;
   color: var(--t-primary);
   font-variant-numeric: tabular-nums;
 }

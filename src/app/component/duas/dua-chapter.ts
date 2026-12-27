@@ -96,7 +96,7 @@ export class DuaChapterComponent {
   protected readonly path = computed(() => DUA_SECTIONS[this.book()].path);
 
   /** Whether the book explains — the Names, «الطب النبوي», the virtues — and is not a list of words to be said. */
-  protected readonly explains = computed(() => this.path() === 'names' || ['TIBB_NABAWI', 'FADAIL_QURAN'].includes(this.code()));
+  protected readonly explains = computed(() => this.path() === 'names' || ['TIBB_NABAWI', 'FADAIL_QURAN', 'FADAIL_NASAI'].includes(this.code()));
 
   /** Whether its text is from the OpenITI corpus. */
   protected readonly openiti = computed(() => listOf(this.code()) !== null);
@@ -161,7 +161,7 @@ export class DuaChapterComponent {
    * @returns whether it is words to be said
    */
   protected said(i: DtoDuaItem): boolean {
-    if (['KALIM_TAYYIB', 'DAWAT_KABIR'].includes(this.code())) {
+    if (['KALIM_TAYYIB', 'DAWAT_KABIR', 'FADAIL_NASAI'].includes(this.code())) {
       return !i.heading;
     }
     return this.path() === 'adhkar' ? i.number !== null : !this.explains() && isSaid(i);

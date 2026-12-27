@@ -22,6 +22,7 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
   FADAIL_QURAN: { path: 'virtues', title: 'nav.virtues' },
   KALIM_TAYYIB: { path: 'adhkar', title: 'feature.f12' },
   DAWAT_KABIR: { path: 'duas', title: 'feature.f23' },
+  FADAIL_NASAI: { path: 'virtues', title: 'nav.virtues' },
 };
 
 /** The books that explain the Names beside the first one, by their name in the address (`?list=`), in the order they are shown. */
@@ -46,9 +47,10 @@ export const RUQYAH_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   tibb: 'TIBB_NABAWI',
 };
 
-/** The books of virtues beside HadeethEnc and «حصن المسلم», by their name in the address (`?list=`). */
+/** The books of virtues beside HadeethEnc and «حصن المسلم», by their name in the address (`?list=`), in the order they are shown. */
 export const VIRTUE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   ibnkathir: 'FADAIL_QURAN',
+  nasai: 'FADAIL_NASAI',
 };
 
 /** «حصن المسلم» in the backend's search. */

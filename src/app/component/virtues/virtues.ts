@@ -43,8 +43,8 @@ const HISN_LIST = 'hisn';
  * screen, with its explanation and HadeethEnc's credit. Then the virtues «حصن المسلم» states (the author, 2026-12-07:
  * «لو لقيت أي فضل فيه حطه في قسم الفضائل») — «فضل الذكر» piece by piece with its takhrij, the chapters on a virtue,
  * and the footnotes that state a dhikr's virtue — each in the book's words, with a link to its dhikr, and the text
- * tools (tashkeel, size, copy, share, print). Between them Ibn Kathir's «فضائل القرآن», whole and in his own words (the
- * author, 2026-12-27), its chapters opening on their own page. All of them are shown, or one (`?list=`); what is typed
+ * tools (tashkeel, size, copy, share, print). Between them the two books named «فضائل القرآن», al-Nasa'i's and Ibn Kathir's,
+ * whole and in their own words (the author, 2026-12-27), their chapters opening on their own page. All of them are shown, or one (`?list=`); what is typed
  * searches those shown (`?q=`).
  */
 @Component({

@@ -78,13 +78,14 @@ export class BookFoundComponent {
   }
 
   /**
-   * The title of the book of a text found.
+   * The book of a text found, with its author: two books can have one title.
    *
    * @param h the text
-   * @returns the title
+   * @returns the title and the author
    */
   protected bookTitle(h: DtoAdhkarSearchHit): string {
-    return this.search().first()?.counts.find((c) => c.book === h.book)?.title ?? '';
+    const book = this.search().first()?.counts.find((c) => c.book === h.book);
+    return book ? `${book.title} — ${book.author}` : '';
   }
 
   /**

@@ -91,9 +91,13 @@
       <p class="mt-1 text-sm text-muted">{{ 'dictionary.arabicOnly' | translate }}</p>
     }
     <tj-book-chapters [book]="o.book" [list]="o.list" path="virtues" [query]="search.query()" />
-    <tj-book-found [search]="search" path="virtues" section="virtues" />
-    <tj-book-source [source]="o.book.source" />
   </section>
+}
+@if (shownBooks().length) {
+  <tj-book-found [search]="search" path="virtues" section="virtues" [named]="shownBooks().length > 1" />
+}
+@for (o of shownBooks(); track o.list) {
+  <tj-book-source [source]="o.book.source" />
 }
 
 @if (hisnShown()) {

@@ -11,7 +11,8 @@ export type DuaBookCode =
   | 'TIBB_NABAWI'
   | 'FADAIL_QURAN'
   | 'KALIM_TAYYIB'
-  | 'DAWAT_KABIR';
+  | 'DAWAT_KABIR'
+  | 'FADAIL_NASAI';
 
 /** What a book holds: the section it is shown in. */
 export type DuaBookKind = 'DUA' | 'RUQYAH' | 'NAMES' | 'ADHKAR' | 'VIRTUES';

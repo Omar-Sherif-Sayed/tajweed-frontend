@@ -263,7 +263,7 @@ test('the dictionary finds a root in every book, a sentence inside a text, and k
   await page.locator('tj-dictionary-entry nav').first().getByRole('link', { name: 'لسان العرب' }).click();
   await expect(page).toHaveURL(/\/dictionary\/lisan\/\d+/);
   // A long entry is shown in paragraphs.
-  expect(await page.locator('tj-dictionary-entry article p.text-justify').count()).toBeGreaterThan(3);
+  await expect(page.locator('tj-dictionary-entry article p.text-justify').nth(3)).toBeVisible();
   await page.goBack();
   await page.goBack();
   await expect(box).toHaveValue('طلب العلم');
@@ -662,14 +662,18 @@ test('the duas are read from two books, one or both, and searched in their texts
   await expect(chapter).toContainText('البيهقي');
 });
 
-test('the virtues are read and searched in three sources, one or all', { tag: '@content' }, async ({ page }) => {
+test('the virtues are read and searched in four sources, one or all', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/virtues');
   const book = page.locator('[data-book="ibnkathir"]');
   await expect(book.locator('li')).toHaveCount(31);
+  await expect(page.locator('[data-book="nasai"] li')).toHaveCount(62);
   await expect(page.locator('#hisn > ul > li').first()).toBeVisible();
   await page.getByRole('searchbox').fill('البقرة');
   await expect(page.locator('[data-found-hadiths] li a').first()).toBeVisible();
-  await expect(page.locator('[data-found] > li').first()).toBeVisible();
+  // The texts of the two books are one list, each with its book and its author.
+  await expect(page.locator('[data-found]')).toHaveCount(1);
+  await expect(page.locator('[data-found] > li').first()).toContainText('فضائل القرآن — ابن كثير');
+  await expect(page.getByRole('button', { name: /فضائل القرآن.*النسائي.*\([٠-٩]+\)/ })).toBeVisible();
   // One source: only its texts, and the search stays.
   await page.getByRole('button', { name: /فضائل القرآن.*ابن كثير/ }).click();
   await expect(page).toHaveURL(/list=ibnkathir/);
@@ -680,6 +684,10 @@ test('the virtues are read and searched in three sources, one or all', { tag: '@
   await expect(page.locator('tj-dua-chapter')).toContainText('ابن كثير');
   await page.locator('tj-dua-chapter').getByRole('link', { name: 'كل الأبواب' }).click();
   await expect(book.locator('li')).toHaveCount(31);
+  // The other book of the same title: each hadith in its card, with the book's number.
+  await page.goto('/ar/virtues/1?list=nasai');
+  await expect(page.locator('tj-dua-chapter')).toContainText('النسائي');
+  await expect(page.locator('tj-dua-chapter li[data-print-card]')).toHaveCount(8);
 });
 
 test('the reciter of the memorisation is chosen on its page and kept', async ({ page }) => {

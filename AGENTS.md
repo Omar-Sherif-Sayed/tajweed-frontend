@@ -233,12 +233,12 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   `dua-chapter`'s: the route is chosen by `canMatch` on `list`; without it the chapter is of «حصن المسلم». What is typed filters the chapters, and 300 ms later searches the texts (`?q=`)
   in the book chosen or in all, with each book's number of results on its button. A book the backend does not have is not offered.
 - **A book without tashkeel** has no tashkeel switch (`hasTashkeel`, the toolbar's `vocalised`): every book from OpenITI so far.
-- **The ruqyah and the virtues in more books** (F38 `/ruqyah?list=tibb|all`, F29 `/virtues?list=hadeethenc|ibnkathir|hisn`; 2026-12-27): «الطب النبوي» of Ibn al-Qayyim (`RUQYAH_BOOKS`) stands
-  on the ruqyah's page; Ibn Kathir's «فضائل القرآن» (`VIRTUE_BOOKS`) stands on the virtues page, whole, and opens at `/virtues/:chapter`. «Only authentic» is said of HadeethEnc's part alone. Shared
+- **The ruqyah and the virtues in more books** (F38 `/ruqyah?list=tibb|all`, F29 `/virtues?list=hadeethenc|ibnkathir|nasai|hisn`; 2026-12-27): «الطب النبوي» of Ibn al-Qayyim (`RUQYAH_BOOKS`) stands
+  on the ruqyah's page; Ibn Kathir's «فضائل القرآن» and al-Nasa'i's book of the same title (`VIRTUE_BOOKS`) stand on the virtues page, whole, and open at `/virtues/:chapter`: name the author wherever the title is shown. «Only authentic» is said of HadeethEnc's part alone. Shared
   with the adhkar, in `component/duas/`: `injectBookSearch` (`/v1/duas/search`, `?q=`), `tj-book-options`, `tj-book-chapters`, `tj-book-found`, `tj-book-source`. A new book beside a section's first one
   is one line in `dua-items.ts`, its section there and its code in `DuaBookCode`. No line of ours beside a book's words. A search field stays **outside** the `@if` that waits for data: inside it, what is typed before the application starts is lost.
 - **The duas and the ruqyah** (F23 `/duas?list=bayhaqi|all`, F38 `/ruqyah`, each with `/:chapter`; 2026-12-26, al-Bayhaqi's «الدعوات الكبير» 2026-12-27): one pair of pages, `component/duas/dua-books`
-  and `dua-chapter`, for both; the route's `data.book` says al-Qahtani's book, the section's first. Every text of «الدعوات الكبير» and «الكلم الطيب» has its card. Words that are said (`isSaid` in `dua-items.ts`: they open with « or ﴿, or have a count) get a card with copy, share, print and,
+  and `dua-chapter`, for both; the route's `data.book` says al-Qahtani's book, the section's first. Every text of «الدعوات الكبير», «الكلم الطيب» and al-Nasa'i's «فضائل القرآن» has its card. Words that are said (`isSaid` in `dua-items.ts`: they open with « or ﴿, or have a count) get a card with copy, share, print and,
   for an ayah, a button that plays it in the visitor's recitation and a link to the reader; points and paragraphs are plain text. The chapter of the duas has the filter
   «من القرآن / من السنة» (`?from=quran`) and a search. The texts are drawn by `tj-adhkar-text`, and only as printed.
 - **The Names of Allah** (F39 `/names`, `/names/:chapter`; 2026-12-26): `component/duas/names-books` and `dua-chapter`, with «شرح أسماء الله الحسنى في ضوء الكتاب والسنة» (`DUA_SECTIONS` in
