@@ -444,11 +444,45 @@ test('the reciters are found by sheikh, mushaf and riwayah', async ({ page }) =>
   const search = page.getByPlaceholder('ابحث باسم الشيخ أو المصحف أو الرواية');
   await search.fill('المعلم');
   await expect(page.locator('tj-recitation > ul > li').first()).toBeVisible();
-  for (const name of await page.locator('tj-recitation > ul > li > p').allTextContents()) {
-    expect(name.trim().length).toBeGreaterThan(0);
+  for (const row of await page.locator('tj-recitation > ul > li').allTextContents()) {
+    expect(row).toMatch(/\S.*التلاوات: [٠-٩]+/);
   }
   await search.fill('قالون عن نافع حفص مرتل غير موجود');
   await expect(page.getByText('لا نتائج مطابقة')).toBeVisible();
+});
+
+test('a reciter opens his recitations in a window, and the one chosen is played above and from an ayah', async ({ page }) => {
+  await page.goto('/ar/recitation');
+  const rows = page.locator('tj-recitation > ul > li');
+  await expect(rows.first()).toBeVisible();
+  // The alphabetical order of Arabic, a space counting for nothing.
+  const names = (await rows.locator('.design-name').allInnerTexts()).map((n) => n.trim());
+  const order = new Intl.Collator('ar', { ignorePunctuation: true, numeric: true });
+  expect(names).toEqual([...names].sort(order.compare));
+  const husary = page.getByRole('button', { name: /محمود خليل الحصري/ });
+  await husary.click();
+  const window = page.getByRole('dialog', { name: 'محمود خليل الحصري' });
+  await expect(window.getByRole('listitem').first()).toContainText('حفص عن عاصم');
+  // Escape closes it and the keyboard goes back to the reciter.
+  await page.keyboard.press('Escape');
+  await expect(window).toHaveCount(0);
+  await expect(husary).toBeFocused();
+  await husary.click();
+  await window.getByRole('button', { name: /معلّم/ }).first().click();
+  await expect(window).toHaveCount(0);
+  await expect(page.locator('tj-recitation section')).toContainText('محمود خليل الحصري · معلّم');
+  await expect(page.locator('tj-recitation h1')).toBeInViewport();
+  // The sheet of an ayah has the same choice, and another can be made there.
+  await page.goto('/ar/quran/112');
+  await page.locator('[data-ayah]').first().click();
+  const reciter = page.locator('tj-ayah-actions').getByRole('button', { name: 'القارئ' });
+  await expect(reciter).toContainText('محمود خليل الحصري · معلّم');
+  await reciter.click();
+  await page.locator('tj-ayah-actions').getByRole('combobox').fill('عبدالباسط مرتل');
+  await page.getByRole('option').first().click();
+  await expect(reciter).toContainText('عبدالباسط عبدالصمد');
+  await page.goto('/ar/recitation');
+  await expect(page.locator('tj-recitation section')).toContainText('عبدالباسط عبدالصمد');
 });
 
 test('playback keeps trying through a broken source and says it is reconnecting (F11)', async ({ page }) => {

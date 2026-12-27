@@ -25,6 +25,23 @@ export interface SelectOption {
   readonly suffix?: string;
 }
 
+/** Where an open list stands on the screen, in pixels. */
+interface ListPlace {
+  /** From the top, when it opens downwards. */
+  readonly top: number | null;
+  /** From the bottom, when it opens upwards. */
+  readonly bottom: number | null;
+  /** From the left. */
+  readonly left: number;
+  /** Its width. */
+  readonly width: number;
+  /** How high its options may be together. */
+  readonly height: number;
+}
+
+/** The height of an open list with all the options it can show, its search box and its frame. */
+const LIST_HEIGHT = 312;
+
 /** Each element of the page gets its own ids for the list and its options. */
 let nextId = 0;
 
@@ -59,6 +76,7 @@ let nextId = 0;
       <div
         class="fixed z-50 rounded-xl border border-border bg-surface p-2 shadow-lg"
         [style.top.px]="place().top"
+        [style.bottom.px]="place().bottom"
         [style.left.px]="place().left"
         [style.width.px]="place().width"
       >
@@ -77,7 +95,7 @@ let nextId = 0;
           (input)="type($any($event.target).value)"
           (keydown)="key($event)"
         />
-        <ul [id]="listId" role="listbox" [attr.aria-label]="label() || null" class="mt-1 max-h-64 overflow-y-auto">
+        <ul [id]="listId" role="listbox" [attr.aria-label]="label() || null" class="mt-1 overflow-y-auto" [style.max-height.px]="place().height">
           @for (o of shown(); track o.value; let i = $index) {
             <li
               [id]="optionId(i)"
@@ -149,8 +167,8 @@ export class SelectComponent {
   /** What the visitor typed. */
   protected readonly query = signal('');
 
-  /** Where the open list stands on the screen: under the button, never past the screen's edges. */
-  protected readonly place = signal({ top: 0, left: 0, width: 0 });
+  /** Where the open list stands on the screen: under the button or above it, never past the screen's edges. */
+  protected readonly place = signal<ListPlace>({ top: 0, bottom: null, left: 0, width: 0, height: 256 });
 
   /** The option under the keyboard or the mouse, in the shown list. */
   protected readonly active = signal(-1);
@@ -229,6 +247,8 @@ export class SelectComponent {
       }
     } else if (e.key === 'Escape') {
       e.preventDefault();
+      // Only the list: a sheet it stands in closes with Escape too.
+      e.stopPropagation();
       this.close(true);
     } else if (e.key === 'Tab') {
       this.close(false);
@@ -250,6 +270,7 @@ export class SelectComponent {
   /**
    * Places the open list under its button: as wide as the button and at least 14rem, at most the screen less 1rem;
    * aligned with the button's start edge (its right edge in a right-to-left page) and moved back inside the screen.
+   * Where the screen ends too soon under the button and has more room above it, the list opens upwards.
    */
   protected measure(): void {
     const button = this.trigger()?.nativeElement;
@@ -261,7 +282,14 @@ export class SelectComponent {
     const width = Math.min(Math.max(r.width, 224), screen - 16);
     const rtl = getComputedStyle(button).direction === 'rtl';
     const wanted = rtl ? r.right - width : r.left;
-    this.place.set({ top: r.bottom + 4, left: Math.max(8, Math.min(wanted, screen - width - 8)), width });
+    const left = Math.max(8, Math.min(wanted, screen - width - 8));
+    const high = document.documentElement.clientHeight;
+    const below = high - r.bottom - 12;
+    const above = r.top - 12;
+    const up = below < LIST_HEIGHT && above > below;
+    // What the search box and the frame take of the room.
+    const height = Math.max(96, Math.min(256, (up ? above : below) - (LIST_HEIGHT - 256)));
+    this.place.set({ top: up ? null : r.bottom + 4, bottom: up ? high - r.top + 4 : null, left, width, height });
   }
 
   /**

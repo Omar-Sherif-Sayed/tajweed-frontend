@@ -1,4 +1,4 @@
-<h1 class="design-title">{{ 'nav.recitation' | translate }}</h1>
+<h1 #title tabindex="-1" class="design-title outline-none">{{ 'nav.recitation' | translate }}</h1>
 
 @if (recitation.data(); as r) {
   <section class="mt-4 rounded-2xl border border-border bg-surface p-5">
@@ -76,12 +76,22 @@
 }
 <ul class="design-grid mt-2">
   @for (reciter of shown(); track reciter.id) {
-    <li class="design-row flex-col items-start">
-      <p class="design-name">{{ arabic() ? reciter.nameAr : reciter.nameEn }}</p>
-      <ul class="flex w-full flex-wrap gap-2">
-        @for (r of reciter.recitations; track r.id) {
-          <li>
-            <tj-choice [framed]="false" look="design-chip flex-col" [selected]="choice.id() === r.id" (pressed)="choose(r.id)">
+    <li>
+      <tj-choice [framed]="false" look="design-row h-full" haspopup="dialog" [selected]="reciter.id === chosenReciter()" (pressed)="opened.set(reciter.id)">
+        <span class="design-name min-w-0 flex-1">{{ nameOfReciter(reciter) }}</span>
+        <span class="design-meta">{{ 'player.recitations' | translate: { n: num(reciter.recitations.length) } }}</span>
+      </tj-choice>
+    </li>
+  }
+</ul>
+
+@if (openedReciter(); as reciter) {
+  <tj-sheet [heading]="nameOfReciter(reciter)" [closeLabel]="'common.close' | translate" (closed)="opened.set(null)">
+    <ul>
+      @for (r of reciter.recitations; track r.id) {
+        <li>
+          <tj-choice [framed]="false" look="design-row" [selected]="choice.id() === r.id" (pressed)="choose(r.id)">
+            <span class="min-w-0 flex-1">
               <span class="block font-semibold">
                 @if (styleOf(r); as key) {
                   {{ key | translate }}
@@ -89,7 +99,7 @@
                   {{ (arabic() ? r.nameAr : r.nameEn) | localDigits: settings.preferences().lang }}
                 }
               </span>
-              <span class="block text-xs">
+              <span class="design-meta">
                 {{ arabic() ? r.riwayah.nameAr : r.riwayah.nameEn }}
                 @if (!r.complete) {
                   · {{ 'player.surahs' | translate: { n: num(r.surahCount) } }}
@@ -101,10 +111,13 @@
               @if (r.listeningOnly) {
                 <span class="block text-xs font-semibold">{{ 'player.listeningOnly' | translate }}</span>
               }
-            </tj-choice>
-          </li>
-        }
-      </ul>
-    </li>
-  }
-</ul>
+            </span>
+            @if (choice.id() === r.id) {
+              <span class="size-2.5 shrink-0 rounded-full bg-dot" aria-hidden="true"></span>
+            }
+          </tj-choice>
+        </li>
+      }
+    </ul>
+  </tj-sheet>
+}

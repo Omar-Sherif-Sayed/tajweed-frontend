@@ -32,6 +32,10 @@
   <p class="mt-1 text-xs text-muted">{{ 'markers.tintNote' | translate }} {{ 'markers.local' | translate }}</p>
 
   <h3 class="design-section">{{ 'actions.listen' | translate }}</h3>
+  <div class="mt-2 flex flex-wrap items-center gap-1.5 text-sm">
+    {{ 'player.reciter' | translate }}
+    <tj-select class="min-w-0 max-w-full" [options]="reciterOptions()" [value]="choice.id()" [label]="'player.reciter' | translate" (valueChange)="choice.choose(+$event)" />
+  </div>
   @if (canRange()) {
     <div class="mt-2 flex flex-wrap items-center gap-3 text-sm">
       <div class="flex flex-wrap items-center gap-1.5">

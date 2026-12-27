@@ -11,6 +11,7 @@ import { SettingsService } from '@shared/service/settings.service';
 import { StudyService } from '@shared/service/study.service';
 import { units } from '@shared/utils/mushaf-page';
 import { localNumber, mushafNumber, surahName } from '@shared/utils/quran-text';
+import { ayahRecitations } from '@shared/utils/reciter-list';
 import { dayKey, memorisedAyahs, nextReview, QURAN_AYAHS } from '@shared/utils/study';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
@@ -135,17 +136,9 @@ export class HifzComponent {
    * The recitations that can be memorised from: in Hafs, as the text shown, with all the surahs, and playable from an ayah
    * to an ayah (ayah files or timings) — «محمود خليل الحصري · معلّم».
    */
-  protected readonly reciterOptions = computed<SelectOption[]>(() => {
-    const arabic = this.lang() === 'ar';
-    return (this.catalogue.data() ?? []).flatMap((r) =>
-      r.recitations
-        .filter((x) => !x.listeningOnly && x.complete && (x.hasTimings || x.provider === 'EVERYAYAH'))
-        .map((x) => ({
-          value: x.id,
-          label: `${arabic ? r.nameAr : r.nameEn} · ${x.style ? String(this.texts.instant(`player.${x.style}`)) : arabic ? x.nameAr : x.nameEn}`,
-        })),
-    );
-  });
+  protected readonly reciterOptions = computed<SelectOption[]>(() =>
+    ayahRecitations(this.catalogue.data() ?? [], this.lang(), (s) => String(this.texts.instant(`player.${s}`))),
+  );
 
   /** The recitation heard: the one chosen for memorising, else the one chosen for listening when it can be, else the first. */
   protected readonly recitation = computed(() => {

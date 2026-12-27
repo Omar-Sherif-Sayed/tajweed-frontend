@@ -93,7 +93,7 @@ src/
     shared/
       component/general/       our wrappers: button, icon-button (+ tooltip), choice (a card button with Material's
                                ripple), toggle-group (button toggles), switch (slide toggle), text-field (form field and
-                               input / textarea), file-button — Material; select (searchable list); icon and logo-mark
+                               input / textarea), file-button — Material; select (searchable list, opening upwards where the room is short); sheet (a window over the page); icon and logo-mark
                                (design 3's SVGs, GENERATED icons.ts, logo.ts); wrappers.spec.ts
       component/business/      language-picker (the searchable list of 22), player-bar (the one player, on every page),
                                place-form (the place for prayer times and the Qibla)
@@ -284,6 +284,10 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   search of every list and of the reciters goes through `shared/utils/search-key.ts` (`matchesSearch`: tashkeel, alef
   forms, ى / ي, ة / ه and the digits' script ignored; every word typed, in any order). The reciters' page searches the
   sheikh, the mushaf and the riwayah (`shared/utils/reciter-search.ts`).
+- **The reciters' list** (F3, the author 2026-12-28): the name and the number of recitations only, in the alphabetical order of the interface language (`sortReciters` in `shared/utils/reciter-list.ts`: a
+  space counts for nothing); a press opens the recitations in a window (`tj-sheet`, `shared/component/general/sheet`: the browser's `<dialog>`), and the one chosen closes it and goes up to where it is played.
+- **The reciter of an ayah** (F26, the author 2026-12-28): the ayah's sheet has the list of `ayahRecitations` — whole recitations in Hafs that play from an ayah to an ayah, as the memorisation's — and the one
+  already chosen whatever it is, with its riwayah when it is not Hafs. It is the one choice of the recitation page (`RecitationChoice.id`); only the memorisation has its own.
 - **The juz list beside the pages** (2026-12-01): every surah read in the juz — a juz that begins inside a surah lists
   it first, from the juz's first page, with «من الآية …» (juz 13: Yusuf from 53).
 - **The surah band's name** (2026-12-01): the surah-names font draws «سورة» from `surah` and the name from `007` — two

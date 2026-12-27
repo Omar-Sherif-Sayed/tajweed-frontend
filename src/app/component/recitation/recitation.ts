@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { SelectComponent, SelectOption } from '@shared/component/general/select/select';
 import { injectQuery } from '@tanstack/angular-query-experimental';
-import { DtoRecitationSummary } from '@shared/schema/response/reciter';
+import { DtoReciter, DtoRecitationSummary } from '@shared/schema/response/reciter';
 import { PlayerService, RecitationMode } from '@shared/service/audio/player.service';
 import { RecitationChoice } from '@shared/service/audio/recitation-choice';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
@@ -10,25 +10,24 @@ import { ReciterService } from '@shared/service/integration/reciter/reciter.serv
 import { LocalDigitsPipe } from '@shared/pipes/local-digits.pipe';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber, surahName } from '@shared/utils/quran-text';
+import { arabicNames, sortReciters } from '@shared/utils/reciter-list';
 import { filterReciters } from '@shared/utils/reciter-search';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
+import { SheetComponent } from '@shared/component/general/sheet/sheet';
 import { ToggleGroupComponent, ToggleOption } from '@shared/component/general/toggle-group/toggle-group';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 
-/** The languages that show the reciters' Arabic names (the others show their English names). */
-const ARABIC_NAMES = ['ar', 'ur', 'fa', 'ps'];
-
 /**
- * Recitation (F3, F4): the reciter picker — every reciter with his recitations, the riwayah always said, «listening
- * only» for a riwayah other than Hafs, an incomplete recitation's surah count (client guide §5 rules 1–2) — and the
- * modes: one surah, a range of ayahs (where ayah files or timings exist), or to the end of the Quran and again from
+ * Recitation (F3, F4): the reciter picker — the reciters in alphabetical order, each with the number of his recitations;
+ * a press on one opens them in a window (the author, 2026-12-28), the riwayah always said, «listening only» for a riwayah
+ * other than Hafs, an incomplete recitation's surah count (client guide §5 rules 1–2) — and the modes: one surah, a range of ayahs (where ayah files or timings exist), or to the end of the Quran and again from
  * Al-Fatihah, forever; with repeat. Streaming only: no source allows downloading yet (F28).
  */
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-recitation',
-  imports: [LocalDigitsPipe, TranslatePipe, SelectComponent, ButtonComponent, ChoiceComponent, ToggleGroupComponent, TextFieldComponent],
+  imports: [LocalDigitsPipe, TranslatePipe, SelectComponent, ButtonComponent, ChoiceComponent, SheetComponent, ToggleGroupComponent, TextFieldComponent],
   templateUrl: './recitation.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -61,10 +60,26 @@ export class RecitationComponent {
   /** What the visitor typed in the reciters' search. */
   protected readonly query = signal('');
 
+  /** The reciters in the alphabetical order of the interface language. */
+  private readonly sorted = computed(() => sortReciters(this.list.data() ?? [], this.settings.preferences().lang));
+
   /** The reciters that match the search — by the sheikh, the mushaf or the riwayah (the author, 2026-12-01). */
-  protected readonly shown = computed(() =>
-    filterReciters(this.list.data() ?? [], this.query(), (s) => String(this.texts.instant(`player.${s}`))),
-  );
+  protected readonly shown = computed(() => filterReciters(this.sorted(), this.query(), (s) => String(this.texts.instant(`player.${s}`))));
+
+  /** The reciter whose recitations are open, by his id. */
+  protected readonly opened = signal<number | null>(null);
+
+  /** That reciter, with the recitations that match the search. */
+  protected readonly openedReciter = computed(() => this.shown().find((r) => r.id === this.opened()));
+
+  /** The reciter of the chosen recitation. */
+  protected readonly chosenReciter = computed(() => this.sorted().find((r) => r.recitations.some((x) => x.id === this.choice.id()))?.id);
+
+  /** The page's title, above the card of the chosen recitation. */
+  private readonly title = viewChild.required<ElementRef<HTMLElement>>('title');
+
+  /** For what waits until the window is closed. */
+  private readonly injector = inject(Injector);
 
   /** The chosen recitation, with its surahs and sources. */
   protected readonly recitation = injectQuery(() => ({
@@ -105,7 +120,7 @@ export class RecitationComponent {
   protected readonly repeat = signal(1);
 
   /** Whether names are shown in Arabic. */
-  protected readonly arabic = computed(() => ARABIC_NAMES.includes(this.settings.preferences().lang));
+  protected readonly arabic = computed(() => arabicNames(this.settings.preferences().lang));
 
   /** Whether the chosen recitation can play part of a surah. */
   protected readonly canRange = computed(() => {
@@ -171,12 +186,30 @@ export class RecitationComponent {
   }
 
   /**
-   * Chooses a recitation; keeps the surah when it has it.
+   * A reciter's name in the interface language.
+   *
+   * @param r the reciter
+   * @returns his name
+   */
+  protected nameOfReciter(r: DtoReciter): string {
+    return this.arabic() ? r.nameAr : r.nameEn;
+  }
+
+  /**
+   * Chooses a recitation, closes the window and goes up to the page's top, where it is played; keeps the surah when it has it.
    *
    * @param id the recitation
    */
   protected choose(id: number): void {
     this.choice.choose(id);
+    this.opened.set(null);
+    afterNextRender(
+      () => {
+        this.title().nativeElement.focus({ preventScroll: true });
+        scrollTo({ top: 0 });
+      },
+      { injector: this.injector },
+    );
   }
 
   /**

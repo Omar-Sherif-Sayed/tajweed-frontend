@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { SelectComponent, SelectOption } from '@shared/component/general/select/select';
 import { TashkeelHtmlPipe } from '@shared/pipes/tashkeel.pipe';
@@ -18,6 +18,7 @@ import { StudyService } from '@shared/service/study.service';
 import { TextDisplayService } from '@shared/service/text-display.service';
 import { ayahWords } from '@shared/utils/ayah-words';
 import { localNumber, reportLink, surahName } from '@shared/utils/quran-text';
+import { ayahRecitations } from '@shared/utils/reciter-list';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
@@ -25,7 +26,7 @@ import { TextFieldComponent } from '@shared/component/general/text-field/text-fi
 /**
  * The actions on an ayah or a range (F26) and its markers (F25), in a sheet over the reader: a marker colour (a tint
  * over the ayah and its number — the author, 2026-11-20), copy the ayah with its reference, listen to it or to a range
- * («from … to», with repeat) in the chosen recitation, and read all its tafsirs (F5) as the backend has synced them,
+ * («from … to», with repeat) in the recitation chosen here or on the recitation page (one choice), and read all its tafsirs (F5) as the backend has synced them,
  * with the Quran Foundation's credit; a private note on the ayah (F32); share it as text (F33 — the text exactly as
  * received with its reference; as an image it waits for the font's permission). The virtue (F29) waits for its
  * hadith edition. Each tafsir has the text tools (size, copy, share, print); its tashkeel switch waits for the
@@ -63,11 +64,14 @@ export class AyahActionsComponent {
   /** The player. */
   private readonly player = inject(PlayerService);
 
-  /** The chosen recitation. */
-  private readonly choice = inject(RecitationChoice);
+  /** The chosen recitation: the one of the recitation page. */
+  protected readonly choice = inject(RecitationChoice);
 
   /** The recitations. */
   private readonly reciters = inject(ReciterService);
+
+  /** The interface texts, for the names of the styles. */
+  private readonly texts = inject(TranslateService);
 
   /** The tafsirs. */
   private readonly tafsirService = inject(TafsirService);
@@ -105,6 +109,18 @@ export class AyahActionsComponent {
     queryFn: () => this.reciters.getRecitation(this.choice.id()),
     staleTime: 60 * 60 * 1000,
   }));
+
+  /** The reciters. */
+  private readonly catalogue = injectQuery(() => ({
+    queryKey: ['reciters', this.settings.preferences().lang],
+    queryFn: () => this.reciters.getReciters(),
+    staleTime: 60 * 60 * 1000,
+  }));
+
+  /** The recitations that can be heard from this ayah (the author, 2026-12-28), and the chosen one whatever it is. */
+  protected readonly reciterOptions = computed<SelectOption[]>(() =>
+    ayahRecitations(this.catalogue.data() ?? [], this.lang(), (s) => String(this.texts.instant(`player.${s}`)), this.choice.id()),
+  );
 
   /** Every tafsir of the ayah, loaded when asked for. */
   protected readonly tafsirs = injectQuery(() => ({
