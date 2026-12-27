@@ -113,7 +113,7 @@
     <a [href]="c.source.sourceUrl" rel="noopener" target="_blank" class="underline" lang="ar">«{{ c.source.title }}» — {{ c.source.author }}، {{ c.source.edition }}</a>
     · <a [href]="report()" rel="noopener" class="underline">{{ 'common.report' | translate }}</a>
   </p>
-  @if (keep().list) {
+  @if (openiti()) {
     <p class="design-meta mt-2">{{ 'names.openiti' | translate }}</p>
   }
 }

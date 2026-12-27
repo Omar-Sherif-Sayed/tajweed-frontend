@@ -227,6 +227,10 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   `dua-chapter`'s: the route is chosen by `canMatch` on `list`; without it the chapter is of «حصن المسلم». What is typed filters the chapters, and 300 ms later searches the texts (`?q=`)
   in the book chosen or in both, with each book's number of results on its button. A book the backend does not have is not offered.
 - **A book without tashkeel** has no tashkeel switch (`hasTashkeel`, the toolbar's `vocalised`): al-Nawawi, al-Zajjaj, al-Khattabi.
+- **The ruqyah and the virtues in more books** (F38 `/ruqyah?list=tibb|all`, F29 `/virtues?list=hadeethenc|ibnkathir|hisn`; 2026-12-27): «الطب النبوي» of Ibn al-Qayyim (`RUQYAH_BOOKS`) has its
+  page `duas/ruqyah`; Ibn Kathir's «فضائل القرآن» (`VIRTUE_BOOKS`) stands on the virtues page, whole, and opens at `/virtues/:chapter`. «Only authentic» is said of HadeethEnc's part alone. Shared
+  with the adhkar, in `component/duas/`: `injectBookSearch` (`/v1/duas/search`, `?q=`), `tj-book-options`, `tj-book-chapters`, `tj-book-found`, `tj-book-source`. A new book beside a section's first one
+  is one line in `dua-items.ts`. No line of ours beside a book's words. A search field stays **outside** the `@if` that waits for data: inside it, what is typed before the application starts is lost.
 - **The duas and the ruqyah** (F23 `/duas`, F38 `/ruqyah`, each with `/:chapter`; 2026-12-26): one pair of pages, `component/duas/dua-book` and `dua-chapter`, for both
   books; the route's `data.book` says which. Words that are said (`isSaid` in `dua-items.ts`: they open with « or ﴿, or have a count) get a card with copy, share, print and,
   for an ayah, a button that plays it in the visitor's recitation and a link to the reader; points and paragraphs are plain text. The chapter of the duas has the filter

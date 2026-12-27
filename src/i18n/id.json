@@ -534,6 +534,9 @@
     "previousChapter": "Bab sebelumnya",
     "all": "Semua bab"
   },
+  "books": {
+    "searchAll": "Cari bab, atau kata dalam kitab"
+  },
   "text": {
     "tashkeel": "Harakat",
     "keptQuran": "Harakat tetap ditampilkan: teks ini memuat kata-kata Al-Qur'an.",
@@ -608,7 +611,7 @@
     "f31": "Membagi mushaf ke dalam jumlah hari yang Anda pilih.\nPilih jumlah hari, lalu tekan [khatma.start].\nSetiap hari: [khatma.open], baca, lalu [khatma.read].",
     "f32": "Catatan Anda sendiri atas ayat-ayat, hanya di perangkat Anda.\nTekan ayat, lalu [notes.add]. Semua catatan ada di bagian ini.",
     "f13": "Hadis Nabi ﷺ beserta sumbernya.\nDi [hadith.tabEncyclopedia] pilih kategori lalu hadis, untuk membaca teks, derajat, dan penjelasannya.\nDi [hadith.tabCollections] pilih kitab hadis, lalu babnya.\nDi antaranya Muwatha’ Imam Malik dan Sunan ad-Darimi, dalam bahasa Arab.\n[hadith.searchAll].",
-    "f29": "Keutamaan salat, surah, dan zikir, hanya dari hadis sahih.\nTekan tema untuk melihat hadisnya, lalu hadis untuk membacanya lengkap.",
+    "f29": "Keutamaan dari tiga sumber, apa adanya: hadis sahih dari Ensiklopedia Hadis Nabi, «Fadha’il al-Qur’an» karya Ibnu Katsir (dalam bahasa Arab), dan yang disebut «Hisnul Muslim».\nDi atas pilih sumbernya, atau [dictionary.allBooks].\nTekan tema untuk melihat hadisnya, atau bab kitab Ibnu Katsir untuk membacanya.\nKetik sebuah kata: kata itu dicari dalam sumber yang tampil.",
     "f52": "Kamus bahasa Arab dan kitab kata-kata langka dalam Al-Qur’an dan hadis, sebagaimana ditulis penulisnya.\nTulis akar kata, kata, atau kalimat, dengan atau tanpa harakat, lalu tekan [common.search].\nCari di semua kitab, di satu jenis, atau dengan [dictionary.choose].\n[dictionary.browse]: pilih huruf, lalu akar kata.\nEntri menampilkan ayat yang mengandung akarnya: tekan salah satu untuk membukanya.",
     "f41": "Surah pendek untuk didengar dan ditirukan, dan huruf Arab.\nPilih qari, lalu tekan surah.",
     "f42": "Menghitung zakat uang dan tabungan.\nTulis harga emas dan perak hari ini, lalu harta Anda.\nHasilnya tampil di bawah nama tiap lembaga fatwa, beserta fatwanya.",
@@ -620,7 +623,7 @@
     "f15": "Pengembang aplikasi, versinya, dan sumber isinya.\nHalaman [how.title] menjelaskannya dengan gambar dan angka.",
     "f53": "Halaman ini: penjelasan semua bagian.",
     "f23": "Doa dari Al-Qur’an dan Sunnah dari buku «ad-Du’a min al-Kitab was-Sunnah», sesuai cetakannya, dalam bahasa Arab.\nPilih [d6_from_quran] atau [d6_from_sunnah], atau buka salah satu bab.\nCari doa dengan kata atau nomornya.\nDi kartu ayat: satu tombol memutarnya dengan qari pilihan Anda, dan nama surah membukanya di mushaf.",
-    "f38": "Bab-bab buku «al-‘Ilaj bir-Ruqa min al-Kitab was-Sunnah», sesuai cetakan dan urutannya, dalam bahasa Arab.\nPilih bab, atau cari.\nDi kartu ayat: satu tombol memutarnya dengan qari pilihan Anda, dan nama surah membukanya di mushaf.\nBila buku menyebut jumlah, ada lingkaran untuk menghitung.",
+    "f38": "Ruqyah dan pengobatan dari dua kitab, apa adanya, dalam bahasa Arab: «al-‘Ilaj bir-Ruqa min al-Kitab was-Sunnah» karya al-Qahthani dan «ath-Thibb an-Nabawi» karya Ibnul Qayyim.\nDi atas daftar bab pilih kitabnya, atau [dictionary.allBooks]. Bab-bab «ath-Thibb an-Nabawi» ada di dalam bagiannya: tekan bagian untuk membukanya.\nKetik sebuah kata: muncul bab yang memuatnya, lalu teksnya sendiri.\nDi kartu ayat: satu tombol memutarnya dengan qari pilihan Anda, dan nama surah membukanya di mushaf.\nBila buku menyebut jumlah, ada lingkaran untuk menghitung.",
     "f39": "Nama-nama Allah dan penjelasannya dari tiga kitab, masing-masing dengan urutan dan nomornya sendiri, dalam bahasa Arab: «Syarh Asma’ Allah al-Husna fi Dhau’ al-Kitab was-Sunnah» karya al-Qahthani, «Tafsir Asma’ Allah al-Husna» karya az-Zajjaj, dan «Sya’n ad-Du‘a’» karya al-Khaththabi (bagian tentang nama-nama).\nDi atas nama-nama, pilih kitabnya, atau [dictionary.allBooks].\nCari nama, atau nomornya.\nTekan sebuah nama untuk membaca penjelasan dan dalilnya. Di bawah paragraf, nama surah membuka ayatnya di mushaf.\nDi bawah nama-nama itu, [names.rest]: pengantar, bab-bab, dan fatwa."
   },
   "study": {

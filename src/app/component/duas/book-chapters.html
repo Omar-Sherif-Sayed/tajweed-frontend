@@ -1,0 +1,25 @@
+@for (p of parts(); track p.chapters[0].number) {
+  @if (p.title) {
+    <details class="rounded-2xl border border-border bg-surface px-4 py-3" [open]="!!query().trim()">
+      <summary class="cursor-pointer font-bold text-ink" lang="ar" dir="rtl">{{ p.title }} <span class="text-sm font-normal text-muted">({{ num(p.chapters.length) }})</span></summary>
+      <ng-container [ngTemplateOutlet]="rows" [ngTemplateOutletContext]="{ $implicit: p.chapters }" />
+    </details>
+  } @else {
+    <ng-container [ngTemplateOutlet]="rows" [ngTemplateOutletContext]="{ $implicit: p.chapters }" />
+  }
+} @empty {
+  <p class="text-sm text-muted">{{ 'common.noMatch' | translate }}</p>
+}
+
+<ng-template #rows let-chapters>
+  <ul class="design-grid mt-3">
+    @for (c of chapters; track c.number) {
+      <li>
+        <a [routerLink]="['/', lang(), path(), c.number]" [queryParams]="{ list: list() }" class="design-row h-full">
+          <span class="design-name min-w-0 flex-1" lang="ar" dir="rtl">{{ c.title }}</span>
+          <span class="design-meta">{{ 'dua.page' | translate: { n: num(c.page) } }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+</ng-template>

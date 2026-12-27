@@ -534,6 +534,9 @@
     "previousChapter": "Bab sebelumnya",
     "all": "Semua bab"
   },
+  "books": {
+    "searchAll": "Cari bab, atau perkataan dalam kitab"
+  },
   "text": {
     "tashkeel": "Baris (harakat)",
     "keptQuran": "Baris dikekalkan: ia mengandungi kata-kata al-Quran.",
@@ -608,7 +611,7 @@
     "f31": "Membahagikan mushaf mengikut bilangan hari pilihan anda.\nPilih bilangan hari, kemudian tekan [khatma.start].\nSetiap hari: [khatma.open], baca, kemudian [khatma.read].",
     "f32": "Nota anda sendiri pada ayat, hanya pada peranti anda.\nTekan ayat, kemudian [notes.add]. Semua nota anda ada dalam bahagian ini.",
     "f13": "Hadis Nabi ﷺ dengan sumbernya.\nDalam [hadith.tabEncyclopedia] pilih kategori dan hadis untuk membaca teks, darjat dan huraiannya.\nDalam [hadith.tabCollections] pilih kitab hadis, kemudian bahagiannya.\nAntaranya Muwatta’ Imam Malik dan Sunan al-Darimi, dalam bahasa Arab.\n[hadith.searchAll].",
-    "f29": "Kelebihan solat, surah dan zikir, hanya daripada hadis sahih.\nTekan tajuk untuk melihat hadisnya, kemudian hadis untuk membacanya sepenuhnya.",
+    "f29": "Kelebihan daripada tiga sumber, seadanya: hadis sahih Ensiklopedia Hadis Nabi, «Fada’il al-Quran» karya Ibn Kathir (dalam bahasa Arab), dan apa yang disebut «Hisnul Muslim».\nDi atas pilih sumbernya, atau [dictionary.allBooks].\nTekan tajuk untuk melihat hadisnya, atau bab kitab Ibn Kathir untuk membacanya.\nTaip satu perkataan: ia dicari dalam sumber yang dipaparkan.",
     "f52": "Kamus bahasa Arab dan kitab perkataan jarang dalam al-Quran dan hadis, seperti yang ditulis pengarangnya.\nTulis akar kata, perkataan atau ayat, dengan atau tanpa baris, kemudian tekan [common.search].\nCari dalam semua kitab, dalam satu jenis, atau dengan [dictionary.choose].\n[dictionary.browse]: pilih huruf, kemudian akar kata.\nEntri memaparkan ayat al-Quran yang ada akarnya: tekan satu untuk membukanya.",
     "f41": "Surah pendek untuk didengar dan diulang, dan huruf Arab.\nPilih qari, kemudian tekan surah.",
     "f42": "Mengira zakat wang dan simpanan.\nTulis harga emas dan perak hari ini, kemudian apa yang anda miliki.\nHasilnya dipaparkan di bawah nama setiap badan fatwa, bersama fatwanya.",
@@ -620,7 +623,7 @@
     "f15": "Pembangun aplikasi, versinya dan sumber kandungannya.\nHalaman [how.title] menerangkannya dengan lukisan dan angka.",
     "f53": "Halaman ini: penerangan semua bahagian.",
     "f23": "Doa daripada al-Quran dan Sunnah daripada buku «ad-Du’a min al-Kitab was-Sunnah», seperti dicetak, dalam bahasa Arab.\nPilih [d6_from_quran] atau [d6_from_sunnah], atau buka satu bab buku.\nCari doa dengan perkataan atau nombornya.\nPada kad ayat: satu butang memainkannya dengan qari pilihan anda, dan nama surah membukanya dalam mushaf.",
-    "f38": "Bab-bab buku «al-‘Ilaj bir-Ruqa min al-Kitab was-Sunnah», seperti dicetak, mengikut susunan buku, dalam bahasa Arab.\nPilih bab, atau cari.\nPada kad ayat: satu butang memainkannya dengan qari pilihan anda, dan nama surah membukanya dalam mushaf.\nDi tempat buku menyebut bilangan, ada bulatan untuk mengira.",
+    "f38": "Ruqyah dan perubatan daripada dua kitab, seadanya, dalam bahasa Arab: «al-‘Ilaj bir-Ruqa min al-Kitab was-Sunnah» karya al-Qahtani dan «at-Tibb an-Nabawi» karya Ibn al-Qayyim.\nDi atas senarai bab pilih kitabnya, atau [dictionary.allBooks]. Bab-bab «at-Tibb an-Nabawi» berada di dalam bahagiannya: tekan bahagian untuk membukanya.\nTaip satu perkataan: muncul bab yang memuatkannya, kemudian teksnya sendiri.\nPada kad ayat: satu butang memainkannya dengan qari pilihan anda, dan nama surah membukanya dalam mushaf.\nDi tempat buku menyebut bilangan, ada bulatan untuk mengira.",
     "f39": "Nama-nama Allah dan huraiannya daripada tiga kitab, setiap satu dengan susunan dan nombornya sendiri, dalam bahasa Arab: «Syarh Asma’ Allah al-Husna fi Dhau’ al-Kitab was-Sunnah» karya al-Qahtani, «Tafsir Asma’ Allah al-Husna» karya az-Zajjaj dan «Sya’n ad-Du‘a’» karya al-Khattabi (bahagian tentang nama-nama).\nDi atas nama-nama, pilih kitabnya, atau [dictionary.allBooks].\nCari nama, atau nombornya.\nTekan satu nama untuk membaca huraian dan dalilnya. Di bawah perenggan, nama surah membuka ayatnya dalam mushaf.\nDi bawah nama-nama itu, [names.rest]: mukadimah, bab-bab dan fatwa."
   },
   "study": {

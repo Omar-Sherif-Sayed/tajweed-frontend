@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { DtoDuaBooks, DtoDuaChapter, DuaBookCode } from '@shared/schema/response/dua';
+import { DtoAdhkarSearch } from '@shared/schema/response/adhkar';
+import { DtoDuaBooks, DtoDuaChapter, DuaBookCode, DuaBookKind } from '@shared/schema/response/dua';
 import { ApiClient } from '../api';
 
 /**
@@ -18,6 +19,23 @@ export class DuaService {
    */
   getBooks(): Promise<DtoDuaBooks> {
     return this.api.get<DtoDuaBooks>('/v1/duas/books');
+  }
+
+  /**
+   * Searches the texts of the books of one kind; «حصن المسلم» is among those of the adhkar.
+   *
+   * @param kind the kind of the books
+   * @param q words, with or without tashkeel
+   * @param book the code of the book searched in, or `null` for all of the kind
+   * @param page the page, from 0
+   * @returns the page
+   */
+  search(kind: DuaBookKind, q: string, book: string | null, page = 0): Promise<DtoAdhkarSearch> {
+    const params = new URLSearchParams({ kind, q, page: String(page), size: '10' });
+    if (book) {
+      params.set('book', book);
+    }
+    return this.api.get<DtoAdhkarSearch>(`/v1/duas/search?${params}`);
   }
 
   /**

@@ -68,6 +68,11 @@ export const routes: Routes = [
       { path: 'kids', loadComponent: () => import('@component/kids/kids').then((m) => m.KidsComponent) },
       { path: 'zakat', loadComponent: () => import('@component/zakat/zakat').then((m) => m.ZakatComponent) },
       { path: 'virtues', loadComponent: () => import('@component/virtues/virtues').then((m) => m.VirtuesComponent) },
+      {
+        path: 'virtues/:chapter',
+        loadComponent: () => import('@component/duas/dua-chapter').then((m) => m.DuaChapterComponent),
+        data: { book: 'FADAIL_QURAN' },
+      },
       { path: 'islamic-days', loadComponent: () => import('@component/islamic-days/islamic-days').then((m) => m.IslamicDaysComponent) },
       { path: 'adhkar', loadComponent: () => import('@component/adhkar/adhkar-index').then((m) => m.AdhkarIndexComponent) },
       {
@@ -93,8 +98,7 @@ export const routes: Routes = [
       },
       {
         path: 'ruqyah',
-        loadComponent: () => import('@component/duas/dua-book').then((m) => m.DuaBookComponent),
-        data: { book: 'RUQYAH_KITAB_SUNNAH' },
+        loadComponent: () => import('@component/duas/ruqyah').then((m) => m.RuqyahComponent),
       },
       {
         path: 'ruqyah/:chapter',

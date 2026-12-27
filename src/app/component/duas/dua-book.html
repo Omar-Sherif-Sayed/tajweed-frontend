@@ -58,16 +58,6 @@
         <p class="design-meta mt-6">{{ 'names.openiti' | translate }} — <span lang="ar">{{ openitiTitles() }}</span></p>
       }
     }
-  } @else if (book() === 'RUQYAH_KITAB_SUNNAH') {
-    <tj-text-field
-      type="search"
-      icon="search"
-      class="block max-w-xl"
-      [label]="'adhkar.search' | translate"
-      [placeholder]="'adhkar.search' | translate"
-      [value]="query()"
-      (valueChange)="query.set($event)"
-    />
   } @else {
     <nav class="flex flex-wrap gap-2" [attr.aria-label]="'feature.f23' | translate">
       <a [routerLink]="['/', lang(), 'duas', duasChapter]" [queryParams]="{ from: 'quran' }" class="design-chip">{{ 'd6_from_quran' | translate }}</a>
@@ -94,11 +84,6 @@
       </ul>
     }
 
-    <section>
-      <h2 class="design-section">{{ 'dua.book' | translate }}</h2>
-      <p lang="ar" dir="rtl">«{{ d.source.title }}» — {{ d.source.author }}، {{ d.source.edition }}</p>
-      <p class="mt-3"><a [href]="d.source.sourceUrl" rel="noopener" target="_blank" class="design-chip">{{ 'dua.onShamela' | translate }}</a></p>
-      <p class="mt-4 text-sm text-muted">{{ (shownList() ? 'names.openiti' : 'dua.notice') | translate }}</p>
-    </section>
+    <tj-book-source [source]="d.source" />
   }
 }

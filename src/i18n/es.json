@@ -534,6 +534,9 @@
     "previousChapter": "Capítulo anterior",
     "all": "Todos los capítulos"
   },
+  "books": {
+    "searchAll": "Buscar un capítulo o una palabra en los libros"
+  },
   "text": {
     "tashkeel": "Vocales (tashkil)",
     "keptQuran": "Se conservan las vocales: contiene palabras del Corán.",
@@ -608,7 +611,7 @@
     "f31": "Reparte el mushaf en los días que elijas.\nElige el número de días y pulsa [khatma.start].\nCada día: [khatma.open], lee, y luego [khatma.read].",
     "f32": "Tus propias notas sobre las aleyas, solo en tu dispositivo.\nPulsa una aleya y luego [notes.add]. Todas tus notas están en esta sección.",
     "f13": "Los hadices del Profeta ﷺ con su fuente.\nEn [hadith.tabEncyclopedia] elige una categoría y un hadiz para leer su texto, su grado y su explicación.\nEn [hadith.tabCollections] elige la colección y luego el libro.\nEntre ellas están la Muwatta del imam Malik y los Sunan de al-Darimi, en árabe.\n[hadith.searchAll].",
-    "f29": "Los méritos de la oración, las suras y el dhikr, solo de hadices auténticos.\nPulsa un tema para ver sus hadices, y un hadiz para leerlo entero.",
+    "f29": "Los méritos de tres fuentes, tal como son: los hadices auténticos de la Enciclopedia de los Hadices Proféticos, «Fada’il al-Quran» de Ibn Kathir (en árabe) y lo que menciona «Hisn al-Muslim».\nArriba elige la fuente, o [dictionary.allBooks].\nPulsa un tema para ver sus hadices, o un capítulo del libro de Ibn Kathir para leerlo.\nEscribe una palabra: se busca en las fuentes mostradas.",
     "f52": "Diccionarios del árabe y libros sobre las palabras raras del Corán y del hadiz, tal como los escribieron sus autores.\nEscribe una raíz, una palabra o una frase, con o sin tashkil, y pulsa [common.search].\nBusca en todos los libros, en un tipo, o con [dictionary.choose].\n[dictionary.browse]: elige una letra y luego una raíz.\nLa entrada muestra las aleyas que tienen su raíz: pulsa una para abrirla.",
     "f41": "Suras cortas para escuchar y repetir, y las letras árabes.\nElige el recitador y pulsa una sura.",
     "f42": "Calcula el zakat del dinero y los ahorros.\nEscribe los precios de hoy del oro y la plata, y luego lo que tienes.\nEl resultado sale bajo el nombre de cada institución de fetuas, con sus fetuas.",
@@ -620,7 +623,7 @@
     "f15": "El desarrollador de la aplicación, su versión y las fuentes de su contenido.\nLa página [how.title] lo explica con dibujos y números.",
     "f53": "Esta página: todas las secciones explicadas.",
     "f23": "Las súplicas del Corán y la Sunna del libro «ad-Dua min al-Kitab was-Sunnah», como está impreso, en árabe.\nElige [d6_from_quran] o [d6_from_sunnah], o abre un capítulo del libro.\nBusca una súplica por palabra o por número.\nEn la tarjeta de una aleya: un botón la reproduce con tu recitador, y el nombre de la sura la abre en el mushaf.",
-    "f38": "Los capítulos de «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», como está impreso, en su orden, en árabe.\nElige un capítulo, o búscalo.\nEn la tarjeta de una aleya: un botón la reproduce con tu recitador, y el nombre de la sura la abre en el mushaf.\nDonde el libro indica un número, hay un círculo para contar.",
+    "f38": "La ruqyah y la medicina de dos libros, tal como son, en árabe: «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah» de al-Qahtani y «at-Tibb an-Nabawi» de Ibn al-Qayyim.\nSobre los capítulos elige el libro, o [dictionary.allBooks]. Los capítulos de «at-Tibb an-Nabawi» están dentro de sus partes: pulsa una parte para abrirla.\nEscribe una palabra: aparecen los capítulos que la contienen y luego los propios textos.\nEn la tarjeta de una aleya: un botón la reproduce con tu recitador, y el nombre de la sura la abre en el mushaf.\nDonde el libro indica un número, hay un círculo para contar.",
     "f39": "Los Nombres de Allah y su explicación en tres libros, cada uno con su orden y numeración, en árabe: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» de al-Qahtani, «Tafsir Asma’ Allah al-Husna» de al-Zajjaj y «Sha’n ad-Du‘a’» de al-Jattabi (su parte sobre los Nombres).\nEncima de los Nombres elige el libro, o [dictionary.allBooks].\nBusca un Nombre, o su número.\nPulsa un Nombre para ver su explicación y sus pruebas. Bajo un párrafo, el nombre de la sura abre la aleya en el mushaf.\nBajo los Nombres, [names.rest]: la introducción, los capítulos y las fetuas."
   },
   "study": {

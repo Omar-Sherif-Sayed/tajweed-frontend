@@ -94,14 +94,15 @@ export class HadithService {
    * Searches the encyclopedia's titles and hadiths, in Arabic and in the request's language.
    *
    * @param q the words
-   * @param category the category searched in, or `null` for all
+   * @param category the category searched in, several, or `null` for all
    * @param page the page, from 0
+   * @param size the page's size, 50 at most
    * @returns the page
    */
-  searchEncyclopedia(q: string, category: number | null, page = 0): Promise<DtoHadithSummaryPage> {
-    const params = new URLSearchParams({ q, page: String(page) });
-    if (category !== null) {
-      params.set('category', String(category));
+  searchEncyclopedia(q: string, category: number | readonly number[] | null, page = 0, size = 20): Promise<DtoHadithSummaryPage> {
+    const params = new URLSearchParams({ q, page: String(page), size: String(size) });
+    for (const id of category === null ? [] : [category].flat()) {
+      params.append('category', String(id));
     }
     return this.api.get<DtoHadithSummaryPage>(`/v1/hadiths/search?${params}`);
   }

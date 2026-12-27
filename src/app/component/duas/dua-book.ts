@@ -9,7 +9,8 @@ import { DuaService } from '@shared/service/integration/dua/dua.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
 import { matchesSearch } from '@shared/utils/search-key';
-import { DUA_SECTIONS, listedBook, NAME_BOOKS, shownNames } from './dua-items';
+import { BookSourceComponent } from './book-source';
+import { booksBeside, DUA_SECTIONS, listedBook, NAME_BOOKS, shownNames } from './dua-items';
 import { NameListsComponent } from './name-lists';
 
 /** The chapter of the duas themselves in «الدعاء من الكتاب والسنة». */
@@ -47,7 +48,7 @@ interface NameBook {
 }
 
 /**
- * The duas (F23), the ruqyah (F38) and the Names of Allah (F39): a book by Sa'id ibn Ali ibn Wahf al-Qahtani, its chapters
+ * The duas (F23) and the Names of Allah (F39): a book by Sa'id ibn Ali ibn Wahf al-Qahtani, its chapters
  * in its own order. The duas open with their two parts — from the Quran, from the Sunnah (the author, 2026-11-20); the
  * Names with the 99 Names, each opening the chapter that explains it, then the rest of the book. Under the list: the
  * book, its edition and its notice. The Names are explained by al-Zajjaj and al-Khattabi too and listed as two hadiths
@@ -56,7 +57,7 @@ interface NameBook {
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-dua-book',
-  imports: [TranslatePipe, RouterLink, ButtonComponent, TextFieldComponent, NameListsComponent],
+  imports: [TranslatePipe, RouterLink, ButtonComponent, TextFieldComponent, NameListsComponent, BookSourceComponent],
   templateUrl: './dua-book.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -103,12 +104,7 @@ export class DuaBookComponent {
   }
 
   /** The books that explain the Names besides al-Qahtani's, those the backend has. */
-  private readonly nameBooks = computed(() =>
-    Object.entries(NAME_BOOKS).flatMap(([list, code]) => {
-      const book = this.find(code);
-      return book ? [{ list, book }] : [];
-    }),
-  );
+  private readonly nameBooks = computed(() => booksBeside(NAME_BOOKS, this.books.data()?.books));
 
   /** What is chosen for the Names, one of {@link listOptions}: empty for al-Qahtani's book. */
   protected readonly shownList = computed(() => {

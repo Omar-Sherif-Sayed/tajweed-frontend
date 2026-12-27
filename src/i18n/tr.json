@@ -534,6 +534,9 @@
     "previousChapter": "Önceki bölüm",
     "all": "Tüm bölümler"
   },
+  "books": {
+    "searchAll": "Bölüm veya kitaplarda bir kelime arayın"
+  },
   "text": {
     "tashkeel": "Harekeler",
     "keptQuran": "Harekeleri korundu: Kur'an'dan kelimeler içeriyor.",
@@ -608,7 +611,7 @@
     "f31": "Mushafı seçtiğiniz günlere böler.\nGün sayısını seçin, sonra [khatma.start] düğmesine basın.\nHer gün: [khatma.open], okuyun, sonra [khatma.read].",
     "f32": "Ayetler üzerine kendi notlarınız, yalnızca cihazınızda.\nBir ayete, sonra [notes.add] düğmesine basın. Bütün notlarınız bu bölümdedir.",
     "f13": "Peygamber’in ﷺ hadisleri, kaynaklarıyla.\n[hadith.tabEncyclopedia] içinde bir kategori ve hadis seçip metnini, derecesini ve açıklamasını okuyun.\n[hadith.tabCollections] içinde eseri, sonra kitabı seçin.\nAralarında İmam Malik’in Muvatta’ı ve Dârimî’nin Sünen’i de vardır, Arapça olarak.\n[hadith.searchAll].",
-    "f29": "Namazın, surelerin ve zikrin faziletleri, yalnızca sahih hadislerden.\nHadislerini görmek için konuya, tamamını okumak için hadise basın.",
+    "f29": "Faziletler üç kaynaktan, olduğu gibi: Nebevî Hadisler Ansiklopedisi’nin sahih hadisleri, İbn Kesîr’in «Fezâilü’l-Kur’ân»ı (Arapça) ve «Hısnü’l-Müslim»in zikrettikleri.\nÜstte kaynağı veya [dictionary.allBooks] seçeneğini seçin.\nHadislerini görmek için konuya, okumak için İbn Kesîr’in kitabından bir bölüme basın.\nBir kelime yazın: gösterilen kaynaklarda aranır.",
     "f52": "Arapça sözlükler ve Kur’an ile hadisin nadir kelimelerine dair kitaplar, müelliflerinin yazdığı gibi.\nHarekeli veya harekesiz bir kök, kelime ya da cümle yazın, sonra [common.search] düğmesine basın.\nBütün kitaplarda, bir türde veya [dictionary.choose] ile arayın.\n[dictionary.browse]: bir harf, sonra bir kök seçin.\nMaddede kökünün geçtiği ayetler görünür: açmak için birine basın.",
     "f41": "Dinleyip tekrar etmek için kısa sureler ve Arap harfleri.\nKariyi seçin, sonra bir sureye basın.",
     "f42": "Para ve birikimin zekâtını hesaplar.\nBugünkü altın ve gümüş fiyatlarını, sonra sahip olduğunuz tutarı yazın.\nSonuç, her fetva kurumunun adı altında fetvalarıyla birlikte görünür.",
@@ -620,7 +623,7 @@
     "f15": "Uygulamanın geliştiricisi, sürümü ve içeriğinin kaynakları.\n[how.title] sayfası bunu çizimler ve sayılarla anlatır.",
     "f53": "Bu sayfa: bütün bölümlerin açıklaması.",
     "f23": "«ed-Duâ mine’l-Kitâb ve’s-Sünne» kitabından Kur’an ve Sünnet duaları, basıldığı gibi, Arapça.\n[d6_from_quran] veya [d6_from_sunnah] seçin ya da kitaptan bir bölüm açın.\nDuayı kelimeyle veya numarasıyla arayın.\nAyet kartında: düğme onu seçtiğiniz kâriden dinletir, sure adı da mushafta açar.",
-    "f38": "«el-İlâc bi’r-Rukâ mine’l-Kitâb ve’s-Sünne» kitabının bölümleri, basıldığı gibi, kitabın sırasıyla, Arapça.\nBir bölüm seçin veya arayın.\nAyet kartında: düğme onu seçtiğiniz kâriden dinletir, sure adı da mushafta açar.\nKitabın sayı belirttiği yerde saymak için bir daire vardır.",
+    "f38": "Rukye ve tıp iki kitaptan, olduğu gibi, Arapça: Kahtânî’nin «el-İlâc bi’r-Rukâ mine’l-Kitâb ve’s-Sünne»si ve İbn Kayyim’in «et-Tıbbü’n-Nebevî»si.\nBölümlerin üstünde kitabı veya [dictionary.allBooks] seçeneğini seçin. «et-Tıbbü’n-Nebevî»nin bölümleri kısımlarının içindedir: açmak için kısma basın.\nBir kelime yazın: önce onu içeren bölümler, sonra metinlerin kendisi görünür.\nAyet kartında: düğme onu seçtiğiniz kâriden dinletir, sure adı da mushafta açar.\nKitabın sayı belirttiği yerde saymak için bir daire vardır.",
     "f39": "Allah’ın isimleri ve açıklamaları üç kitaptan, her kitap kendi sırası ve numaralarıyla, Arapça: Kahtânî’nin «Şerhu Esmâillâhi’l-Hüsnâ fî Dav’i’l-Kitâb ve’s-Sünne», Zeccâc’ın «Tefsîru Esmâillâhi’l-Hüsnâ» ve Hattâbî’nin «Şe’nü’d-Duâ» kitabı (isimlerle ilgili bölümü).\nİsimlerin üstünden kitabı veya [dictionary.allBooks] seçeneğini seçin.\nBir isim veya numarasını arayın.\nBir isme basınca açıklaması ve delilleri açılır. Paragrafın altındaki sure adı ayeti mushafta açar.\nİsimlerin altında [names.rest]: önsöz, bölümler ve fetvalar."
   },
   "study": {

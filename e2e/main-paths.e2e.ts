@@ -340,9 +340,9 @@ test('the duas are filtered by where they come from and searched, and an ayah of
 test('the ruqyah keeps its book’s order, plays an ayah in the chosen recitation and counts what the book counts', async ({ page }) => {
   await page.route('**/*.mp3', (route) => route.abort());
   await page.goto('/ar/ruqyah');
-  await expect(page.locator('tj-dua-book ul li')).toHaveCount(19);
+  await expect(page.locator('tj-ruqyah [data-book="qahtani"] li')).toHaveCount(19);
   await page.getByRole('searchbox').fill('السحر');
-  await page.locator('tj-dua-book ul').getByRole('link').first().click();
+  await page.locator('tj-ruqyah [data-book="qahtani"]').getByRole('link').first().click();
   await expect(page).toHaveURL(/\/ar\/ruqyah\/2$/);
   const chapter = page.locator('tj-dua-chapter');
   await expect(chapter.locator('li h2').first()).toBeVisible();
@@ -581,6 +581,48 @@ test('the adhkar are read from two books, one or both, the second under its part
   // The same address without the book's name is a chapter of «حصن المسلم».
   await page.goto('/ar/adhkar/57');
   await expect(page.locator('tj-adhkar-chapter h1')).toBeVisible();
+});
+
+test('the ruqyah is read from two books, one or both, and searched in their texts', { tag: '@content' }, async ({ page }) => {
+  await page.goto('/ar/ruqyah');
+  await page.getByRole('button', { name: 'الطب النبوي' }).click();
+  await expect(page).toHaveURL(/list=tibb/);
+  const book = page.locator('[data-book="tibb"]');
+  await expect(book.locator('details').first()).toBeVisible();
+  await expect(page.locator('tj-ruqyah')).toContainText('CC BY-NC-SA 4.0');
+  // Its chapter keeps the book chosen, and so does the way back.
+  await book.locator('summary').first().click();
+  await book.locator('details[open] a').first().click();
+  const chapter = page.locator('tj-dua-chapter');
+  await expect(chapter).toContainText('ابن قيم الجوزية');
+  await chapter.getByRole('link', { name: 'كل الأبواب' }).click();
+  await expect(page).toHaveURL(/list=tibb/);
+  // One search in both books: a text found opens its chapter in its book.
+  await page.getByRole('button', { name: 'كل الكتب' }).click();
+  await page.getByRole('searchbox').fill('العسل');
+  await expect(page.getByRole('button', { name: /الطب النبوي.*\([٠-٩]+\)/ })).toBeVisible();
+  await page.locator('[data-found] a[href*="list=tibb"]').first().click();
+  await expect(chapter).toContainText('ابن قيم الجوزية');
+});
+
+test('the virtues are read and searched in three sources, one or all', { tag: '@content' }, async ({ page }) => {
+  await page.goto('/ar/virtues');
+  const book = page.locator('[data-book="ibnkathir"]');
+  await expect(book.locator('li')).toHaveCount(31);
+  await expect(page.locator('#hisn > ul > li').first()).toBeVisible();
+  await page.getByRole('searchbox').fill('البقرة');
+  await expect(page.locator('[data-found-hadiths] li a').first()).toBeVisible();
+  await expect(page.locator('[data-found] > li').first()).toBeVisible();
+  // One source: only its texts, and the search stays.
+  await page.getByRole('button', { name: /فضائل القرآن.*ابن كثير/ }).click();
+  await expect(page).toHaveURL(/list=ibnkathir/);
+  await expect(page.locator('#hisn')).toHaveCount(0);
+  await expect(page.locator('[data-found-hadiths]')).toHaveCount(0);
+  await page.locator('[data-found] a[href*="list=ibnkathir"]').first().click();
+  await expect(page).toHaveURL(/\/ar\/virtues\/\d+/);
+  await expect(page.locator('tj-dua-chapter')).toContainText('ابن كثير');
+  await page.locator('tj-dua-chapter').getByRole('link', { name: 'كل الأبواب' }).click();
+  await expect(book.locator('li')).toHaveCount(31);
 });
 
 test('the reciter of the memorisation is chosen on its page and kept', async ({ page }) => {

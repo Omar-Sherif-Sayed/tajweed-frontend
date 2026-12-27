@@ -19,11 +19,11 @@ import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService, TextSection } from '@shared/service/text-display.service';
 import { adhkarPlainText, hasTashkeel } from '@shared/utils/adhkar-text';
 import { localNumber, mushafNumber, reportLink } from '@shared/utils/quran-text';
-import { DUA_SECTIONS, DuaOrigin, isSaid, listedBook, originOf, shownItems } from './dua-items';
+import { DUA_SECTIONS, DuaOrigin, isSaid, listedBook, listOf, originOf, shownItems } from './dua-items';
 
 /**
- * One chapter of the duas (F23), the ruqyah (F38), the Names of Allah (F39) or al-Nawawi's adhkar (F12), as printed: its paragraphs and points as
- * text — those of the Names with a link to each of their ayahs in the reader — and every dua, ayah or dhikr in a card with its takhrij, copy, share and print. An ayah's card plays it in the reciter the visitor chose
+ * One chapter of the duas (F23), the ruqyah (F38), the Names of Allah (F39), al-Nawawi's adhkar (F12) or Ibn Kathir's virtues (F29), as printed: its paragraphs and points as
+ * text — those of the books that explain with a link to each of their ayahs in the reader — and every dua, ayah or dhikr in a card with its takhrij, copy, share and print. An ayah's card plays it in the reciter the visitor chose
  * and opens it in the reader; where the book states a count, a counter. The chapter of the duas has a search and a
  * filter: from the Quran, from the Sunnah (the author, 2026-11-20). In the adhkar every numbered hadith has its card.
  */
@@ -78,7 +78,10 @@ export class DuaChapterComponent {
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
   /** Whose tashkeel the visitor shows or hides here. */
-  protected readonly section = computed<TextSection>(() => (this.path() === 'adhkar' ? 'adhkar' : 'duas'));
+  protected readonly section = computed<TextSection>(() => {
+    const path = this.path();
+    return path === 'adhkar' || path === 'virtues' ? path : 'duas';
+  });
 
   /** Whether the texts show their tashkeel. */
   protected readonly shown = computed(() => this.display.shown(this.section()));
@@ -92,8 +95,11 @@ export class DuaChapterComponent {
   /** The section's path. */
   protected readonly path = computed(() => DUA_SECTIONS[this.book()].path);
 
-  /** Whether this is a book of the Names: an explanation, with no words to be said. */
-  protected readonly explains = computed(() => this.path() === 'names');
+  /** Whether the book explains — the Names, «الطب النبوي», the virtues — and is not a list of words to be said. */
+  protected readonly explains = computed(() => this.path() === 'names' || ['TIBB_NABAWI', 'FADAIL_QURAN'].includes(this.code()));
+
+  /** Whether its text is from the OpenITI corpus. */
+  protected readonly openiti = computed(() => listOf(this.code()) !== null);
 
   /** The book shown. */
   private readonly code = computed(() => listedBook(this.book(), this.list()) ?? this.book());

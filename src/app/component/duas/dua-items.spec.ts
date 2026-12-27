@@ -1,5 +1,5 @@
-import { DtoDuaItem } from '@shared/schema/response/dua';
-import { chapterParts, isSaid, listedBook, originOf, shownItems, shownNames } from './dua-items';
+import { DtoDuaBook, DtoDuaItem } from '@shared/schema/response/dua';
+import { booksBeside, chapterParts, HISN, isSaid, listedBook, listOf, NAME_BOOKS, originOf, shownItems, shownNames } from './dua-items';
 
 /**
  * An item (placeholder words, not the book's).
@@ -33,6 +33,15 @@ describe('dua items', () => {
     expect(listedBook('RUQYAH_KITAB_SUNNAH', 'zajjaj')).toBeUndefined();
     expect(listedBook('ADHKAR_NAWAWI', 'nawawi')).toBe('ADHKAR_NAWAWI');
     expect(listedBook('ADHKAR_NAWAWI', 'zajjaj')).toBeUndefined();
+    expect(listedBook('RUQYAH_KITAB_SUNNAH', 'tibb')).toBe('TIBB_NABAWI');
+    expect(listedBook('FADAIL_QURAN', 'ibnkathir')).toBe('FADAIL_QURAN');
+  });
+
+  it('knows a book beside a section’s first one by its name in the address, and shows only those the backend has', () => {
+    expect(['TIBB_NABAWI', 'RUQYAH_KITAB_SUNNAH', HISN].map(listOf)).toEqual(['tibb', null, null]);
+    const book = { source: { code: 'ASMA_KHATTABI' } } as DtoDuaBook;
+    expect(booksBeside(NAME_BOOKS, [book])).toEqual([{ list: 'khattabi', book }]);
+    expect(booksBeside(NAME_BOOKS, undefined)).toEqual([]);
   });
 
   it('puts the chapters under their parts, and finds them by their title or their part’s', () => {

@@ -534,6 +534,9 @@
     "previousChapter": "Capítulo anterior",
     "all": "Todos os capítulos"
   },
+  "books": {
+    "searchAll": "Pesquisar um capítulo, ou uma palavra nos livros"
+  },
   "text": {
     "tashkeel": "Vogais (tashkil)",
     "keptQuran": "Vogais mantidas: contém palavras do Alcorão.",
@@ -608,7 +611,7 @@
     "f31": "Divide o mushaf pelos dias que escolher.\nEscolha o número de dias e toque em [khatma.start].\nTodos os dias: [khatma.open], leia, e depois [khatma.read].",
     "f32": "As suas próprias notas sobre os versículos, só no seu dispositivo.\nToque num versículo e depois em [notes.add]. Todas as suas notas estão nesta secção.",
     "f13": "Os hadiths do Profeta ﷺ com a sua fonte.\nEm [hadith.tabEncyclopedia] escolha uma categoria e um hadith para ler o texto, o grau e a explicação.\nEm [hadith.tabCollections] escolha a coleção e depois o livro.\nEntre elas estão a Muwatta do imã Malik e os Sunan de al-Darimi, em árabe.\n[hadith.searchAll].",
-    "f29": "Os méritos da oração, das suratas e do dhikr, só de hadiths autênticos.\nToque num tema para ver os seus hadiths, e num hadith para o ler inteiro.",
+    "f29": "Os méritos de três fontes, tal como são: os hadiths autênticos da Enciclopédia dos Hadiths Proféticos, «Fada’il al-Quran» de Ibn Kathir (em árabe) e o que «Hisn al-Muslim» menciona.\nEm cima escolha a fonte, ou [dictionary.allBooks].\nToque num tema para ver os seus hadiths, ou num capítulo do livro de Ibn Kathir para o ler.\nEscreva uma palavra: é procurada nas fontes mostradas.",
     "f52": "Dicionários do árabe e livros sobre as palavras raras do Alcorão e do hadith, tal como os seus autores os escreveram.\nEscreva uma raiz, uma palavra ou uma frase, com ou sem tashkil, e toque em [common.search].\nPesquise em todos os livros, num tipo, ou com [dictionary.choose].\n[dictionary.browse]: escolha uma letra e depois uma raiz.\nA entrada mostra os versículos com a sua raiz: toque num para o abrir.",
     "f41": "Suratas curtas para ouvir e repetir, e as letras árabes.\nEscolha o recitador e toque numa surata.",
     "f42": "Calcula o zakat do dinheiro e das poupanças.\nEscreva os preços de hoje do ouro e da prata, e depois o que tem.\nO resultado aparece sob o nome de cada entidade de fatwas, com as suas fatwas.",
@@ -620,7 +623,7 @@
     "f15": "O programador da aplicação, a sua versão e as fontes do seu conteúdo.\nA página [how.title] explica-o com desenhos e números.",
     "f53": "Esta página: todas as secções explicadas.",
     "f23": "As súplicas do Alcorão e da Sunna do livro «ad-Dua min al-Kitab was-Sunnah», como impresso, em árabe.\nEscolha [d6_from_quran] ou [d6_from_sunnah], ou abra um capítulo do livro.\nProcure uma súplica por palavra ou por número.\nNo cartão de um versículo: um botão reproduz-o com o recitador escolhido, e o nome da surata abre-o no mushaf.",
-    "f38": "Os capítulos de «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah», como impresso, na ordem do livro, em árabe.\nEscolha um capítulo, ou procure-o.\nNo cartão de um versículo: um botão reproduz-o com o recitador escolhido, e o nome da surata abre-o no mushaf.\nOnde o livro indica um número, há um círculo para contar.",
+    "f38": "A ruqyah e a medicina de dois livros, tal como são, em árabe: «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah» de al-Qahtani e «at-Tibb an-Nabawi» de Ibn al-Qayyim.\nAcima dos capítulos escolha o livro, ou [dictionary.allBooks]. Os capítulos de «at-Tibb an-Nabawi» estão dentro das suas partes: toque numa parte para a abrir.\nEscreva uma palavra: aparecem os capítulos que a contêm e depois os próprios textos.\nNo cartão de um versículo: um botão reproduz-o com o recitador escolhido, e o nome da surata abre-o no mushaf.\nOnde o livro indica um número, há um círculo para contar.",
     "f39": "Os Nomes de Allah e a sua explicação em três livros, cada um com a sua ordem e os seus números, em árabe: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» de al-Qahtani, «Tafsir Asma’ Allah al-Husna» de az-Zajjaj e «Sha’n ad-Du‘a’» de al-Khattabi (a parte sobre os Nomes).\nAcima dos Nomes escolha o livro, ou [dictionary.allBooks].\nProcure um Nome, ou o seu número.\nToque num Nome para ler a explicação e as provas. Sob um parágrafo, o nome da surata abre o versículo no mushaf.\nAbaixo dos Nomes, [names.rest]: a introdução, os capítulos e as fatwas."
   },
   "study": {

@@ -1,4 +1,4 @@
-import { DtoDuaChapterSummary, DtoDuaItem, DtoDuaName, DuaBookCode } from '@shared/schema/response/dua';
+import { DtoDuaBook, DtoDuaChapterSummary, DtoDuaItem, DtoDuaName, DuaBookCode } from '@shared/schema/response/dua';
 import { adhkarPlainText } from '@shared/utils/adhkar-text';
 import { matchesSearch } from '@shared/utils/search-key';
 
@@ -18,6 +18,8 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
   ASMA_ZAJJAJ: { path: 'names', title: 'feature.f39' },
   ASMA_KHATTABI: { path: 'names', title: 'feature.f39' },
   ADHKAR_NAWAWI: { path: 'adhkar', title: 'feature.f12' },
+  TIBB_NABAWI: { path: 'ruqyah', title: 'feature.f38' },
+  FADAIL_QURAN: { path: 'virtues', title: 'nav.virtues' },
 };
 
 /** The books that explain the Names beside the first one, by their name in the address (`?list=`), in the order they are shown. */
@@ -31,6 +33,62 @@ export const ADHKAR_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   nawawi: 'ADHKAR_NAWAWI',
 };
 
+/** The books of ruqyah and medicine beside al-Qahtani's, by their name in the address (`?list=`). */
+export const RUQYAH_BOOKS: Readonly<Record<string, DuaBookCode>> = {
+  tibb: 'TIBB_NABAWI',
+};
+
+/** The books of virtues beside HadeethEnc and «حصن المسلم», by their name in the address (`?list=`). */
+export const VIRTUE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
+  ibnkathir: 'FADAIL_QURAN',
+};
+
+/** «حصن المسلم» in the backend's search. */
+export const HISN = 'HISN_ALMUSLIM';
+
+/** Every book that stands beside a section's first one: their texts are from the OpenITI corpus. */
+const BESIDE: Readonly<Record<string, DuaBookCode>> = { ...NAME_BOOKS, ...ADHKAR_BOOKS, ...RUQYAH_BOOKS, ...VIRTUE_BOOKS };
+
+/**
+ * The name in the address (`?list=`) of a book that stands beside a section's first one.
+ *
+ * @param code the book's code
+ * @returns the name, or `null` for a section's first book
+ */
+export function listOf(code: string): string | null {
+  return Object.keys(BESIDE).find((l) => BESIDE[l] === code) ?? null;
+}
+
+/** A book beside a section's first one, with its name in the address. */
+export interface ListedBook {
+  /** Its name in the address. */
+  readonly list: string;
+  /** The book. */
+  readonly book: DtoDuaBook;
+}
+
+/**
+ * The books of a section that the backend has, in the order they are shown.
+ *
+ * @param names the section's books by their name in the address
+ * @param books the backend's books, when they are read
+ * @returns those there are
+ */
+export function booksBeside(names: Readonly<Record<string, DuaBookCode>>, books: readonly DtoDuaBook[] | undefined): readonly ListedBook[] {
+  return Object.entries(names).flatMap(([list, code]) => {
+    const book = books?.find((b) => b.source.code === code);
+    return book ? [{ list, book }] : [];
+  });
+}
+
+/** The books an address can name, by the book of its route. */
+const LISTED: Readonly<Partial<Record<DuaBookCode, Readonly<Record<string, DuaBookCode>>>>> = {
+  ASMA_SHARH: NAME_BOOKS,
+  ADHKAR_NAWAWI: ADHKAR_BOOKS,
+  RUQYAH_KITAB_SUNNAH: RUQYAH_BOOKS,
+  FADAIL_QURAN: VIRTUE_BOOKS,
+};
+
 /**
  * The book of a section that the address asks for by its name.
  *
@@ -39,7 +97,7 @@ export const ADHKAR_BOOKS: Readonly<Record<string, DuaBookCode>> = {
  * @returns the book, or `undefined` when the section has none of that name
  */
 export function listedBook(book: DuaBookCode, list: string | undefined): DuaBookCode | undefined {
-  const books = book === 'ASMA_SHARH' ? NAME_BOOKS : book === 'ADHKAR_NAWAWI' ? ADHKAR_BOOKS : {};
+  const books = LISTED[book] ?? {};
   return list !== undefined && Object.hasOwn(books, list) ? books[list] : undefined;
 }
 

@@ -1,10 +1,6 @@
 <h1 class="design-title">{{ 'feature.f12' | translate }}</h1>
 
-@if (chapters.isPending()) {
-  <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-} @else if (chapters.isError()) {
-  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
-} @else if (chapters.data(); as d) {
+@if (chapters.data(); as d) {
   @if (!chosen()) {
     <p class="design-sub"><bdi lang="ar">«{{ d.source.title }}» — {{ d.source.author }}</bdi></p>
   } @else if (chosen() !== 'all') {
@@ -17,35 +13,28 @@
   }
 
   @if (options().length) {
-    <div class="mt-3 flex flex-wrap gap-2" role="group" [attr.aria-label]="'dictionary.books' | translate">
-      @for (o of options(); track o.list) {
-        <tj-button [selected]="chosen() === o.list" (pressed)="choose(o.list)">
-          @if (o.title) {
-            <bdi lang="ar">{{ o.title }}</bdi>
-          } @else {
-            {{ 'dictionary.allBooks' | translate }}
-          }
-          @if (o.found !== null) {
-            <span class="ms-1 text-sm">({{ num(o.found) }})</span>
-          }
-        </tj-button>
-      }
-    </div>
+    <tj-book-options [attr.aria-label]="'dictionary.books' | translate" [options]="options()" [chosen]="chosen()" (choose)="choose($event)" />
   }
+}
 
-  <div class="mt-3 flex flex-wrap items-center gap-3">
-    <tj-text-field
-      type="search"
-      icon="search"
-      class="min-w-0 grow basis-60"
-      [label]="'adhkar.searchAll' | translate"
-      [placeholder]="'adhkar.searchAll' | translate"
-      [value]="query()"
-      (valueChange)="query.set($event)"
-    />
-    <a [routerLink]="['/', lang(), 'virtues']" class="design-chip">{{ 'adhkar.virtues' | translate }}</a>
-  </div>
+<div class="mt-3 flex flex-wrap items-center gap-3">
+  <tj-text-field
+    type="search"
+    icon="search"
+    class="min-w-0 grow basis-60"
+    [label]="'adhkar.searchAll' | translate"
+    [placeholder]="'adhkar.searchAll' | translate"
+    [value]="search.query()"
+    (valueChange)="search.query.set($event)"
+  />
+  <a [routerLink]="['/', lang(), 'virtues']" class="design-chip">{{ 'adhkar.virtues' | translate }}</a>
+</div>
 
+@if (chapters.isPending()) {
+  <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (chapters.isError()) {
+  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (chapters.data(); as d) {
   @if (hisn()) {
     @if (chosen() === 'all') {
       <h2 class="design-section" lang="ar">{{ d.source.title }}</h2>
@@ -71,60 +60,10 @@
     @if (chosen() === 'all') {
       <h2 class="design-section" lang="ar">{{ o.book.source.title }}</h2>
     }
-    <div class="mt-4 space-y-3" [attr.data-book]="o.list">
-      @for (p of o.parts; track p.chapters[0].number) {
-        @if (p.title) {
-          <details class="rounded-2xl border border-border bg-surface px-4 py-3" [open]="!!query().trim()">
-            <summary class="cursor-pointer font-bold text-ink" lang="ar" dir="rtl">{{ p.title }} <span class="text-sm font-normal text-muted">({{ num(p.chapters.length) }})</span></summary>
-            <ng-container [ngTemplateOutlet]="rows" [ngTemplateOutletContext]="{ $implicit: p.chapters, list: o.list }" />
-          </details>
-        } @else {
-          <ng-container [ngTemplateOutlet]="rows" [ngTemplateOutletContext]="{ $implicit: p.chapters, list: o.list }" />
-        }
-      } @empty {
-        <p class="text-sm text-muted">{{ 'common.noMatch' | translate }}</p>
-      }
-    </div>
+    <tj-book-chapters [book]="o.book" [list]="o.list" path="adhkar" [query]="search.query()" />
   }
 
-  @if (searched()) {
-    <section [attr.aria-label]="'common.search' | translate">
-      @if (found.isPending()) {
-        <p class="mt-6 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-      } @else if (found.isError()) {
-        <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
-      } @else if (first(); as f) {
-        <h2 class="design-section" role="status">{{ (f.total ? 'search.results' : 'search.noResults') | translate: { n: num(f.total) } }}</h2>
-        <ol class="space-y-4" data-found>
-          @for (page of found.data()?.pages ?? []; track page.page) {
-            @for (h of page.hits; track $index) {
-              <li data-print-card class="rounded-2xl border border-border bg-surface p-4 sm:p-6">
-                <div class="mb-2 flex flex-wrap items-center gap-x-3 border-b border-border pb-1">
-                  @if (h.number !== null) {
-                    <span class="design-number">{{ num(h.number) }}</span>
-                  }
-                  @if (h.page !== null) {
-                    <span class="text-sm text-muted">{{ 'dua.page' | translate: { n: num(h.page) } }}</span>
-                  }
-                  <tj-text-toolbar class="ms-auto" section="adhkar" tools="card" [text]="copyText(h)" [source]="copySource(h)" />
-                </div>
-                <p class="mb-2" lang="ar" dir="rtl">
-                  <a [routerLink]="['/', lang(), 'adhkar', h.chapter]" [queryParams]="place(h)" class="font-bold text-ink underline">{{ h.chapterTitle }}</a>
-                  @if (chosen() === 'all') {
-                    <span class="design-meta block">{{ bookTitle(h) }}</span>
-                  }
-                </p>
-                <div [style.zoom]="display.scale()"><tj-adhkar-text [body]="h.body" size="base" [tashkeel]="display.shown('adhkar')" [query]="searched()" /></div>
-              </li>
-            }
-          }
-        </ol>
-        @if (found.hasNextPage()) {
-          <tj-button class="mt-5 block" [disabled]="found.isFetchingNextPage()" (pressed)="found.fetchNextPage()">{{ 'search.more' | translate }}</tj-button>
-        }
-      }
-    </section>
-  }
+  <tj-book-found [search]="search" path="adhkar" section="adhkar" [named]="chosen() === 'all'" />
 
   @if (hisn()) {
     <section>
@@ -138,24 +77,6 @@
     </section>
   }
   @for (o of shownOthers(); track o.list) {
-    <section>
-      <h2 class="design-section">{{ 'dua.book' | translate }}</h2>
-      <p lang="ar" dir="rtl">«{{ o.book.source.title }}» — {{ o.book.source.author }}، {{ o.book.source.edition }}</p>
-      <p class="mt-3"><a [href]="o.book.source.sourceUrl" rel="noopener" target="_blank" class="design-chip">{{ 'dua.onShamela' | translate }}</a></p>
-      <p class="mt-4 text-sm text-muted">{{ 'names.openiti' | translate }}</p>
-    </section>
+    <tj-book-source [source]="o.book.source" />
   }
 }
-
-<ng-template #rows let-chapters let-list="list">
-  <ul class="design-grid mt-3">
-    @for (c of chapters; track c.number) {
-      <li>
-        <a [routerLink]="['/', lang(), 'adhkar', c.number]" [queryParams]="{ list }" class="design-row h-full">
-          <span class="design-name min-w-0 flex-1" lang="ar" dir="rtl">{{ c.title }}</span>
-          <span class="design-meta">{{ 'dua.page' | translate: { n: num(c.page) } }}</span>
-        </a>
-      </li>
-    }
-  </ul>
-</ng-template>
