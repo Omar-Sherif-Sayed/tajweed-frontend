@@ -99,7 +99,9 @@
     "copied": "Disalin",
     "to": "Hingga ayat",
     "removeMarker": "Buang penanda",
-    "share": "Kongsi sebagai teks"
+    "share": "Kongsi sebagai teks",
+    "only": "Ayat ini sahaja",
+    "toSurahEnd": "Hingga akhir surah"
   },
   "markers": {
     "title": "Penanda ayat",
@@ -592,7 +594,7 @@
     "f16": "Mencari perkataan, surah atau ayat.\nTulis perkataan dengan atau tanpa baris, nama surah, atau nombor ayat seperti 2:255.\nTekan [search.openAyah] untuk membacanya di tempatnya.",
     "f5": "Tafsir sesuatu ayat, setiap satu di bawah nama kitab dan pengarangnya.\nTekan ayat dalam mushaf, kemudian [actions.allTafsirs].",
     "f25": "Warnakan ayat untuk kembali kepadanya: untuk ulang kaji, hafazan atau tadabur.\nTekan ayat, kemudian pilih warna di [markers.title].\n[actions.removeMarker] mengembalikannya seperti asal.",
-    "f26": "Semua yang boleh dibuat dengan sesuatu ayat, di satu tempat.\nTekan mana-mana ayat dalam mushaf: warnakan, dengar bersama ayat selepasnya dengan ulangan daripada qari pilihan anda, salin, baca tafsir dan makna perkataannya, atau tulis nota.",
+    "f26": "Semua yang boleh dibuat dengan sesuatu ayat, di satu tempat.\nTekan mana-mana ayat dalam mushaf: warnakan, dengar bersama ayat selepasnya dengan ulangan daripada qari pilihan anda, salin, baca tafsir dan makna perkataannya, atau tulis nota.\nUntuk mendengar, pilih: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
     "f33": "Menghantar teks ayat dengan surah dan nombornya.\nTekan ayat, kemudian [actions.share]. Jika peranti anda tidak boleh berkongsi, teks disalin untuk ditampal.",
     "f34": "Menerangkan perkataan sukar dalam ayat daripada dua kitab yang dinamakan, dalam bahasa Arab.\nTekan ayat, kemudian [dictionary.words]: makna daripada kedua-dua kitab muncul di bawah perkataan, dan nama kitab melipatnya.\nTekan perkataan untuk membuka akar katanya dalam kamus.",
     "f3": "Dengar al-Quran daripada ramai qari.\nTekan nama qari: bacaannya terbuka, pilih satu. Kemudian pilih surah dan tekan [common.play].\nPilih satu surah, beberapa ayat, atau terus hingga akhir mushaf, dan bilangan ulangan.\nPada bar di bawah, gerakkan kedudukan pada gelombang; [player.toAyah] membawa anda ke ayat yang sedang dibaca.",

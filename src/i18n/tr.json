@@ -99,7 +99,9 @@
     "copied": "Kopyalandı",
     "to": "Bitiş ayeti",
     "removeMarker": "İşareti kaldır",
-    "share": "Metin olarak paylaş"
+    "share": "Metin olarak paylaş",
+    "only": "Yalnızca bu ayet",
+    "toSurahEnd": "Surenin sonuna kadar"
   },
   "markers": {
     "title": "Ayet işaretleri",
@@ -592,7 +594,7 @@
     "f16": "Bir kelimeyi, sureyi veya ayeti bulur.\nHarekeli veya harekesiz bir kelime, sure adı ya da 2:255 gibi bir ayet numarası yazın.\nYerinde okumak için [search.openAyah] düğmesine basın.",
     "f5": "Bir ayetin tefsirleri, her biri kitabının ve müellifinin adı altında.\nMushafta ayete, sonra [actions.allTafsirs] düğmesine basın.",
     "f25": "Tekrar, ezber veya tefekkür için dönmek istediğiniz ayeti renklendirin.\nAyete basın, sonra [markers.title] altından bir renk seçin.\n[actions.removeMarker] ayeti eski hâline getirir.",
-    "f26": "Bir ayetle yapabileceğiniz her şey tek yerde.\nMushafta herhangi bir ayete basın: renklendirin, sonrakilerle birlikte seçtiğiniz kariden tekrarlı dinleyin, kopyalayın, tefsirlerini ve kelimelerinin anlamlarını okuyun veya not yazın.",
+    "f26": "Bir ayetle yapabileceğiniz her şey tek yerde.\nMushafta herhangi bir ayete basın: renklendirin, sonrakilerle birlikte seçtiğiniz kariden tekrarlı dinleyin, kopyalayın, tefsirlerini ve kelimelerinin anlamlarını okuyun veya not yazın.\nDinlemek için seçin: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
     "f33": "Ayetin metnini suresi ve numarasıyla gönderir.\nAyete, sonra [actions.share] düğmesine basın. Cihazınız paylaşamıyorsa metin yapıştırmanız için kopyalanır.",
     "f34": "Ayetin zor kelimelerini adı belirtilen iki kitaptan, Arapça olarak açıklar.\nAyete, sonra [dictionary.words] düğmesine basın: iki kitabın anlamları kelimelerin altında çıkar, kitabın adı onu kapatır.\nBir kelimeye basınca kökü sözlükte açılır.",
     "f3": "Kur’an’ı pek çok kariden dinleyin.\nBir karinin adına basın: tilavetleri açılır, birini seçin. Sonra sureyi seçip [common.play] düğmesine basın.\nTek sure, ayet aralığı veya mushafın sonuna kadar devam etmeyi ve tekrar sayısını seçin.\nAlttaki çubukta dalga üzerinde ilerleyin; [player.toAyah] sizi okunan ayete götürür.",

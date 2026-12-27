@@ -99,7 +99,9 @@
     "copied": "Disalin",
     "to": "Sampai ayat",
     "removeMarker": "Hapus penanda",
-    "share": "Bagikan sebagai teks"
+    "share": "Bagikan sebagai teks",
+    "only": "Ayat ini saja",
+    "toSurahEnd": "Sampai akhir surah"
   },
   "markers": {
     "title": "Penanda ayat",
@@ -592,7 +594,7 @@
     "f16": "Menemukan kata, surah, atau ayat.\nTulis kata dengan atau tanpa harakat, nama surah, atau nomor ayat seperti 2:255.\nTekan [search.openAyah] untuk membacanya di tempatnya.",
     "f5": "Tafsir sebuah ayat, masing-masing di bawah nama kitab dan penulisnya.\nTekan ayat di mushaf, lalu [actions.allTafsirs].",
     "f25": "Warnai ayat agar mudah kembali kepadanya: untuk murajaah, hafalan, atau tadabur.\nTekan ayat, lalu pilih warna di [markers.title].\n[actions.removeMarker] mengembalikannya seperti semula.",
-    "f26": "Semua yang bisa dilakukan dengan sebuah ayat, di satu tempat.\nTekan ayat mana pun di mushaf: warnai, dengarkan bersama ayat berikutnya dengan pengulangan dari qari pilihan Anda, salin, baca tafsir dan arti kata-katanya, atau tulis catatan.",
+    "f26": "Semua yang bisa dilakukan dengan sebuah ayat, di satu tempat.\nTekan ayat mana pun di mushaf: warnai, dengarkan bersama ayat berikutnya dengan pengulangan dari qari pilihan Anda, salin, baca tafsir dan arti kata-katanya, atau tulis catatan.\nUntuk mendengarkan, pilih: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
     "f33": "Mengirim teks ayat beserta surah dan nomornya.\nTekan ayat, lalu [actions.share]. Jika perangkat Anda tidak bisa berbagi, teksnya disalin untuk ditempelkan.",
     "f34": "Menjelaskan kata-kata sulit sebuah ayat dari dua kitab yang disebutkan namanya, dalam bahasa Arab.\nTekan ayat, lalu [dictionary.words]: arti dari kedua kitab muncul di bawah kata-kata, dan nama kitab melipatnya.\nTekan sebuah kata untuk membuka akarnya di kamus.",
     "f3": "Dengarkan Al-Qur’an dari banyak qari.\nTekan nama qari: tilawahnya terbuka, pilih salah satu. Lalu pilih surah dan tekan [common.play].\nPilih satu surah, sejumlah ayat, atau terus sampai akhir mushaf, dan berapa kali diulang.\nDi bilah bawah, geser posisi pada gelombang; [player.toAyah] membawa Anda ke ayat yang sedang dibaca.",

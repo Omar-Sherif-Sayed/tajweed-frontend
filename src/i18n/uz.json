@@ -99,7 +99,9 @@
     "copied": "Nusxalandi",
     "to": "Oyatgacha",
     "removeMarker": "Belgini olib tashlash",
-    "share": "Matn sifatida ulashish"
+    "share": "Matn sifatida ulashish",
+    "only": "Faqat shu oyat",
+    "toSurahEnd": "Sura oxirigacha"
   },
   "markers": {
     "title": "Oyat belgilari",
@@ -592,7 +594,7 @@
     "f16": "Soʻz, sura yoki oyatni topadi.\nHarakatli yoki harakatsiz soʻzni, sura nomini yoki 2:255 kabi oyat raqamini yozing.\nOʻz joyida oʻqish uchun [search.openAyah] tugmasini bosing.",
     "f5": "Oyat tafsirlari, har biri oʻz kitobi va muallifi nomi ostida.\nMushafda oyatni, soʻng [actions.allTafsirs] tugmasini bosing.",
     "f25": "Takrorlash, yodlash yoki tafakkur uchun qaytmoqchi boʻlgan oyatni ranglang.\nOyatni bosing, soʻng [markers.title] ostidan rang tanlang.\n[actions.removeMarker] uni avvalgi holiga qaytaradi.",
-    "f26": "Oyat bilan qilish mumkin boʻlgan hamma ish bir joyda.\nMushafdagi istalgan oyatni bosing: ranglang, keyingilari bilan oʻzingiz tanlagan qoridan takrorlab tinglang, nusxa oling, tafsirlari va soʻzlarining maʼnolarini oʻqing yoki qayd yozing.",
+    "f26": "Oyat bilan qilish mumkin boʻlgan hamma ish bir joyda.\nMushafdagi istalgan oyatni bosing: ranglang, keyingilari bilan oʻzingiz tanlagan qoridan takrorlab tinglang, nusxa oling, tafsirlari va soʻzlarining maʼnolarini oʻqing yoki qayd yozing.\nTinglash uchun tanlang: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
     "f33": "Oyat matnini surasi va raqami bilan yuboradi.\nOyatni, soʻng [actions.share] tugmasini bosing. Qurilmangiz ulasha olmasa, matn joylashtirishingiz uchun nusxalanadi.",
     "f34": "Oyatdagi qiyin soʻzlarni nomi aytilgan ikki kitobdan arab tilida tushuntiradi.\nOyatni, soʻng [dictionary.words] tugmasini bosing: ikkala kitobdagi maʼnolar soʻzlar ostida chiqadi, kitob nomi esa uni yigʻadi.\nSoʻzni bossangiz, uning oʻzagi lugʻatda ochiladi.",
     "f3": "Qurʼonni koʻplab qorilardan tinglang.\nQorining ismini bosing: tilovatlari ochiladi, birini tanlang. Soʻng surani tanlab, [common.play] tugmasini bosing.\nBitta sura, oyatlar oraligʻi yoki mushaf oxirigacha davom etishni va takrorlar sonini tanlang.\nPastdagi panelda toʻlqin boʻylab suring; [player.toAyah] sizni oʻqilayotgan oyatga olib boradi.",

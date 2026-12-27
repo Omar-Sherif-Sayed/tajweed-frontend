@@ -99,7 +99,9 @@
     "copied": "Copiado",
     "to": "Até o versículo",
     "removeMarker": "Remover o marcador",
-    "share": "Partilhar como texto"
+    "share": "Partilhar como texto",
+    "only": "Só este versículo",
+    "toSurahEnd": "Até ao fim da surata"
   },
   "markers": {
     "title": "Marcadores de versículos",
@@ -592,7 +594,7 @@
     "f16": "Encontra uma palavra, uma surata ou um versículo.\nEscreva uma palavra com ou sem tashkil, o nome de uma surata ou o número de um versículo como 2:255.\nToque em [search.openAyah] para o ler no seu lugar.",
     "f5": "Os tafsires de um versículo, cada um sob o nome do seu livro e autor.\nToque no versículo no mushaf e depois em [actions.allTafsirs].",
     "f25": "Pinte um versículo para voltar a ele: para rever, memorizar ou refletir.\nToque no versículo e escolha uma cor em [markers.title].\n[actions.removeMarker] deixa-o como estava.",
-    "f26": "Tudo o que pode fazer com um versículo, num só lugar.\nToque em qualquer versículo do mushaf: pinte-o, ouça-o com os seguintes e com repetição pelo recitador que escolher, copie-o, leia os seus tafsires e o significado das suas palavras, ou escreva uma nota.",
+    "f26": "Tudo o que pode fazer com um versículo, num só lugar.\nToque em qualquer versículo do mushaf: pinte-o, ouça-o com os seguintes e com repetição pelo recitador que escolher, copie-o, leia os seus tafsires e o significado das suas palavras, ou escreva uma nota.\nPara ouvir, escolha: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
     "f33": "Envia o texto de um versículo com a sua surata e número.\nToque no versículo e depois em [actions.share]. Se o seu dispositivo não permitir partilhar, o texto é copiado para o colar.",
     "f34": "Explica as palavras difíceis de um versículo segundo dois livros nomeados, em árabe.\nToque no versículo e depois em [dictionary.words]: os significados dos dois livros aparecem sob as palavras, e o nome de um livro recolhe-o.\nToque numa palavra para abrir a sua raiz no dicionário.",
     "f3": "Ouça o Alcorão por muitos recitadores.\nToque no nome de um recitador: abrem-se as suas recitações e escolhe uma. Depois escolha a surata e toque em [common.play].\nEscolha uma surata, um grupo de versículos ou continuar até ao fim do mushaf, e quantas vezes repetir.\nNa barra de baixo, mova-se pela onda; [player.toAyah] leva-o ao versículo recitado.",

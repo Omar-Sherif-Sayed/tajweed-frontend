@@ -99,7 +99,9 @@
     "copied": "An kwafa",
     "to": "Zuwa aya",
     "removeMarker": "Cire alama",
-    "share": "Raba a matsayin rubutu"
+    "share": "Raba a matsayin rubutu",
+    "only": "Wannan aya kaɗai",
+    "toSurahEnd": "Har ƙarshen sura"
   },
   "markers": {
     "title": "Alamomin aya",
@@ -592,7 +594,7 @@
     "f16": "Yana nemo kalma, sura ko aya.\nRubuta kalma mai wasali ko marar wasali, sunan sura, ko lambar aya kamar 2:255.\nDanna [search.openAyah] don karanta ta a wurinta.",
     "f5": "Tafsiran aya, kowanne a ƙarƙashin sunan littafinsa da marubucinsa.\nDanna aya a mushafi, sannan [actions.allTafsirs].",
     "f25": "Sa wa aya launi don ka koma gare ta: don bita, hadda ko tunani.\nDanna aya, sannan zaɓi launi a ƙarƙashin [markers.title].\n[actions.removeMarker] yana mayar da ita yadda take.",
-    "f26": "Duk abin da za ka iya yi da aya, a wuri ɗaya.\nDanna kowace aya a mushafi: sa mata launi, saurare ta tare da masu bi da maimaitawa daga makarancin da ka zaɓa, kwafe ta, karanta tafsiranta da ma’anonin kalmominta, ko rubuta bayani.",
+    "f26": "Duk abin da za ka iya yi da aya, a wuri ɗaya.\nDanna kowace aya a mushafi: sa mata launi, saurare ta tare da masu bi da maimaitawa daga makarancin da ka zaɓa, kwafe ta, karanta tafsiranta da ma’anonin kalmominta, ko rubuta bayani.\nDon saurare, zaɓi: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
     "f33": "Yana aika rubutun aya tare da surarta da lambarta.\nDanna aya, sannan [actions.share]. Idan na’urarka ba ta iya rabawa, ana kwafe rubutun don ka liƙa shi.",
     "f34": "Yana bayyana kalmomin aya masu wuya daga littattafai biyu da aka ambata, da Larabci.\nDanna aya, sannan [dictionary.words]: ma’anonin littattafan biyu suna fitowa a ƙarƙashin kalmomin, kuma sunan littafi yana naɗe shi.\nDanna kowace kalma don buɗe tushenta a ƙamus.",
     "f3": "Saurari Alƙur’ani daga makaranta masu yawa.\nDanna sunan makaranci: karatunsa za su buɗe, zaɓi ɗaya. Sannan zaɓi sura ka danna [common.play].\nZaɓi sura ɗaya, wasu ayoyi, ko ci gaba har ƙarshen mushafi, da yawan maimaitawa.\nA sandar ƙasa, matsa a kan igiyar sauti; [player.toAyah] yana kai ka ga ayar da ake karantawa.",

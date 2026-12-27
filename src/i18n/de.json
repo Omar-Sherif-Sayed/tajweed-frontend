@@ -99,7 +99,9 @@
     "copied": "Kopiert",
     "to": "Bis Vers",
     "removeMarker": "Markierung entfernen",
-    "share": "Als Text teilen"
+    "share": "Als Text teilen",
+    "only": "Nur diesen Vers",
+    "toSurahEnd": "Bis zum Ende der Sure"
   },
   "markers": {
     "title": "Vers-Markierungen",
@@ -592,7 +594,7 @@
     "f16": "Findet ein Wort, eine Sure oder einen Vers.\nSchreiben Sie ein Wort mit oder ohne Taschkil, den Namen einer Sure oder eine Versnummer wie 2:255.\nDrücken Sie [search.openAyah], um den Vers an seiner Stelle zu lesen.",
     "f5": "Die Tafsire eines Verses, jeder unter dem Namen seines Buches und Verfassers.\nDrücken Sie im Mushaf auf den Vers, dann auf [actions.allTafsirs].",
     "f25": "Färben Sie einen Vers, um zu ihm zurückzukehren: zum Wiederholen, Auswendiglernen oder Nachdenken.\nDrücken Sie auf den Vers und wählen Sie unter [markers.title] eine Farbe.\n[actions.removeMarker] stellt ihn wieder her.",
-    "f26": "Alles, was Sie mit einem Vers tun können, an einem Ort.\nDrücken Sie auf einen Vers im Mushaf: färben, mit den folgenden Versen und mit Wiederholung vom Rezitator Ihrer Wahl anhören, kopieren, seine Tafsire und Wortbedeutungen lesen oder eine Notiz schreiben.",
+    "f26": "Alles, was Sie mit einem Vers tun können, an einem Ort.\nDrücken Sie auf einen Vers im Mushaf: färben, mit den folgenden Versen und mit Wiederholung vom Rezitator Ihrer Wahl anhören, kopieren, seine Tafsire und Wortbedeutungen lesen oder eine Notiz schreiben.\nZum Anhören wählen Sie: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
     "f33": "Sendet den Text eines Verses mit Sure und Nummer.\nDrücken Sie auf den Vers, dann auf [actions.share]. Kann Ihr Gerät nicht teilen, wird der Text zum Einfügen kopiert.",
     "f34": "Erklärt die schwierigen Wörter eines Verses aus zwei genannten Büchern, auf Arabisch.\nDrücken Sie auf den Vers, dann auf [dictionary.words]: Die Bedeutungen aus beiden Büchern stehen unter den Wörtern, und der Name eines Buches klappt es zu.\nDrücken Sie auf ein Wort, um seine Wurzel im Wörterbuch zu öffnen.",
     "f3": "Hören Sie den Koran von vielen Rezitatoren.\nDrücken Sie auf den Namen eines Rezitators: Seine Rezitationen öffnen sich, wählen Sie eine. Dann wählen Sie die Sure und drücken [common.play].\nWählen Sie eine Sure, einen Abschnitt oder weiter bis zum Ende des Mushafs, und wie oft wiederholt wird.\nIn der Leiste unten bewegen Sie sich auf der Welle; [player.toAyah] führt zum gerade rezitierten Vers.",

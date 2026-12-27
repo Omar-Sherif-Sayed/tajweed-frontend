@@ -99,7 +99,9 @@
     "copied": "Copied",
     "to": "To ayah",
     "removeMarker": "Remove the marker",
-    "share": "Share as text"
+    "share": "Share as text",
+    "only": "This ayah only",
+    "toSurahEnd": "To the end of the surah"
   },
   "markers": {
     "title": "Ayah markers",
@@ -592,7 +594,7 @@
     "f16": "Finds a word, a surah or an ayah.\nType a word with or without tashkeel, a surah's name, or an ayah number such as 2:255.\nPress [search.openAyah] to read it in its place.",
     "f5": "The tafsirs of an ayah, each under the name of its book and author.\nPress the ayah in the mushaf, then [actions.allTafsirs].",
     "f25": "Colour an ayah to come back to it: for review, memorising or reflection.\nPress the ayah, then choose a colour under [markers.title].\n[actions.removeMarker] puts it back as it was.",
-    "f26": "Everything you can do with an ayah, in one place.\nPress any ayah in the mushaf: colour it, listen to it and the ayahs after it with repetition in the reciter you choose, copy it, read its tafsirs and the meanings of its words, or write a note on it.",
+    "f26": "Everything you can do with an ayah, in one place.\nPress any ayah in the mushaf: colour it, listen to it and the ayahs after it with repetition in the reciter you choose, copy it, read its tafsirs and the meanings of its words, or write a note on it.\nTo listen, choose: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
     "f33": "Sends the text of an ayah with its surah and number.\nPress the ayah, then [actions.share]. If your device cannot share, the text is copied so that you can paste it.",
     "f34": "Explains the difficult words of an ayah from two named books, in Arabic.\nPress the ayah, then [dictionary.words]: the meanings from both books come under the words, and a book's name folds it.\nPress any word to open its root in the dictionary.",
     "f3": "Listen to the Quran from many reciters.\nPress a reciter’s name: his recitations open, and you choose one. Then choose the surah and press [common.play].\nChoose one surah, a range of ayahs, or on to the end of the mushaf, and how many times to repeat.\nIn the bar below, move along the wave to another place; [player.toAyah] takes you to the ayah being recited.",

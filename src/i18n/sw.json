@@ -99,7 +99,9 @@
     "copied": "Imenakiliwa",
     "to": "Hadi aya",
     "removeMarker": "Ondoa alama",
-    "share": "Shiriki kama maandishi"
+    "share": "Shiriki kama maandishi",
+    "only": "Aya hii pekee",
+    "toSurahEnd": "Hadi mwisho wa sura"
   },
   "markers": {
     "title": "Alama za aya",
@@ -592,7 +594,7 @@
     "f16": "Hutafuta neno, sura au aya.\nAndika neno lenye tashkili au lisilo nayo, jina la sura, au namba ya aya kama 2:255.\nBonyeza [search.openAyah] uisome mahali pake.",
     "f5": "Tafsiri za kina za aya, kila moja chini ya jina la kitabu na mwandishi wake.\nBonyeza aya kwenye mus’haf, kisha [actions.allTafsirs].",
     "f25": "Weka rangi kwenye aya ili uirudie: kwa marejeo, kuhifadhi au kutafakari.\nBonyeza aya, kisha chagua rangi chini ya [markers.title].\n[actions.removeMarker] huirudisha ilivyokuwa.",
-    "f26": "Yote unayoweza kufanya na aya, mahali pamoja.\nBonyeza aya yoyote kwenye mus’haf: iwekee rangi, isikilize pamoja na zinazofuata kwa kurudia kutoka kwa msomaji unayemchagua, inakili, soma tafsiri zake na maana za maneno yake, au andika dokezo.",
+    "f26": "Yote unayoweza kufanya na aya, mahali pamoja.\nBonyeza aya yoyote kwenye mus’haf: iwekee rangi, isikilize pamoja na zinazofuata kwa kurudia kutoka kwa msomaji unayemchagua, inakili, soma tafsiri zake na maana za maneno yake, au andika dokezo.\nIli kusikiliza, chagua: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
     "f33": "Hutuma maandishi ya aya pamoja na sura na namba yake.\nBonyeza aya, kisha [actions.share]. Kama kifaa chako hakiwezi kushiriki, maandishi hunakiliwa ili uyabandike.",
     "f34": "Hueleza maneno magumu ya aya kutoka vitabu viwili vilivyotajwa, kwa Kiarabu.\nBonyeza aya, kisha [dictionary.words]: maana kutoka vitabu vyote viwili huja chini ya maneno, na jina la kitabu hukikunja.\nBonyeza neno lolote kufungua mzizi wake katika kamusi.",
     "f3": "Sikiliza Qur’ani kutoka kwa wasomaji wengi.\nBonyeza jina la msomaji: visomo vyake vinafunguka, chagua kimoja. Kisha chagua sura na ubonyeze [common.play].\nChagua sura moja, sehemu ya aya, au kuendelea hadi mwisho wa mus’haf, na idadi ya marudio.\nKwenye upau wa chini, songa juu ya wimbi; [player.toAyah] hukupeleka kwenye aya inayosomwa.",

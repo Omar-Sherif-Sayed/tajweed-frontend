@@ -485,6 +485,37 @@ test('a reciter opens his recitations in a window, and the one chosen is played 
   await expect(page.locator('tj-recitation section')).toContainText('عبدالباسط عبدالصمد');
 });
 
+test('an ayah is heard alone, to another ayah, to the end of its surah or on to the end of the mushaf', async ({ page }) => {
+  await page.goto('/ar/quran/112');
+  await page.locator('[data-ayah]').nth(1).click();
+  const sheet = page.locator('tj-ayah-actions');
+  const repeat = sheet.getByRole('button', { name: /التكرار/ });
+  const from = sheet.getByRole('button', { name: 'من الآية' });
+  const to = sheet.getByRole('button', { name: 'إلى الآية' });
+  // Alone at first: nothing to choose but the repeating.
+  await expect(sheet.getByRole('button', { name: 'هذه الآية فقط' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(repeat).toBeVisible();
+  await expect(from).toHaveCount(0);
+  // A range starts at the ayah pressed, and either end can be moved; its end is never before its start.
+  await sheet.getByRole('button', { name: 'مقطع من الآيات' }).click();
+  await expect(from).toContainText('٢');
+  await expect(to).toContainText('٢');
+  await from.click();
+  await page.getByRole('option', { name: '٣', exact: true }).click();
+  await expect(to).toContainText('٣');
+  await to.click();
+  await expect(page.getByRole('option')).toHaveText(['٣', '٤']);
+  await page.getByRole('option', { name: '٤', exact: true }).click();
+  await expect(to).toContainText('٤');
+  await sheet.getByRole('button', { name: 'حتى آخر السورة' }).click();
+  await expect(sheet).toContainText('الآيات ٢ – ٤');
+  await sheet.getByRole('button', { name: /حتى آخر المصحف/ }).click();
+  await expect(repeat).toHaveCount(0);
+  await sheet.getByRole('button', { name: 'تشغيل' }).click();
+  await expect(sheet).toHaveCount(0);
+  await expect(page.locator('tj-player-bar')).toBeVisible();
+});
+
 test('playback keeps trying through a broken source and says it is reconnecting (F11)', async ({ page }) => {
   let broken = true;
   await page.route(/cdn\.mp3quran\.net|everyayah\.com/, (route) => (broken ? route.abort('failed') : route.continue()));

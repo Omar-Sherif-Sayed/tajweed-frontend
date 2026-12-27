@@ -287,7 +287,9 @@ public/paintings/              GENERATED watercolours, three widths per theme an
 - **The reciters' list** (F3, the author 2026-12-28): the name and the number of recitations only, in the alphabetical order of the interface language (`sortReciters` in `shared/utils/reciter-list.ts`: a
   space counts for nothing); a press opens the recitations in a window (`tj-sheet`, `shared/component/general/sheet`: the browser's `<dialog>`), and the one chosen closes it and goes up to where it is played.
 - **The reciter of an ayah** (F26, the author 2026-12-28): the ayah's sheet has the list of `ayahRecitations` — whole recitations in Hafs that play from an ayah to an ayah, as the memorisation's — and the one
-  already chosen whatever it is, with its riwayah when it is not Hafs. It is the one choice of the recitation page (`RecitationChoice.id`); only the memorisation has its own.
+  already chosen whatever it is, with its riwayah when it is not Hafs. It is the one choice of the recitation page (`RecitationChoice.id`); only the memorisation has its own. How far it goes is one of four
+  (`extent`): the ayah alone (at first), a range whose two ends can be moved, the end of the surah, or the end of the mushaf and round again (the player's `endless`, not repeated).
+  The tafsirs stand last in the sheet, so it scrolls to them when they arrive.
 - **The juz list beside the pages** (2026-12-01): every surah read in the juz — a juz that begins inside a surah lists
   it first, from the juz's first page, with «من الآية …» (juz 13: Yusuf from 53).
 - **The surah band's name** (2026-12-01): the surah-names font draws «سورة» from `surah` and the name from `007` — two

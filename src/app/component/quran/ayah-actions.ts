@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
+import { afterRenderEffect, ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, linkedSignal, output, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
@@ -23,10 +23,22 @@ import { ButtonComponent } from '@shared/component/general/button/button';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 
+/** How far the recitation goes from the ayah: the ayah alone, a range, the end of its surah, or the end of the mushaf and round again. */
+type Extent = 'ayah' | 'range' | 'surahEnd' | 'endless';
+
+/** One choice of how far to listen. */
+interface ExtentOption {
+  /** How far. */
+  readonly value: Extent;
+  /** The key of its text. */
+  readonly key: string;
+}
+
 /**
  * The actions on an ayah or a range (F26) and its markers (F25), in a sheet over the reader: a marker colour (a tint
- * over the ayah and its number — the author, 2026-11-20), copy the ayah with its reference, listen to it or to a range
- * («from … to», with repeat) in the recitation chosen here or on the recitation page (one choice), and read all its tafsirs (F5) as the backend has synced them,
+ * over the ayah and its number — the author, 2026-11-20), copy the ayah with its reference, listen to it alone, to a range
+ * («from … to»), to the end of its surah or on to the end of the mushaf (the author, 2026-12-28) in the recitation chosen here
+ * or on the recitation page (one choice), and read all its tafsirs (F5) as the backend has synced them,
  * with the Quran Foundation's credit; a private note on the ayah (F32); share it as text (F33 — the text exactly as
  * received with its reference; as an image it waits for the font's permission). The virtue (F29) waits for its
  * hadith edition. Each tafsir has the text tools (size, copy, share, print); its tashkeel switch waits for the
@@ -85,8 +97,22 @@ export class AyahActionsComponent {
   /** The marker colours. */
   protected readonly colours = MARKER_COLOURS;
 
-  /** The last ayah of the range to listen to. */
-  protected readonly to = signal<number | null>(null);
+  /** The choices of how far to listen, in the order shown. */
+  protected readonly extents: readonly ExtentOption[] = [
+    { value: 'ayah', key: 'actions.only' },
+    { value: 'range', key: 'player.modeRange' },
+    { value: 'surahEnd', key: 'actions.toSurahEnd' },
+    { value: 'endless', key: 'player.modeEndless' },
+  ];
+
+  /** How far to listen: the ayah alone until another is chosen. */
+  protected readonly extent = signal<Extent>('ayah');
+
+  /** The first ayah chosen for a range; forgotten when another ayah is opened. */
+  protected readonly from = linkedSignal<number | null>(() => (this.ayah(), null));
+
+  /** The last ayah chosen for a range; forgotten when another ayah is opened. */
+  protected readonly to = linkedSignal<number | null>(() => (this.ayah(), null));
 
   /** How many times the range is played. */
   protected readonly repeat = signal(1);
@@ -129,6 +155,16 @@ export class AyahActionsComponent {
     enabled: this.showTafsirs(),
   }));
 
+  /** The heading of the tafsirs, once they are shown. */
+  private readonly tafsirsTitle = viewChild<ElementRef<HTMLElement>>('tafsirsTitle');
+
+  /** They stand under everything else in the sheet: when they arrive, the sheet moves to them. */
+  private readonly toTafsirs = afterRenderEffect(() => {
+    if (this.tafsirs.data()) {
+      this.tafsirsTitle()?.nativeElement.scrollIntoView({ block: 'start' });
+    }
+  });
+
   /** The words that lead to the dictionary, loaded when asked for. */
   protected readonly roots = injectQuery(() => ({
     queryKey: ['ayah-roots', this.ayah().surahNumber, this.ayah().number],
@@ -154,8 +190,20 @@ export class AyahActionsComponent {
   /** The interface language's code. */
   protected readonly lang = computed(() => this.settings.preferences().lang);
 
-  /** The range's last ayah, defaulting to the ayah itself. */
-  protected readonly last = computed(() => Math.max(this.ayah().number, Math.min(this.surah().ayahCount, this.to() ?? this.ayah().number)));
+  /** The first ayah to be heard: the ayah itself, or the one chosen for a range. */
+  protected readonly first = computed(() => (this.extent() === 'range' ? (this.from() ?? this.ayah().number) : this.ayah().number));
+
+  /** The last ayah to be heard in the surah; a range ends at the ayah itself until another is chosen, never before its start. */
+  protected readonly last = computed(() => {
+    switch (this.extent()) {
+      case 'ayah':
+        return this.ayah().number;
+      case 'range':
+        return Math.max(this.first(), this.to() ?? this.ayah().number);
+      default:
+        return this.surah().ayahCount;
+    }
+  });
 
   /** Whether the chosen recitation can play part of a surah (ayah files, or a surah file with timings). */
   protected readonly canRange = computed(() => {
@@ -166,15 +214,13 @@ export class AyahActionsComponent {
   /** The ayah's reference, e.g. «البقرة 255», in the interface language's digits. */
   protected readonly reference = computed(() => `${surahName(this.surah(), this.settings.preferences().lang)} ${this.num(this.ayah().number)}`);
 
-  /** The ayah numbers after this one, for «to ayah». */
-  protected readonly following = computed(() =>
-    Array.from({ length: this.surah().ayahCount - this.ayah().number + 1 }, (_, i) => this.ayah().number + i),
+  /** The surah's ayahs, for «from ayah». */
+  protected readonly fromOptions = computed<SelectOption[]>(() =>
+    Array.from({ length: this.surah().ayahCount }, (_, i) => ({ value: i + 1, label: this.num(i + 1) })),
   );
 
-  /** «To ayah» for the list. */
-  protected readonly followingOptions = computed<SelectOption[]>(() =>
-    this.following().map((n) => ({ value: n, label: this.num(n) })),
-  );
+  /** The ayahs from the range's first one on, for «to ayah». */
+  protected readonly toOptions = computed<SelectOption[]>(() => this.fromOptions().slice(this.first() - 1));
 
   /** How many times the range is heard. */
   protected readonly repeatOptions = computed<SelectOption[]>(() =>
@@ -262,16 +308,18 @@ export class AyahActionsComponent {
     this.copied.set(true);
   }
 
-  /** Plays the ayah or the range in the chosen recitation, with repeat. */
+  /** Plays from the ayah as far as was chosen, in the chosen recitation; repeated, unless it goes on to the end of the mushaf. */
   protected async listen(): Promise<void> {
     const recitation = this.recitation.data() ?? (await this.reciters.getRecitation(this.choice.id()));
     const a = this.ayah();
-    if (this.canRange()) {
+    if (this.canRange() && this.extent() === 'endless') {
+      await this.player.playRecitation({ recitation, surah: a.surahNumber, mode: 'endless', from: a.number });
+    } else if (this.canRange()) {
       await this.player.playRecitation({
         recitation,
         surah: a.surahNumber,
         mode: 'range',
-        from: a.number,
+        from: this.first(),
         to: this.last(),
         repeat: this.repeat(),
       });
