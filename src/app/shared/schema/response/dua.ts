@@ -9,7 +9,9 @@ export type DuaBookCode =
   | 'ASMA_KHATTABI'
   | 'ADHKAR_NAWAWI'
   | 'TIBB_NABAWI'
-  | 'FADAIL_QURAN';
+  | 'FADAIL_QURAN'
+  | 'KALIM_TAYYIB'
+  | 'DAWAT_KABIR';
 
 /** What a book holds: the section it is shown in. */
 export type DuaBookKind = 'DUA' | 'RUQYAH' | 'NAMES' | 'ADHKAR' | 'VIRTUES';

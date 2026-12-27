@@ -12,26 +12,30 @@ import { BookFoundComponent } from './book-found';
 import { BookOption, BookOptionsComponent } from './book-options';
 import { injectBookSearch } from './book-search';
 import { BookSourceComponent } from './book-source';
-import { booksBeside, RUQYAH_BOOKS } from './dua-items';
+import { booksBeside, booksOf, DUA_SECTIONS, listedBook } from './dua-items';
 
-/** The code of al-Qahtani's book. */
-const QAHTANI = 'RUQYAH_KITAB_SUNNAH';
+/** The chapter of the duas themselves in «الدعاء من الكتاب والسنة». */
+const DUAS_CHAPTER = 6;
 
 /**
- * The ruqyah (F38): «العلاج بالرقى من الكتاب والسنة» by al-Qahtani, its chapters in its own order, and Ibn al-Qayyim's
- * «الطب النبوي» with its chapters under its parts; one book or both (`?list=`; the author, 2026-12-26: never one source).
+ * The duas (F23) and the ruqyah (F38): al-Qahtani's book, its chapters in its own order, and beside it al-Bayhaqi's
+ * «الدعوات الكبير» or Ibn al-Qayyim's «الطب النبوي» with its chapters under its parts; one book or both (`?list=`; the
+ * author, 2026-12-26: never one source). The duas open with their two parts — from the Quran, from the Sunnah (the author, 2026-11-20).
  * What is typed filters the chapters, then searches the texts of the book chosen, or of both (`?q=`). Under the list: each
  * book shown, its edition and its notice.
  */
 @Component({
   host: { class: 'design-page' },
-  selector: 'tj-ruqyah',
+  selector: 'tj-dua-books',
   imports: [TranslatePipe, RouterLink, TextFieldComponent, BookOptionsComponent, BookChaptersComponent, BookFoundComponent, BookSourceComponent],
-  templateUrl: './ruqyah.html',
+  templateUrl: './dua-books.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RuqyahComponent implements OnInit {
-  /** The book chosen (`?list=`): a name of {@link RUQYAH_BOOKS}, `all`, or al-Qahtani's without it. */
+export class DuaBooksComponent implements OnInit {
+  /** al-Qahtani's book, the section's first one, from the route. */
+  readonly book = input.required<'DUA_KITAB_SUNNAH' | 'RUQYAH_KITAB_SUNNAH'>();
+
+  /** The book chosen (`?list=`): a name the section knows, `all`, or al-Qahtani's without it. */
   readonly list = input<string>();
 
   /** What the address asks to search. */
@@ -46,6 +50,12 @@ export class RuqyahComponent implements OnInit {
   /** The interface language. */
   private readonly settings = inject(SettingsService);
 
+  /** The section: its path and its title. */
+  protected readonly section = computed(() => DUA_SECTIONS[this.book()]);
+
+  /** The chapter that holds the duas. */
+  protected readonly duasChapter = DUAS_CHAPTER;
+
   /** The books with their chapters. */
   protected readonly books = injectQuery(() => ({
     queryKey: ['dua-books'],
@@ -54,10 +64,10 @@ export class RuqyahComponent implements OnInit {
   }));
 
   /** al-Qahtani's book. */
-  protected readonly first = computed(() => this.books.data()?.books.find((b) => b.source.code === QAHTANI));
+  protected readonly first = computed(() => this.books.data()?.books.find((b) => b.source.code === this.book()));
 
   /** The books beside it, those the backend has. */
-  private readonly others = computed(() => booksBeside(RUQYAH_BOOKS, this.books.data()?.books));
+  private readonly others = computed(() => booksBeside(booksOf(this.book()), this.books.data()?.books));
 
   /** The book chosen, one of the books there are: empty for al-Qahtani's. */
   protected readonly chosen = computed(() => {
@@ -69,10 +79,10 @@ export class RuqyahComponent implements OnInit {
   protected readonly shownOthers = computed(() => this.others().filter((o) => this.chosen() === 'all' || this.chosen() === o.list));
 
   /** The search in the texts. */
-  protected readonly search = injectBookSearch('RUQYAH', () => {
-    const list = this.chosen();
-    return list === 'all' ? null : (RUQYAH_BOOKS[list] ?? QAHTANI);
-  });
+  protected readonly search = injectBookSearch(
+    () => (this.book() === 'DUA_KITAB_SUNNAH' ? 'DUA' : 'RUQYAH'),
+    () => (this.chosen() === 'all' ? null : (listedBook(this.book(), this.chosen()) ?? this.book())),
+  );
 
   /** al-Qahtani's chapters that answer what is typed. */
   protected readonly chapters = computed(() => (this.first()?.chapters ?? []).filter((c) => matchesSearch(c.title, this.search.query())));
@@ -82,7 +92,7 @@ export class RuqyahComponent implements OnInit {
     if (!this.others().length) {
       return [];
     }
-    const one = this.search.count(QAHTANI);
+    const one = this.search.count(this.book());
     const others = this.others().map((o) => ({ list: o.list, title: `${o.book.source.title} — ${o.book.source.author}`, found: this.search.count(o.book.source.code) }));
     return [
       { list: '', title: this.first()?.source.title ?? '', found: one },

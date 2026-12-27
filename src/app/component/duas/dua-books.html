@@ -1,4 +1,4 @@
-<h1 class="design-title">{{ 'feature.f38' | translate }}</h1>
+<h1 class="design-title">{{ section().title | translate }}</h1>
 
 @if (first(); as d) {
   @if (!chosen()) {
@@ -36,10 +36,16 @@
     @if (chosen()) {
       <h2 class="design-section" lang="ar">{{ d.source.title }}</h2>
     }
+    @if (book() === 'DUA_KITAB_SUNNAH') {
+      <nav class="mt-4 flex flex-wrap gap-2" [attr.aria-label]="'feature.f23' | translate">
+        <a [routerLink]="['/', lang(), 'duas', duasChapter]" [queryParams]="{ from: 'quran' }" class="design-chip">{{ 'd6_from_quran' | translate }}</a>
+        <a [routerLink]="['/', lang(), 'duas', duasChapter]" [queryParams]="{ from: 'sunnah' }" class="design-chip">{{ 'd6_from_sunnah' | translate }}</a>
+      </nav>
+    }
     <ul class="design-grid mt-4" data-book="qahtani">
       @for (c of chapters(); track c.number) {
         <li>
-          <a [routerLink]="['/', lang(), 'ruqyah', c.number]" class="design-row h-full">
+          <a [routerLink]="['/', lang(), section().path, c.number]" class="design-row h-full">
             <span class="design-number">{{ num(c.number) }}</span>
             <span class="design-name min-w-0 flex-1" lang="ar" dir="rtl">{{ c.title }}</span>
             @if (c.itemCount > 1) {
@@ -56,10 +62,10 @@
     @if (chosen() === 'all') {
       <h2 class="design-section" lang="ar">{{ o.book.source.title }}</h2>
     }
-    <tj-book-chapters [book]="o.book" [list]="o.list" path="ruqyah" [query]="search.query()" />
+    <tj-book-chapters [book]="o.book" [list]="o.list" [path]="section().path" [query]="search.query()" />
   }
 
-  <tj-book-found [search]="search" path="ruqyah" section="duas" [named]="chosen() === 'all'" />
+  <tj-book-found [search]="search" [path]="section().path" section="duas" [named]="chosen() === 'all'" />
 
   @if (!chosen() || chosen() === 'all') {
     <tj-book-source [source]="d.source" />

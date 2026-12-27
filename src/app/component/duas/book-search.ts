@@ -41,14 +41,14 @@ export interface BookSearch {
  * @param book the code of the book chosen, or `null` for all
  * @returns the search
  */
-export function injectBookSearch(kind: DuaBookKind, book: () => string | null): BookSearch {
+export function injectBookSearch(kind: () => DuaBookKind, book: () => string | null): BookSearch {
   const router = inject(Router);
   const duas = inject(DuaService);
   const query = signal('');
   const searched = signal('');
   const found = injectInfiniteQuery(() => ({
-    queryKey: ['book-search', kind, searched(), book()],
-    queryFn: ({ pageParam }) => duas.search(kind, searched(), book(), pageParam),
+    queryKey: ['book-search', kind(), searched(), book()],
+    queryFn: ({ pageParam }) => duas.search(kind(), searched(), book(), pageParam),
     initialPageParam: 0,
     getNextPageParam: (last: DtoAdhkarSearch) => ((last.page + 1) * last.size < last.total ? last.page + 1 : undefined),
     staleTime: 60 * 60 * 1000,

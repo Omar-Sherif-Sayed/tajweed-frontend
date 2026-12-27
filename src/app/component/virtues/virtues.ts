@@ -125,7 +125,7 @@ export class VirtuesComponent implements OnInit {
   protected readonly shownBooks = computed(() => this.books().filter((b) => !this.chosen() || this.chosen() === b.list));
 
   /** The search in the texts of the books of virtues. */
-  protected readonly search = injectBookSearch('VIRTUES', () => VIRTUE_BOOKS[this.chosen()] ?? null);
+  protected readonly search = injectBookSearch(() => 'VIRTUES', () => VIRTUE_BOOKS[this.chosen()] ?? null);
 
   /** HadeethEnc's virtue categories whose title answers what is typed. */
   protected readonly shownVirtues = computed(() => this.virtues().filter((c) => matchesSearch(c.title, this.search.query())));

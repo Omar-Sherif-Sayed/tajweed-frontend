@@ -20,6 +20,8 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
   ADHKAR_NAWAWI: { path: 'adhkar', title: 'feature.f12' },
   TIBB_NABAWI: { path: 'ruqyah', title: 'feature.f38' },
   FADAIL_QURAN: { path: 'virtues', title: 'nav.virtues' },
+  KALIM_TAYYIB: { path: 'adhkar', title: 'feature.f12' },
+  DAWAT_KABIR: { path: 'duas', title: 'feature.f23' },
 };
 
 /** The books that explain the Names beside the first one, by their name in the address (`?list=`), in the order they are shown. */
@@ -31,6 +33,12 @@ export const NAME_BOOKS: Readonly<Record<string, DuaBookCode>> = {
 /** The books of adhkar beside «حصن المسلم», by their name in the address (`?list=`), in the order they are shown. */
 export const ADHKAR_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   nawawi: 'ADHKAR_NAWAWI',
+  kalim: 'KALIM_TAYYIB',
+};
+
+/** The books of duas beside al-Qahtani's, by their name in the address (`?list=`). */
+export const DUA_BOOKS: Readonly<Record<string, DuaBookCode>> = {
+  bayhaqi: 'DAWAT_KABIR',
 };
 
 /** The books of ruqyah and medicine beside al-Qahtani's, by their name in the address (`?list=`). */
@@ -47,7 +55,7 @@ export const VIRTUE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
 export const HISN = 'HISN_ALMUSLIM';
 
 /** Every book that stands beside a section's first one: their texts are from the OpenITI corpus. */
-const BESIDE: Readonly<Record<string, DuaBookCode>> = { ...NAME_BOOKS, ...ADHKAR_BOOKS, ...RUQYAH_BOOKS, ...VIRTUE_BOOKS };
+const BESIDE: Readonly<Record<string, DuaBookCode>> = { ...NAME_BOOKS, ...ADHKAR_BOOKS, ...DUA_BOOKS, ...RUQYAH_BOOKS, ...VIRTUE_BOOKS };
 
 /**
  * The name in the address (`?list=`) of a book that stands beside a section's first one.
@@ -85,9 +93,20 @@ export function booksBeside(names: Readonly<Record<string, DuaBookCode>>, books:
 const LISTED: Readonly<Partial<Record<DuaBookCode, Readonly<Record<string, DuaBookCode>>>>> = {
   ASMA_SHARH: NAME_BOOKS,
   ADHKAR_NAWAWI: ADHKAR_BOOKS,
+  DUA_KITAB_SUNNAH: DUA_BOOKS,
   RUQYAH_KITAB_SUNNAH: RUQYAH_BOOKS,
   FADAIL_QURAN: VIRTUE_BOOKS,
 };
+
+/**
+ * The books that stand beside a section's own, by their name in the address.
+ *
+ * @param book the section's book, from the route
+ * @returns the books, none when the section has one book only
+ */
+export function booksOf(book: DuaBookCode): Readonly<Record<string, DuaBookCode>> {
+  return LISTED[book] ?? {};
+}
 
 /**
  * The book of a section that the address asks for by its name.
@@ -97,7 +116,7 @@ const LISTED: Readonly<Partial<Record<DuaBookCode, Readonly<Record<string, DuaBo
  * @returns the book, or `undefined` when the section has none of that name
  */
 export function listedBook(book: DuaBookCode, list: string | undefined): DuaBookCode | undefined {
-  const books = LISTED[book] ?? {};
+  const books = booksOf(book);
   return list !== undefined && Object.hasOwn(books, list) ? books[list] : undefined;
 }
 

@@ -35,6 +35,9 @@ describe('dua items', () => {
     expect(listedBook('ADHKAR_NAWAWI', 'zajjaj')).toBeUndefined();
     expect(listedBook('RUQYAH_KITAB_SUNNAH', 'tibb')).toBe('TIBB_NABAWI');
     expect(listedBook('FADAIL_QURAN', 'ibnkathir')).toBe('FADAIL_QURAN');
+    expect(listedBook('ADHKAR_NAWAWI', 'kalim')).toBe('KALIM_TAYYIB');
+    expect(listedBook('DUA_KITAB_SUNNAH', 'bayhaqi')).toBe('DAWAT_KABIR');
+    expect(listedBook('DUA_KITAB_SUNNAH', 'kalim')).toBeUndefined();
   });
 
   it('knows a book beside a section’s first one by its name in the address, and shows only those the backend has', () => {

@@ -19,8 +19,8 @@ import { matchesSearch } from '@shared/utils/search-key';
  * The adhkar (F12, design 3 — like the Hisn al-Muslim application, the author's choice of 2026-11-20): every chapter
  * of «حصن المسلم», «فضل الذكر» first, searchable; the book's two sources — its author's official site and sunnah.com
  * (the author, 2026-12-07) — and its notice under the list. Beside it, al-Nawawi's «الأذكار» with its chapters under its
- * parts; one book or both (`?list=`; the author, 2026-12-26: never one source). What is typed filters the chapters, then
- * searches the texts of the book chosen, or of both; it stays in the address (`?q=`).
+ * parts and Ibn Taymiyyah's «الكلم الطيب»; one book or all (`?list=`; the author, 2026-12-26: never one source). What is typed filters the chapters, then
+ * searches the texts of the book chosen, or of all; it stays in the address (`?q=`).
  */
 @Component({
   host: { class: 'design-page' },
@@ -86,7 +86,7 @@ export class AdhkarIndexComponent implements OnInit {
   protected readonly shownOthers = computed(() => this.others().filter((o) => this.chosen() === 'all' || this.chosen() === o.list));
 
   /** The search in the texts. */
-  protected readonly search = injectBookSearch('ADHKAR', () => {
+  protected readonly search = injectBookSearch(() => 'ADHKAR', () => {
     const list = this.chosen();
     return list === 'all' ? null : (ADHKAR_BOOKS[list] ?? HISN);
   });

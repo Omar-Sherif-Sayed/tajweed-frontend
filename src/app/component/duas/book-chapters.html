@@ -17,7 +17,9 @@
       <li>
         <a [routerLink]="['/', lang(), path(), c.number]" [queryParams]="{ list: list() }" class="design-row h-full">
           <span class="design-name min-w-0 flex-1" lang="ar" dir="rtl">{{ c.title }}</span>
-          <span class="design-meta">{{ 'dua.page' | translate: { n: num(c.page) } }}</span>
+          @if (c.page !== null) {
+            <span class="design-meta">{{ 'dua.page' | translate: { n: num(c.page) } }}</span>
+          }
         </a>
       </li>
     }
