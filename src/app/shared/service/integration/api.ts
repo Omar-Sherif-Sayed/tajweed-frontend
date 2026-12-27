@@ -28,14 +28,15 @@ export class ApiClient {
    * One `GET`.
    *
    * @param path the path under the backend's address, e.g. `/v1/app-info`
+   * @param cache how the browser's own copy is used; `no-cache` asks the backend whether it changed, however long the copy was allowed to stay
    * @typeParam T the type of `data`
    * @returns the answer's `data`
    */
-  get<T>(path: string): Promise<T> {
+  get<T>(path: string, cache: RequestCache = 'default'): Promise<T> {
     let headers = new HttpHeaders({ 'Accept-Language': this.settings.preferences().lang });
     if (this.visitor) {
       headers = headers.set('X-Forwarded-For', this.visitor);
     }
-    return firstValueFrom(this.http.get<BaseResponse<T>>(environment.apiUrl + path, { headers })).then((r) => r.data);
+    return firstValueFrom(this.http.get<BaseResponse<T>>(environment.apiUrl + path, { headers, cache })).then((r) => r.data);
   }
 }

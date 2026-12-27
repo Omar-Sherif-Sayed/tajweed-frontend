@@ -13,12 +13,12 @@ export class DuaService {
   private readonly api = inject(ApiClient);
 
   /**
-   * The books, each with its chapters.
+   * The books, each with its chapters. A book can be added at any time: a copy kept by the browser is never shown unasked.
    *
    * @returns the books
    */
   getBooks(): Promise<DtoDuaBooks> {
-    return this.api.get<DtoDuaBooks>('/v1/duas/books');
+    return this.api.get<DtoDuaBooks>('/v1/duas/books', 'no-cache');
   }
 
   /**

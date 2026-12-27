@@ -92,4 +92,17 @@ describe('PlayerService: the seek bar', () => {
     audio.dispatchEvent(new Event('loadedmetadata'));
     expect(audio.currentTime).toBe(6);
   });
+
+  it('stays at the last ayah heard when it ends, and starts again from the first one asked for', async () => {
+    await player.playRecitation({ recitation: RECITATION, surah: 108, mode: 'range', from: 2, to: 2 });
+    loaded(12);
+    audio.currentTime = 9;
+    audio.dispatchEvent(new Event('timeupdate'));
+    await vi.waitFor(() => expect(player.status()).toBe('paused'));
+    expect(player.now()).toMatchObject({ surah: 108, ayah: 2 });
+    player.resume();
+    await vi.waitFor(() => expect(player.status()).toBe('loading'));
+    loaded(12);
+    expect(audio.currentTime).toBe(4);
+  });
 });

@@ -398,7 +398,8 @@ export class PlayerService {
     }
     this.audio?.pause();
     this.status.set('paused');
-    this.setNow({ ayah: null });
+    // The last ayah heard stays the one shown: its tint, and where «go to the ayah» leads (the author, 2026-12-28).
+    this.setNow({ ayah: lastAyah });
   }
 
   /** A failure: remember where it stopped, then let the failover try again — without limit. */
