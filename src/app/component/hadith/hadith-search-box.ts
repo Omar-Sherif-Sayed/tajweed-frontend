@@ -8,7 +8,7 @@ import { TextFieldComponent } from '@shared/component/general/text-field/text-fi
   selector: 'tj-hadith-search-box',
   imports: [TranslatePipe, ButtonComponent, TextFieldComponent],
   template: `
-    <form class="mt-3 flex flex-wrap gap-3" role="search" [attr.aria-label]="label()" (submit)="$event.preventDefault(); searched.emit(typed().trim())">
+    <form class="mt-3 flex flex-wrap gap-3" role="search" [attr.aria-label]="label()" (submit)="searched.emit(typed().trim())">
       <div class="design-search min-w-0 grow basis-64">
         <span class="design-hint" aria-hidden="true">{{ label() }}</span>
         <tj-text-field type="search" name="q" icon="search" [label]="label()" [placeholder]="label()" [value]="typed()" (valueChange)="typed.set($event)" />

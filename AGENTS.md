@@ -71,7 +71,7 @@ conventions). The plan this scaffold follows, with the author's answers: `docs/p
 src/
   server.ts                    the Express server of SSR: static files, then `/` → `/<lang>/` for a returning visitor
                                (the cookie), then Angular renders the page
-  index.html                   <html lang dir data-direction data-night>, filled per request
+  index.html                   <html lang dir data-direction data-night>, filled per request; one line keeps the browser from sending a form itself
   tailwind.css                 Tailwind, its colours and fonts mapped onto design 3's tokens
   styles.scss                  Material's theme mapped onto the tokens; the Quran text and ayah number styles
   styles/_directions.scss      GENERATED: the 29 directions × day / night as CSS variables --t-<role>
@@ -131,8 +131,14 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   only there (`isPlatformBrowser`); `REQUEST` gives the server the request's cookie and `Accept-Language`;
   `RESPONSE_INIT` sets a 404.
 - **Data**: an `integration/<area>/<area>.service.ts` per backend area, through `ApiClient` (`Accept-Language`, the
-  envelope's `data`); pages read it with `injectQuery` (TanStack Query). During SSR the answers travel to the browser
-  with the page (Angular's HTTP transfer cache), so the browser does not ask again.
+  envelope's `data`); pages read it with `injectQuery` (TanStack Query). **The store of answers** is
+  `shared/service/query-client.ts` (2026-12-27): on the server it holds the page until every answer is drawn in it (without
+  that the last answer was missing: «جارٍ التحميل»), and the answers travel in the page into the browser's store, so the
+  browser draws the same page, asks for nothing again and shows no «loading». Only what needs the visitor's clock, place or
+  storage waits for the browser.
+- **Forms**: `index.html` prevents the browser's own sending of every form, so a handler never calls
+  `$event.preventDefault()`: Angular forbids it while it replays what the visitor sent before the application started, and
+  the search would be lost.
 - **Design**: run `node tools/sync-design.mjs` after the design changes in `tajweed-docs`; commit what it writes. Colours
   come only from the tokens (`var(--t-…)`, or Tailwind's `bg-surface`, `text-muted`, `border-border` …).
 - **What stays on the device** (`LocalStore`, keys `tajweed.*`): the reading position, text size, ayah markers, the
@@ -288,6 +294,7 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   the home and «كل الأقسام», a printed page's 15 lines and its surah band, the juz list, search, a searchable list,
   the reciters' search, playback through a broken source (F11) and prayer times.
   **On GitHub with every push** (2026-12-26, the job `e2e` of `.github/workflows/ci.yml`): a new database, the backend's `main`, the site on 4201.
+  The server's page has its content before the application has started, so the file's own `test` waits for the start after `page.goto`; give `goto` options to test the time before.
   A test that needs texts kept only in the author's database (dictionary, meanings, hadith, tafsir) carries `{ tag: '@content' }` and is left out there: run
   the whole suite on this computer before such a change.
 - **The Arabic dictionary** (`component/dictionary`, F52; 2026-12-25): the address holds the state (`?q=`, `?letter=`), so going back brings the search

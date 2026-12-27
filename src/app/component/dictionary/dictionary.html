@@ -11,7 +11,7 @@
   @if (!d.dictionaries.length) {
     <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'dictionary.notLoaded' | translate }}</p>
   } @else {
-    <form class="mt-5 flex flex-wrap gap-3" role="search" (submit)="$event.preventDefault(); submit()">
+    <form class="mt-5 flex flex-wrap gap-3" role="search" (submit)="submit()">
       <div class="design-search min-w-0 grow basis-64">
         <span class="design-hint" aria-hidden="true">{{ 'dictionary.placeholder' | translate }}</span>
         <tj-text-field

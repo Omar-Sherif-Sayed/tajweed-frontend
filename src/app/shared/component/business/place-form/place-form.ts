@@ -17,7 +17,7 @@ import { PrayerSettings } from '@shared/service/prayer/prayer-settings.service';
       <tj-button variant="filled" (pressed)="prayer.locate()">
         {{ 'prayer.useLocation' | translate }}
       </tj-button>
-      <form class="flex min-w-0 flex-wrap items-end gap-3" (submit)="$event.preventDefault(); save()">
+      <form class="flex min-w-0 flex-wrap items-end gap-3" (submit)="save()">
         <label class="min-w-0 grow basis-36 sm:max-w-48">
           <span class="mb-1 block text-muted">{{ 'prayer.latitude' | translate }}</span>
           <tj-text-field

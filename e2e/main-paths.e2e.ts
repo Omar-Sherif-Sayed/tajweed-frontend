@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { APIRequestContext, expect, test as base } from '@playwright/test';
 
 /*
  * The main paths of the web, in a real browser against a running site and backend (playwright.config.ts). Each test is
@@ -6,6 +6,26 @@ import { expect, test } from '@playwright/test';
  * dictionary or the meanings: they are in the author's database only, never on GitHub, so CI leaves these out
  * (`--grep-invert @content`) and they run on his computer.
  */
+
+/**
+ * A page that is ready for the visitor's hand. The server's page has its content before the application has started, so a
+ * test would otherwise press a key that nothing listens to yet (a click is kept by Angular, a key on an ayah is not). An
+ * address opened with options of its own (`waitUntil`) is left as it is: that test is about the time before the start.
+ */
+const test = base.extend({
+  page: async ({ page }, use) => {
+    const goto = page.goto.bind(page);
+    page.goto = async (url, options): ReturnType<typeof goto> => {
+      const response = await goto(url, options);
+      if (!options) {
+        // Angular takes these marks off when it has started and answered what was pressed before.
+        await page.waitForFunction(() => !document.querySelector('[jsaction]'));
+      }
+      return response;
+    };
+    await use(page);
+  },
+});
 
 test('design 7 shows the painting, a place prompt and 28 destinations followed by the four Lives', async ({ page }) => {
   const response = await page.goto('/ar');
@@ -695,4 +715,56 @@ test('the seek bar is plain first, then the wave of the recording, and a press o
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
   await button.click();
   await expect(recited).toBeInViewport();
+});
+
+/**
+ * Reads pages as the server alone sends them, before any script runs, and expects their content in place of «loading».
+ *
+ * @param request the test's own requests, without a browser
+ * @param pages each page's address and a CSS class or a text that only its content brings
+ */
+async function sentWhole(request: APIRequestContext, pages: Record<string, string>): Promise<void> {
+  for (const [path, content] of Object.entries(pages)) {
+    const html = (await (await request.get(path)).text()).replace(/<script[\s\S]*?<\/script>/g, '');
+    expect(html, path).not.toContain('جارٍ التحميل');
+    expect(html, path).toContain(content);
+  }
+}
+
+test('the server sends the pages with their content, and the browser asks for nothing again', async ({ page, request }) => {
+  await sentWhole(request, { '/ar/quran/2': 'data-ayah="286"', '/ar/quran/page/300': 'data-ayah', '/ar/adhkar': '/ar/adhkar/27', '/ar/duas': '/ar/duas/5', '/ar/radio': 'name="radio"' });
+  const asked: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().includes('/v1/')) {
+      asked.push(r.url());
+    }
+  });
+  await page.goto('/ar/quran/2');
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('[data-ayah="286"]').first()).toBeAttached();
+  expect(asked).toEqual([]);
+});
+
+test('a search sent before the application has started is kept, and answered when it starts', async ({ page }) => {
+  await page.route('**/main*.js', async (route) => {
+    await new Promise((done) => setTimeout(done, 3000));
+    await route.continue();
+  });
+  await page.goto('/ar/search', { waitUntil: 'commit' });
+  const box = page.getByRole('searchbox').first();
+  await box.fill('الرحمن');
+  await box.press('Enter');
+  await expect(page).toHaveURL(/\/ar\/search\?q=/);
+  await expect(box).toHaveValue('الرحمن');
+});
+
+test('the server sends the books with their content', { tag: '@content' }, async ({ request }) => {
+  await sentWhole(request, {
+    '/ar/hadith': '/ar/hadith/',
+    '/ar/hadith/collections/bukhari/1': '<article',
+    '/ar/virtues/3': 'lang="ar"',
+    '/ar/ruqyah/9?list=tibb': 'lang="ar"',
+    '/ar/names/3': 'lang="ar"',
+    '/ar/dictionary/lisan/100': 'lang="ar"',
+  });
 });

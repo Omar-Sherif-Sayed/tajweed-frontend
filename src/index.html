@@ -6,6 +6,9 @@
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <!-- The application answers every form itself. One sent before it has started is kept and answered when it starts (event
+         replay); left to the browser, the page would load again and what was typed would be lost. -->
+    <script>addEventListener('submit', (event) => event.preventDefault(), true);</script>
   </head>
   <body>
     <tj-root></tj-root>

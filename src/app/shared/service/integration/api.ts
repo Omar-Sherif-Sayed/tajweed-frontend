@@ -7,8 +7,8 @@ import { SettingsService } from '@shared/service/settings.service';
 
 /**
  * Calls the backend (`tajweed-backend/docs/api/client-guide.md`): `GET` only, `Accept-Language` from the visitor's
- * language, the envelope's `data` returned. During SSR the answers travel to the browser with the page (Angular's HTTP
- * transfer cache), so the browser does not ask again.
+ * language, the envelope's `data` returned. During SSR the answers travel to the browser with the page
+ * (`query-client.ts`), so the browser does not ask again.
  *
  * On the server the visitor's address, as the reverse proxy gave it, is passed on, so that the backend's limit counts each
  * visitor and not the web server for all of them. It is kept nowhere.
