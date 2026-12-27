@@ -58,7 +58,7 @@
 
   @for (o of shownOthers(); track o.list) {
     @if (chosen() === 'all') {
-      <h2 class="design-section" lang="ar">{{ o.book.source.title }}</h2>
+      <h2 class="design-section" lang="ar">{{ o.book.source.title }} — {{ o.book.source.author }}</h2>
     }
     <tj-book-chapters [book]="o.book" [list]="o.list" path="adhkar" [query]="search.query()" />
   }

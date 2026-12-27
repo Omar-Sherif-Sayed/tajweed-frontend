@@ -161,7 +161,7 @@ export class DuaChapterComponent {
    * @returns whether it is words to be said
    */
   protected said(i: DtoDuaItem): boolean {
-    if (['KALIM_TAYYIB', 'DAWAT_KABIR', 'FADAIL_NASAI', 'YAWM_NASAI'].includes(this.code())) {
+    if (['KALIM_TAYYIB', 'DAWAT_KABIR', 'FADAIL_NASAI', 'YAWM_NASAI', 'YAWM_SUNNI'].includes(this.code())) {
       return !i.heading;
     }
     return this.path() === 'adhkar' ? i.number !== null : !this.explains() && isSaid(i);

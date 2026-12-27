@@ -674,19 +674,26 @@ test('the adhkar are read in Ibn Taymiyyah’s book too, each text in its card',
   await expect(chapter).toContainText('ابن تيمية');
 });
 
-test('the adhkar are read in al-Nasa’i’s book too, in the order of its chapters', { tag: '@content' }, async ({ page }) => {
-  await page.goto('/ar/adhkar');
-  await page.getByRole('button', { name: 'عمل اليوم والليلة' }).click();
-  await expect(page).toHaveURL(/list=yawm/);
-  const book = page.locator('[data-book="yawm"]');
-  await expect(book.locator('li')).toHaveCount(380);
-  await book.getByRole('link').first().click();
-  const chapter = page.locator('tj-dua-chapter');
-  await expect(chapter).toContainText('النسائي');
-  await expect(chapter.locator('li[data-print-card]').first()).toBeVisible();
-  await chapter.getByRole('link', { name: 'الباب التالي' }).click();
-  await expect(page).toHaveURL(/adhkar\/2\?list=yawm/);
-});
+for (const { list, author, chapters } of [
+  { list: 'yawm', author: 'النسائي', chapters: 380 },
+  { list: 'sunni', author: 'ابن السني', chapters: 700 },
+]) {
+  test(`the adhkar are read in «عمل اليوم والليلة» of ${author} too, in the order of its chapters`, { tag: '@content' }, async ({ page }) => {
+    await page.goto('/ar/adhkar');
+    // Two books have this title: the author tells them apart.
+    await page.getByRole('button', { name: `عمل اليوم والليلة — ${author}` }).click();
+    await expect(page).toHaveURL(new RegExp(`list=${list}`));
+    const book = page.locator(`[data-book="${list}"]`);
+    await expect(page.getByText(`«عمل اليوم والليلة» — ${author}`, { exact: true })).toBeVisible();
+    await expect(book.locator('li')).toHaveCount(chapters);
+    await book.getByRole('link').first().click();
+    const chapter = page.locator('tj-dua-chapter');
+    await expect(chapter).toContainText(author);
+    await expect(chapter.locator('li[data-print-card]').first()).toBeVisible();
+    await chapter.getByRole('link', { name: 'الباب التالي' }).click();
+    await expect(page).toHaveURL(new RegExp(`adhkar/2\\?list=${list}`));
+  });
+}
 
 test('the duas are read from two books, one or both, and searched in their texts', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/duas');
