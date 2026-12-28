@@ -24,6 +24,7 @@ import { ReadingService } from '@shared/service/reading.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { juzName, layoutPage, PageLine, quarterLabel, QuarterLabel, spreadStart } from '@shared/utils/mushaf-page';
 import { localNumber, mushafNumber, reportLink } from '@shared/utils/quran-text';
+import { OpeningPageComponent } from './opening-page';
 import { AyahActionsComponent } from './ayah-actions';
 import { MushafJuzListComponent } from './mushaf-juz-list';
 import { ButtonComponent } from '@shared/component/general/button/button';
@@ -59,7 +60,7 @@ interface OpenAyah {
  */
 @Component({
   selector: 'tj-mushaf',
-  imports: [TranslatePipe, RouterLink, AyahActionsComponent, NgTemplateOutlet, MushafJuzListComponent, ButtonComponent],
+  imports: [TranslatePipe, RouterLink, AyahActionsComponent, NgTemplateOutlet, MushafJuzListComponent, ButtonComponent, OpeningPageComponent],
   templateUrl: './mushaf.html',
   styleUrl: './mushaf.scss',
   host: { '(document:keydown)': 'onKey($event)' },
@@ -217,6 +218,15 @@ export class MushafComponent {
         this.focus.bring(() => words);
       }
     });
+    // A single-leaf turn reveals a previously unmeasurable line. Observe only this spread.
+    afterRenderEffect((cleanup) => {
+      const root = this.spread()?.nativeElement;
+      if (this.browser && this.right() === 1 && root) {
+        const observer = new ResizeObserver(() => this.fitLines());
+        root.querySelectorAll('.opening').forEach((leaf) => observer.observe(leaf));
+        cleanup(() => observer.disconnect());
+      }
+    });
     afterRenderEffect(() => {
       this.pages();
       this.surahs.data();
@@ -298,16 +308,6 @@ export class MushafComponent {
   }
 
   /**
-   * The first ayah of a drawn page (for the opening pages' foot band).
-   *
-   * @param p the drawn page
-   * @returns the ayah, once loaded
-   */
-  protected d0(p: DrawnPage): DtoAyah | undefined {
-    return p.data?.ayahs[0];
-  }
-
-  /**
    * An ayah as `surah:ayah`.
    *
    * @param a the ayah
@@ -333,6 +333,9 @@ export class MushafComponent {
       return 'var(--t-dotsoft)';
     }
     const colour = this.reading.markerColour(a.surahNumber, a.number);
+    if (colour && this.right() === 1) {
+      return `color-mix(in srgb, color-mix(in srgb, var(--t-ink) var(--marker-ink), ${colour}) var(--marker-strength), var(--t-page))`;
+    }
     return colour ? `${colour}26` : null;
   }
 
@@ -343,7 +346,10 @@ export class MushafComponent {
    * @returns the CSS colour, or `null`
    */
   protected numberColour(a: DtoAyah): string | null {
-    return this.reading.markerColour(a.surahNumber, a.number) ?? null;
+    const colour = this.reading.markerColour(a.surahNumber, a.number);
+    return colour && this.right() === 1
+      ? `color-mix(in srgb, var(--t-ink) var(--number-ink), ${colour})`
+      : colour ?? null;
   }
 
   /**

@@ -67,7 +67,9 @@ export class QcfFontsService {
   private async add(family: string, url: string): Promise<boolean> {
     const fonts = this.document.fonts;
     if (!this.browser || !fonts || typeof FontFace === 'undefined' || this.started.has(family)) {
-      return this.started.has(family) && fonts?.check(`12px "${family}"`) === true;
+      // Only the request that actually adds the face publishes readiness. FontFaceSet.check
+      // can succeed for an unregistered family while another leaf is still fetching it.
+      return false;
     }
     this.started.add(family);
     try {

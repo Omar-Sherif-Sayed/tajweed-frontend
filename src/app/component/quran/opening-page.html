@@ -1,0 +1,18 @@
+<svg viewBox="0 0 1000 1470" aria-hidden="true" focusable="false" [class.reverse]="page() === 2">
+  <use class="wide" href="#tj-opening-cw" />
+  <use class="narrow" href="#tj-opening-cn" />
+</svg>
+<div class="juz">{{ juz() }}</div>
+<div class="title">
+  @if (namesReady()) {
+    <span class="qname" [attr.aria-label]="'سورة ' + name()">
+      <span aria-hidden="true">surah</span><span aria-hidden="true">{{ order().toString().padStart(3, '0') }}</span>
+    </span>
+  } @else {
+    <span>سورة {{ name() }}</span>
+  }
+  <span class="order" [attr.aria-label]="'ترتيبها ' + digits(order())">{{ digits(order()) }}</span>
+</div>
+<ng-content />
+<div class="count">آياتها {{ digits(count()) }}</div>
+<div class="folio">{{ digits(page()) }}</div>

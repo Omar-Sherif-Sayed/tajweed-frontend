@@ -162,7 +162,12 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   before a mark (`units`; the author, 2026-11-27: «خليها زي المصحف بالظبط» — copy and search keep the text as
   received). The look as printed (2026-11-27): our own ornament in design 3's colours (circles and arches, no cross),
   the juz and the surah in tabs, the surah band with «ترتيبها» / «آياتها» medallions, the quarter label in the outer
-  margin, the page number in a cartouche, pages 1 – 2 in an oval cartouche. **The letter shapes are the King Fahd
+  margin and the page number in a cartouche. **Pages 1 and 2** (2026-12-28, design ج) project seven centred lines
+  into `opening-page`. The spread defines their mirrored inline SVG once outside the hideable leaves. The upper
+  panel holds the surah and order, the lower the count, with juz and folio in the margins. Use the direction's
+  own tokens. Night marker and rosette mixes are local to this spread. QCF is 6.4cqw, 7cqw up to 640 px.
+  Only a completed FontFace load may publish readiness, including on repeat requests for page 1 and names.
+  **The letter shapes are the King Fahd
   Complex's** (2026-11-27): the backend's `qcf` gives each page's glyphs of the Quran Foundation's QCF V1 mushaf;
   `QcfFontsService` loads the page's font `qcf-p{page}`, the page-1 font for the basmala and `qcf-names` for the
   surah names (`surah059`) from `/qf-fonts/`, and a page is drawn in glyphs only once its font has loaded —
@@ -389,7 +394,7 @@ Chinese, Japanese and Korean (about 200 kB of CSS each) load only with their lan
 positions, the basmala from ayah 1, a pause mark kept with its word, ۞ only before an ayah's first word, the header's
 hizb, the spread). In the browser: page 545 line by line as the author's photo and design 3 — 15 lines, al-Hashr's band
 with «ترتيبها ٥٩» and «آياتها ٢٤», the basmala, page numbers; pages 545 – 546 side by side at 1440 px with the juz 28
-list, one page at 800 px; pages 1 – 2 with their 8 lines centred; page 264 with ۞ before 15:49; the arrow key to
+list, one page at 800 px; pages 1 – 2 with seven lines between matching panels; page 264 with ۞ before 15:49; the arrow key to
 pages 3 – 4; no line wider than its page (two drawn 0.96 and 0.995 em); an ayah's actions from the page.
 
 **The ready features (`tajweed-docs/docs/plan/web-plan.md` §6), with the local backend:** `ng lint` 0 errors; `ng test`

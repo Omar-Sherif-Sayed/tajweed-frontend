@@ -30,7 +30,10 @@
     <tj-mushaf-juz-list class="absolute inset-0 flex flex-col" [juz]="juz()" [juzs]="juzs.data()" [surahs]="surahs.data()" [current]="currentSurah()" />
   </aside>
 
-  <div #spread class="spread" dir="rtl">
+  <div #spread class="spread" dir="rtl" [class.illuminated]="right() === 1">
+    @if (right() === 1) {
+      <ng-container *ngTemplateOutlet="illumination" />
+    }
     @for (p of pages(); track p.page) {
       <section
         class="mpage"
@@ -40,50 +43,50 @@
         [attr.aria-label]="'quran.page' | translate: { n: num(p.page) }"
         lang="ar"
       >
-        @if (p.data; as d) {
-          <header class="mhead">
-            <span class="tab">{{ juzLabel(d) }}</span>
-            <span class="tab">{{ d.ayahs[0] ? 'سورة ' + (surah(d.ayahs[0].surahNumber)?.nameAr ?? '') : '' }}</span>
-          </header>
-        }
-        <div class="mframe">
-          <div class="minner">
-            @if (p.page <= 2) {
+        @if (p.page <= 2) {
+          @let n = p.data?.ayahs?.[0]?.surahNumber ?? p.page;
+          <tj-opening-page
+            [page]="p.page"
+            [juz]="p.data ? juzLabel(p.data) : ''"
+            [name]="surah(n)?.nameAr ?? ''"
+            [order]="n"
+            [count]="surah(n)?.ayahCount ?? 0"
+            [namesReady]="fonts.names()"
+          >
+            <div class="mlines" [class.qcf]="qcf(p)">
               @for (l of p.lines ?? []; track l.line) {
-                @if (l.kind === 'header') {
-                  <ng-container *ngTemplateOutlet="band; context: { $implicit: l.surah, opening: true }" />
+                @if (l.kind !== 'header') {
+                  <ng-container *ngTemplateOutlet="line; context: { $implicit: l, page: p.page, qcf: qcf(p) }" />
                 }
               }
-              <div class="cartouche">
-                <div class="mlines" [class.qcf]="qcf(p)" [style.--rows]="(p.lines?.length ?? 8) - 1">
-                  @for (l of p.lines ?? []; track l.line) {
-                    @if (l.kind !== 'header') {
-                      <ng-container *ngTemplateOutlet="line; context: { $implicit: l, page: p.page, qcf: qcf(p) }" />
-                    }
-                  }
-                </div>
-              </div>
-              @if (d0(p); as a) {
-                <div class="opening-foot"><span>آياتها {{ mushaf(surah(a.surahNumber)?.ayahCount ?? 0) }}</span></div>
-              }
-            } @else {
+            </div>
+          </tj-opening-page>
+        } @else {
+          @if (p.data; as d) {
+            <header class="mhead">
+              <span class="tab">{{ juzLabel(d) }}</span>
+              <span class="tab">{{ d.ayahs[0] ? 'سورة ' + (surah(d.ayahs[0].surahNumber)?.nameAr ?? '') : '' }}</span>
+            </header>
+          }
+          <div class="mframe">
+            <div class="minner">
               <div class="mlines" [class.qcf]="qcf(p)">
                 @for (l of p.lines ?? []; track l.line) {
                   <ng-container *ngTemplateOutlet="line; context: { $implicit: l, page: p.page, qcf: qcf(p) }" />
                 }
               </div>
-            }
+            </div>
           </div>
-        </div>
-        <footer class="mfoot"><span>{{ mushaf(p.page) }}</span></footer>
+          <footer class="mfoot"><span>{{ mushaf(p.page) }}</span></footer>
+        }
       </section>
     }
   </div>
 </div>
 
 <!-- A surah band: the name in the middle, «ترتيبها» and «آياتها» in the round medallions at its ends. -->
-<ng-template #band let-n let-opening="opening">
-  <div class="band" [class.big]="opening">
+<ng-template #band let-n>
+  <div class="band">
     <span class="medal"><small>ترتيبها</small>{{ mushaf(n) }}</span>
     @if (fonts.names()) {
       <span class="name qname" dir="rtl" [attr.aria-label]="'سورة ' + (surah(n)?.nameAr ?? '')"><span class="qpair" aria-hidden="true"><span>surah</span><span>{{ nameCode(n) }}</span></span></span>
@@ -98,7 +101,7 @@
 <ng-template #line let-l let-page="page" let-qcf="qcf">
   @switch (l.kind) {
     @case ('header') {
-      <div class="ml"><ng-container *ngTemplateOutlet="band; context: { $implicit: l.surah, opening: false }" /></div>
+      <div class="ml"><ng-container *ngTemplateOutlet="band; context: { $implicit: l.surah }" /></div>
     }
     @case ('basmala') {
       @if (qcf && l.glyphs && fonts.ready(1)) {
@@ -144,6 +147,7 @@
                 role="button"
                 tabindex="0"
                 [attr.data-ayah]="key(s.ayah)"
+                [attr.aria-label]="page <= 2 ? s.text : null"
                 [style.background-color]="background(s.ayah)"
                 (mouseenter)="hover(s.ayah)"
                 (mouseleave)="hover(null)"
@@ -185,3 +189,181 @@
 @if (selected(); as sel) {
   <tj-ayah-actions [surah]="sel.surah" [ayah]="sel.ayah" (closed)="selected.set(null)" />
 }
+
+<!-- Shared opening artwork from build_opening_pages.py, design ج only. Outside both hideable leaves. -->
+<ng-template #illumination>
+  <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none">
+    <defs>
+      <g id="tj-opening-rose"><path fill="var(--milk)" d="M-3-4C-7-13 7-13 3-4C10-10 15 3 5 2C14 6 2 15 0 5C-2 15-14 6-5 2C-15 3-10-10-3-4Z"/>
+      <circle r="3.6" fill="var(--blush)"/>
+      <circle r="1.5" fill="var(--edge)" stroke="none"/></g>
+      <g id="tj-opening-leaf"><path fill="var(--bud)" d="M0 0C-11-2-12-14-19-14C-12-20-1-14 0 0Z"/>
+      <path d="M0 0Q-6-11-12-12"/></g>
+      <g id="tj-opening-curl"><path d="M0 0C2-29 17-50 39-47C67-43 59-5 35-10C17-14 25-37 39-31Q46-28 42-22"/>
+      <path fill="var(--milk)" d="M5-22Q1-41 21-45Q12-42 12-33Q9-35 5-22ZM48-13Q62-26 55-40Q66-24 48-13Z"/>
+      <path fill="var(--blush)" d="M17-35Q16-46 30-45Q26-36 17-35Z"/>
+      <path d="M17-35Q24-42 27-42"/>
+      <use href="#tj-opening-rose" transform="translate(40 -23) scale(.69)"/>
+      <use href="#tj-opening-leaf" transform="translate(25 -22) rotate(-18) scale(.64)"/></g>
+      <g id="tj-opening-palm"><path fill="var(--bud)" d="M0 0C-23 2-33-17-24-24C-28-32-19-39-14-36Q-15-44-6-48L0-59"/>
+      <path fill="var(--milk)" d="M0-5C-10-1-26-13-20-22Q-16-28-10-20C-15-26-28-27-32-34Q-23-32-20-35Q-13-38-8-30Q-14-40-5-45L0-54"/>
+      <path fill="var(--blush)" d="M0-8C-13-9-17-20-13-19Q-8-15-4-17Q-9-25-5-30L0-37"/>
+      <path d="M-1-9Q-5-20-14-30M-3-10Q-17-9-18-17M0-3Q-11 5-18-2Q-11 1-9-5"/>
+      <circle cx="-8" cy="-12" r="1.8" fill="var(--edge)" stroke="none"/><g transform="scale(-1 1)"><path fill="var(--bud)" d="M0 0C-23 2-33-17-24-24C-28-32-19-39-14-36Q-15-44-6-48L0-59"/>
+      <path fill="var(--milk)" d="M0-5C-10-1-26-13-20-22Q-16-28-10-20C-15-26-28-27-32-34Q-23-32-20-35Q-13-38-8-30Q-14-40-5-45L0-54"/>
+      <path fill="var(--blush)" d="M0-8C-13-9-17-20-13-19Q-8-15-4-17Q-9-25-5-30L0-37"/>
+      <path d="M-1-9Q-5-20-14-30M-3-10Q-17-9-18-17M0-3Q-11 5-18-2Q-11 1-9-5"/>
+      <circle cx="-8" cy="-12" r="1.8" fill="var(--edge)" stroke="none"/></g><path fill="var(--milk)" d="M0-16Q-12-26 0-40Q12-26 0-16Z"/>
+      <path fill="var(--edge)" d="M0-20Q-5-27 0-32Q5-27 0-20Z"/>
+      <path d="M0 1V-12"/>
+      <circle cy="-5" r="3" fill="var(--milk)"/></g>
+      <g id="tj-opening-ray"><path d="M0 0V-18"/>
+      <path fill="var(--edge)" d="M0-15Q-4-17 0-24Q4-17 0-15Z"/></g>
+      <pattern id="tj-opening-ripple" patternUnits="userSpaceOnUse" width="24" y="-6" height="12">
+      <g transform="translate(12 6)" fill="none"><path stroke="var(--gold)" d="M-12-1C-6-11 6 9 12-1"/>
+      <path stroke="var(--blush)" stroke-width="2" d="M-12 2C-6-8 6 12 12 2"/></g></pattern><pattern id="tj-opening-lace" width="32" height="32" patternTransform="scale(.72)" patternUnits="userSpaceOnUse">
+      <path stroke="var(--gold)" opacity=".38" fill="none" stroke-width="1.6" d="M0 22C4 33 30 32 29 15C28-1 6 1 6 14C6 26 24 25 22 14Q21 9 15 13M0 22Q7 39 18 26"/>
+      <circle cx="15" cy="13" r="2" fill="var(--blush)" stroke="none"/></pattern><g id="tj-opening-clobe"><path fill="var(--ground)" stroke="none" d="M-60-47C-48-47-47-54-39-53Q-35-59-28-58C-20-67-12-59 0-76C12-59 20-67 28-58Q35-59 39-53C47-54 48-47 60-47V0H-60Z"/>
+      <path fill="url(#tj-opening-lace)" stroke="none" d="M-60-47C-48-47-47-54-39-53Q-35-59-28-58C-20-67-12-59 0-76C12-59 20-67 28-58Q35-59 39-53C47-54 48-47 60-47V0H-60Z"/>
+      <path d="M-60-47C-48-47-47-54-39-53Q-35-59-28-58C-20-67-12-59 0-76C12-59 20-67 28-58Q35-59 39-53C47-54 48-47 60-47" stroke="var(--edge)" stroke-width="5"/>
+      <path d="M-60-47C-48-47-47-54-39-53Q-35-59-28-58C-20-67-12-59 0-76C12-59 20-67 28-58Q35-59 39-53C47-54 48-47 60-47" stroke="var(--blush)" stroke-width="3"/>
+      <path d="M-60-47C-48-47-47-54-39-53Q-35-59-28-58C-20-67-12-59 0-76C12-59 20-67 28-58Q35-59 39-53C47-54 48-47 60-47" stroke="var(--edge)" stroke-width="1"/>
+      <use href="#tj-opening-ray" transform="translate(0 -78) scale(.65)"/><g class="fine"><path d="M-60-3C-35-3-45-35-29-39Q-12-44-9-28"/>
+      <path fill="var(--bud)" d="M-24-47Q-25-58-10-60Q-13-48-24-47Z"/>
+      <circle cx="-10" cy="-56" r="2" fill="var(--milk)"/>
+      <path fill="var(--bud)" d="M-39-5Q-34-12-26-9Q-31-3-39-5Z"/>
+      <path d="M-51-39Q-41-44-43-51M-28-33Q-23-46-16-39"/>
+      <circle cx="-49" cy="-42" r="2" fill="var(--milk)"/>
+      <use href="#tj-opening-curl" transform="translate(-55 -4) scale(.68 .86)"/><g class="minor"><use href="#tj-opening-rose" transform="translate(-32 -48) scale(.59)"/></g><g transform="scale(-1 1)"><path d="M-60-3C-35-3-45-35-29-39Q-12-44-9-28"/>
+      <path fill="var(--bud)" d="M-24-47Q-25-58-10-60Q-13-48-24-47Z"/>
+      <circle cx="-10" cy="-56" r="2" fill="var(--milk)"/>
+      <path fill="var(--bud)" d="M-39-5Q-34-12-26-9Q-31-3-39-5Z"/>
+      <path d="M-51-39Q-41-44-43-51M-28-33Q-23-46-16-39"/>
+      <circle cx="-49" cy="-42" r="2" fill="var(--milk)"/>
+      <use href="#tj-opening-curl" transform="translate(-55 -4) scale(.68 .86)"/><g class="minor"><use href="#tj-opening-rose" transform="translate(-32 -48) scale(.59)"/></g></g></g><use href="#tj-opening-palm" transform="translate(0 -6) scale(.79 .98)"/></g>
+      <g id="tj-opening-ccorner"><path fill="var(--ground)" stroke="none" d="M-47 0Q-47-12-54-16Q-51-24-61-31Q-60-38-66-42Q-64-54-75-75Q-54-64-42-66Q-38-60-31-61Q-24-51-16-54Q-12-47 0-47h3V3H-47Z"/>
+      <path d="M-47 0Q-47-12-54-16Q-51-24-61-31Q-60-38-66-42Q-64-54-75-75Q-54-64-42-66Q-38-60-31-61Q-24-51-16-54Q-12-47 0-47" stroke="var(--edge)" stroke-width="5"/>
+      <path d="M-47 0Q-47-12-54-16Q-51-24-61-31Q-60-38-66-42Q-64-54-75-75Q-54-64-42-66Q-38-60-31-61Q-24-51-16-54Q-12-47 0-47" stroke="var(--blush)" stroke-width="3"/>
+      <path d="M-47 0Q-47-12-54-16Q-51-24-61-31Q-60-38-66-42Q-64-54-75-75Q-54-64-42-66Q-38-60-31-61Q-24-51-16-54Q-12-47 0-47" stroke="var(--edge)" stroke-width="1"/>
+      <use href="#tj-opening-ray" transform="translate(-76 -76) rotate(-45) scale(1.28)"/>
+      <path fill="url(#tj-opening-lace)" stroke="none" d="M-47 0Q-47-12-54-16Q-51-24-61-31Q-60-38-66-42Q-64-54-75-75Q-54-64-42-66Q-38-60-31-61Q-24-51-16-54Q-12-47 0-47V0Z"/>
+      <use href="#tj-opening-curl" transform="translate(-4 -4) scale(-.65 .78)"/>
+      <use href="#tj-opening-curl" transform="translate(-4 -4) rotate(-90) scale(.65 .78)"/>
+      <use href="#tj-opening-palm" transform="translate(-13 -13) rotate(-45) scale(.7 1.08)"/>
+      <use href="#tj-opening-rose" transform="translate(-7 -7) scale(.61)"/></g>
+      <pattern id="tj-opening-ctile" patternUnits="userSpaceOnUse" width="120" height="110"><g fill="none" stroke="var(--edge)" stroke-linecap="round" stroke-linejoin="round"><use href="#tj-opening-clobe" transform="translate(60 110)"/></g></pattern><g id="tj-opening-cwing"><path stroke="none" d="M209 57Q219 8 175 8H64Q60 19 44 16Q42 26 25 28Q26 41 15 45Q20 60 4 75Q20 90 15 105Q26 109 25 122Q42 124 44 134Q60 131 64 142H175Q219 142 209 93" fill="var(--ground)"/>
+      <path d="M209 57Q219 8 175 8H64Q60 19 44 16Q42 26 25 28Q26 41 15 45Q20 60 4 75Q20 90 15 105Q26 109 25 122Q42 124 44 134Q60 131 64 142H175Q219 142 209 93" stroke="var(--edge)" stroke-width="7"/>
+      <path d="M209 57Q219 8 175 8H64Q60 19 44 16Q42 26 25 28Q26 41 15 45Q20 60 4 75Q20 90 15 105Q26 109 25 122Q42 124 44 134Q60 131 64 142H175Q219 142 209 93" stroke="var(--milk)" stroke-width="5"/>
+      <path d="M209 57Q219 8 175 8H64Q60 19 44 16Q42 26 25 28Q26 41 15 45Q20 60 4 75Q20 90 15 105Q26 109 25 122Q42 124 44 134Q60 131 64 142H175Q219 142 209 93" stroke="var(--gold)" stroke-width="3"/>
+      <path d="M209 57Q219 8 175 8H64Q60 19 44 16Q42 26 25 28Q26 41 15 45Q20 60 4 75Q20 90 15 105Q26 109 25 122Q42 124 44 134Q60 131 64 142H175Q219 142 209 93" stroke="var(--edge)" stroke-width="0.9"/>
+      <path fill="url(#tj-opening-lace)" stroke="none" d="M209 57Q219 8 175 8H64Q60 19 44 16Q42 26 25 28Q26 41 15 45Q20 60 4 75Q20 90 15 105Q26 109 25 122Q42 124 44 134Q60 131 64 142H175Q219 142 209 93"/>
+      <path d="M194 33Q140 7 102 47T31 63M59 26Q97 60 126 43Q162 24 160 48"/>
+      <path fill="var(--blush)" d="M70 38Q52 43 47 31Q60 29 70 38Z"/>
+      <use href="#tj-opening-curl" transform="translate(75 66) rotate(-20) scale(.86)"/>
+      <use href="#tj-opening-curl" transform="translate(112 71) rotate(-2) scale(1.02)"/>
+      <use href="#tj-opening-palm" transform="translate(125 58) rotate(-53) scale(.73)"/>
+      <use href="#tj-opening-rose" transform="translate(136 29) scale(.74)"/><g transform="translate(0 150) scale(1 -1)"><path d="M194 33Q140 7 102 47T31 63M59 26Q97 60 126 43Q162 24 160 48"/>
+      <path fill="var(--blush)" d="M70 38Q52 43 47 31Q60 29 70 38Z"/>
+      <use href="#tj-opening-curl" transform="translate(75 66) rotate(-20) scale(.86)"/>
+      <use href="#tj-opening-curl" transform="translate(112 71) rotate(-2) scale(1.02)"/>
+      <use href="#tj-opening-palm" transform="translate(125 58) rotate(-53) scale(.73)"/>
+      <use href="#tj-opening-rose" transform="translate(136 29) scale(.74)"/></g><use href="#tj-opening-palm" transform="translate(106 75) rotate(-90) scale(1.42)"/>
+      <use href="#tj-opening-rose" transform="translate(117 75)"/></g>
+      <g id="tj-opening-cquarter"><path fill="var(--mist)" d="M203 0C170 4 184 34 144 33Q133 48 124 43Q115 64 98 53Q104 74 81 77Q73 98 57 91C52 114 22 95 22 134Q14 147 18 163Q1 174 0 218V0Z"/>
+      <path fill="url(#tj-opening-lace)" stroke="none" d="M203 0C170 4 184 34 144 33Q133 48 124 43Q115 64 98 53Q104 74 81 77Q73 98 57 91C52 114 22 95 22 134Q14 147 18 163Q1 174 0 218V0Z"/>
+      <use href="#tj-opening-curl" transform="translate(6 5) rotate(90) scale(1.15 1.31)"/>
+      <use href="#tj-opening-curl" transform="translate(71 6) rotate(90) scale(.52 .85)"/>
+      <use href="#tj-opening-curl" transform="translate(5 66) rotate(90) scale(.64 .6)"/>
+      <path d="M5 187Q9 124 28 103M114 18Q144 5 172 6M31 84Q68 81 74 41"/>
+      <use href="#tj-opening-leaf" transform="translate(15 124) rotate(40) scale(.6)"/>
+      <use href="#tj-opening-leaf" transform="translate(133 12) rotate(95) scale(.65)"/>
+      <path d="M203 0C170 4 184 34 144 33Q133 48 124 43Q115 64 98 53Q104 74 81 77Q73 98 57 91C52 114 22 95 22 134Q14 147 18 163Q1 174 0 218" stroke="var(--blush)" stroke-width="7"/>
+      <path d="M203 0C170 4 184 34 144 33Q133 48 124 43Q115 64 98 53Q104 74 81 77Q73 98 57 91C52 114 22 95 22 134Q14 147 18 163Q1 174 0 218" stroke="var(--edge)" stroke-width="3.2"/>
+      <path d="M203 0C170 4 184 34 144 33Q133 48 124 43Q115 64 98 53Q104 74 81 77Q73 98 57 91C52 114 22 95 22 134Q14 147 18 163Q1 174 0 218" stroke="var(--milk)" stroke-width="1"/></g>
+      <g id="tj-opening-cwtop"><g transform="scale(0.9333 1)"><rect y="-103" width="840" height="103" fill="url(#tj-opening-ctile)" stroke="none"/><g transform="translate(120 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(240 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(360 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(480 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(600 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(720 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><use href="#tj-opening-ray" transform="translate(120 -49) scale(.54)"/>
+      <use href="#tj-opening-ray" transform="translate(240 -49) scale(.54)"/>
+      <use href="#tj-opening-ray" transform="translate(360 -49) scale(.54)"/>
+      <use href="#tj-opening-ray" transform="translate(480 -49) scale(.54)"/>
+      <use href="#tj-opening-ray" transform="translate(600 -49) scale(.54)"/>
+      <use href="#tj-opening-ray" transform="translate(720 -49) scale(.54)"/></g></g>
+      <g id="tj-opening-cwside"><g transform="scale(0.9076 1)"><rect y="-103" width="1320" height="103" fill="url(#tj-opening-ctile)" stroke="none"/><g transform="translate(120 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(240 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(360 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(480 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(600 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(720 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(840 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(960 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(1080 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(1200 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><use href="#tj-opening-ray" transform="translate(120 -49) scale(.54)"/>
+      <use href="#tj-opening-ray" transform="translate(240 -49) scale(.54)"/>
+      <use href="#tj-opening-ray" transform="translate(360 -49) scale(.54)"/>
+      <use href="#tj-opening-ray" transform="translate(480 -49) scale(.54)"/>
+      <use href="#tj-opening-ray" transform="translate(600 -49) scale(.54)"/>
+      <use href="#tj-opening-ray" transform="translate(720 -49) scale(.54)"/>
+      <use href="#tj-opening-ray" transform="translate(840 -49) scale(.54)"/>
+      <use href="#tj-opening-ray" transform="translate(960 -49) scale(.54)"/>
+      <use href="#tj-opening-ray" transform="translate(1080 -49) scale(.54)"/>
+      <use href="#tj-opening-ray" transform="translate(1200 -49) scale(.54)"/></g></g>
+      <g id="tj-opening-cwend"><rect x="136" y="-87" width="728" height="174" fill="var(--mist)"/>
+      <rect x="136" y="-87" width="728" height="174" fill="url(#tj-opening-lace)" opacity=".68" stroke="none"/>
+      <rect x="141" y="-82" width="718" height="164" stroke="var(--blush)" stroke-width="6"/>
+      <rect x="141" y="-82" width="718" height="164" stroke="var(--milk)" stroke-width="3"/>
+      <rect x="141" y="-82" width="718" height="164" stroke="var(--edge)" stroke-width="0.9"/>
+      <use href="#tj-opening-cwing" transform="translate(146 -75) scale(0.9231 1)"/><g transform="translate(1000 0) scale(-1 1)"><use href="#tj-opening-cwing" transform="translate(146 -75) scale(0.9231 1)"/></g><g transform="translate(500 0) scale(.88 .94)"><path stroke="none" d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" fill="var(--panel)"/>
+      <path d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" stroke="var(--edge)" stroke-width="7"/>
+      <path d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" stroke="var(--milk)" stroke-width="5"/>
+      <path d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" stroke="var(--gold)" stroke-width="3"/>
+      <path d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" stroke="var(--edge)" stroke-width="0.9"/><g transform="scale(-1 1)"><path stroke="none" d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" fill="var(--panel)"/>
+      <path d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" stroke="var(--edge)" stroke-width="7"/>
+      <path d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" stroke="var(--milk)" stroke-width="5"/>
+      <path d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" stroke="var(--gold)" stroke-width="3"/>
+      <path d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" stroke="var(--edge)" stroke-width="0.9"/></g></g></g>
+      <g id="tj-opening-cwacross"><rect x="0" y="-6" width="720" height="12" transform="scale(1.0111 1)" fill="url(#tj-opening-ripple)" stroke="none"/></g>
+      <g id="tj-opening-cwalong"><rect x="0" y="-6" width="1152" height="12" transform="scale(0.9913 1)" fill="url(#tj-opening-ripple)" stroke="none"/></g>
+      <g id="tj-opening-cw"><g transform="translate(108 136)"><use href="#tj-opening-ccorner" transform="scale(1 1)"/>
+      <use href="#tj-opening-ccorner" transform="translate(784 0) scale(-1 1)"/>
+      <use href="#tj-opening-cwtop"/>
+      <use href="#tj-opening-cwside" transform="translate(784 0) rotate(90)"/><g transform="translate(784 1198) rotate(180)"><use href="#tj-opening-ccorner" transform="scale(1 1)"/>
+      <use href="#tj-opening-ccorner" transform="translate(784 0) scale(-1 1)"/>
+      <use href="#tj-opening-cwtop"/>
+      <use href="#tj-opening-cwside" transform="translate(784 0) rotate(90)"/></g></g><rect x="126" y="154" width="748" height="1162" stroke="var(--mist)" stroke-width="11"/><g transform="translate(108 136)"><use href="#tj-opening-cwacross" transform="translate(28 18)"/>
+      <use href="#tj-opening-cwalong" transform="translate(766 28) rotate(90)"/><g transform="translate(18 18)"><path fill="var(--blush)" stroke="var(--gold)" d="M-4-4Q7-4 4 4Q-4 7-4-4Z"/></g><g transform="translate(766 18) scale(-1 1)"><path fill="var(--blush)" stroke="var(--gold)" d="M-4-4Q7-4 4 4Q-4 7-4-4Z"/></g><g transform="translate(784 1198) rotate(180)"><use href="#tj-opening-cwacross" transform="translate(28 18)"/>
+      <use href="#tj-opening-cwalong" transform="translate(766 28) rotate(90)"/><g transform="translate(18 18)"><path fill="var(--blush)" stroke="var(--gold)" d="M-4-4Q7-4 4 4Q-4 7-4-4Z"/></g><g transform="translate(766 18) scale(-1 1)"><path fill="var(--blush)" stroke="var(--gold)" d="M-4-4Q7-4 4 4Q-4 7-4-4Z"/></g></g></g><rect x="112" y="140" width="776" height="1190" stroke="var(--edge)" stroke-width="9"/>
+      <rect x="112" y="140" width="776" height="1190" stroke="var(--blush)" stroke-width="6"/>
+      <rect x="112" y="140" width="776" height="1190" stroke="var(--edge)" stroke-width="2"/>
+      <rect x="134" y="162" width="732" height="1146" stroke="var(--gold)" stroke-width="2"/><g transform="translate(136 350)"><use href="#tj-opening-cquarter" transform="scale(.9 .94)"/></g><g transform="translate(864 350) scale(-1 1)"><use href="#tj-opening-cquarter" transform="scale(.9 .94)"/></g><g transform="translate(0 1470) scale(1 -1)"><g transform="translate(136 350)"><use href="#tj-opening-cquarter" transform="scale(.9 .94)"/></g><g transform="translate(864 350) scale(-1 1)"><use href="#tj-opening-cquarter" transform="scale(.9 .94)"/></g></g><rect x="136" y="350" width="728" height="770" stroke="var(--edge)" stroke-width="2"/>
+      <rect x="136" y="350" width="728" height="770" stroke="var(--milk)" stroke-width="0.8"/>
+      <use href="#tj-opening-cwend" transform="translate(0 252)"/>
+      <use href="#tj-opening-cwacross" transform="translate(136 345) scale(1 .75)"/>
+      <use href="#tj-opening-cwend" transform="translate(0 1218)"/>
+      <use href="#tj-opening-cwacross" transform="translate(136 1125) scale(1 .75)"/></g>
+      <g id="tj-opening-cntop"><g transform="scale(1.2111 1)"><rect y="-103" width="720" height="103" fill="url(#tj-opening-ctile)" stroke="none"/><g transform="translate(120 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(240 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(360 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(480 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(600 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g></g></g>
+      <g id="tj-opening-cnside"><g transform="scale(1.1093 .59)"><rect y="-103" width="1080" height="103" fill="url(#tj-opening-ctile)" stroke="none"/><g transform="translate(120 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(240 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(360 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(480 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(600 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(720 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(840 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g><g transform="translate(960 0)"><use href="#tj-opening-palm" transform="translate(0 -3) scale(.41 .54)"/></g></g></g>
+      <g id="tj-opening-cnend"><rect x="84" y="-87" width="832" height="174" fill="var(--mist)"/>
+      <rect x="84" y="-87" width="832" height="174" fill="url(#tj-opening-lace)" opacity=".68" stroke="none"/>
+      <rect x="89" y="-82" width="822" height="164" stroke="var(--blush)" stroke-width="6"/>
+      <rect x="89" y="-82" width="822" height="164" stroke="var(--milk)" stroke-width="3"/>
+      <rect x="89" y="-82" width="822" height="164" stroke="var(--edge)" stroke-width="0.9"/>
+      <use href="#tj-opening-cwing" transform="translate(94 -75) scale(1.1897 1)"/><g transform="translate(1000 0) scale(-1 1)"><use href="#tj-opening-cwing" transform="translate(94 -75) scale(1.1897 1)"/></g><g transform="translate(500 0) scale(.88 .94)"><path stroke="none" d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" fill="var(--panel)"/>
+      <path d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" stroke="var(--edge)" stroke-width="7"/>
+      <path d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" stroke="var(--milk)" stroke-width="5"/>
+      <path d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" stroke="var(--gold)" stroke-width="3"/>
+      <path d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" stroke="var(--edge)" stroke-width="0.9"/><g transform="scale(-1 1)"><path stroke="none" d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" fill="var(--panel)"/>
+      <path d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" stroke="var(--edge)" stroke-width="7"/>
+      <path d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" stroke="var(--milk)" stroke-width="5"/>
+      <path d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" stroke="var(--gold)" stroke-width="3"/>
+      <path d="M-147-66H147Q176-66 181-43Q205-42 206-21Q226-14 226 0Q226 14 206 21Q205 42 181 43Q176 66 147 66H-147Q-176 66-181 43Q-205 42-206 21Q-226 14-226 0Q-226-14-206-21Q-205-42-181-43Q-176-66-147-66Z" stroke="var(--edge)" stroke-width="0.9"/></g></g></g>
+      <g id="tj-opening-cnacross"><rect x="0" y="-6" width="840" height="12" transform="scale(0.9905 1)" fill="url(#tj-opening-ripple)" stroke="none"/></g>
+      <g id="tj-opening-cnalong"><rect x="0" y="-6" width="1152" height="12" transform="scale(1.0052 1)" fill="url(#tj-opening-ripple)" stroke="none"/></g>
+      <g id="tj-opening-cn"><g transform="translate(64 136)"><use href="#tj-opening-ccorner" transform="scale(.59 1)"/>
+      <use href="#tj-opening-ccorner" transform="translate(872 0) scale(-.59 1)"/>
+      <use href="#tj-opening-cntop"/>
+      <use href="#tj-opening-cnside" transform="translate(872 0) rotate(90)"/><g transform="translate(872 1198) rotate(180)"><use href="#tj-opening-ccorner" transform="scale(.59 1)"/>
+      <use href="#tj-opening-ccorner" transform="translate(872 0) scale(-.59 1)"/>
+      <use href="#tj-opening-cntop"/>
+      <use href="#tj-opening-cnside" transform="translate(872 0) rotate(90)"/></g></g><rect x="76" y="148" width="848" height="1174" stroke="var(--mist)" stroke-width="11"/><g transform="translate(64 136)"><use href="#tj-opening-cnacross" transform="translate(20 12)"/>
+      <use href="#tj-opening-cnalong" transform="translate(860 20) rotate(90)"/><g transform="translate(12 12)"><path fill="var(--blush)" stroke="var(--gold)" d="M-4-4Q7-4 4 4Q-4 7-4-4Z"/></g><g transform="translate(860 12) scale(-1 1)"><path fill="var(--blush)" stroke="var(--gold)" d="M-4-4Q7-4 4 4Q-4 7-4-4Z"/></g><g transform="translate(872 1198) rotate(180)"><use href="#tj-opening-cnacross" transform="translate(20 12)"/>
+      <use href="#tj-opening-cnalong" transform="translate(860 20) rotate(90)"/><g transform="translate(12 12)"><path fill="var(--blush)" stroke="var(--gold)" d="M-4-4Q7-4 4 4Q-4 7-4-4Z"/></g><g transform="translate(860 12) scale(-1 1)"><path fill="var(--blush)" stroke="var(--gold)" d="M-4-4Q7-4 4 4Q-4 7-4-4Z"/></g></g></g><rect x="68" y="140" width="864" height="1190" stroke="var(--edge)" stroke-width="9"/>
+      <rect x="68" y="140" width="864" height="1190" stroke="var(--blush)" stroke-width="6"/>
+      <rect x="68" y="140" width="864" height="1190" stroke="var(--edge)" stroke-width="2"/>
+      <rect x="82" y="154" width="836" height="1162" stroke="var(--gold)" stroke-width="2"/><g transform="translate(84 350)"><use href="#tj-opening-cquarter" transform="scale(.85 .93)"/></g><g transform="translate(916 350) scale(-1 1)"><use href="#tj-opening-cquarter" transform="scale(.85 .93)"/></g><g transform="translate(0 1470) scale(1 -1)"><g transform="translate(84 350)"><use href="#tj-opening-cquarter" transform="scale(.85 .93)"/></g><g transform="translate(916 350) scale(-1 1)"><use href="#tj-opening-cquarter" transform="scale(.85 .93)"/></g></g><rect x="84" y="350" width="832" height="770" stroke="var(--edge)" stroke-width="2"/>
+      <rect x="84" y="350" width="832" height="770" stroke="var(--milk)" stroke-width="0.8"/>
+      <use href="#tj-opening-cnend" transform="translate(0 252)"/>
+      <use href="#tj-opening-cnacross" transform="translate(84 345) scale(1 .75)"/>
+      <use href="#tj-opening-cnend" transform="translate(0 1218)"/>
+      <use href="#tj-opening-cnacross" transform="translate(84 1125) scale(1 .75)"/></g>
+    </defs>
+  </svg>
+</ng-template>

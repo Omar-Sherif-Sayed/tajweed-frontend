@@ -1,0 +1,64 @@
+:host {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+// The shared drawing sits below the interactive lines. Mirror only the ornament at the spine.
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--edge);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reverse { transform: scaleX(-1); }
+.narrow { display: none; }
+
+@media (max-width: 640px) {
+  .wide { display: none; }
+  .narrow { display: inline; }
+}
+
+// The outer labels sit clear of the drops. Allow for Amiri’s ascenders above the juz.
+div {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font: 700 2.8cqw/1.2 'Amiri', serif;
+  white-space: nowrap;
+}
+
+.juz { top: 2.9cqw; }
+.folio { top: 145.3cqw; font: 3cqw/1 'IBM Plex Sans Arabic', sans-serif; }
+
+// The upper and lower tablets carry live type. Keep the name ligatures in Arabic order.
+.title, .count {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  color: var(--lit);
+}
+
+.title { top: 25.2cqw; font-size: 5.7cqw; }
+.order { font-size: 4.4cqw; }
+.count { top: 121.8cqw; font-size: 5.65cqw; }
+.qname {
+  font: 400 9.6cqw/1 'qcf-names', 'Amiri', serif;
+  transform: translateY(-0.3cqw);
+
+  span { display: inline-block; direction: ltr; }
+}
+
+// Ink must survive paper printing and the system palette without a coloured ground.
+@media print, (forced-colors: active) {
+  svg { display: none; }
+  :host { color-scheme: light; }
+  div, .title, .count { color: CanvasText; }
+}

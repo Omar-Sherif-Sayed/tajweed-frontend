@@ -203,6 +203,63 @@ test('the index finds a surah, its number, an ayah and words, and opens a found 
   await expect(box).toHaveValue('٢:٢٥٥');
 });
 
+test('the opening spread has two panels per leaf, the printed order and the full ayah count', async ({ page }) => {
+  await page.goto('/ar/quran/page/1');
+  const leaves = page.locator('tj-opening-page');
+  await expect(leaves).toHaveCount(2);
+  await expect(leaves.locator('.order')).toHaveText(['١', '٢']);
+  await expect(leaves.locator('.count')).toHaveText(['آياتها ٧', 'آياتها ٢٨٦']);
+  await expect(leaves.locator('.folio')).toHaveText(['١', '٢']);
+  for (const leaf of await leaves.all()) {
+    await expect(leaf.locator('.ml')).toHaveCount(7);
+    await expect(leaf.locator('.juz')).toHaveText('الجزء الأول');
+    await expect(leaf.locator('svg')).toBeVisible();
+  }
+  await expect(leaves.first().locator('.ml').first().locator('[data-ayah="1:1"]')).toBeVisible();
+  await expect(leaves.last().locator('.ml').first().locator('.basmala')).toBeVisible();
+  await leaves.first().locator('[data-ayah="1:2"]').click();
+  await expect(page.locator('tj-ayah-actions').getByRole('button', { name: 'هذه الآية فقط' })).toBeVisible();
+});
+
+test('the opening keeps Amiri and readable titles when the page fonts are unavailable', async ({ page }) => {
+  await page.route('**/qf-fonts/**', (route) => route.abort());
+  await page.goto('/ar/quran/page/1');
+  await expect(page.locator('tj-opening-page .w').first()).toBeVisible();
+  await expect(page.locator('tj-opening-page .basmala')).toBeVisible();
+  await expect(page.locator('tj-opening-page .qcf, tj-opening-page .qname')).toHaveCount(0);
+  await expect(page.locator('tj-opening-page .ayah-end')).toHaveCount(12);
+});
+
+test('the arrows turn the opening spread to page 3 and back without duplicating the artwork', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 950 });
+  await page.goto('/ar/quran/page/1');
+  await page.keyboard.press('ArrowLeft');
+  await expect(page).toHaveURL(/\/quran\/page\/3$/);
+  await expect(page.locator('.mpage').first().locator('.mlines > *')).toHaveCount(15);
+  await expect(page.locator('#tj-opening-cw')).toHaveCount(0);
+  await page.keyboard.press('ArrowRight');
+  await expect(page).toHaveURL(/\/quran\/page\/1$/);
+  await expect(page.locator('tj-opening-page:visible')).toHaveCount(2);
+  await expect(page.locator('#tj-opening-cw')).toHaveCount(1);
+});
+
+test('each opening leaf fits a 390 px screen and keeps its own responsive frame', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/ar/quran/page/1');
+  const leaf = page.locator('tj-opening-page:visible');
+  for (const number of ['١', '٢']) {
+    if (number === '٢') {
+      await page.keyboard.press('ArrowLeft');
+    }
+    await expect(leaf).toHaveCount(1);
+    await expect(leaf.locator('.folio')).toHaveText(number);
+    await expect(leaf.locator('.ml')).toHaveCount(7);
+    await expect(leaf.locator('.narrow')).toHaveAttribute('href', '#tj-opening-cn');
+    expect(await page.locator('#tj-opening-cn').evaluate((g) => !g.closest('.mpage'))).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  }
+});
+
 test('a page keeps its size beside a juz of 2 surahs and a juz of 37', async ({ page }) => {
   await page.setViewportSize({ width: 1680, height: 950 });
   const sizes: string[] = [];
