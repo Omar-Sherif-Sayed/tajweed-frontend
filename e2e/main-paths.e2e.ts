@@ -749,7 +749,7 @@ test('the ruqyah is read from two books, one or both, and searched in their text
 
 test('the adhkar are read in Ibn Taymiyyah’s book too, each text in its card', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/adhkar');
-  await page.getByRole('button', { name: 'الكلم الطيب' }).click();
+  await page.getByRole('button', { name: 'الكلم الطيب — ابن تيمية', exact: true }).click();
   await expect(page).toHaveURL(/list=kalim/);
   const book = page.locator('[data-book="kalim"]');
   await expect(book.locator('li')).toHaveCount(63);
@@ -760,6 +760,20 @@ test('the adhkar are read in Ibn Taymiyyah’s book too, each text in its card',
   await chapter.getByRole('link', { name: 'الباب التالي' }).click();
   await expect(page).toHaveURL(/adhkar\/3\?list=kalim/);
   await expect(chapter).toContainText('ابن تيمية');
+});
+
+test('the unnumbered opening of Wabil is readable and its next chapter keeps the selected book', { tag: '@content' }, async ({ page }) => {
+  await page.goto('/ar/adhkar');
+  await page.getByRole('button', { name: 'الوابل الصيب من الكلم الطيب — ابن قيم الجوزية', exact: true }).click();
+  await expect(page).toHaveURL(/list=wabil/);
+  const book = page.locator('[data-book="wabil"]');
+  await expect(book.locator('li')).toHaveCount(160);
+  await book.getByRole('link').first().click();
+  const chapter = page.locator('tj-dua-chapter');
+  await expect(chapter).toContainText('ابن قيم الجوزية');
+  await expect(chapter.locator('tj-adhkar-text').first()).toBeVisible();
+  await chapter.getByRole('link', { name: 'الباب التالي' }).click();
+  await expect(page).toHaveURL(/adhkar\/2\?list=wabil/);
 });
 
 for (const { list, author, chapters } of [

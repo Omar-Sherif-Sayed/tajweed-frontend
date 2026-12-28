@@ -76,7 +76,7 @@ export const routes: Routes = [
       { path: 'islamic-days', loadComponent: () => import('@component/islamic-days/islamic-days').then((m) => m.IslamicDaysComponent) },
       { path: 'adhkar', loadComponent: () => import('@component/adhkar/adhkar-index').then((m) => m.AdhkarIndexComponent) },
       {
-        // A chapter of another book of adhkar, by its name in the address (`?list=nawawi`, `kalim`, `yawm`, `sunni`); without it, of «حصن المسلم».
+        // A chapter of another book of adhkar, by its name in the address (`?list=nawawi`, `kalim`, `yawm`, `sunni`, `wabil`); without it, of «حصن المسلم».
         path: 'adhkar/:chapter',
         canMatch: [() => Object.hasOwn(ADHKAR_BOOKS, String(inject(Router).currentNavigation()?.extractedUrl.queryParams['list']))],
         loadComponent: () => import('@component/duas/dua-chapter').then((m) => m.DuaChapterComponent),
