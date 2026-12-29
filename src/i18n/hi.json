@@ -725,9 +725,11 @@
       "day-of-judgement": "क़ियामत का दिन",
       "paradise": "जन्नत",
       "fire": "जहन्नम",
-      "prayer": "नमाज़"
+      "prayer": "नमाज़",
+      "heavens": "आसमान"
     },
     "group": {
+      "creation": "सृष्टि और ब्रह्मांड",
       "hereafter": "मौत और आख़िरत",
       "worship": "इबादतें"
     }

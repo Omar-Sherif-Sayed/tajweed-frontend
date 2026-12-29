@@ -725,9 +725,11 @@
       "day-of-judgement": "День воскресения",
       "paradise": "Рай",
       "fire": "Огонь",
-      "prayer": "Молитва"
+      "prayer": "Молитва",
+      "heavens": "Небеса"
     },
     "group": {
+      "creation": "Творение и вселенная",
       "hereafter": "Смерть и вечная жизнь",
       "worship": "Поклонение"
     }

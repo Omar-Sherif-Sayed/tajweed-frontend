@@ -725,9 +725,11 @@
       "day-of-judgement": "Siku ya Kiyama",
       "paradise": "Pepo",
       "fire": "Moto",
-      "prayer": "Swala"
+      "prayer": "Swala",
+      "heavens": "Mbingu"
     },
     "group": {
+      "creation": "Uumbaji na ulimwengu",
       "hereafter": "Kifo na Akhera",
       "worship": "Ibada"
     }

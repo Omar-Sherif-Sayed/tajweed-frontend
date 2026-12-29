@@ -725,9 +725,11 @@
       "day-of-judgement": "Il Giorno della Resurrezione",
       "paradise": "Il Paradiso",
       "fire": "Il Fuoco",
-      "prayer": "La preghiera"
+      "prayer": "La preghiera",
+      "heavens": "I cieli"
     },
     "group": {
+      "creation": "La creazione e l’universo",
       "hereafter": "La morte e l’aldilà",
       "worship": "Gli atti di adorazione"
     }

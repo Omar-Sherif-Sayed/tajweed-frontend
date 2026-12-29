@@ -725,9 +725,11 @@
       "day-of-judgement": "The Day of Resurrection",
       "paradise": "Paradise",
       "fire": "The Fire",
-      "prayer": "Prayer"
+      "prayer": "Prayer",
+      "heavens": "The heavens"
     },
     "group": {
+      "creation": "Creation and the universe",
       "hereafter": "Death and the hereafter",
       "worship": "Acts of worship"
     }

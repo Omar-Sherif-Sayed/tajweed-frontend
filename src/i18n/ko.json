@@ -725,9 +725,11 @@
       "day-of-judgement": "부활의 날",
       "paradise": "천국",
       "fire": "불지옥",
-      "prayer": "예배"
+      "prayer": "예배",
+      "heavens": "하늘"
     },
     "group": {
+      "creation": "창조와 우주",
       "hereafter": "죽음과 내세",
       "worship": "경배 행위"
     }

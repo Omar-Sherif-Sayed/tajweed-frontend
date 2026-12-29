@@ -725,9 +725,11 @@
       "day-of-judgement": "কিয়ামতের দিন",
       "paradise": "জান্নাত",
       "fire": "জাহান্নাম",
-      "prayer": "সালাত"
+      "prayer": "সালাত",
+      "heavens": "আসমানসমূহ"
     },
     "group": {
+      "creation": "সৃষ্টি ও মহাবিশ্ব",
       "hereafter": "মৃত্যু ও আখিরাত",
       "worship": "ইবাদত"
     }

@@ -725,9 +725,11 @@
       "day-of-judgement": "روز قیامت",
       "paradise": "بهشت",
       "fire": "دوزخ",
-      "prayer": "نماز"
+      "prayer": "نماز",
+      "heavens": "آسمان‌ها"
     },
     "group": {
+      "creation": "آفرینش و جهان هستی",
       "hereafter": "مرگ و آخرت",
       "worship": "عبادات"
     }

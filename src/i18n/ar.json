@@ -725,9 +725,11 @@
       "day-of-judgement": "يوم القيامة",
       "paradise": "الجنة",
       "fire": "النار",
-      "prayer": "الصلاة"
+      "prayer": "الصلاة",
+      "heavens": "السماوات"
     },
     "group": {
+      "creation": "الخلق والكون",
       "hereafter": "الموت والآخرة",
       "worship": "العبادات"
     }

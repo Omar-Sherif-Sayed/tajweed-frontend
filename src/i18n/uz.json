@@ -725,9 +725,11 @@
       "day-of-judgement": "Qiyomat kuni",
       "paradise": "Jannat",
       "fire": "Do‘zax",
-      "prayer": "Namoz"
+      "prayer": "Namoz",
+      "heavens": "Osmonlar"
     },
     "group": {
+      "creation": "Yaratilish va koinot",
       "hereafter": "O‘lim va oxirat",
       "worship": "Ibodatlar"
     }

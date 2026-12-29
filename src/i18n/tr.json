@@ -725,9 +725,11 @@
       "day-of-judgement": "Kıyamet günü",
       "paradise": "Cennet",
       "fire": "Cehennem",
-      "prayer": "Namaz"
+      "prayer": "Namaz",
+      "heavens": "Gökler"
     },
     "group": {
+      "creation": "Yaratılış ve evren",
       "hereafter": "Ölüm ve ahiret",
       "worship": "İbadetler"
     }

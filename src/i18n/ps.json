@@ -725,9 +725,11 @@
       "day-of-judgement": "د قیامت ورځ",
       "paradise": "جنت",
       "fire": "دوزخ",
-      "prayer": "لمونځ"
+      "prayer": "لمونځ",
+      "heavens": "اسمانونه"
     },
     "group": {
+      "creation": "پیدایښت او کائنات",
       "hereafter": "مرګ او آخرت",
       "worship": "عبادتونه"
     }

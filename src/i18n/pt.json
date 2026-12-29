@@ -725,9 +725,11 @@
       "day-of-judgement": "O Dia da Ressurreição",
       "paradise": "O Paraíso",
       "fire": "O Fogo",
-      "prayer": "A oração"
+      "prayer": "A oração",
+      "heavens": "Os céus"
     },
     "group": {
+      "creation": "A criação e o universo",
       "hereafter": "A morte e a outra vida",
       "worship": "Os atos de adoração"
     }

@@ -725,9 +725,11 @@
       "day-of-judgement": "Hari Kiamat",
       "paradise": "Syurga",
       "fire": "Neraka",
-      "prayer": "Solat"
+      "prayer": "Solat",
+      "heavens": "Langit"
     },
     "group": {
+      "creation": "Penciptaan dan alam semesta",
       "hereafter": "Kematian dan akhirat",
       "worship": "Ibadah"
     }

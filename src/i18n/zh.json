@@ -725,9 +725,11 @@
       "day-of-judgement": "复生日",
       "paradise": "天堂",
       "fire": "火狱",
-      "prayer": "礼拜"
+      "prayer": "礼拜",
+      "heavens": "诸天"
     },
     "group": {
+      "creation": "创造与宇宙",
       "hereafter": "死亡与后世",
       "worship": "功修"
     }
