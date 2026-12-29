@@ -335,10 +335,11 @@
       "hifz": "Memorisation and daily portion",
       "prayer": "Prayer and time",
       "dhikr": "Dhikr and dua",
-      "know": "Knowledge",
+      "know": "Hadith, books and sciences",
       "guides": "Guides and tools",
       "app": "The app and your devices",
-      "lives": "Lives"
+      "lives": "Lives",
+      "topics": "Topics of knowledge"
     },
     "ready": "Available",
     "inside": "Inside another section",
@@ -407,7 +408,9 @@
     "f50": "Islamic manners",
     "f51": "The scholars of Islam",
     "f52": "Arabic dictionary",
-    "f53": "User guide"
+    "f53": "User guide",
+    "f54": "Topics of knowledge",
+    "f55": "The Prophet’s biography"
   },
   "directions": {
     "suhuf": "The first sheets",
@@ -627,7 +630,8 @@
     "f53": "This page: every section explained.",
     "f23": "The duas from three books, as they are, in Arabic: «ad-Dua min al-Kitab was-Sunnah» by al-Qahtani, «al-Daawat al-Kabir» by al-Bayhaqi and «ad-Dua» by at-Tabarani.\nAbove the chapters choose the book, or [dictionary.allBooks]. The chapters of «al-Daawat al-Kabir» are inside its two volumes: press a volume to open it.\nType a word: the chapters that hold it appear, then the texts themselves.\n[d6_from_quran] and [d6_from_sunnah]: the duas of al-Qahtani’s book, searched by a word or by number.\nOn an ayah’s card: a button plays it in the reciter you chose, and the surah’s name opens it in the mushaf.",
     "f38": "Ruqyah and medicine from two books, as they are, in Arabic: «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah» by al-Qahtani and «al-Tibb al-Nabawi» by Ibn al-Qayyim.\nAbove the chapters choose the book, or [dictionary.allBooks]. The chapters of «al-Tibb al-Nabawi» are inside its parts: press a part to open it.\nType a word: the chapters that hold it appear, then the texts themselves.\nOn an ayah’s card: a button plays it in the reciter you chose, and the surah’s name opens it in the mushaf.\nWhere the book states a count, there is a circle to count.",
-    "f39": "The Names of Allah and their explanation from three books, each in its own order and numbers, in Arabic: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» by al-Qahtani, «Tafsir Asma’ Allah al-Husna» by al-Zajjaj and «Sha’n ad-Du‘a’» by al-Khattabi (its part on the Names).\nAbove the Names choose the book, or [dictionary.allBooks].\nSearch for a Name, or its number.\nPress a Name for its explanation and evidence. Under a paragraph, the surah’s name opens the ayah in the mushaf.\nBelow the Names, [names.rest]: the introduction, the chapters and the fatwas."
+    "f39": "The Names of Allah and their explanation from three books, each in its own order and numbers, in Arabic: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» by al-Qahtani, «Tafsir Asma’ Allah al-Husna» by al-Zajjaj and «Sha’n ad-Du‘a’» by al-Khattabi (its part on the Names).\nAbove the Names choose the book, or [dictionary.allBooks].\nSearch for a Name, or its number.\nPress a Name for its explanation and evidence. Under a paragraph, the surah’s name opens the ayah in the mushaf.\nBelow the Names, [names.rest]: the introduction, the chapters and the fatwas.",
+    "f54": "Each topic is a path of stations: the ayahs and their tafsir first, then the hadiths from their books, every text with its source.\nChoose a topic, then press [topics.start].\nA station shows [topics.one]; the button beside it shows all the texts.\nUnder [topics.where] touch a surah to read its ayahs."
   },
   "study": {
     "noMeanings": "Neither book explains a word of this ayah."
@@ -683,6 +687,44 @@
     "search": "Search for a Name or its number",
     "openiti": "The text is from the OpenITI corpus, under the CC BY-NC-SA 4.0 licence, without the editor’s notes; the ayahs are from the mushaf text (Tanzil).",
     "rest": "The rest of the book"
+  },
+  "topics": {
+    "sub": "Each topic: what the Quran, the Sunnah and the scholars say about it, every text with its source",
+    "search": "Search for a topic",
+    "today": "Today’s topic",
+    "all": "All topics",
+    "stations": "Stations",
+    "nStations": "Stations: {{n}}",
+    "nHadiths": "Hadiths: {{n}}",
+    "nAyahs": "Ayahs: {{n}}",
+    "nSurahs": "Surahs: {{n}}",
+    "start": "Start from the first station",
+    "resume": "Continue: {{name}}",
+    "linked": "Linked topics",
+    "where": "Where it is mentioned in the mushaf",
+    "explained": "Ayahs where it is named by {{name}}",
+    "pick": "Touch a surah in the chart to read its ayahs",
+    "numbers": "The surahs in numbers",
+    "books": "From which books",
+    "station": "Station {{n}} of {{k}}",
+    "quoted": "The ayahs quoted in the chapters",
+    "one": "One text from each chapter",
+    "every": "All the texts: {{n}}",
+    "opening": "At the start of the chapter",
+    "readAll": "Read it whole",
+    "weak": "Hadiths their source graded weak: {{n}}",
+    "next": "The next station",
+    "last": "The last station",
+    "allAyahs": "All the ayahs: {{n}}",
+    "done": "Read",
+    "name": {
+      "day-of-judgement": "The Day of Resurrection",
+      "paradise": "Paradise",
+      "fire": "The Fire"
+    },
+    "group": {
+      "hereafter": "Death and the hereafter"
+    }
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

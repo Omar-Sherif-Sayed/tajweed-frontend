@@ -1,5 +1,5 @@
 /**
- * Every section of the product (F1 – F53, `tajweed-docs/AGENTS.md` §2) in design 7's groups, with where it stands on
+ * Every section of the product (F1 – F55, `tajweed-docs/AGENTS.md` §2) in design 7's groups, with where it stands on
  * the web. The names come from the design (`feature.f<n>`); the state is ours, kept here so the home page, «كل
  * الأقسام» and the page of a section that is not ready yet never disagree.
  */
@@ -26,12 +26,12 @@ export interface Section {
 export interface SectionGroup {
   /** The group, e.g. `quran`; its name is the text `sections.group.quran`. */
   readonly id: string;
-  /** Its sections, in the design's order. */
+  /** Its sections, in order. */
   readonly sections: readonly Section[];
 }
 
 /**
- * The sections by group, in design 7's order. Waiting: tajweed (the King
+ * The sections by group, in the order the author approved on 2026-12-29. Waiting: tajweed (the King
  * Fahd Complex's «التجويد الميسر», letter 01d), offline listening
  * (EveryAyah), the guides (letter 13), ethics and manners (Dorar's key), the adhan
  * (recordings, letter 14); the books, the Lives and the names of the Prophet ﷺ wait for their
@@ -62,6 +62,14 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
     ],
   },
   {
+    id: 'hifz',
+    sections: [
+      { id: 'f30', state: 'ready', path: 'hifz' },
+      { id: 'f31', state: 'ready', path: 'khatma' },
+      { id: 'f32', state: 'ready', path: 'notes' },
+    ],
+  },
+  {
     id: 'prayer',
     sections: [
       { id: 'f8', state: 'ready', path: 'prayer' },
@@ -84,12 +92,8 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
     ],
   },
   {
-    id: 'hifz',
-    sections: [
-      { id: 'f30', state: 'ready', path: 'hifz' },
-      { id: 'f31', state: 'ready', path: 'khatma' },
-      { id: 'f32', state: 'ready', path: 'notes' },
-    ],
+    id: 'topics',
+    sections: [{ id: 'f54', state: 'ready', path: 'topics' }],
   },
   {
     id: 'know',
@@ -102,6 +106,16 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
       { id: 'f48', state: 'waiting', reason: 'edition' },
       { id: 'f49', state: 'waiting', reason: 'key' },
       { id: 'f50', state: 'waiting', reason: 'key' },
+    ],
+  },
+  {
+    id: 'lives',
+    sections: [
+      { id: 'f20', state: 'waiting', reason: 'edition' },
+      { id: 'f55', state: 'waiting', reason: 'edition' },
+      { id: 'f22', state: 'waiting', reason: 'edition' },
+      { id: 'f21', state: 'waiting', reason: 'edition' },
+      { id: 'f51', state: 'waiting', reason: 'edition' },
     ],
   },
   {
@@ -125,15 +139,6 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
       { id: 'f43', state: 'phones' },
       { id: 'f44', state: 'phones' },
       { id: 'f45', state: 'phones' },
-    ],
-  },
-  {
-    id: 'lives',
-    sections: [
-      { id: 'f20', state: 'waiting', reason: 'edition' },
-      { id: 'f21', state: 'waiting', reason: 'edition' },
-      { id: 'f22', state: 'waiting', reason: 'edition' },
-      { id: 'f51', state: 'waiting', reason: 'edition' },
     ],
   },
 ];

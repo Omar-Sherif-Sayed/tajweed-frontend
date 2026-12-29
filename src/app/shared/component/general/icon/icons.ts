@@ -2,6 +2,7 @@
 
 /** The design's icons as SVG text, drawn with `currentColor` so they follow the theme. */
 export const ICONS: Readonly<Record<string, string>> = {
+  "door": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M3 21H21 M5 21V11A7 7 0 0 1 19 11V21 M9 21V12.5A3 3 0 0 1 15 12.5V21'/></svg>",
   "marked-day": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M4 6H20V20H4Z M8 3V7 M16 3V7 M4 10H20 M12 15m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0'/></svg>",
   "progress": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M19 6A9 9 0 1 0 21 12 M8 12L11 15L20 5'/></svg>",
   "pencil": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M4 16L16 4Q18 2 20 4Q22 6 20 8L8 20L3 21Z M14 6L18 10 M13 20H21'/></svg>",

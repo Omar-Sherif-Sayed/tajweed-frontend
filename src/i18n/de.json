@@ -335,10 +335,11 @@
       "hifz": "Auswendiglernen und tägliche Portion",
       "prayer": "Gebet und Zeit",
       "dhikr": "Dhikr und Bittgebet",
-      "know": "Wissen",
+      "know": "Hadith, Bücher und Wissenschaften",
       "guides": "Anleitungen und Werkzeuge",
       "app": "Die App und Ihre Geräte",
-      "lives": "Lebensgeschichten"
+      "lives": "Lebensgeschichten",
+      "topics": "Themen des Wissens"
     },
     "ready": "Verfügbar",
     "inside": "In einem anderen Bereich",
@@ -407,7 +408,9 @@
     "f50": "Islamische Umgangsformen",
     "f51": "Die Gelehrten des Islam",
     "f52": "Arabisches Wörterbuch",
-    "f53": "Anleitung"
+    "f53": "Anleitung",
+    "f54": "Themen des Wissens",
+    "f55": "Das Leben des Propheten"
   },
   "directions": {
     "suhuf": "Die ersten Blätter",
@@ -627,7 +630,8 @@
     "f53": "Diese Seite: alle Bereiche erklärt.",
     "f23": "Die Bittgebete aus drei Büchern, wie sie dort stehen, auf Arabisch: «ad-Dua min al-Kitab was-Sunna» von al-Qahtani, «ad-Daawat al-Kabir» von al-Bayhaqi und «ad-Dua» von at-Tabarani.\nWählen Sie über den Kapiteln das Buch oder [dictionary.allBooks]. Die Kapitel von «ad-Daawat al-Kabir» stehen in zwei Bänden: Drücken Sie auf einen Band, um ihn zu öffnen.\nGeben Sie ein Wort ein: Es erscheinen die Kapitel damit, dann die Texte selbst.\n[d6_from_quran] und [d6_from_sunnah]: die Bittgebete aus dem Buch von al-Qahtani; man sucht sie nach einem Wort oder einer Nummer.\nAuf der Karte einer Aya: Eine Taste spielt sie mit Ihrem Rezitator ab, der Name der Sure öffnet sie im Mushaf.",
     "f38": "Ruqya und Medizin aus zwei Büchern, wie sie dort stehen, auf Arabisch: «al-Iladsch bir-Ruqa min al-Kitab was-Sunna» von al-Qahtani und «at-Tibb an-Nabawi» von Ibn al-Qayyim.\nWählen Sie über den Kapiteln das Buch oder [dictionary.allBooks]. Die Kapitel von «at-Tibb an-Nabawi» stehen in Teilen: Drücken Sie auf einen Teil, um ihn zu öffnen.\nGeben Sie ein Wort ein: Es erscheinen die Kapitel damit, dann die Texte selbst.\nAuf der Karte einer Aya: Eine Taste spielt sie mit Ihrem Rezitator ab, der Name der Sure öffnet sie im Mushaf.\nWo das Buch eine Anzahl nennt, gibt es einen Kreis zum Zählen.",
-    "f39": "Die Namen Allahs und ihre Erklärung aus drei Büchern, jedes in eigener Reihenfolge und Nummerierung, auf Arabisch: «Scharh Asma’ Allah al-Husna fi Dau’ al-Kitab was-Sunna» von al-Qahtani, «Tafsir Asma’ Allah al-Husna» von az-Zaddschadsch und «Scha’n ad-Du‘a’» von al-Chattabi (der Teil über die Namen).\nÜber den Namen wählen Sie das Buch oder [dictionary.allBooks].\nSuchen Sie einen Namen oder seine Nummer.\nTippen Sie auf einen Namen, um seine Erklärung und die Belege zu lesen. Unter einem Absatz öffnet der Name der Sure die Aya im Mushaf.\nUnter den Namen: [names.rest] – die Einleitung, die Kapitel und die Fatwas."
+    "f39": "Die Namen Allahs und ihre Erklärung aus drei Büchern, jedes in eigener Reihenfolge und Nummerierung, auf Arabisch: «Scharh Asma’ Allah al-Husna fi Dau’ al-Kitab was-Sunna» von al-Qahtani, «Tafsir Asma’ Allah al-Husna» von az-Zaddschadsch und «Scha’n ad-Du‘a’» von al-Chattabi (der Teil über die Namen).\nÜber den Namen wählen Sie das Buch oder [dictionary.allBooks].\nSuchen Sie einen Namen oder seine Nummer.\nTippen Sie auf einen Namen, um seine Erklärung und die Belege zu lesen. Unter einem Absatz öffnet der Name der Sure die Aya im Mushaf.\nUnter den Namen: [names.rest] – die Einleitung, die Kapitel und die Fatwas.",
+    "f54": "Jedes Thema ist ein Weg aus Stationen: zuerst die Verse und ihr Tafsir, dann die Hadithe aus ihren Büchern, jeder Text mit Quelle.\nWählen Sie ein Thema und drücken Sie [topics.start].\nEine Station zeigt [topics.one]; die Taste daneben zeigt alle Texte.\nUnter [topics.where] tippen Sie auf eine Sure, um ihre Verse zu lesen."
   },
   "study": {
     "noMeanings": "Keines der beiden Bücher erklärt ein Wort dieses Verses."
@@ -683,6 +687,44 @@
     "search": "Einen Namen oder seine Nummer suchen",
     "openiti": "Der Text stammt aus dem OpenITI-Korpus, Lizenz CC BY-NC-SA 4.0, ohne die Anmerkungen des Herausgebers; die Ayat stammen aus dem Mushaf-Text (Tanzil).",
     "rest": "Der übrige Teil des Buches"
+  },
+  "topics": {
+    "sub": "Jedes Thema: was Koran, Sunna und Gelehrte dazu sagen, jeder Text mit seiner Quelle",
+    "search": "Thema suchen",
+    "today": "Thema des Tages",
+    "all": "Alle Themen",
+    "stations": "Stationen",
+    "nStations": "Stationen: {{n}}",
+    "nHadiths": "Hadithe: {{n}}",
+    "nAyahs": "Verse: {{n}}",
+    "nSurahs": "Suren: {{n}}",
+    "start": "Bei der ersten Station beginnen",
+    "resume": "Weiter: {{name}}",
+    "linked": "Verwandte Themen",
+    "where": "Wo es im Mushaf erwähnt wird",
+    "explained": "Verse, in denen es genannt wird von {{name}}",
+    "pick": "Tippen Sie im Diagramm auf eine Sure, um ihre Verse zu lesen",
+    "numbers": "Die Suren in Zahlen",
+    "books": "Aus welchen Büchern",
+    "station": "Station {{n}} von {{k}}",
+    "quoted": "Die in den Kapiteln angeführten Verse",
+    "one": "Ein Text aus jedem Kapitel",
+    "every": "Alle Texte: {{n}}",
+    "opening": "Am Anfang des Kapitels",
+    "readAll": "Ganz lesen",
+    "weak": "Hadithe, die ihre Quelle als schwach einstuft: {{n}}",
+    "next": "Nächste Station",
+    "last": "Letzte Station",
+    "allAyahs": "Alle Verse: {{n}}",
+    "done": "Gelesen",
+    "name": {
+      "day-of-judgement": "Der Tag der Auferstehung",
+      "paradise": "Das Paradies",
+      "fire": "Das Feuer"
+    },
+    "group": {
+      "hereafter": "Tod und Jenseits"
+    }
   },
   "book_b": "Sahih al-Buchari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

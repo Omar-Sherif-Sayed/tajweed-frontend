@@ -1,0 +1,103 @@
+@if (data.isPending()) {
+  <p class="text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (data.isError()) {
+  <a class="design-chip" [routerLink]="['/', lang(), 'topics', topic()]">{{ 'topics.stations' | translate }}</a>
+  <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (data.data(); as d) {
+  <a class="design-chip" [routerLink]="['/', lang(), 'topics', d.topic.code]">{{ name(d.topic) }}</a>
+  <nav class="progress" [attr.aria-label]="'topics.stations' | translate">
+    @for (title of d.path; track $index) {
+      <a
+        [routerLink]="['/', lang(), 'topics', d.topic.code, $index + 1]"
+        [class.done]="opened().has($index + 1)"
+        [class.here]="d.position === $index + 1"
+        [attr.aria-current]="d.position === $index + 1 ? 'step' : null"
+        [attr.aria-label]="title"
+        [attr.title]="title"
+      ></a>
+    }
+  </nav>
+  <p class="design-meta">{{ 'topics.station' | translate: { n: num(d.position), k: num(d.path.length) } }}</p>
+  <h1 class="design-title" lang="ar">{{ d.title }}</h1>
+  @if (lang() !== 'ar') {
+    <p class="design-meta">{{ 'dictionary.arabicOnly' | translate }}</p>
+  }
+
+  @if (d.quoted.length) {
+    <section data-quoted>
+      <h2 class="design-section">{{ 'topics.quoted' | translate }}</h2>
+      @for (p of d.quoted; track p.surah + ':' + p.ayahFrom + ':' + p.ayahTo) {
+        <tj-topic-passage [passage]="p" [tafsirName]="d.tafsirName" />
+      }
+    </section>
+  }
+  @if (d.explained.length) {
+    <section data-explained>
+      <h2 class="design-section">{{ 'topics.explained' | translate: { name: '«' + d.tafsirName + '»' } }}</h2>
+      @for (p of explained(); track p.surah + ':' + p.ayahFrom) {
+        <tj-topic-passage [passage]="p" [tafsirName]="d.tafsirName" />
+      }
+      @if (explained().length < d.explained.length) {
+        <tj-button (pressed)="allAyahs.set(true)">{{ 'topics.allAyahs' | translate: { n: num(d.explained.length) } }}</tj-button>
+      }
+    </section>
+  }
+
+  @if (more()) {
+    <div class="choices" role="group">
+      <tj-button [selected]="!every()" (pressed)="every.set(false)">{{ 'topics.one' | translate }}</tj-button>
+      <tj-button [selected]="every()" (pressed)="every.set(true)">{{ 'topics.every' | translate: { n: num(total()) } }}</tj-button>
+    </div>
+  }
+  @for (c of chapters(); track $index) {
+    @let book = this.book(c.chapter);
+    @let title = this.title(c.chapter);
+    <section class="book" data-chapter>
+      <h2 class="design-section"><span [attr.lang]="book.lang">{{ book.text }}</span></h2>
+      <h3 [attr.lang]="title.lang" [attr.dir]="title.lang === 'ar' ? 'rtl' : 'ltr'">{{ title.text }}</h3>
+      @for (t of intros(c.chapter); track t.language) {
+        <div class="intro" [attr.lang]="t.language" [attr.dir]="t.language === 'ar' ? 'rtl' : 'ltr'">
+          @if ($first) {
+            <small [attr.lang]="lang()">{{ 'topics.opening' | translate }}</small>
+          }
+          <div [style.zoom]="display.scale()" [innerHTML]="intro(t)"></div>
+        </div>
+      }
+      @for (h of c.hadiths; track $index) {
+        <tj-hadith-card class="mt-4 block" [hadith]="h" [place]="c.chapter.place" [titled]="false" [folding]="lengthOf(h) > long" />
+      }
+    </section>
+  }
+  @if (weak().length) {
+    <details class="weak">
+      <summary>{{ 'topics.weak' | translate: { n: num(weak().length) } }}</summary>
+      @for (w of weak(); track $index) {
+        <tj-hadith-card class="mt-4 block" [hadith]="w.hadith" [place]="w.place" [placed]="true" [folding]="lengthOf(w.hadith) > long" />
+      }
+    </details>
+  }
+
+  @if (d.links.length) {
+    <div class="choices">
+      @for (l of d.links; track l.code) {
+        <a class="design-chip" [routerLink]="['/', lang(), 'topics', l.code]">{{ name(l) }}</a>
+      }
+    </div>
+  }
+  @if (d.position < d.path.length) {
+    <a class="following" [routerLink]="['/', lang(), 'topics', d.topic.code, d.position + 1]">
+      <span class="design-meta">{{ 'topics.next' | translate }}</span>
+      <span class="design-name" lang="ar">{{ d.path[d.position] }}</span>
+    </a>
+  } @else {
+    <a class="following" [routerLink]="['/', lang(), 'topics', d.topic.code]">
+      <span class="design-meta">{{ 'topics.last' | translate }}</span>
+      <span class="design-name">{{ name(d.topic) }}</span>
+    </a>
+  }
+  <p class="design-meta mt-6">
+    @for (c of d.credits; track c.url) {
+      <a class="underline" rel="noopener" target="_blank" [href]="c.url">{{ c.name }}</a>@if (!$last) { · }
+    }
+  </p>
+}

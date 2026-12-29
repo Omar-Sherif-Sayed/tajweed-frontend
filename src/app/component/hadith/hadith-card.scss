@@ -1,0 +1,4 @@
+// The first lines of a long text; paper shows the whole.
+@media not print {
+  .folded { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 7; line-clamp: 7; }
+}

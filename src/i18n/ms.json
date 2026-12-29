@@ -335,10 +335,11 @@
       "hifz": "Hafalan dan wirid harian",
       "prayer": "Solat dan waktu",
       "dhikr": "Zikir dan doa",
-      "know": "Ilmu",
+      "know": "Hadis, kitab dan ilmu",
       "guides": "Panduan dan alat",
       "app": "Aplikasi dan peranti anda",
-      "lives": "Riwayat hidup"
+      "lives": "Riwayat hidup",
+      "topics": "Topik ilmu"
     },
     "ready": "Tersedia",
     "inside": "Di dalam bahagian lain",
@@ -407,7 +408,9 @@
     "f50": "Adab-adab syarie",
     "f51": "Ulama Islam",
     "f52": "Kamus bahasa Arab",
-    "f53": "Panduan pengguna"
+    "f53": "Panduan pengguna",
+    "f54": "Topik ilmu",
+    "f55": "Sirah Nabi"
   },
   "directions": {
     "suhuf": "Lembaran pertama",
@@ -627,7 +630,8 @@
     "f53": "Halaman ini: penerangan semua bahagian.",
     "f23": "Doa daripada tiga kitab, seadanya, dalam bahasa Arab: «ad-Du’a min al-Kitab was-Sunnah» oleh al-Qahtani, «ad-Da’awat al-Kabir» oleh al-Baihaqi dan «ad-Du’a» oleh at-Tabarani.\nDi atas senarai bab pilih kitabnya, atau [dictionary.allBooks]. Bab-bab «ad-Da’awat al-Kabir» berada di dalam dua jilidnya: tekan jilid untuk membukanya.\nTaip satu perkataan: muncul bab yang memuatkannya, kemudian teksnya sendiri.\n[d6_from_quran] dan [d6_from_sunnah]: doa-doa daripada kitab al-Qahtani, dicari dengan perkataan atau nombornya.\nPada kad ayat: satu butang memainkannya dengan qari pilihan anda, dan nama surah membukanya dalam mushaf.",
     "f38": "Ruqyah dan perubatan daripada dua kitab, seadanya, dalam bahasa Arab: «al-‘Ilaj bir-Ruqa min al-Kitab was-Sunnah» karya al-Qahtani dan «at-Tibb an-Nabawi» karya Ibn al-Qayyim.\nDi atas senarai bab pilih kitabnya, atau [dictionary.allBooks]. Bab-bab «at-Tibb an-Nabawi» berada di dalam bahagiannya: tekan bahagian untuk membukanya.\nTaip satu perkataan: muncul bab yang memuatkannya, kemudian teksnya sendiri.\nPada kad ayat: satu butang memainkannya dengan qari pilihan anda, dan nama surah membukanya dalam mushaf.\nDi tempat buku menyebut bilangan, ada bulatan untuk mengira.",
-    "f39": "Nama-nama Allah dan huraiannya daripada tiga kitab, setiap satu dengan susunan dan nombornya sendiri, dalam bahasa Arab: «Syarh Asma’ Allah al-Husna fi Dhau’ al-Kitab was-Sunnah» karya al-Qahtani, «Tafsir Asma’ Allah al-Husna» karya az-Zajjaj dan «Sya’n ad-Du‘a’» karya al-Khattabi (bahagian tentang nama-nama).\nDi atas nama-nama, pilih kitabnya, atau [dictionary.allBooks].\nCari nama, atau nombornya.\nTekan satu nama untuk membaca huraian dan dalilnya. Di bawah perenggan, nama surah membuka ayatnya dalam mushaf.\nDi bawah nama-nama itu, [names.rest]: mukadimah, bab-bab dan fatwa."
+    "f39": "Nama-nama Allah dan huraiannya daripada tiga kitab, setiap satu dengan susunan dan nombornya sendiri, dalam bahasa Arab: «Syarh Asma’ Allah al-Husna fi Dhau’ al-Kitab was-Sunnah» karya al-Qahtani, «Tafsir Asma’ Allah al-Husna» karya az-Zajjaj dan «Sya’n ad-Du‘a’» karya al-Khattabi (bahagian tentang nama-nama).\nDi atas nama-nama, pilih kitabnya, atau [dictionary.allBooks].\nCari nama, atau nombornya.\nTekan satu nama untuk membaca huraian dan dalilnya. Di bawah perenggan, nama surah membuka ayatnya dalam mushaf.\nDi bawah nama-nama itu, [names.rest]: mukadimah, bab-bab dan fatwa.",
+    "f54": "Setiap topik ialah laluan berperingkat: ayat dan tafsirnya dahulu, kemudian hadis daripada kitabnya, setiap teks dengan sumbernya.\nPilih topik, kemudian tekan [topics.start].\nPeringkat memaparkan [topics.one]; butang di sebelahnya memaparkan semua teks.\nDi bawah [topics.where] sentuh surah untuk membaca ayatnya."
   },
   "study": {
     "noMeanings": "Kedua-dua kitab tidak menerangkan perkataan daripada ayat ini."
@@ -683,6 +687,44 @@
     "search": "Cari nama atau nombornya",
     "openiti": "Teks daripada korpus OpenITI, berlesen CC BY-NC-SA 4.0, tanpa nota penyunting; ayat-ayat daripada teks mushaf (Tanzil).",
     "rest": "Bahagian lain buku ini"
+  },
+  "topics": {
+    "sub": "Setiap topik: apa yang datang tentangnya dalam al-Quran, Sunnah dan kata-kata ulama, setiap teks dengan sumbernya",
+    "search": "Cari topik",
+    "today": "Topik hari ini",
+    "all": "Semua topik",
+    "stations": "Peringkat",
+    "nStations": "Peringkat: {{n}}",
+    "nHadiths": "Hadis: {{n}}",
+    "nAyahs": "Ayat: {{n}}",
+    "nSurahs": "Surah: {{n}}",
+    "start": "Mula dari peringkat pertama",
+    "resume": "Teruskan: {{name}}",
+    "linked": "Topik berkaitan",
+    "where": "Di mana disebut dalam mushaf",
+    "explained": "Ayat yang menyebutnya menurut {{name}}",
+    "pick": "Sentuh surah pada carta untuk membaca ayatnya",
+    "numbers": "Surah dalam angka",
+    "books": "Daripada kitab mana",
+    "station": "Peringkat {{n}} daripada {{k}}",
+    "quoted": "Ayat yang disebut dalam bab-bab",
+    "one": "Satu teks daripada setiap bab",
+    "every": "Semua teks: {{n}}",
+    "opening": "Di awal bab",
+    "readAll": "Baca sepenuhnya",
+    "weak": "Hadis yang dinilai lemah oleh sumbernya: {{n}}",
+    "next": "Peringkat seterusnya",
+    "last": "Peringkat terakhir",
+    "allAyahs": "Semua ayat: {{n}}",
+    "done": "Sudah dibaca",
+    "name": {
+      "day-of-judgement": "Hari Kiamat",
+      "paradise": "Syurga",
+      "fire": "Neraka"
+    },
+    "group": {
+      "hereafter": "Kematian dan akhirat"
+    }
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

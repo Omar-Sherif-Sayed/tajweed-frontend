@@ -335,10 +335,11 @@
       "hifz": "Memorización y porción diaria",
       "prayer": "La oración y el tiempo",
       "dhikr": "Dhikr y súplica",
-      "know": "Conocimiento",
+      "know": "Hadices, libros y ciencias",
       "guides": "Guías y herramientas",
       "app": "La aplicación y tus dispositivos",
-      "lives": "Vidas"
+      "lives": "Vidas",
+      "topics": "Temas del saber"
     },
     "ready": "Disponible",
     "inside": "Dentro de otra sección",
@@ -407,7 +408,9 @@
     "f50": "Modales islámicos",
     "f51": "Los sabios del islam",
     "f52": "Diccionario de árabe",
-    "f53": "Guía de uso"
+    "f53": "Guía de uso",
+    "f54": "Temas del saber",
+    "f55": "La biografía del Profeta"
   },
   "directions": {
     "suhuf": "Las primeras hojas",
@@ -627,7 +630,8 @@
     "f53": "Esta página: todas las secciones explicadas.",
     "f23": "Las súplicas de tres libros, tal como son, en árabe: «ad-Dua min al-Kitab was-Sunnah» de al-Qahtani, «ad-Daawat al-Kabir» de al-Bayhaqi y «ad-Dua» de at-Tabarani.\nSobre los capítulos elige el libro, o [dictionary.allBooks]. Los capítulos de «ad-Daawat al-Kabir» están dentro de sus dos volúmenes: pulsa un volumen para abrirlo.\nEscribe una palabra: aparecen los capítulos que la contienen y luego los propios textos.\n[d6_from_quran] y [d6_from_sunnah]: las súplicas del libro de al-Qahtani, que se buscan por palabra o por número.\nEn la tarjeta de una aleya: un botón la reproduce con tu recitador, y el nombre de la sura la abre en el mushaf.",
     "f38": "La ruqyah y la medicina de dos libros, tal como son, en árabe: «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah» de al-Qahtani y «at-Tibb an-Nabawi» de Ibn al-Qayyim.\nSobre los capítulos elige el libro, o [dictionary.allBooks]. Los capítulos de «at-Tibb an-Nabawi» están dentro de sus partes: pulsa una parte para abrirla.\nEscribe una palabra: aparecen los capítulos que la contienen y luego los propios textos.\nEn la tarjeta de una aleya: un botón la reproduce con tu recitador, y el nombre de la sura la abre en el mushaf.\nDonde el libro indica un número, hay un círculo para contar.",
-    "f39": "Los Nombres de Allah y su explicación en tres libros, cada uno con su orden y numeración, en árabe: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» de al-Qahtani, «Tafsir Asma’ Allah al-Husna» de al-Zajjaj y «Sha’n ad-Du‘a’» de al-Jattabi (su parte sobre los Nombres).\nEncima de los Nombres elige el libro, o [dictionary.allBooks].\nBusca un Nombre, o su número.\nPulsa un Nombre para ver su explicación y sus pruebas. Bajo un párrafo, el nombre de la sura abre la aleya en el mushaf.\nBajo los Nombres, [names.rest]: la introducción, los capítulos y las fetuas."
+    "f39": "Los Nombres de Allah y su explicación en tres libros, cada uno con su orden y numeración, en árabe: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» de al-Qahtani, «Tafsir Asma’ Allah al-Husna» de al-Zajjaj y «Sha’n ad-Du‘a’» de al-Jattabi (su parte sobre los Nombres).\nEncima de los Nombres elige el libro, o [dictionary.allBooks].\nBusca un Nombre, o su número.\nPulsa un Nombre para ver su explicación y sus pruebas. Bajo un párrafo, el nombre de la sura abre la aleya en el mushaf.\nBajo los Nombres, [names.rest]: la introducción, los capítulos y las fetuas.",
+    "f54": "Cada tema es un camino de etapas: primero las aleyas y su tafsir, luego los hadices de sus libros, cada texto con su fuente.\nElija un tema y pulse [topics.start].\nLa etapa muestra [topics.one]; el botón de al lado muestra todos los textos.\nEn [topics.where] toque una sura para leer sus aleyas."
   },
   "study": {
     "noMeanings": "Ninguno de los dos libros explica una palabra de esta aleya."
@@ -683,6 +687,44 @@
     "search": "Buscar un Nombre o su número",
     "openiti": "El texto es del corpus OpenITI, con licencia CC BY-NC-SA 4.0, sin las notas del editor; las aleyas son del texto del mushaf (Tanzil).",
     "rest": "El resto del libro"
+  },
+  "topics": {
+    "sub": "Cada tema: lo que dicen de él el Corán, la Sunna y los sabios, cada texto con su fuente",
+    "search": "Buscar un tema",
+    "today": "El tema de hoy",
+    "all": "Todos los temas",
+    "stations": "Etapas",
+    "nStations": "Etapas: {{n}}",
+    "nHadiths": "Hadices: {{n}}",
+    "nAyahs": "Aleyas: {{n}}",
+    "nSurahs": "Suras: {{n}}",
+    "start": "Empezar por la primera etapa",
+    "resume": "Continuar: {{name}}",
+    "linked": "Temas relacionados",
+    "where": "Dónde se menciona en el mushaf",
+    "explained": "Aleyas donde lo menciona {{name}}",
+    "pick": "Toque una sura en el gráfico para leer sus aleyas",
+    "numbers": "Las suras en números",
+    "books": "De qué libros",
+    "station": "Etapa {{n}} de {{k}}",
+    "quoted": "Las aleyas citadas en los capítulos",
+    "one": "Un texto de cada capítulo",
+    "every": "Todos los textos: {{n}}",
+    "opening": "Al inicio del capítulo",
+    "readAll": "Leerlo entero",
+    "weak": "Hadices que su fuente calificó de débiles: {{n}}",
+    "next": "La etapa siguiente",
+    "last": "La última etapa",
+    "allAyahs": "Todas las aleyas: {{n}}",
+    "done": "Leída",
+    "name": {
+      "day-of-judgement": "El Día de la Resurrección",
+      "paradise": "El Paraíso",
+      "fire": "El Fuego"
+    },
+    "group": {
+      "hereafter": "La muerte y la otra vida"
+    }
   },
   "book_b": "Sahih al-Bujari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

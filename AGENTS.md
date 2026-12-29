@@ -317,6 +317,10 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   name the Quranic Arabic Corpus with its link and say that a root may be wrong: its terms and our rule, never left out.
 - **The meanings of an ayah's words** (F34, 2026-12-26, [plan](../tajweed-docs/docs/plan/ayah-short-meaning-plan.md)): under those words in the same sheet, a book after
   a book as the backend orders them (`service/integration/study`), text as received; all open (the author, 2026-12-26), a book's name folds it; each with its source's link and version.
+- **«أبواب العلم»** (F54, `/topics`, `/topics/:topic`, `/topics/:topic/:station`, 2026-12-29, [plan](../tajweed-docs/docs/plan/topics-plan.md)): `component/topics`. In a station the
+  ayahs come first, in two lists never joined (quoted in the chapters; named by «التفسير الميسر»), then the chapters. The first hadith of a chapter is the book's own first; one graded weak by its source
+  (`gradedWeak`) is behind a button. The stations opened are kept on the device (`TopicProgressService`). A new subject of the backend needs its name in `topics.name.<code>` (22 languages).
+- **The home shows only what is ready** (the author, 2026-12-29): a tile whose section is `waiting` in `sections.ts` is not drawn, and returns by itself when the section is `ready`.
 - **The user guide** (F53, `/guide`, 2026-12-26): every `ready` or `inside` section of `sections.ts` has a text `guide.f<n>` in the 22 languages: its first line says what
   it offers, each other line is a step. **A button is written by its key**, `[actions.share]`, never by its words: the page shows the interface's own name
   (`shared/utils/guide-text.ts`). Its spec fails when a working section has no guide or names a button that is gone: **a change to a feature changes its guide**.

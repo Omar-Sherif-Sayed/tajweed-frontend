@@ -19,13 +19,13 @@
   <div class="mt-2 grid gap-4" [class.lg:grid-cols-2]="texts().length > 1" [style.zoom]="display.scale()">
     @for (t of texts(); track t.language) {
       <article [attr.lang]="t.language" [attr.dir]="t.language === 'ar' ? 'rtl' : 'ltr'">
-        @if (t.chapterTitle) {
+        @if (t.chapterTitle && titled()) {
           <h2 class="text-sm font-bold text-ink">{{ t.chapterTitle | tashkeel: marks(t.language) }}</h2>
         }
         @if (printed(); as text) {
-          <tj-adhkar-text class="mt-1 block text-lg" [body]="text" size="base" [query]="query()" />
+          <tj-adhkar-text class="mt-1 block text-lg" [class.folded]="folded()" [body]="text" size="base" [query]="query()" />
         } @else {
-          <div class="mt-1 leading-8 text-ink" [class.text-lg]="t.language === 'ar'" [innerHTML]="body(t)"></div>
+          <div class="mt-1 leading-8 text-ink" [class.folded]="folded()" [class.text-lg]="t.language === 'ar'" [innerHTML]="body(t)"></div>
         }
         @if (t.grades.length) {
           <dl class="mt-2 space-y-0.5 text-sm">
@@ -42,6 +42,9 @@
       </article>
     }
   </div>
+  @if (folded()) {
+    <tj-button variant="text" [expanded]="false" (pressed)="unfolded.set(true)">{{ 'topics.readAll' | translate }}</tj-button>
+  }
   @if (otherGrades().length) {
     <dl class="mt-2 space-y-0.5 text-sm">
       @for (g of otherGrades(); track $index) {

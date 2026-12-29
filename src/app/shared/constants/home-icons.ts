@@ -10,6 +10,7 @@ export const TILES = [
   { key: 'nav.misbaha', icon: 'ex-misbaha' },
   { key: 'feature.f6', icon: 'madd' },
   { key: 'feature.f23', icon: 'ex-dua' },
+  { key: 'feature.f54', icon: 'door' },
   { key: 'feature.f14', icon: 'sheet' },
   { key: 'nav.hadith', icon: 'qalam' },
   { key: 'nav.radio', icon: 'radio' },

@@ -1,0 +1,49 @@
+<h1 class="design-title">{{ 'feature.f54' | translate }}</h1>
+<p class="design-sub">{{ 'topics.sub' | translate }}</p>
+<tj-text-field
+  type="search"
+  icon="search"
+  class="block max-w-xl"
+  [label]="'topics.search' | translate"
+  [placeholder]="'topics.search' | translate"
+  [value]="query()"
+  (valueChange)="query.set($event)"
+/>
+@if (topics.isPending()) {
+  <p class="mt-6 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (topics.isError()) {
+  <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else {
+  @if (today(); as t) {
+    <a class="today" [routerLink]="['/', lang(), 'topics', t.code]">
+      <span>
+        <span class="design-meta">{{ 'topics.today' | translate }}</span>
+        <b>{{ name(t) }}</b>
+        <span class="design-meta">{{ 'topics.nStations' | translate: { n: num(t.stations) } }} · {{ 'topics.nHadiths' | translate: { n: num(t.hadiths) } }}</span>
+      </span>
+      @if (t.opening; as o) {
+        <span>
+          <span class="quran-text block text-ink" lang="ar" dir="rtl">{{ '﴿' }}@for (a of o.ayahs; track a.number) {{{ a.text }}@if (!$last) {{{ ' ' }}}}{{ '﴾' }}</span>
+          <span class="design-meta">{{ 'd6_surah' | translate: { name: surahOf(o.surah) || o.surahName } }} · {{ num(o.ayahFrom) }}@if (o.ayahTo > o.ayahFrom) { – {{ num(o.ayahTo) }}}</span>
+        </span>
+      }
+    </a>
+  }
+  @for (g of groups(); track g.code) {
+    <section class="group">
+      <h2 class="font-heading">{{ text('topics.group.' + g.code, g.nameAr) }}</h2>
+      <ul>
+        @for (t of g.topics; track t.code) {
+          <li>
+            <a [routerLink]="['/', lang(), 'topics', t.code]">
+              <span class="dot" aria-hidden="true"></span>{{ name(t) }}
+              <small>{{ 'topics.nHadiths' | translate: { n: num(t.hadiths) } }}</small>
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  } @empty {
+    <p class="mt-6 text-sm text-muted" role="status">{{ (topics.data()?.groups?.length ? 'common.noMatch' : 'hadith.notLoaded') | translate }}</p>
+  }
+}

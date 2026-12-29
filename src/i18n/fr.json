@@ -335,10 +335,11 @@
       "hifz": "Mémorisation et portion quotidienne",
       "prayer": "Prière et temps",
       "dhikr": "Dhikr et invocation",
-      "know": "Savoir",
+      "know": "Hadiths, livres et sciences",
       "guides": "Guides et outils",
       "app": "L'application et vos appareils",
-      "lives": "Vies"
+      "lives": "Vies",
+      "topics": "Thèmes de la science"
     },
     "ready": "Disponible",
     "inside": "Dans une autre section",
@@ -407,7 +408,9 @@
     "f50": "Bienséances islamiques",
     "f51": "Les savants de l'islam",
     "f52": "Dictionnaire arabe",
-    "f53": "Guide d’utilisation"
+    "f53": "Guide d’utilisation",
+    "f54": "Thèmes de la science",
+    "f55": "La biographie du Prophète"
   },
   "directions": {
     "suhuf": "Les premières feuilles",
@@ -627,7 +630,8 @@
     "f53": "Cette page : toutes les sections expliquées.",
     "f23": "Les invocations de trois livres, telles quelles, en arabe : « ad-Dua min al-Kitab was-Sunnah » d’al-Qahtani, « ad-Daawat al-Kabir » d’al-Bayhaqi et « ad-Dua » d’at-Tabarani.\nAu-dessus des chapitres, choisissez le livre, ou [dictionary.allBooks]. Les chapitres d’« ad-Daawat al-Kabir » sont dans ses deux volumes : appuyez sur un volume pour l’ouvrir.\nTapez un mot : les chapitres qui le contiennent apparaissent, puis les textes eux-mêmes.\n[d6_from_quran] et [d6_from_sunnah] : les invocations du livre d’al-Qahtani, que l’on cherche par mot ou par numéro.\nSur la carte d’un verset : un bouton le fait écouter avec votre récitateur, et le nom de la sourate l’ouvre dans le mushaf.",
     "f38": "La ruqyah et la médecine de deux livres, tels quels, en arabe : « al-Ilaj bir-Ruqa min al-Kitab was-Sunnah » d’al-Qahtani et « at-Tibb an-Nabawi » d’Ibn al-Qayyim.\nAu-dessus des chapitres, choisissez le livre, ou [dictionary.allBooks]. Les chapitres d’« at-Tibb an-Nabawi » sont dans ses parties : appuyez sur une partie pour l’ouvrir.\nTapez un mot : les chapitres qui le contiennent apparaissent, puis les textes eux-mêmes.\nSur la carte d’un verset : un bouton le fait écouter avec votre récitateur, et le nom de la sourate l’ouvre dans le mushaf.\nLà où le livre indique un nombre, un cercle permet de compter.",
-    "f39": "Les Noms d’Allah et leur explication dans trois livres, chacun avec son ordre et sa numérotation, en arabe : « Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah » d’al-Qahtani, « Tafsir Asma’ Allah al-Husna » d’az-Zajjaj et « Sha’n ad-Du‘a’ » d’al-Khattabi (sa partie sur les Noms).\nAu-dessus des Noms, choisissez le livre, ou [dictionary.allBooks].\nCherchez un Nom, ou son numéro.\nTouchez un Nom pour lire son explication et ses preuves. Sous un paragraphe, le nom de la sourate ouvre le verset dans le mushaf.\nSous les Noms, [names.rest] : l’introduction, les chapitres et les fatwas."
+    "f39": "Les Noms d’Allah et leur explication dans trois livres, chacun avec son ordre et sa numérotation, en arabe : « Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah » d’al-Qahtani, « Tafsir Asma’ Allah al-Husna » d’az-Zajjaj et « Sha’n ad-Du‘a’ » d’al-Khattabi (sa partie sur les Noms).\nAu-dessus des Noms, choisissez le livre, ou [dictionary.allBooks].\nCherchez un Nom, ou son numéro.\nTouchez un Nom pour lire son explication et ses preuves. Sous un paragraphe, le nom de la sourate ouvre le verset dans le mushaf.\nSous les Noms, [names.rest] : l’introduction, les chapitres et les fatwas.",
+    "f54": "Chaque thème est un chemin d’étapes : d’abord les versets et leur tafsir, puis les hadiths de leurs livres, chaque texte avec sa source.\nChoisissez un thème, puis appuyez sur [topics.start].\nL’étape montre [topics.one] ; le bouton voisin montre tous les textes.\nSous [topics.where], touchez une sourate pour lire ses versets."
   },
   "study": {
     "noMeanings": "Aucun des deux livres n’explique un mot de ce verset."
@@ -683,6 +687,44 @@
     "search": "Chercher un Nom ou son numéro",
     "openiti": "Le texte vient du corpus OpenITI, sous licence CC BY-NC-SA 4.0, sans les notes de l’éditeur ; les versets sont tirés du texte du mushaf (Tanzil).",
     "rest": "Le reste du livre"
+  },
+  "topics": {
+    "sub": "Chaque thème : ce qu’en disent le Coran, la Sunna et les savants, chaque texte avec sa source",
+    "search": "Chercher un thème",
+    "today": "Le thème du jour",
+    "all": "Tous les thèmes",
+    "stations": "Étapes",
+    "nStations": "Étapes: {{n}}",
+    "nHadiths": "Hadiths: {{n}}",
+    "nAyahs": "Versets: {{n}}",
+    "nSurahs": "Sourates: {{n}}",
+    "start": "Commencer à la première étape",
+    "resume": "Continuer : {{name}}",
+    "linked": "Thèmes liés",
+    "where": "Où il est mentionné dans le mushaf",
+    "explained": "Versets où il est mentionné par {{name}}",
+    "pick": "Touchez une sourate du graphique pour lire ses versets",
+    "numbers": "Les sourates en chiffres",
+    "books": "De quels livres",
+    "station": "Étape {{n}} sur {{k}}",
+    "quoted": "Les versets cités dans les chapitres",
+    "one": "Un texte par chapitre",
+    "every": "Tous les textes: {{n}}",
+    "opening": "Au début du chapitre",
+    "readAll": "Le lire en entier",
+    "weak": "Hadiths jugés faibles par leur source: {{n}}",
+    "next": "L’étape suivante",
+    "last": "La dernière étape",
+    "allAyahs": "Tous les versets: {{n}}",
+    "done": "Lue",
+    "name": {
+      "day-of-judgement": "Le Jour de la Résurrection",
+      "paradise": "Le Paradis",
+      "fire": "Le Feu"
+    },
+    "group": {
+      "hereafter": "La mort et l’au-delà"
+    }
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

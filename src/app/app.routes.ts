@@ -67,6 +67,12 @@ export const routes: Routes = [
       { path: 'tracker', loadComponent: () => import('@component/tracker/tracker').then((m) => m.TrackerComponent) },
       { path: 'kids', loadComponent: () => import('@component/kids/kids').then((m) => m.KidsComponent) },
       { path: 'zakat', loadComponent: () => import('@component/zakat/zakat').then((m) => m.ZakatComponent) },
+      { path: 'topics', loadComponent: () => import('@component/topics/topics-index').then((m) => m.TopicsIndexComponent) },
+      { path: 'topics/:topic', loadComponent: () => import('@component/topics/topic-detail').then((m) => m.TopicDetailComponent) },
+      {
+        path: 'topics/:topic/:station',
+        loadComponent: () => import('@component/topics/topic-station').then((m) => m.TopicStationComponent),
+      },
       { path: 'virtues', loadComponent: () => import('@component/virtues/virtues').then((m) => m.VirtuesComponent) },
       {
         path: 'virtues/:chapter',

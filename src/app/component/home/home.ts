@@ -32,6 +32,7 @@ const FEATURES: Record<(typeof TILES | typeof LIVES)[number]['key'], string> = {
   'nav.virtues': 'f29',
   'nav.islamicDays': 'f35',
   'nav.misbaha': 'f24',
+  'feature.f54': 'f54',
   'feature.f39': 'f39',
   'feature.f48': 'f48',
   'nav.hifz': 'f30',
@@ -50,15 +51,18 @@ const FEATURES: Record<(typeof TILES | typeof LIVES)[number]['key'], string> = {
 };
 
 /**
- * Resolves a tile using the catalogue's current availability, including waiting pages.
+ * The tiles that lead somewhere: a section that is not ready yet stands only in «كل الأقسام», and comes back to the home by
+ * itself on the day it is ready (the author, 2026-12-29).
  *
- * @param tile the prototype's label and icon
- * @returns the tile and its path under the current language
+ * @param tiles the prototype's labels and icons
+ * @returns the tiles, each with its path under the current language
  */
-function destination(tile: (typeof TILES | typeof LIVES)[number]) {
-  const id = FEATURES[tile.key];
-  const path = id === 'sections' ? id : findSection(id)?.path ?? 'sections/' + id;
-  return { ...tile, path };
+function destinations(tiles: typeof TILES | typeof LIVES) {
+  return tiles.flatMap((tile) => {
+    const id = FEATURES[tile.key];
+    const path = id === 'sections' ? id : findSection(id)?.path;
+    return path ? [{ ...tile, path }] : [];
+  });
 }
 
 /** Resume reading alongside the selected painting, then prayer times and the flat directory. */
@@ -87,10 +91,10 @@ export class HomeComponent {
   private readonly quran = inject(QuranService);
 
   /** The sections. */
-  protected readonly tiles = TILES.map(destination);
+  protected readonly tiles = destinations(TILES);
 
   /** The Lives. */
-  protected readonly lives = LIVES.map(destination);
+  protected readonly lives = destinations(LIVES);
 
   /** The interface language's code. */
   protected readonly lang = computed(() => this.settings.preferences().lang);

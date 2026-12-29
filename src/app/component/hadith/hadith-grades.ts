@@ -36,3 +36,20 @@ export function gradesBesideEnglish(texts: readonly DtoCollectionHadithText[]): 
       return { gradedBy: g.gradedBy, grade: term ?? g.grade, lang: term ? 'ar' : 'en' };
     });
 }
+
+/** The words of a grade that is weak or worse, in Arabic and in Latin letters. */
+const WEAK = /ضعيف|موضوع|منكر|شاذ|باطل|\b(?:da\W?if|maudu|mawdu|munkar|shadh?dh|batil|weak|fabricated)\b/i;
+
+/** The words of a grade that is accepted. */
+const ACCEPTED = /صحيح|حسن|\b(?:sahih|hasan)\b/i;
+
+/**
+ * Whether the source of a hadith grades it weak or worse. A hadith whose book gives no grade is not one of them.
+ *
+ * @param texts - every text of the hadith
+ * @returns whether it has a weak grade and no accepted one
+ */
+export function gradedWeak(texts: readonly DtoCollectionHadithText[]): boolean {
+  const grades = texts.flatMap((t) => t.grades).map((g) => g.grade);
+  return grades.some((g) => WEAK.test(g)) && !grades.some((g) => ACCEPTED.test(g));
+}

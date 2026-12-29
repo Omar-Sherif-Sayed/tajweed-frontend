@@ -335,10 +335,11 @@
       "hifz": "Haddace da wirdin yau da kullum",
       "prayer": "Sallah da lokaci",
       "dhikr": "Zikiri da addu'a",
-      "know": "Ilimi",
+      "know": "Hadisi, littattafai da ilimomi",
       "guides": "Jagorori da kayan aiki",
       "app": "Manhaja da na'urorinka",
-      "lives": "Tarihin rayuwa"
+      "lives": "Tarihin rayuwa",
+      "topics": "Fannonin ilimi"
     },
     "ready": "Akwai",
     "inside": "A cikin wani sashe",
@@ -407,7 +408,9 @@
     "f50": "Ladubban Musulunci",
     "f51": "Malaman Musulunci",
     "f52": "Ƙamus na Larabci",
-    "f53": "Jagorar amfani"
+    "f53": "Jagorar amfani",
+    "f54": "Fannonin ilimi",
+    "f55": "Tarihin Annabi"
   },
   "directions": {
     "suhuf": "Takardun farko",
@@ -627,7 +630,8 @@
     "f53": "Wannan shafi: bayanin duk sassan.",
     "f23": "Addu’o’i daga littattafai uku, kamar yadda suke, da Larabci: «ad-Dua min al-Kitab was-Sunnah» na al-Qahtani, «ad-Daawat al-Kabir» na al-Baihaqi da «ad-Dua» na at-Tabarani.\nA saman babukan zaɓi littafin, ko [dictionary.allBooks]. Babukan «ad-Daawat al-Kabir» suna cikin mujalladinsa biyu: danna mujalladi don buɗe shi.\nRubuta kalma: babukan da suke ɗauke da ita suna bayyana, sannan rubutun kansu.\n[d6_from_quran] da [d6_from_sunnah]: addu’o’in littafin al-Qahtani, ana neman su da kalma ko da lamba.\nA katin aya: maɓalli yana kunna ta da muryar makarancin da ka zaɓa, sunan sura kuma yana buɗe ta a Mushafi.",
     "f38": "Ruƙiyya da magani daga littattafai biyu, kamar yadda suke, da Larabci: «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah» na al-Qahtani da «at-Tibb an-Nabawi» na Ibn al-Qayyim.\nA saman babukan zaɓi littafin, ko [dictionary.allBooks]. Babukan «at-Tibb an-Nabawi» suna cikin sassansa: danna sashe don buɗe shi.\nRubuta kalma: babukan da suke ɗauke da ita suna bayyana, sannan rubutun kansu.\nA katin aya: maɓalli yana kunna ta da muryar makarancin da ka zaɓa, sunan sura kuma yana buɗe ta a Mushafi.\nInda littafin ya faɗi adadi, akwai da’irar ƙirgawa.",
-    "f39": "Sunayen Allah da bayaninsu daga littattafai uku, kowanne bisa tsarinsa da lambobinsa, da Larabci: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» na al-Qahtani, «Tafsir Asma’ Allah al-Husna» na az-Zajjaj da «Sha’n ad-Du‘a’» na al-Khattabi (sashensa na Sunaye).\nA saman Sunayen zaɓi littafi, ko [dictionary.allBooks].\nNemo Suna, ko lambarsa.\nDanna Suna don karanta bayaninsa da hujjojinsa. A ƙarƙashin sakin layi, sunan sura yana buɗe ayar a Mushafi.\nA ƙarƙashin Sunayen akwai [names.rest]: gabatarwa, babuka da fatawoyi."
+    "f39": "Sunayen Allah da bayaninsu daga littattafai uku, kowanne bisa tsarinsa da lambobinsa, da Larabci: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» na al-Qahtani, «Tafsir Asma’ Allah al-Husna» na az-Zajjaj da «Sha’n ad-Du‘a’» na al-Khattabi (sashensa na Sunaye).\nA saman Sunayen zaɓi littafi, ko [dictionary.allBooks].\nNemo Suna, ko lambarsa.\nDanna Suna don karanta bayaninsa da hujjojinsa. A ƙarƙashin sakin layi, sunan sura yana buɗe ayar a Mushafi.\nA ƙarƙashin Sunayen akwai [names.rest]: gabatarwa, babuka da fatawoyi.",
+    "f54": "Kowane batu hanya ce ta matakai: ayoyi da tafsirinsu da farko, sannan hadisai daga littattafansu, kowane rubutu da tushensa.\nZaɓi batu, sannan danna [topics.start].\nMataki yana nuna [topics.one]; maɓallin da ke gefensa yana nuna dukkan rubutu.\nƘarƙashin [topics.where] taɓa sura don karanta ayoyinta."
   },
   "study": {
     "noMeanings": "Babu ɗaya daga cikin littattafan biyu da ya bayyana wata kalma ta wannan aya."
@@ -683,6 +687,44 @@
     "search": "Nemo Suna ko lambarsa",
     "openiti": "Rubutun daga tarin OpenITI ne, da lasisin CC BY-NC-SA 4.0, ba tare da bayanan mai tacewa ba; ayoyin daga rubutun Mushafi (Tanzil).",
     "rest": "Sauran littafin"
+  },
+  "topics": {
+    "sub": "Kowane batu: abin da ya zo game da shi a Alƙur’ani, Sunna da maganar malamai, kowane rubutu da tushensa",
+    "search": "Nemi batu",
+    "today": "Batun yau",
+    "all": "Dukkan batutuwa",
+    "stations": "Matakai",
+    "nStations": "Matakai: {{n}}",
+    "nHadiths": "Hadisai: {{n}}",
+    "nAyahs": "Ayoyi: {{n}}",
+    "nSurahs": "Surori: {{n}}",
+    "start": "Fara daga mataki na farko",
+    "resume": "Ci gaba: {{name}}",
+    "linked": "Batutuwa masu alaƙa",
+    "where": "Inda aka ambace shi a mushafi",
+    "explained": "Ayoyin da ya ambace shi: {{name}}",
+    "pick": "Taɓa sura a zanen don karanta ayoyinta",
+    "numbers": "Surori a lambobi",
+    "books": "Daga waɗanne littattafai",
+    "station": "Mataki na {{n}} cikin {{k}}",
+    "quoted": "Ayoyin da aka ambata a babuka",
+    "one": "Rubutu ɗaya daga kowane babi",
+    "every": "Dukkan rubutu: {{n}}",
+    "opening": "A farkon babin",
+    "readAll": "Karanta shi duka",
+    "weak": "Hadisan da tushensu ya ce masu rauni ne: {{n}}",
+    "next": "Mataki na gaba",
+    "last": "Mataki na ƙarshe",
+    "allAyahs": "Dukkan ayoyi: {{n}}",
+    "done": "An karanta",
+    "name": {
+      "day-of-judgement": "Ranar Alƙiyama",
+      "paradise": "Aljanna",
+      "fire": "Wuta"
+    },
+    "group": {
+      "hereafter": "Mutuwa da Lahira"
+    }
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

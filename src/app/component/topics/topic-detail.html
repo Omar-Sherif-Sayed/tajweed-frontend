@@ -1,0 +1,84 @@
+<a class="design-chip" [routerLink]="['/', lang(), 'topics']">{{ 'topics.all' | translate }}</a>
+@if (data.isPending()) {
+  <p class="mt-6 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (data.isError()) {
+  <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (data.data(); as d) {
+  <div class="hero">
+    <h1 class="design-title">{{ name(d.topic) }}</h1>
+    @if (d.topic.opening; as o) {
+      <tj-topic-passage [passage]="o" />
+    }
+    <div class="acts">
+      @if (next(); as s) {
+        <a class="main" [routerLink]="['/', lang(), 'topics', d.topic.code, s.position]">
+          @if (opened().size && s.position > 1) {
+            <span>{{ 'topics.resume' | translate: { name: s.title } }}</span>
+          } @else {
+            {{ 'topics.start' | translate }}
+          }
+        </a>
+      }
+      <span class="design-meta">{{ 'topics.nStations' | translate: { n: num(d.stations.length) } }} · {{ 'topics.nHadiths' | translate: { n: num(d.topic.hadiths) } }}</span>
+    </div>
+  </div>
+  <div class="columns">
+    <section>
+      <h2 class="design-heading">{{ 'topics.stations' | translate }}</h2>
+      <ol class="path">
+        @for (s of d.stations; track s.position) {
+          <li [class.done]="opened().has(s.position)" [class.next]="!opened().has(s.position) && next()?.position === s.position">
+            <a [routerLink]="['/', lang(), 'topics', d.topic.code, s.position]">
+              <h3 class="font-heading" lang="ar">{{ s.title }}</h3>
+              @if (opened().has(s.position)) {
+                <span class="sr-only">{{ 'topics.done' | translate }}</span>
+              }
+              <small>
+                {{ 'topics.nHadiths' | translate: { n: num(s.hadiths) } }}
+                @if (s.passages) { · {{ 'topics.nAyahs' | translate: { n: num(s.passages) } }} }
+                · {{ titles(s.books) }}
+              </small>
+            </a>
+          </li>
+        }
+      </ol>
+    </section>
+    <div class="side">
+      @if (d.links.length) {
+        <section>
+          <h2 class="design-heading">{{ 'topics.linked' | translate }}</h2>
+          <div class="branch">
+            <span class="root font-heading">{{ name(d.topic) }}</span>
+            <svg class="ltr:-scale-x-100" aria-hidden="true" preserveAspectRatio="none" [attr.viewBox]="'0 0 70 ' + branch().height" [style.height.px]="branch().height">
+              @for (line of branch().lines; track $index) {
+                <path [attr.d]="line" vector-effect="non-scaling-stroke" />
+              }
+            </svg>
+            <ul>
+              @for (l of d.links; track l.code) {
+                <li>
+                  <a [routerLink]="['/', lang(), 'topics', l.code]">{{ name(l) }}<small>{{ num(l.hadiths) }}</small></a>
+                </li>
+              }
+            </ul>
+          </div>
+        </section>
+      }
+      @if (d.tafsirName && d.surahs.length) {
+        <section><tj-topic-mushaf [code]="d.topic.code" [surahs]="d.surahs" [tafsirName]="d.tafsirName" /></section>
+      }
+      <section>
+        <h2 class="design-heading">{{ 'topics.books' | translate }}</h2>
+        <ul class="books">
+          @for (b of d.books; track b.name) {
+            <li>
+              <span>{{ title(b) }}</span>
+              <i aria-hidden="true" [style.width.%]="share(b)"></i>
+              <b>{{ num(b.hadiths) }}</b>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+  </div>
+}

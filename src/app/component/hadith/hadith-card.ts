@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AdhkarTextComponent } from '@shared/component/business/adhkar-text/adhkar-text';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
+import { ButtonComponent } from '@shared/component/general/button/button';
 import { LocalDigitsPipe } from '@shared/pipes/local-digits.pipe';
 import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
 import { DtoAdhkarText } from '@shared/schema/response/adhkar';
@@ -24,8 +25,9 @@ import { chosenTitle } from './hadith-titles';
  */
 @Component({
   selector: 'tj-hadith-card',
-  imports: [AdhkarTextComponent, LocalDigitsPipe, TranslatePipe, RouterLink, TextToolbarComponent, TashkeelPipe],
+  imports: [AdhkarTextComponent, ButtonComponent, LocalDigitsPipe, TranslatePipe, RouterLink, TextToolbarComponent, TashkeelPipe],
   templateUrl: './hadith-card.html',
+  styleUrl: './hadith-card.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HadithCardComponent {
@@ -40,6 +42,18 @@ export class HadithCardComponent {
 
   /** Whether it says where it stands without a search. */
   readonly placed = input(false);
+
+  /** Whether each text says its chapter's title; off where the page says it above. */
+  readonly titled = input(true);
+
+  /** Whether a long text opens with its first lines only, the rest at the visitor's press. */
+  readonly folding = input(false);
+
+  /** Whether the visitor opened the whole of a long text. */
+  protected readonly unfolded = signal(false);
+
+  /** Whether only the first lines are shown. */
+  protected readonly folded = computed(() => this.folding() && !this.unfolded());
 
   /** The interface language. */
   private readonly settings = inject(SettingsService);

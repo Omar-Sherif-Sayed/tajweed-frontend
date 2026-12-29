@@ -27,7 +27,7 @@ const test = base.extend({
   },
 });
 
-test('design 7 shows the painting, a place prompt and 28 destinations followed by the four Lives', async ({ page }) => {
+test('design 7 shows the painting, a place prompt and the destinations that are ready', async ({ page }) => {
   const response = await page.goto('/ar');
   expect(await response?.text()).toContain('/paintings/suhuf-day-384.webp 384w');
   const home = page.locator('tj-home');
@@ -36,16 +36,57 @@ test('design 7 shows the painting, a place prompt and 28 destinations followed b
   await expect(home.locator('.acts a').first()).toHaveAttribute('href', '/ar/quran/page/1');
   await expect(home.locator('.choose')).toHaveAttribute('href', '/ar/prayer');
   await expect(home.locator('.stops')).toHaveCount(0);
-  await expect(home.locator('.directory ul').first().locator('li')).toHaveCount(28);
-  await expect(home.locator('.biographies li')).toHaveCount(4);
+  await expect(home.locator('.directory ul').first().locator('li')).toHaveCount(26);
+  // A section that is not ready stands in «كل الأقسام» only; the Lives come back with their first book.
+  await expect(home.locator('.biographies')).toHaveCount(0);
+  await expect(home.locator('.directory').getByRole('link', { name: 'أبواب العلم' })).toHaveAttribute('href', '/ar/topics');
   await page.locator('header tj-choice button').click();
   await expect(home.locator('tj-painting img')).toHaveAttribute('srcset', /suhuf-night-1536/);
   await home.locator('.directory ul').first().locator('a').last().click();
   await expect(page).toHaveURL(/\/ar\/sections$/);
   await expect(page.locator('tj-sections h1')).toHaveClass('sr-only');
-  await expect(page.locator('tj-sections h2')).toHaveCount(9);
-  await expect(page.locator('tj-sections li')).toHaveCount(53);
+  await expect(page.locator('tj-sections h2')).toHaveCount(10);
+  await expect(page.locator('tj-sections li')).toHaveCount(55);
   await expect(page.locator('tj-sections tj-icon')).toHaveCount(0);
+});
+
+test('a subject leads from its path to a station, ayahs before hadiths, and remembers it @content', async ({ page }) => {
+  await page.goto('/ar/topics');
+  const index = page.locator('tj-topics-index');
+  await expect(index.locator('.group li')).toHaveCount(3);
+  await index.getByRole('searchbox').fill('النار');
+  await expect(index.locator('.group li')).toHaveCount(1);
+  await index.getByRole('searchbox').fill('');
+  await index.locator('.group').getByRole('link', { name: 'يوم القيامة' }).click();
+  await expect(page).toHaveURL(/\/ar\/topics\/day-of-judgement$/);
+  const subject = page.locator('tj-topic-detail');
+  await expect(subject.locator('.path li')).toHaveCount(14);
+  await expect(subject.locator('.path li.done')).toHaveCount(0);
+  await subject.locator('.main').click();
+  await expect(page).toHaveURL(/\/day-of-judgement\/1$/);
+  const station = page.locator('tj-topic-station');
+  await expect(station.locator('[data-chapter] tj-hadith-card').first()).toBeVisible();
+  const ayah = await station.locator('tj-topic-passage').first().boundingBox();
+  const hadith = await station.locator('tj-hadith-card').first().boundingBox();
+  expect(ayah!.y).toBeLessThan(hadith!.y);
+  const first = await station.locator('tj-hadith-card').count();
+  await station.getByRole('button', { name: /كل النصوص/ }).click();
+  expect(await station.locator('tj-hadith-card').count()).toBeGreaterThan(first);
+  await station.locator('.design-chip').first().click();
+  await expect(subject.locator('.path li.done')).toHaveCount(1);
+  await expect(subject.locator('.main')).toContainText('تابع');
+});
+
+test('the mushaf of a subject shows the ayahs of the surah chosen @content', async ({ page }) => {
+  await page.goto('/ar/topics/paradise');
+  const mushaf = page.locator('tj-topic-mushaf');
+  await expect(mushaf.locator('rect')).toHaveCount(114);
+  await mushaf.locator('summary').first().click();
+  await mushaf.locator('.numbers').getByRole('button', { name: /^الرحمن/ }).click();
+  await expect(mushaf.locator('[data-topic-ayahs] tj-topic-passage').first()).toContainText('﴿');
+  await expect(mushaf.locator('[data-topic-ayahs] .where').first()).toHaveAttribute('href', /\/ar\/quran\/55\?ayah=\d+/);
+  await mushaf.locator('svg').click({ position: { x: 5, y: 60 } });
+  await expect(mushaf.locator('[data-topic-ayahs] h3')).not.toContainText('الرحمن');
 });
 
 test('after Isha the home and the prayer page agree on the following Fajr', async ({ page }) => {
@@ -458,11 +499,11 @@ test('the guide explains every working section and opens it', async ({ page }) =
   await page.goto('/ar/settings');
   await page.locator('tj-settings').getByRole('link', { name: 'دليل الاستخدام' }).click();
   await expect(page).toHaveURL(/\/ar\/guide$/);
-  await expect(page.locator('tj-guide article')).toHaveCount(38);
+  await expect(page.locator('tj-guide article')).toHaveCount(39);
   // The steps call a button what the pages call it.
   await expect(page.locator('#f34')).toContainText('ثم معاني الكلمات: تظهر المعاني');
   await expect(page.locator('tj-guide')).not.toContainText('[');
-  await page.locator('tj-guide nav').getByRole('link', { name: 'العلم' }).click();
+  await page.locator('tj-guide nav').getByRole('link', { name: 'الحديث والكتب والعلوم' }).click();
   await expect(page).toHaveURL(/#know$/);
   await expect(page.locator('#know')).toBeInViewport();
   await page.locator('#f52').getByRole('link').click();

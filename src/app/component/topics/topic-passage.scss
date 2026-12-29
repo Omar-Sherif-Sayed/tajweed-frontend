@@ -1,0 +1,9 @@
+:host { display: block; border-inline-start: 3px solid var(--t-dot); padding-inline-start: 20px; margin-block: 22px; }
+.quran-text { margin: 0; }
+.where { display: inline-flex; align-items: center; min-height: 44px; color: var(--t-muted); font-size: .9rem; }
+.where:hover { color: var(--t-ink); text-decoration: underline; }
+details { margin-top: -4px; }
+summary { display: list-item; min-height: 44px; padding-block: 9px; color: var(--t-muted); cursor: pointer; }
+summary:focus-visible { outline: 2px solid var(--t-dot); outline-offset: 2px; }
+.tafsir { padding-bottom: 10px; line-height: 2; white-space: pre-line; }
+@media (max-width: 720px) { :host { padding-inline-start: 14px; } }

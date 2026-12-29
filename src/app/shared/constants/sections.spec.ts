@@ -20,7 +20,7 @@ describe('sections', () => {
 
   it('orders the groups and keeps available features first, including F19', () => {
     expect(SECTION_GROUPS.map((group) => group.id)).toEqual([
-      'quran', 'listen', 'prayer', 'dhikr', 'hifz', 'know', 'guides', 'app', 'lives',
+      'quran', 'listen', 'hifz', 'prayer', 'dhikr', 'topics', 'know', 'lives', 'guides', 'app',
     ]);
     for (const group of SECTION_GROUPS) {
       const waiting = group.sections.map((s) => Number(s.state === 'waiting' || s.state === 'phones'));
@@ -29,9 +29,9 @@ describe('sections', () => {
     expect(findSection('f19')).toMatchObject({ state: 'ready', path: 'why' });
   });
 
-  it('lists every feature F1 – F53 exactly once', () => {
+  it('lists every feature F1 – F55 exactly once', () => {
     expect(all.map((s) => Number(s.id.slice(1))).sort((a, b) => a - b)).toEqual(
-      Array.from({ length: 53 }, (_, i) => i + 1),
+      Array.from({ length: 55 }, (_, i) => i + 1),
     );
   });
 
@@ -57,6 +57,10 @@ describe('sections', () => {
         expect(text(`feature.${s.id}`), s.id).toBeTruthy();
       }
     }
+  });
+
+  it('has the five Lives in their order', () => {
+    expect(SECTION_GROUPS.find((g) => g.id === 'lives')!.sections.map((s) => s.id)).toEqual(['f20', 'f55', 'f22', 'f21', 'f51']);
   });
 
   it('links a waiting section to the page that says why, and a phone feature to nothing', () => {

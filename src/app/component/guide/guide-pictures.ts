@@ -104,6 +104,10 @@ export const GUIDE_PICTURES: Readonly<Record<string, GuidePicture>> = {
     { soft: DAYS.map(([x, y]) => box(x, y, 13, 15)).join(''), press: [60, 31] },
     { soft: DAYS.filter((_, i) => i !== 2).map(([x, y]) => box(x, y, 13, 15)).join(''), solid: box(54, 24, 13, 15) },
   ],
+  f54: [
+    { line: 'M24 16V72' + circle(24, 44, 6) + circle(24, 72, 6), solid: circle(24, 16, 6), text: 'M42 16H100M42 72H88', mark: 'M42 44H96', press: [70, 44] },
+    { line: 'M22 12V38', text: 'M32 16H100M32 26H100M32 36H78M16 58H104M16 68H104M16 78H70', mark: 'M16 48H50' },
+  ],
   f52: [SEARCH, { soft: box(38, 10, 44, 16), mark: 'M50 18H70', line: 'M60 26V36M36 44V36H84V44', text: 'M22 54H50M22 64H50M22 74H42M70 54H98M70 64H98M70 74H90' }],
   f47: [
     { line: 'M24 14H96V62H24Z M44 74H76M60 62V74', solid: box(50, 28, 20, 22), press: [60, 39] },

@@ -335,10 +335,11 @@
       "hifz": "Kuhifadhi na sehemu ya kila siku",
       "prayer": "Swala na wakati",
       "dhikr": "Dhikri na dua",
-      "know": "Elimu",
+      "know": "Hadithi, vitabu na elimu",
       "guides": "Miongozo na zana",
       "app": "Programu na vifaa vyako",
-      "lives": "Wasifu"
+      "lives": "Wasifu",
+      "topics": "Mada za elimu"
     },
     "ready": "Inapatikana",
     "inside": "Ndani ya sehemu nyingine",
@@ -407,7 +408,9 @@
     "f50": "Adabu za Kiislamu",
     "f51": "Wanazuoni wa Uislamu",
     "f52": "Kamusi ya Kiarabu",
-    "f53": "Mwongozo wa matumizi"
+    "f53": "Mwongozo wa matumizi",
+    "f54": "Mada za elimu",
+    "f55": "Sira ya Mtume"
   },
   "directions": {
     "suhuf": "Kurasa za kwanza",
@@ -627,7 +630,8 @@
     "f53": "Ukurasa huu: maelezo ya sehemu zote.",
     "f23": "Dua kutoka vitabu vitatu, kama zilivyo, kwa Kiarabu: «ad-Dua min al-Kitab was-Sunnah» cha al-Qahtani, «ad-Daawat al-Kabir» cha al-Bayhaqi na «ad-Dua» cha at-Tabarani.\nJuu ya milango chagua kitabu, au [dictionary.allBooks]. Milango ya «ad-Daawat al-Kabir» iko ndani ya majuzuu yake mawili: bonyeza juzuu ili kulifungua.\nAndika neno: milango yenye neno hilo hutokea, kisha matini yenyewe.\n[d6_from_quran] na [d6_from_sunnah]: dua za kitabu cha al-Qahtani, hutafutwa kwa neno au kwa namba.\nKwenye kadi ya aya: kitufe huicheza kwa msomaji uliyemchagua, na jina la sura huifungua katika msahafu.",
     "f38": "Ruqya na tiba kutoka vitabu viwili, kama vilivyo, kwa Kiarabu: «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah» cha al-Qahtani na «at-Tibb an-Nabawi» cha Ibn al-Qayyim.\nJuu ya milango chagua kitabu, au [dictionary.allBooks]. Milango ya «at-Tibb an-Nabawi» iko ndani ya sehemu zake: bonyeza sehemu uifungue.\nAndika neno: milango yenye neno hilo hutokea, kisha matini yenyewe.\nKwenye kadi ya aya: kitufe huicheza kwa msomaji uliyemchagua, na jina la sura huifungua katika msahafu.\nPale kitabu kinapotaja idadi, kuna duara la kuhesabu.",
-    "f39": "Majina ya Allah na maelezo yake kutoka vitabu vitatu, kila kimoja kwa mpangilio na namba zake, kwa Kiarabu: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» cha al-Qahtani, «Tafsir Asma’ Allah al-Husna» cha az-Zajjaj na «Sha’n ad-Du‘a’» cha al-Khattabi (sehemu yake ya Majina).\nJuu ya Majina chagua kitabu, au [dictionary.allBooks].\nTafuta Jina, au namba yake.\nBonyeza Jina usome maelezo na dalili zake. Chini ya aya ya maandishi, jina la sura hufungua aya ya Qurani katika msahafu.\nChini ya Majina, [names.rest]: utangulizi, milango na fatwa."
+    "f39": "Majina ya Allah na maelezo yake kutoka vitabu vitatu, kila kimoja kwa mpangilio na namba zake, kwa Kiarabu: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» cha al-Qahtani, «Tafsir Asma’ Allah al-Husna» cha az-Zajjaj na «Sha’n ad-Du‘a’» cha al-Khattabi (sehemu yake ya Majina).\nJuu ya Majina chagua kitabu, au [dictionary.allBooks].\nTafuta Jina, au namba yake.\nBonyeza Jina usome maelezo na dalili zake. Chini ya aya ya maandishi, jina la sura hufungua aya ya Qurani katika msahafu.\nChini ya Majina, [names.rest]: utangulizi, milango na fatwa.",
+    "f54": "Kila mada ni njia ya vituo: kwanza aya na tafsiri yake, kisha hadithi kutoka vitabu vyake, kila andiko na chanzo chake.\nChagua mada, kisha bonyeza [topics.start].\nKituo huonyesha [topics.one]; kitufe cha pembeni huonyesha maandiko yote.\nChini ya [topics.where] gusa sura usome aya zake."
   },
   "study": {
     "noMeanings": "Hakuna kati ya vitabu viwili kinachoeleza neno la aya hii."
@@ -683,6 +687,44 @@
     "search": "Tafuta Jina au namba yake",
     "openiti": "Maandishi ni kutoka mkusanyiko wa OpenITI, kwa leseni ya CC BY-NC-SA 4.0, bila maelezo ya mhariri; aya ni kutoka maandishi ya msahafu (Tanzil).",
     "rest": "Sehemu nyingine ya kitabu"
+  },
+  "topics": {
+    "sub": "Kila mada: yaliyokuja kuihusu katika Qurani, Sunna na maneno ya wanazuoni, kila andiko na chanzo chake",
+    "search": "Tafuta mada",
+    "today": "Mada ya leo",
+    "all": "Mada zote",
+    "stations": "Vituo",
+    "nStations": "Vituo: {{n}}",
+    "nHadiths": "Hadithi: {{n}}",
+    "nAyahs": "Aya: {{n}}",
+    "nSurahs": "Sura: {{n}}",
+    "start": "Anza kituo cha kwanza",
+    "resume": "Endelea: {{name}}",
+    "linked": "Mada zinazohusiana",
+    "where": "Pametajwa wapi katika msahafu",
+    "explained": "Aya ambazo imetajwa na {{name}}",
+    "pick": "Gusa sura kwenye mchoro usome aya zake",
+    "numbers": "Sura kwa idadi",
+    "books": "Kutoka vitabu gani",
+    "station": "Kituo cha {{n}} kati ya {{k}}",
+    "quoted": "Aya zilizotajwa katika milango",
+    "one": "Andiko moja kwa kila mlango",
+    "every": "Maandiko yote: {{n}}",
+    "opening": "Mwanzoni mwa mlango",
+    "readAll": "Soma lote",
+    "weak": "Hadithi ambazo chanzo chake kimezihukumu kuwa dhaifu: {{n}}",
+    "next": "Kituo kinachofuata",
+    "last": "Kituo cha mwisho",
+    "allAyahs": "Aya zote: {{n}}",
+    "done": "Kimesomwa",
+    "name": {
+      "day-of-judgement": "Siku ya Kiyama",
+      "paradise": "Pepo",
+      "fire": "Moto"
+    },
+    "group": {
+      "hereafter": "Kifo na Akhera"
+    }
   },
   "book_b": "Sahih al-Bukhari {{n}}",
   "book_m": "Sahih Muslim {{n}}",

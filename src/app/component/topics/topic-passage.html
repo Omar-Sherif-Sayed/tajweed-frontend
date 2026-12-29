@@ -1,0 +1,15 @@
+@let p = passage();
+<p class="quran-text text-ink" lang="ar" dir="rtl" [style.zoom]="display.scale()">
+  {{ '﴿' }}@for (a of p.ayahs; track a.number) {<span>{{ a.text }}</span>@if (a.toEnd && p.ayahs.length > 1 && !$last) {<span class="text-dot">{{ ' ' + end(a.number) + ' ' }}</span>} @else if (!$last) {{{ ' ' }}}}{{ '﴾' }}
+</p>
+<a class="where" [routerLink]="['/', lang(), 'quran', p.surah]" [queryParams]="{ ayah: p.ayahFrom }"><bdi>{{ 'd6_surah' | translate: { name: surah() } }} · {{ range() }}</bdi></a>
+@if (p.tafsir.length) {
+  <details>
+    <summary lang="ar">{{ tafsirName() }}</summary>
+    <div lang="ar" dir="rtl" [style.zoom]="display.scale()">
+      @for (t of p.tafsir; track $index) {
+        <div class="tafsir" [innerHTML]="t"></div>
+      }
+    </div>
+  </details>
+}
