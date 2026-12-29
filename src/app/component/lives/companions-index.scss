@@ -1,0 +1,9 @@
+.design-title { margin-top: 14px; }
+.design-title small { font: 400 1rem/1.6 'Amiri', serif; color: var(--t-muted); }
+.groups { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 0 36px; margin: 26px 0 0; padding: 0; list-style: none; }
+.people a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; height: 100%; min-height: 54px; padding: 12px 0; border-bottom: 1px solid var(--t-border); }
+.people b { font: 700 1.22rem/1.5 'Amiri', serif; color: var(--t-ink); }
+.people small { color: var(--t-muted); font-size: .82rem; }
+.people a:hover b { color: var(--t-dot); }
+section { margin-top: 52px; }

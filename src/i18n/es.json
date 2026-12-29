@@ -634,7 +634,12 @@
     "f23": "Las súplicas de tres libros, tal como son, en árabe: «ad-Dua min al-Kitab was-Sunnah» de al-Qahtani, «ad-Daawat al-Kabir» de al-Bayhaqi y «ad-Dua» de at-Tabarani.\nSobre los capítulos elige el libro, o [dictionary.allBooks]. Los capítulos de «ad-Daawat al-Kabir» están dentro de sus dos volúmenes: pulsa un volumen para abrirlo.\nEscribe una palabra: aparecen los capítulos que la contienen y luego los propios textos.\n[d6_from_quran] y [d6_from_sunnah]: las súplicas del libro de al-Qahtani, que se buscan por palabra o por número.\nEn la tarjeta de una aleya: un botón la reproduce con tu recitador, y el nombre de la sura la abre en el mushaf.",
     "f38": "La ruqyah y la medicina de dos libros, tal como son, en árabe: «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah» de al-Qahtani y «at-Tibb an-Nabawi» de Ibn al-Qayyim.\nSobre los capítulos elige el libro, o [dictionary.allBooks]. Los capítulos de «at-Tibb an-Nabawi» están dentro de sus partes: pulsa una parte para abrirla.\nEscribe una palabra: aparecen los capítulos que la contienen y luego los propios textos.\nEn la tarjeta de una aleya: un botón la reproduce con tu recitador, y el nombre de la sura la abre en el mushaf.\nDonde el libro indica un número, hay un círculo para contar.",
     "f39": "Los Nombres de Allah y su explicación en tres libros, cada uno con su orden y numeración, en árabe: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» de al-Qahtani, «Tafsir Asma’ Allah al-Husna» de al-Zajjaj y «Sha’n ad-Du‘a’» de al-Jattabi (su parte sobre los Nombres).\nEncima de los Nombres elige el libro, o [dictionary.allBooks].\nBusca un Nombre, o su número.\nPulsa un Nombre para ver su explicación y sus pruebas. Bajo un párrafo, el nombre de la sura abre la aleya en el mushaf.\nBajo los Nombres, [names.rest]: la introducción, los capítulos y las fetuas.",
-    "f54": "Cada tema es un camino de etapas: primero las aleyas y su tafsir, luego los hadices de sus libros, después capítulos de los libros de los sabios, cada texto con su fuente.\nElija un tema y pulse [topics.start].\nLa etapa muestra [topics.one]; el botón de al lado muestra todos los textos.\nEn [topics.where] toque una sura para leer sus aleyas."
+    "f54": "Cada tema es un camino de etapas: primero las aleyas y su tafsir, luego los hadices de sus libros, después capítulos de los libros de los sabios, cada texto con su fuente.\nElija un tema y pulse [topics.start].\nLa etapa muestra [topics.one]; el botón de al lado muestra todos los textos.\nEn [topics.where] toque una sura para leer sus aleyas.",
+    "f20": "Los profetas nombrados en el Corán y dónde se nombra a cada uno.\nPulsa el nombre de un profeta: aparecen sus aleyas, luego los hadices y luego su historia de «Historias de los profetas» de Ibn Kazir.\nEn [lives.kin], pulsa la línea entre dos nombres para leer la aleya.",
+    "f55": "La biografía del Profeta ﷺ, estación por estación, en el orden de Ibn Hisham.\nPulsa [topics.start] o elige una estación: aparecen sus aleyas, luego sus hadices y luego sus capítulos en los libros de la Sira.\nLas estaciones que abriste se marcan solo en tu dispositivo.",
+    "f22": "Los cuatro califas bien guiados y los años de su califato según Sunan Abi Dawud.\nPulsa un nombre para leer sus hadices y su relato en la Sira.",
+    "f21": "Lo que dicen de cada Compañero los libros de hadiz y de la Sira.\nEscribe un nombre en [lives.search] o elige un grupo.\nPulsa el nombre para leer los capítulos.",
+    "f51": "Los sabios del islam por el año de su muerte.\nPulsa el nombre de un sabio para ver sus libros que están aquí, y luego un libro para leerlo."
   },
   "study": {
     "noMeanings": "Ninguno de los dos libros explica una palabra de esta aleya."
@@ -732,6 +737,59 @@
       "creation": "La creación y el universo",
       "hereafter": "La muerte y la otra vida",
       "worship": "Los actos de adoración"
+    }
+  },
+  "lives": {
+    "sub": "Los profetas, la Sira, los califas, los Compañeros y los sabios, de los libros tal como son",
+    "prophetsSub": "Los profetas nombrados en el Corán, con sus historias del libro de Ibn Kazir",
+    "seerahSub": "En el orden de los capítulos de Ibn Hisham, cada fecha con las palabras del libro",
+    "companionsSub": "Cada uno tiene un capítulo en los libros de hadiz o un relato en la Sira",
+    "scholarsSub": "Por el año de su muerte, con sus libros que están aquí",
+    "nNames": "Nombres: {{n}}",
+    "nBooks": "Libros: {{n}}",
+    "whereNamed": "Dónde aparece su nombre en el mushaf",
+    "nTimes": "Veces nombrado: {{n}}",
+    "kin": "Su parentesco en el Corán",
+    "kinHint": "Pulsa la línea para leer la aleya",
+    "kind": {
+      "CHILD": "su hijo",
+      "BROTHER": "su hermano"
+    },
+    "also": "También en el libro de Ibn Kazir",
+    "inQuran": "En el Corán",
+    "inHadith": "En el hadiz",
+    "story": "La historia",
+    "quoted": "Las aleyas que cita {{name}}",
+    "allPlaces": "Todos los lugares: {{n}}",
+    "inSeerah": "En los libros de la Sira",
+    "columns": "La altura de la columna es el número de capítulos de Ibn Hisham en la etapa",
+    "allChapters": "Todos los capítulos de la etapa: {{n}}",
+    "search": "Busca un nombre",
+    "everyone": "Todos los nombres",
+    "lists": "Los de Badr y los de al-Aqaba, por su nombre",
+    "span": "Las longitudes de la línea son de las palabras de Safina, Allah esté complacido con él",
+    "books": "Sus libros aquí",
+    "dot": "Punto lleno: aquí se puede leer un libro suyo",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "year": "Año {{n}} de la Hégira",
+    "group": {
+      "before": "Antes de la misión",
+      "makkah": "La Meca tras la misión",
+      "hijrah": "La Hégira",
+      "last-days": "Su enfermedad y fallecimiento ﷺ",
+      "ten": "Los diez a quienes se prometió el Paraíso",
+      "mothers": "Las Madres de los Creyentes",
+      "kin": "De su familia ﷺ",
+      "madhhabs": "Imames de las escuelas",
+      "salaf": "De las primeras generaciones",
+      "hadith-masters": "Maestros del hadiz",
+      "commentators": "Expertos y comentaristas del hadiz",
+      "mufassirun": "Comentaristas del Corán",
+      "fiqh-aqidah": "Fiqh y credo",
+      "seerah-history": "Sira e historia",
+      "readings": "Las lecturas",
+      "later": "Sabios recientes"
     }
   },
   "book_b": "Sahih al-Bujari {{n}}",

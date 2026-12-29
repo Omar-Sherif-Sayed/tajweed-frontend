@@ -1,0 +1,21 @@
+// A path of stations with round dots, shared by the subjects and the Lives.
+.path { margin: 0; padding: 0; list-style: none; }
+// The path: a line through the stations, filled where the visitor has been.
+.path li { position: relative; padding-inline-start: 44px; }
+.path li::before { content: ''; position: absolute; inset-inline-start: 11px; top: 0; bottom: 0; width: 2px; background: var(--t-border); }
+.path li:first-child::before { top: 32px; }
+.path li:last-child::before { bottom: calc(100% - 32px); }
+.path li::after { content: ''; position: absolute; inset-inline-start: 4px; top: 24px; width: 16px; height: 16px; border: 2px solid var(--t-muted); border-radius: 50%; background: var(--t-bg); }
+.path li.done::before { background: var(--t-dot); }
+.path li.done::after { border-color: var(--t-dot); background: var(--t-dot); }
+.path li.next::after { border-color: var(--t-dot); box-shadow: 0 0 0 5px var(--t-dotsoft); }
+.path a { display: block; padding: 14px 0 16px; border-bottom: 1px solid var(--t-border); }
+.path li:last-child a { border: 0; }
+.path h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.5; color: var(--t-ink); }
+.path a:hover h3 { color: var(--t-dot); }
+.path small { color: var(--t-muted); font-size: .86rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .path li.next::after { animation: station 2.6s ease-in-out infinite; }
+  @keyframes station { 50% { box-shadow: 0 0 0 9px var(--t-dotsoft); } }
+}

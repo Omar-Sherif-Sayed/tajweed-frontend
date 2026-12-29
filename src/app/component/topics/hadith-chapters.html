@@ -1,0 +1,35 @@
+@if (more()) {
+  <div class="choices" role="group">
+    <tj-button [selected]="!every()" (pressed)="every.set(false)">{{ 'topics.one' | translate }}</tj-button>
+    <tj-button [selected]="every()" (pressed)="every.set(true)">{{ 'topics.every' | translate: { n: num(total()) } }}</tj-button>
+  </div>
+}
+@for (c of shown(); track $index) {
+  @let book = this.book(c.chapter);
+  @let title = this.title(c.chapter);
+  <section class="book" data-chapter>
+    @if (c.chapter.place.collection !== shown()[$index - 1]?.chapter?.place?.collection) {
+      <h2 class="design-section"><span [attr.lang]="book.lang">{{ book.text }}</span></h2>
+    }
+    <h3 [attr.lang]="title.lang" [attr.dir]="title.lang === 'ar' ? 'rtl' : 'ltr'">{{ title.text }}</h3>
+    @for (t of intros(c.chapter); track t.language) {
+      <div class="intro" [attr.lang]="t.language" [attr.dir]="t.language === 'ar' ? 'rtl' : 'ltr'">
+        @if ($first) {
+          <small [attr.lang]="lang()">{{ 'topics.opening' | translate }}</small>
+        }
+        <div [style.zoom]="display.scale()" [innerHTML]="intro(t)"></div>
+      </div>
+    }
+    @for (h of c.hadiths; track $index) {
+      <tj-hadith-card class="mt-4 block" [hadith]="h" [place]="c.chapter.place" [titled]="false" [folding]="lengthOf(h) > long" />
+    }
+  </section>
+}
+@if (weak().length) {
+  <details class="weak">
+    <summary>{{ 'topics.weak' | translate: { n: num(weak().length) } }}</summary>
+    @for (w of weak(); track $index) {
+      <tj-hadith-card class="mt-4 block" [hadith]="w.hadith" [place]="w.place" [placed]="true" [folding]="lengthOf(w.hadith) > long" />
+    }
+  </details>
+}

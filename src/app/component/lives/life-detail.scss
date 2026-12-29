@@ -1,0 +1,18 @@
+@use '../topics/progress';
+
+.main { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 8px 26px; border-radius: 26px; background: var(--t-primary); color: var(--t-onprimary); font-weight: 700; }
+.main:hover { filter: brightness(1.12); }
+.design-title { margin-top: 14px; }
+.design-title small { margin-inline-start: 6px; font: 400 1.1rem/1.6 'Amiri', serif; color: var(--t-muted); }
+.event { font-size: clamp(1.8rem, 4.4vw, 2.8rem); }
+.groups { display: flex; flex-wrap: wrap; gap: 0 20px; color: var(--t-muted); }
+.groups a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.groups span { display: inline-flex; align-items: center; min-height: 44px; }
+.jump { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.dates { display: flex; flex-wrap: wrap; gap: 10px 44px; margin: 20px 0 0; }
+.dates dt { color: var(--t-muted); font-size: .9rem; }
+.dates dd { margin: 0; font: 700 1.3rem/1.7 'Amiri', serif; color: var(--t-ink); }
+section { margin-top: 48px; scroll-margin-top: 90px; }
+.texts { display: block; max-width: 760px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 20px; }
+.design-grid { margin: 0; padding: 0; list-style: none; }

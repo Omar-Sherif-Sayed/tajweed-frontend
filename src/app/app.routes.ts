@@ -73,6 +73,17 @@ export const routes: Routes = [
         path: 'topics/:topic/:station',
         loadComponent: () => import('@component/topics/topic-station').then((m) => m.TopicStationComponent),
       },
+      { path: 'lives', loadComponent: () => import('@component/lives/lives-index').then((m) => m.LivesIndexComponent) },
+      { path: 'lives/prophets', loadComponent: () => import('@component/lives/prophets-index').then((m) => m.ProphetsIndexComponent) },
+      { path: 'lives/seerah', loadComponent: () => import('@component/lives/seerah-index').then((m) => m.SeerahIndexComponent) },
+      { path: 'lives/caliphs', loadComponent: () => import('@component/lives/caliphs').then((m) => m.CaliphsComponent) },
+      { path: 'lives/companions', loadComponent: () => import('@component/lives/companions-index').then((m) => m.CompanionsIndexComponent) },
+      { path: 'lives/scholars', loadComponent: () => import('@component/lives/scholars-index').then((m) => m.ScholarsIndexComponent) },
+      ...(['prophets', 'seerah', 'companions', 'scholars'] as const).map((part) => ({
+        path: `lives/${part}/:code`,
+        loadComponent: () => import('@component/lives/life-detail').then((m) => m.LifeDetailComponent),
+        data: { part },
+      })),
       { path: 'virtues', loadComponent: () => import('@component/virtues/virtues').then((m) => m.VirtuesComponent) },
       {
         path: 'virtues/:chapter',

@@ -1,0 +1,19 @@
+<div class="places">
+  @for (p of shown(); track p.surah + ':' + p.ayahFrom) {
+    <tj-choice look="rounded-full px-4 py-2 text-sm" [expanded]="opened() === p" [selected]="opened() === p" (pressed)="opened.set(opened() === p ? null : p)">{{ said(p) }}</tj-choice>
+  }
+  @if (!every()) {
+    <tj-button variant="text" (pressed)="every.set(true)">{{ 'lives.allPlaces' | translate: { n: num(places().length) } }}</tj-button>
+  }
+</div>
+<div aria-live="polite">
+  @if (opened()) {
+    @if (passage.data(); as d) {
+      <tj-topic-passage [passage]="d.passage" [tafsirName]="d.tafsirName" />
+    } @else if (passage.isError()) {
+      <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm">{{ 'about.unreachable' | translate }}</p>
+    } @else {
+      <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+    }
+  }
+</div>

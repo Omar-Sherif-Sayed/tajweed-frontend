@@ -634,7 +634,12 @@
     "f23": "Dua kutoka vitabu vitatu, kama zilivyo, kwa Kiarabu: «ad-Dua min al-Kitab was-Sunnah» cha al-Qahtani, «ad-Daawat al-Kabir» cha al-Bayhaqi na «ad-Dua» cha at-Tabarani.\nJuu ya milango chagua kitabu, au [dictionary.allBooks]. Milango ya «ad-Daawat al-Kabir» iko ndani ya majuzuu yake mawili: bonyeza juzuu ili kulifungua.\nAndika neno: milango yenye neno hilo hutokea, kisha matini yenyewe.\n[d6_from_quran] na [d6_from_sunnah]: dua za kitabu cha al-Qahtani, hutafutwa kwa neno au kwa namba.\nKwenye kadi ya aya: kitufe huicheza kwa msomaji uliyemchagua, na jina la sura huifungua katika msahafu.",
     "f38": "Ruqya na tiba kutoka vitabu viwili, kama vilivyo, kwa Kiarabu: «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah» cha al-Qahtani na «at-Tibb an-Nabawi» cha Ibn al-Qayyim.\nJuu ya milango chagua kitabu, au [dictionary.allBooks]. Milango ya «at-Tibb an-Nabawi» iko ndani ya sehemu zake: bonyeza sehemu uifungue.\nAndika neno: milango yenye neno hilo hutokea, kisha matini yenyewe.\nKwenye kadi ya aya: kitufe huicheza kwa msomaji uliyemchagua, na jina la sura huifungua katika msahafu.\nPale kitabu kinapotaja idadi, kuna duara la kuhesabu.",
     "f39": "Majina ya Allah na maelezo yake kutoka vitabu vitatu, kila kimoja kwa mpangilio na namba zake, kwa Kiarabu: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» cha al-Qahtani, «Tafsir Asma’ Allah al-Husna» cha az-Zajjaj na «Sha’n ad-Du‘a’» cha al-Khattabi (sehemu yake ya Majina).\nJuu ya Majina chagua kitabu, au [dictionary.allBooks].\nTafuta Jina, au namba yake.\nBonyeza Jina usome maelezo na dalili zake. Chini ya aya ya maandishi, jina la sura hufungua aya ya Qurani katika msahafu.\nChini ya Majina, [names.rest]: utangulizi, milango na fatwa.",
-    "f54": "Kila mada ni njia ya vituo: kwanza aya na tafsiri yake, kisha hadithi kutoka vitabu vyake, kisha milango ya vitabu vya wanazuoni, kila andiko na chanzo chake.\nChagua mada, kisha bonyeza [topics.start].\nKituo huonyesha [topics.one]; kitufe cha pembeni huonyesha maandiko yote.\nChini ya [topics.where] gusa sura usome aya zake."
+    "f54": "Kila mada ni njia ya vituo: kwanza aya na tafsiri yake, kisha hadithi kutoka vitabu vyake, kisha milango ya vitabu vya wanazuoni, kila andiko na chanzo chake.\nChagua mada, kisha bonyeza [topics.start].\nKituo huonyesha [topics.one]; kitufe cha pembeni huonyesha maandiko yote.\nChini ya [topics.where] gusa sura usome aya zake.",
+    "f20": "Manabii waliotajwa kwa majina katika Qurani, na mahali kila mmoja alipotajwa.\nBonyeza jina la nabii: zinatokea aya zake, kisha hadithi, kisha kisa chake kutoka “Visa vya Manabii” cha Ibn Kathir.\nKatika [lives.kin], bonyeza mstari kati ya majina mawili kusoma aya.",
+    "f55": "Sira ya Mtume ﷺ, kituo kwa kituo, kwa mpangilio wa Ibn Hisham.\nBonyeza [topics.start] au chagua kituo: zinatokea aya zake, kisha hadithi zake, kisha milango yake katika vitabu vya Sira.\nVituo ulivyofungua vinawekwa alama kwenye kifaa chako tu.",
+    "f22": "Makhalifa wanne waongofu, na miaka ya ukhalifa wao kama ilivyo katika Sunan Abi Dawud.\nBonyeza jina kusoma hadithi zake na habari zake katika Sira.",
+    "f21": "Yaliyokuja kuhusu kila Sahaba katika vitabu vya hadithi na Sira.\nAndika jina katika [lives.search] au chagua kundi.\nBonyeza jina kusoma milango.",
+    "f51": "Wanazuoni wa Uislamu kwa mpangilio wa kufariki kwao.\nBonyeza jina la mwanazuoni kuona vitabu vyake vilivyopo hapa, kisha kitabu kukisoma."
   },
   "study": {
     "noMeanings": "Hakuna kati ya vitabu viwili kinachoeleza neno la aya hii."
@@ -732,6 +737,59 @@
       "creation": "Uumbaji na ulimwengu",
       "hereafter": "Kifo na Akhera",
       "worship": "Ibada"
+    }
+  },
+  "lives": {
+    "sub": "Manabii, Sira, makhalifa, Masahaba na wanazuoni, kutoka vitabuni kama vilivyo",
+    "prophetsSub": "Manabii waliotajwa kwa majina katika Qurani, na visa vyao kutoka kitabu cha Ibn Kathir",
+    "seerahSub": "Kwa mpangilio wa milango ya Ibn Hisham, kila tarehe kwa maneno ya kitabu",
+    "companionsSub": "Kila mmoja ana mlango katika vitabu vya hadithi au habari katika Sira",
+    "scholarsSub": "Kwa mpangilio wa kufariki kwao, pamoja na vitabu vyao vilivyopo hapa",
+    "nNames": "Majina: {{n}}",
+    "nBooks": "Vitabu: {{n}}",
+    "whereNamed": "Jina lake limetajwa wapi katika msahafu",
+    "nTimes": "Mara alizotajwa: {{n}}",
+    "kin": "Undugu wao katika Qurani",
+    "kinHint": "Bonyeza mstari kusoma aya",
+    "kind": {
+      "CHILD": "mwanawe",
+      "BROTHER": "nduguye"
+    },
+    "also": "Pia katika kitabu cha Ibn Kathir",
+    "inQuran": "Katika Qurani",
+    "inHadith": "Katika hadithi",
+    "story": "Kisa",
+    "quoted": "Aya alizozitaja {{name}}",
+    "allPlaces": "Mahali pote: {{n}}",
+    "inSeerah": "Katika vitabu vya Sira",
+    "columns": "Urefu wa nguzo ni idadi ya milango ya Ibn Hisham katika hatua hiyo",
+    "allChapters": "Milango yote ya hatua: {{n}}",
+    "search": "Tafuta jina",
+    "everyone": "Majina yote",
+    "lists": "Watu wa Badr na wa Aqaba kwa majina yao",
+    "span": "Urefu wa mstari unatokana na kauli ya Safina, Allah amridhie",
+    "books": "Vitabu vyake hapa",
+    "dot": "Nukta iliyojaa: kitabu chake kinasomeka hapa",
+    "previous": "Iliyotangulia",
+    "next": "Inayofuata",
+    "year": "Mwaka wa {{n}} wa Hijra",
+    "group": {
+      "before": "Kabla ya utume",
+      "makkah": "Makka baada ya utume",
+      "hijrah": "Hijra",
+      "last-days": "Ugonjwa na kufariki kwake ﷺ",
+      "ten": "Kumi waliobashiriwa Pepo",
+      "mothers": "Mama wa Waumini",
+      "kin": "Katika jamaa zake ﷺ",
+      "madhhabs": "Maimamu wa madhehebu",
+      "salaf": "Katika wema waliotangulia",
+      "hadith-masters": "Mabingwa wa hadithi",
+      "commentators": "Mahafidhi na wafafanuzi wa hadithi",
+      "mufassirun": "Wafasiri wa Qurani",
+      "fiqh-aqidah": "Fiqhi na itikadi",
+      "seerah-history": "Sira na historia",
+      "readings": "Visomo",
+      "later": "Wanazuoni wa karibuni"
     }
   },
   "book_b": "Sahih al-Bukhari {{n}}",

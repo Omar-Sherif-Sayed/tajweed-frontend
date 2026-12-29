@@ -1,4 +1,4 @@
-import { intlLocale, localDigits, localDistance, plainNumber, localClock } from './digits';
+import { intlLocale, localDigits, localDistance, localDuration, plainNumber, localClock } from './digits';
 
 describe('the digits of the interface', () => {
   it('writes numbers in Arabic with the digits of the mushaf', () => {
@@ -30,5 +30,16 @@ describe('the time of a recording', () => {
     expect(localClock(3_723_000, 'ar')).toBe('١:٠٢:٠٣');
     expect(localClock(247_900, 'en')).toBe('4:07');
     expect(localClock(-5, 'fa')).toBe('۰:۰۰');
+  });
+});
+
+describe('a length of time', () => {
+  it('is written with its unit in every language, also those the browser lacks', () => {
+    expect(localDuration(88, 'minute', 'ar')).toContain('٨٨');
+    expect(localDuration(2, 'year', 'ar')).toBe('سنتان');
+    expect(localDuration(10, 'year', 'en')).toBe('10 years');
+    for (const lang of ['ha', 'ps', 'uz'] as const) {
+      expect(localDuration(12, 'year', lang), lang).not.toMatch(/year|\byr\b/);
+    }
   });
 });

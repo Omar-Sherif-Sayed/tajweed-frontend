@@ -32,6 +32,27 @@ export function localDistance(value: number, unit: 'meter' | 'kilometer', lang: 
     : new Intl.NumberFormat(intlLocale(lang), { style: 'unit', unit, maximumFractionDigits }).format(value);
 }
 
+/** A length of time where Chrome lacks the language's. */
+const UNITS: Readonly<Record<string, Readonly<Record<'minute' | 'year', string>>>> = {
+  ha: { minute: 'minti {n}', year: 'shekara {n}' },
+  ps: { minute: '{n} دقیقې', year: '{n} کاله' },
+  uz: { minute: '{n} daqiqa', year: '{n} yil' },
+};
+
+/**
+ * A length of time in the interface language, its noun in the form the number asks for.
+ *
+ * @param value how many
+ * @param unit the unit
+ * @param lang the interface language
+ * @returns e.g. «٣ دقائق», «12 years»
+ */
+export function localDuration(value: number, unit: 'minute' | 'year', lang: string): string {
+  return lang in UNITS
+    ? UNITS[lang][unit].replace('{n}', new Intl.NumberFormat(intlLocale(lang)).format(value))
+    : new Intl.NumberFormat(intlLocale(lang), { style: 'unit', unit, unitDisplay: 'long' }).format(value);
+}
+
 /**
  * A moment of a recording in the interface's digits, hours only when there are any.
  *

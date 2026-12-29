@@ -34,8 +34,8 @@ export interface SectionGroup {
  * The sections by group, in the order the author approved on 2026-12-29. Waiting: tajweed (the King
  * Fahd Complex's «التجويد الميسر», letter 01d), offline listening
  * (EveryAyah), the guides (letter 13), ethics and manners (Dorar's key), the adhan
- * (recordings, letter 14); the Lives and the names of the Prophet ﷺ wait for their
- * editions. F34 is the word meanings alone until «أسباب النزول» has a book, and is named so (`tools/extra-texts.json`).
+ * (recordings, letter 14); the names of the Prophet ﷺ wait for their
+ * edition. F34 is the word meanings alone until «أسباب النزول» has a book, and is named so (`tools/extra-texts.json`).
  */
 export const SECTION_GROUPS: readonly SectionGroup[] = [
   {
@@ -111,11 +111,11 @@ export const SECTION_GROUPS: readonly SectionGroup[] = [
   {
     id: 'lives',
     sections: [
-      { id: 'f20', state: 'waiting', reason: 'edition' },
-      { id: 'f55', state: 'waiting', reason: 'edition' },
-      { id: 'f22', state: 'waiting', reason: 'edition' },
-      { id: 'f21', state: 'waiting', reason: 'edition' },
-      { id: 'f51', state: 'waiting', reason: 'edition' },
+      { id: 'f20', state: 'ready', path: 'lives/prophets' },
+      { id: 'f55', state: 'ready', path: 'lives/seerah' },
+      { id: 'f22', state: 'ready', path: 'lives/caliphs' },
+      { id: 'f21', state: 'ready', path: 'lives/companions' },
+      { id: 'f51', state: 'ready', path: 'lives/scholars' },
     ],
   },
   {

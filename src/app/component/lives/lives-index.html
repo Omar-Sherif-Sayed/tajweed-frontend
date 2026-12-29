@@ -1,0 +1,60 @@
+<h1 class="design-title">{{ 'nav.lives' | translate }}</h1>
+<p class="design-sub">{{ 'lives.sub' | translate }}</p>
+@if (last(); as l) {
+  <a class="main" [routerLink]="['/', lang()].concat($any(l.link.path))" [queryParams]="l.link.query">{{ 'home.continue' | translate }}: <span lang="ar">{{ l.title }}</span></a>
+}
+@if (data.isPending()) {
+  <p class="mt-6 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (data.isError()) {
+  <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else {
+  @let p = parts();
+  <ol>
+    <li>
+      <div>
+        <a [routerLink]="['/', lang(), 'lives', 'prophets']"><h2>{{ 'feature.f20' | translate }}</h2></a>
+        <p>{{ 'lives.prophetsSub' | translate }}</p>
+      </div>
+      <p class="names" lang="ar">
+        @for (l of p.prophets; track l.code) {
+          <a [routerLink]="['/', lang(), 'lives', 'prophets', l.code]">{{ l.nameAr }}</a>
+        }
+      </p>
+    </li>
+    <li>
+      <div>
+        <a [routerLink]="['/', lang(), 'lives', 'seerah']"><h2>{{ 'feature.f55' | translate }}</h2></a>
+        <p>{{ 'lives.seerahSub' | translate }}</p>
+      </div>
+      <tj-stage-bars [stages]="p.seerah.groups" />
+    </li>
+    <li>
+      <div>
+        <a [routerLink]="['/', lang(), 'lives', 'caliphs']"><h2>{{ 'feature.f22' | translate }}</h2></a>
+      </div>
+      <tj-caliph-band [caliphs]="p.caliphs" />
+    </li>
+    <li>
+      <div>
+        <a [routerLink]="['/', lang(), 'lives', 'companions']"><h2>{{ 'feature.f21' | translate }}</h2></a>
+        <p>{{ 'lives.companionsSub' | translate }} · {{ 'lives.nNames' | translate: { n: num(p.companions.lives.length) } }}</p>
+      </div>
+      <p class="names">
+        @for (g of p.groups; track g.group.code) {
+          <a [routerLink]="['/', lang(), 'lives', 'companions']" [queryParams]="{ group: g.group.code }">{{ names.whole(g.group) }} <small>{{ num(g.lives) }}</small></a>
+        }
+      </p>
+    </li>
+    <li>
+      <div>
+        <a [routerLink]="['/', lang(), 'lives', 'scholars']"><h2>{{ 'feature.f51' | translate }}</h2></a>
+        <p>{{ 'lives.scholarsSub' | translate }} · {{ 'lives.nNames' | translate: { n: num(p.scholars.lives.length) } }}</p>
+      </div>
+      <p class="names" lang="ar">
+        @for (l of p.writers; track l.code) {
+          <a [routerLink]="['/', lang(), 'lives', 'scholars', l.code]">{{ l.nameAr }}</a>
+        }
+      </p>
+    </li>
+  </ol>
+}

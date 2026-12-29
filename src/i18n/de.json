@@ -634,7 +634,12 @@
     "f23": "Die Bittgebete aus drei Büchern, wie sie dort stehen, auf Arabisch: «ad-Dua min al-Kitab was-Sunna» von al-Qahtani, «ad-Daawat al-Kabir» von al-Bayhaqi und «ad-Dua» von at-Tabarani.\nWählen Sie über den Kapiteln das Buch oder [dictionary.allBooks]. Die Kapitel von «ad-Daawat al-Kabir» stehen in zwei Bänden: Drücken Sie auf einen Band, um ihn zu öffnen.\nGeben Sie ein Wort ein: Es erscheinen die Kapitel damit, dann die Texte selbst.\n[d6_from_quran] und [d6_from_sunnah]: die Bittgebete aus dem Buch von al-Qahtani; man sucht sie nach einem Wort oder einer Nummer.\nAuf der Karte einer Aya: Eine Taste spielt sie mit Ihrem Rezitator ab, der Name der Sure öffnet sie im Mushaf.",
     "f38": "Ruqya und Medizin aus zwei Büchern, wie sie dort stehen, auf Arabisch: «al-Iladsch bir-Ruqa min al-Kitab was-Sunna» von al-Qahtani und «at-Tibb an-Nabawi» von Ibn al-Qayyim.\nWählen Sie über den Kapiteln das Buch oder [dictionary.allBooks]. Die Kapitel von «at-Tibb an-Nabawi» stehen in Teilen: Drücken Sie auf einen Teil, um ihn zu öffnen.\nGeben Sie ein Wort ein: Es erscheinen die Kapitel damit, dann die Texte selbst.\nAuf der Karte einer Aya: Eine Taste spielt sie mit Ihrem Rezitator ab, der Name der Sure öffnet sie im Mushaf.\nWo das Buch eine Anzahl nennt, gibt es einen Kreis zum Zählen.",
     "f39": "Die Namen Allahs und ihre Erklärung aus drei Büchern, jedes in eigener Reihenfolge und Nummerierung, auf Arabisch: «Scharh Asma’ Allah al-Husna fi Dau’ al-Kitab was-Sunna» von al-Qahtani, «Tafsir Asma’ Allah al-Husna» von az-Zaddschadsch und «Scha’n ad-Du‘a’» von al-Chattabi (der Teil über die Namen).\nÜber den Namen wählen Sie das Buch oder [dictionary.allBooks].\nSuchen Sie einen Namen oder seine Nummer.\nTippen Sie auf einen Namen, um seine Erklärung und die Belege zu lesen. Unter einem Absatz öffnet der Name der Sure die Aya im Mushaf.\nUnter den Namen: [names.rest] – die Einleitung, die Kapitel und die Fatwas.",
-    "f54": "Jedes Thema ist ein Weg aus Stationen: zuerst die Verse und ihr Tafsir, dann die Hadithe aus ihren Büchern, danach Kapitel aus den Büchern der Gelehrten, jeder Text mit Quelle.\nWählen Sie ein Thema und drücken Sie [topics.start].\nEine Station zeigt [topics.one]; die Taste daneben zeigt alle Texte.\nUnter [topics.where] tippen Sie auf eine Sure, um ihre Verse zu lesen."
+    "f54": "Jedes Thema ist ein Weg aus Stationen: zuerst die Verse und ihr Tafsir, dann die Hadithe aus ihren Büchern, danach Kapitel aus den Büchern der Gelehrten, jeder Text mit Quelle.\nWählen Sie ein Thema und drücken Sie [topics.start].\nEine Station zeigt [topics.one]; die Taste daneben zeigt alle Texte.\nUnter [topics.where] tippen Sie auf eine Sure, um ihre Verse zu lesen.",
+    "f20": "Die im Koran genannten Propheten und wo jeder genannt wird.\nTippe auf den Namen eines Propheten: Es erscheinen seine Verse, dann die Hadithe, dann seine Geschichte aus „Geschichten der Propheten“ von Ibn Kathir.\nUnter [lives.kin] tippe auf die Linie zwischen zwei Namen, um den Vers zu lesen.",
+    "f55": "Das Leben des Propheten ﷺ, Station für Station, in der Reihenfolge von Ibn Hischam.\nTippe auf [topics.start] oder wähle eine Station: Es erscheinen ihre Verse, dann ihre Hadithe, dann ihre Kapitel in den Büchern der Sira.\nGeöffnete Stationen werden nur auf deinem Gerät markiert.",
+    "f22": "Die vier rechtgeleiteten Kalifen und die Jahre ihres Kalifats nach Sunan Abi Dawud.\nTippe auf einen Namen, um seine Hadithe und seinen Bericht in der Sira zu lesen.",
+    "f21": "Was die Bücher des Hadith und der Sira über jeden Gefährten sagen.\nSchreibe einen Namen in [lives.search] oder wähle eine Gruppe.\nTippe auf den Namen, um die Kapitel zu lesen.",
+    "f51": "Die Gelehrten des Islam nach ihrem Todesjahr.\nTippe auf den Namen eines Gelehrten, um seine Bücher zu sehen, die es hier gibt, dann auf ein Buch, um es zu lesen."
   },
   "study": {
     "noMeanings": "Keines der beiden Bücher erklärt ein Wort dieses Verses."
@@ -732,6 +737,59 @@
       "creation": "Schöpfung und Universum",
       "hereafter": "Tod und Jenseits",
       "worship": "Gottesdienst"
+    }
+  },
+  "lives": {
+    "sub": "Die Propheten, die Sira, die Kalifen, die Gefährten und die Gelehrten, aus den Büchern, wie sie sind",
+    "prophetsSub": "Die im Koran genannten Propheten, mit ihren Geschichten aus dem Buch von Ibn Kathir",
+    "seerahSub": "In der Reihenfolge der Kapitel von Ibn Hischam, jedes Datum in den Worten des Buches",
+    "companionsSub": "Jeder hat ein Kapitel in den Hadithbüchern oder einen Bericht in der Sira",
+    "scholarsSub": "Nach ihrem Todesjahr, mit ihren Büchern, die es hier gibt",
+    "nNames": "Namen: {{n}}",
+    "nBooks": "Bücher: {{n}}",
+    "whereNamed": "Wo sein Name im Mushaf steht",
+    "nTimes": "Nennungen: {{n}}",
+    "kin": "Ihre Verwandtschaft im Koran",
+    "kinHint": "Tippe auf die Linie, um den Vers zu lesen",
+    "kind": {
+      "CHILD": "sein Sohn",
+      "BROTHER": "sein Bruder"
+    },
+    "also": "Außerdem im Buch von Ibn Kathir",
+    "inQuran": "Im Koran",
+    "inHadith": "Im Hadith",
+    "story": "Die Geschichte",
+    "quoted": "Die Verse, die {{name}} anführt",
+    "allPlaces": "Alle Stellen: {{n}}",
+    "inSeerah": "In den Büchern der Sira",
+    "columns": "Die Höhe der Säule ist die Zahl der Kapitel von Ibn Hischam in diesem Abschnitt",
+    "allChapters": "Alle Kapitel des Abschnitts: {{n}}",
+    "search": "Nach einem Namen suchen",
+    "everyone": "Alle Namen",
+    "lists": "Die Leute von Badr und al-Aqaba mit Namen",
+    "span": "Die Längen der Linie stammen aus den Worten von Safina, möge Allah mit ihm zufrieden sein",
+    "books": "Seine Bücher hier",
+    "dot": "Voller Punkt: ein Buch von ihm kann hier gelesen werden",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "year": "Jahr {{n}} nach der Hidschra",
+    "group": {
+      "before": "Vor der Sendung",
+      "makkah": "Mekka nach der Sendung",
+      "hijrah": "Die Hidschra",
+      "last-days": "Seine Krankheit und sein Tod ﷺ",
+      "ten": "Die zehn, denen das Paradies verheißen wurde",
+      "mothers": "Die Mütter der Gläubigen",
+      "kin": "Aus seiner Familie ﷺ",
+      "madhhabs": "Imame der Rechtsschulen",
+      "salaf": "Aus den frühen Generationen",
+      "hadith-masters": "Meister des Hadith",
+      "commentators": "Hadithkenner und Kommentatoren",
+      "mufassirun": "Korankommentatoren",
+      "fiqh-aqidah": "Fiqh und Glaubenslehre",
+      "seerah-history": "Sira und Geschichte",
+      "readings": "Die Lesarten",
+      "later": "Gelehrte der neueren Zeit"
     }
   },
   "book_b": "Sahih al-Buchari {{n}}",

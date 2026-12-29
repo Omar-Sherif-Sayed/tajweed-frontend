@@ -634,7 +634,12 @@
     "f23": "Addu’o’i daga littattafai uku, kamar yadda suke, da Larabci: «ad-Dua min al-Kitab was-Sunnah» na al-Qahtani, «ad-Daawat al-Kabir» na al-Baihaqi da «ad-Dua» na at-Tabarani.\nA saman babukan zaɓi littafin, ko [dictionary.allBooks]. Babukan «ad-Daawat al-Kabir» suna cikin mujalladinsa biyu: danna mujalladi don buɗe shi.\nRubuta kalma: babukan da suke ɗauke da ita suna bayyana, sannan rubutun kansu.\n[d6_from_quran] da [d6_from_sunnah]: addu’o’in littafin al-Qahtani, ana neman su da kalma ko da lamba.\nA katin aya: maɓalli yana kunna ta da muryar makarancin da ka zaɓa, sunan sura kuma yana buɗe ta a Mushafi.",
     "f38": "Ruƙiyya da magani daga littattafai biyu, kamar yadda suke, da Larabci: «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah» na al-Qahtani da «at-Tibb an-Nabawi» na Ibn al-Qayyim.\nA saman babukan zaɓi littafin, ko [dictionary.allBooks]. Babukan «at-Tibb an-Nabawi» suna cikin sassansa: danna sashe don buɗe shi.\nRubuta kalma: babukan da suke ɗauke da ita suna bayyana, sannan rubutun kansu.\nA katin aya: maɓalli yana kunna ta da muryar makarancin da ka zaɓa, sunan sura kuma yana buɗe ta a Mushafi.\nInda littafin ya faɗi adadi, akwai da’irar ƙirgawa.",
     "f39": "Sunayen Allah da bayaninsu daga littattafai uku, kowanne bisa tsarinsa da lambobinsa, da Larabci: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» na al-Qahtani, «Tafsir Asma’ Allah al-Husna» na az-Zajjaj da «Sha’n ad-Du‘a’» na al-Khattabi (sashensa na Sunaye).\nA saman Sunayen zaɓi littafi, ko [dictionary.allBooks].\nNemo Suna, ko lambarsa.\nDanna Suna don karanta bayaninsa da hujjojinsa. A ƙarƙashin sakin layi, sunan sura yana buɗe ayar a Mushafi.\nA ƙarƙashin Sunayen akwai [names.rest]: gabatarwa, babuka da fatawoyi.",
-    "f54": "Kowane batu hanya ce ta matakai: ayoyi da tafsirinsu da farko, sannan hadisai daga littattafansu, sannan babi daga littattafan malamai, kowane rubutu da tushensa.\nZaɓi batu, sannan danna [topics.start].\nMataki yana nuna [topics.one]; maɓallin da ke gefensa yana nuna dukkan rubutu.\nƘarƙashin [topics.where] taɓa sura don karanta ayoyinta."
+    "f54": "Kowane batu hanya ce ta matakai: ayoyi da tafsirinsu da farko, sannan hadisai daga littattafansu, sannan babi daga littattafan malamai, kowane rubutu da tushensa.\nZaɓi batu, sannan danna [topics.start].\nMataki yana nuna [topics.one]; maɓallin da ke gefensa yana nuna dukkan rubutu.\nƘarƙashin [topics.where] taɓa sura don karanta ayoyinta.",
+    "f20": "Annabawan da aka ambaci sunayensu a Alƙur’ani, da inda aka ambaci kowannensu.\nDanna sunan annabi: ayoyinsa za su bayyana, sannan hadisai, sannan labarinsa daga “Labaran Annabawa” na Ibn Kathir.\nA [lives.kin], danna layin da ke tsakanin sunaye biyu don karanta ayar.",
+    "f55": "Sirar Annabi ﷺ, tasha bayan tasha, bisa tsarin Ibn Hisham.\nDanna [topics.start] ko ka zaɓi tasha: ayoyinta za su bayyana, sannan hadisanta, sannan babukanta a littattafan Sira.\nTashoshin da ka buɗe ana yi musu alama a na’urarka kawai.",
+    "f22": "Halifofi huɗu shiryayyu, da shekarun halifancinsu kamar yadda yake a Sunan Abi Dawud.\nDanna suna don karanta hadisansa da labarinsa a Sira.",
+    "f21": "Abin da ya zo game da kowane Sahabi a littattafan hadisi da Sira.\nRubuta suna a [lives.search] ko ka zaɓi rukuni.\nDanna sunan don karanta babukan.",
+    "f51": "Malaman Musulunci bisa tsarin rasuwarsu.\nDanna sunan malami don ganin littattafansa da ke nan, sannan littafin don karanta shi."
   },
   "study": {
     "noMeanings": "Babu ɗaya daga cikin littattafan biyu da ya bayyana wata kalma ta wannan aya."
@@ -732,6 +737,59 @@
       "creation": "Halitta da sararin duniya",
       "hereafter": "Mutuwa da Lahira",
       "worship": "Ibadu"
+    }
+  },
+  "lives": {
+    "sub": "Annabawa, Sira, halifofi, Sahabbai da malamai, daga littattafai yadda suke",
+    "prophetsSub": "Annabawan da aka ambaci sunayensu a Alƙur’ani, da labaransu daga littafin Ibn Kathir",
+    "seerahSub": "Bisa tsarin babukan Ibn Hisham, kowace rana da kalmomin littafin",
+    "companionsSub": "Kowannensu yana da babi a littattafan hadisi ko labari a Sira",
+    "scholarsSub": "Bisa tsarin rasuwarsu, tare da littattafansu da ke nan",
+    "nNames": "Sunaye: {{n}}",
+    "nBooks": "Littattafai: {{n}}",
+    "whereNamed": "Inda sunansa ya zo a mushafi",
+    "nTimes": "Sau nawa aka ambace shi: {{n}}",
+    "kin": "Dangantakarsu a Alƙur’ani",
+    "kinHint": "Danna layin don karanta ayar",
+    "kind": {
+      "CHILD": "ɗansa",
+      "BROTHER": "ɗan’uwansa"
+    },
+    "also": "Haka kuma a littafin Ibn Kathir",
+    "inQuran": "A Alƙur’ani",
+    "inHadith": "A hadisi",
+    "story": "Labarin",
+    "quoted": "Ayoyin da {{name}} ya kawo",
+    "allPlaces": "Duk wurare: {{n}}",
+    "inSeerah": "A littattafan Sira",
+    "columns": "Tsayin ginshiƙi shi ne yawan babukan Ibn Hisham a matakin",
+    "allChapters": "Duk babukan matakin: {{n}}",
+    "search": "Nemi suna",
+    "everyone": "Duk sunaye",
+    "lists": "Mutanen Badar da na Aƙaba da sunayensu",
+    "span": "Tsawon layin daga maganar Safina ne, Allah Ya yarda da shi",
+    "books": "Littattafansa a nan",
+    "dot": "Cikakken ɗigo: ana iya karanta littafinsa a nan",
+    "previous": "Na baya",
+    "next": "Na gaba",
+    "year": "Shekara ta {{n}} bayan Hijira",
+    "group": {
+      "before": "Kafin aiko shi",
+      "makkah": "Makka bayan aiko shi",
+      "hijrah": "Hijira",
+      "last-days": "Rashin lafiyarsa da rasuwarsa ﷺ",
+      "ten": "Goma da aka yi wa albishir da Aljanna",
+      "mothers": "Uwayen Muminai",
+      "kin": "Daga danginsa ﷺ",
+      "madhhabs": "Limaman mazhabobi",
+      "salaf": "Daga magabata",
+      "hadith-masters": "Manyan malaman hadisi",
+      "commentators": "Mahaddata da masu sharhi",
+      "mufassirun": "Masu tafsiri",
+      "fiqh-aqidah": "Fiƙihu da aƙida",
+      "seerah-history": "Sira da tarihi",
+      "readings": "Ƙira’o’i",
+      "later": "Malaman zamani"
     }
   },
   "book_b": "Sahih al-Bukhari {{n}}",

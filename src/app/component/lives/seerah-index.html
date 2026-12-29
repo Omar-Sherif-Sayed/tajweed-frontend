@@ -1,0 +1,59 @@
+<a class="design-chip" [routerLink]="['/', lang(), 'lives']">{{ 'nav.lives' | translate }}</a>
+<h1 class="design-title">{{ 'feature.f55' | translate }}</h1>
+<p class="design-sub">{{ 'lives.seerahSub' | translate }}</p>
+@if (lang() !== 'ar') {
+  <p class="design-meta">{{ 'dictionary.arabicOnly' | translate }}</p>
+}
+@if (data.isPending()) {
+  <p class="mt-6 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (data.isError()) {
+  <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (data.data(); as d) {
+  @if (next(); as e) {
+    <a class="main" [routerLink]="['/', lang(), 'lives', 'seerah', e.code]">
+      @if (opened().size) {
+        <span>{{ 'topics.resume' | translate: { name: e.nameAr } }}</span>
+      } @else {
+        {{ 'topics.start' | translate }}
+      }
+    </a>
+  }
+  <tj-stage-bars [stages]="d.part.groups" [height]="92" />
+  <p class="design-meta">{{ 'lives.columns' | translate }}</p>
+  @for (s of stages(); track s.stage.code) {
+    <section [id]="s.stage.code">
+      <div class="stage">
+        <h2 class="design-heading">{{ names.whole(s.stage) }}</h2>
+        <span class="design-meta">{{ 'books.nChapters' | translate: { n: num(s.chapters.length) } }}</span>
+      </div>
+      <div>
+        <ol class="path">
+          @for (e of s.events; track e.event.code) {
+            <li [class.done]="opened().has(e.event.code)" [class.next]="!opened().has(e.event.code) && next()?.code === e.event.code">
+              <a [routerLink]="['/', lang(), 'lives', 'seerah', e.event.code]">
+                <h3 class="font-heading" lang="ar" dir="rtl">{{ e.event.nameAr }}</h3>
+                @if (opened().has(e.event.code)) {
+                  <span class="sr-only">{{ 'topics.done' | translate }}</span>
+                }
+                <small lang="ar" dir="rtl">
+                  @if (e.date) {
+                    <span class="when">«{{ e.date }}»</span> ·
+                  }
+                  {{ e.books }}
+                </small>
+              </a>
+            </li>
+          }
+        </ol>
+        <details>
+          <summary>{{ 'lives.allChapters' | translate: { n: num(s.chapters.length) } }}</summary>
+          <ul>
+            @for (c of s.chapters; track c.number) {
+              <li><a lang="ar" dir="rtl" [routerLink]="['/', lang(), 'books', c.number]" [queryParams]="{ list: c.list }">{{ c.title }}</a></li>
+            }
+          </ul>
+        </details>
+      </div>
+    </section>
+  }
+}

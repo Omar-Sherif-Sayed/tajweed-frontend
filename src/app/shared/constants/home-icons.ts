@@ -36,7 +36,8 @@ export const TILES = [
 /** The home lives in display order. */
 export const LIVES = [
   { key: 'nav.prophets', icon: 'lv-prophets' },
-  { key: 'nav.companions', icon: 'lv-companions' },
+  { key: 'feature.f55', icon: 'lv-seerah' },
   { key: 'nav.caliphs', icon: 'lv-caliphs' },
+  { key: 'nav.companions', icon: 'lv-companions' },
   { key: 'nav.scholars', icon: 'd3-scholars' },
 ] as const;

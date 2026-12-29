@@ -1,0 +1,7 @@
+:host { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 4px; }
+a { display: grid; grid-row: span 2; grid-template-rows: subgrid; min-width: 0; text-align: center; }
+i { align-self: end; display: block; width: min(100%, 38px); margin-inline: auto; border-radius: 4px 4px 0 0; background: var(--t-dot); }
+span { display: block; min-height: 32px; padding-top: 6px; border-top: 1px solid var(--t-border); font-size: .76rem; line-height: 1.5; color: var(--t-muted); }
+a:hover i { background: var(--t-primary); }
+a:hover span { color: var(--t-ink); }
+@media (max-width: 860px) { :host { column-gap: 2px; } span { align-self: start; max-height: 148px; margin: 0 auto; border: 0; writing-mode: vertical-rl; direction: ltr; text-align: start; white-space: nowrap; overflow: hidden; font-size: .72rem; line-height: 1.3; } }

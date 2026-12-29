@@ -42,7 +42,7 @@
 <tj-prayer-strip />
 <section class="directory" [attr.aria-label]="'sections.title' | translate">
   @for (list of lives.length ? [tiles, lives] : [tiles]; track $index) {
-    @if ($index) { <h2 class="font-heading">{{ 'nav.lives' | translate }}</h2> }
+    @if ($index) { <h2 class="font-heading"><a [routerLink]="['/', lang(), 'lives']">{{ 'nav.lives' | translate }}</a></h2> }
     <ul [class.biographies]="$index">
       @for (tile of list; track tile.path) {
         <li>

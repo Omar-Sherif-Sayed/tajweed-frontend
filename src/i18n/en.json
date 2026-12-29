@@ -634,7 +634,12 @@
     "f23": "The duas from three books, as they are, in Arabic: «ad-Dua min al-Kitab was-Sunnah» by al-Qahtani, «al-Daawat al-Kabir» by al-Bayhaqi and «ad-Dua» by at-Tabarani.\nAbove the chapters choose the book, or [dictionary.allBooks]. The chapters of «al-Daawat al-Kabir» are inside its two volumes: press a volume to open it.\nType a word: the chapters that hold it appear, then the texts themselves.\n[d6_from_quran] and [d6_from_sunnah]: the duas of al-Qahtani’s book, searched by a word or by number.\nOn an ayah’s card: a button plays it in the reciter you chose, and the surah’s name opens it in the mushaf.",
     "f38": "Ruqyah and medicine from two books, as they are, in Arabic: «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah» by al-Qahtani and «al-Tibb al-Nabawi» by Ibn al-Qayyim.\nAbove the chapters choose the book, or [dictionary.allBooks]. The chapters of «al-Tibb al-Nabawi» are inside its parts: press a part to open it.\nType a word: the chapters that hold it appear, then the texts themselves.\nOn an ayah’s card: a button plays it in the reciter you chose, and the surah’s name opens it in the mushaf.\nWhere the book states a count, there is a circle to count.",
     "f39": "The Names of Allah and their explanation from three books, each in its own order and numbers, in Arabic: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» by al-Qahtani, «Tafsir Asma’ Allah al-Husna» by al-Zajjaj and «Sha’n ad-Du‘a’» by al-Khattabi (its part on the Names).\nAbove the Names choose the book, or [dictionary.allBooks].\nSearch for a Name, or its number.\nPress a Name for its explanation and evidence. Under a paragraph, the surah’s name opens the ayah in the mushaf.\nBelow the Names, [names.rest]: the introduction, the chapters and the fatwas.",
-    "f54": "Each topic is a path of stations: the ayahs and their tafsir first, then the hadiths from their books, then chapters of the scholars’ books, every text with its source.\nChoose a topic, then press [topics.start].\nA station shows [topics.one]; the button beside it shows all the texts.\nUnder [topics.where] touch a surah to read its ayahs."
+    "f54": "Each topic is a path of stations: the ayahs and their tafsir first, then the hadiths from their books, then chapters of the scholars’ books, every text with its source.\nChoose a topic, then press [topics.start].\nA station shows [topics.one]; the button beside it shows all the texts.\nUnder [topics.where] touch a surah to read its ayahs.",
+    "f20": "The prophets named in the Quran, and where each is named.\nPress a prophet’s name: his ayahs appear, then the hadiths, then his story from “Stories of the Prophets” by Ibn Kathir.\nIn [lives.kin], press the line between two names to read the ayah.",
+    "f55": "The Prophet’s biography ﷺ, station by station, in the order of Ibn Hisham.\nPress [topics.start], or choose a station: its ayahs appear, then its hadiths, then its chapters in the books of Seerah.\nThe stations you opened are marked on your device only.",
+    "f22": "The four Rightly Guided Caliphs, and the years of their caliphate as in Sunan Abi Dawud.\nPress a name to read his hadiths and his account in the Seerah.",
+    "f21": "What the books of hadith and Seerah say of each Companion.\nType a name in [lives.search], or choose a group.\nPress the name to read the chapters.",
+    "f51": "The scholars of Islam in the order they died.\nPress a scholar’s name to see his books that are here, then a book to read it."
   },
   "study": {
     "noMeanings": "Neither book explains a word of this ayah."
@@ -732,6 +737,59 @@
       "creation": "Creation and the universe",
       "hereafter": "Death and the hereafter",
       "worship": "Acts of worship"
+    }
+  },
+  "lives": {
+    "sub": "The prophets, the Seerah, the caliphs, the Companions and the scholars, from the books as they are",
+    "prophetsSub": "The prophets named in the Quran, with their stories from the book of Ibn Kathir",
+    "seerahSub": "In the order of Ibn Hisham’s chapters, each date in the book’s own words",
+    "companionsSub": "Each has a chapter in the books of hadith or an account in the Seerah",
+    "scholarsSub": "In the order they died, with their books that are here",
+    "nNames": "Names: {{n}}",
+    "nBooks": "Books: {{n}}",
+    "whereNamed": "Where his name stands in the mushaf",
+    "nTimes": "Times named: {{n}}",
+    "kin": "Their kinship in the Quran",
+    "kinHint": "Press the line to read the ayah",
+    "kind": {
+      "CHILD": "his son",
+      "BROTHER": "his brother"
+    },
+    "also": "Also in the book of Ibn Kathir",
+    "inQuran": "In the Quran",
+    "inHadith": "In the hadith",
+    "story": "The story",
+    "quoted": "The ayahs quoted by {{name}}",
+    "allPlaces": "All the places: {{n}}",
+    "inSeerah": "In the books of Seerah",
+    "columns": "A column’s height is the number of Ibn Hisham’s chapters in the stage",
+    "allChapters": "All the chapters of the stage: {{n}}",
+    "search": "Search for a name",
+    "everyone": "All the names",
+    "lists": "The people of Badr and of al-Aqabah by name",
+    "span": "The lengths of the line are from the words of Safinah, may Allah be pleased with him",
+    "books": "His books here",
+    "dot": "A full dot: a book of his can be read here",
+    "previous": "Previous",
+    "next": "Next",
+    "year": "Year {{n}} after the Hijrah",
+    "group": {
+      "before": "Before the mission",
+      "makkah": "Makkah after the mission",
+      "hijrah": "The Hijrah",
+      "last-days": "His illness and passing ﷺ",
+      "ten": "The ten promised Paradise",
+      "mothers": "The Mothers of the Believers",
+      "kin": "From his family ﷺ",
+      "madhhabs": "Imams of the schools",
+      "salaf": "From the early generations",
+      "hadith-masters": "Masters of hadith",
+      "commentators": "Hadith experts and commentators",
+      "mufassirun": "Commentators of the Quran",
+      "fiqh-aqidah": "Fiqh and creed",
+      "seerah-history": "Seerah and history",
+      "readings": "The readings",
+      "later": "Recent scholars"
     }
   },
   "book_b": "Sahih al-Bukhari {{n}}",

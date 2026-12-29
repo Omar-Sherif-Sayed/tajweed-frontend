@@ -634,7 +634,12 @@
     "f23": "Doa daripada tiga kitab, seadanya, dalam bahasa Arab: «ad-Du’a min al-Kitab was-Sunnah» oleh al-Qahtani, «ad-Da’awat al-Kabir» oleh al-Baihaqi dan «ad-Du’a» oleh at-Tabarani.\nDi atas senarai bab pilih kitabnya, atau [dictionary.allBooks]. Bab-bab «ad-Da’awat al-Kabir» berada di dalam dua jilidnya: tekan jilid untuk membukanya.\nTaip satu perkataan: muncul bab yang memuatkannya, kemudian teksnya sendiri.\n[d6_from_quran] dan [d6_from_sunnah]: doa-doa daripada kitab al-Qahtani, dicari dengan perkataan atau nombornya.\nPada kad ayat: satu butang memainkannya dengan qari pilihan anda, dan nama surah membukanya dalam mushaf.",
     "f38": "Ruqyah dan perubatan daripada dua kitab, seadanya, dalam bahasa Arab: «al-‘Ilaj bir-Ruqa min al-Kitab was-Sunnah» karya al-Qahtani dan «at-Tibb an-Nabawi» karya Ibn al-Qayyim.\nDi atas senarai bab pilih kitabnya, atau [dictionary.allBooks]. Bab-bab «at-Tibb an-Nabawi» berada di dalam bahagiannya: tekan bahagian untuk membukanya.\nTaip satu perkataan: muncul bab yang memuatkannya, kemudian teksnya sendiri.\nPada kad ayat: satu butang memainkannya dengan qari pilihan anda, dan nama surah membukanya dalam mushaf.\nDi tempat buku menyebut bilangan, ada bulatan untuk mengira.",
     "f39": "Nama-nama Allah dan huraiannya daripada tiga kitab, setiap satu dengan susunan dan nombornya sendiri, dalam bahasa Arab: «Syarh Asma’ Allah al-Husna fi Dhau’ al-Kitab was-Sunnah» karya al-Qahtani, «Tafsir Asma’ Allah al-Husna» karya az-Zajjaj dan «Sya’n ad-Du‘a’» karya al-Khattabi (bahagian tentang nama-nama).\nDi atas nama-nama, pilih kitabnya, atau [dictionary.allBooks].\nCari nama, atau nombornya.\nTekan satu nama untuk membaca huraian dan dalilnya. Di bawah perenggan, nama surah membuka ayatnya dalam mushaf.\nDi bawah nama-nama itu, [names.rest]: mukadimah, bab-bab dan fatwa.",
-    "f54": "Setiap topik ialah laluan berperingkat: ayat dan tafsirnya dahulu, kemudian hadis daripada kitabnya, kemudian bab daripada kitab para ulama, setiap teks dengan sumbernya.\nPilih topik, kemudian tekan [topics.start].\nPeringkat memaparkan [topics.one]; butang di sebelahnya memaparkan semua teks.\nDi bawah [topics.where] sentuh surah untuk membaca ayatnya."
+    "f54": "Setiap topik ialah laluan berperingkat: ayat dan tafsirnya dahulu, kemudian hadis daripada kitabnya, kemudian bab daripada kitab para ulama, setiap teks dengan sumbernya.\nPilih topik, kemudian tekan [topics.start].\nPeringkat memaparkan [topics.one]; butang di sebelahnya memaparkan semua teks.\nDi bawah [topics.where] sentuh surah untuk membaca ayatnya.",
+    "f20": "Para nabi yang disebut namanya dalam al-Quran, dan di mana setiap seorang disebut.\nTekan nama seorang nabi: ayat-ayatnya muncul, kemudian hadis, kemudian kisahnya daripada “Kisah Para Nabi” karya Ibnu Kathir.\nDalam [lives.kin], tekan garisan antara dua nama untuk membaca ayatnya.",
+    "f55": "Sirah Nabi ﷺ, perhentian demi perhentian, mengikut susunan Ibnu Hisyam.\nTekan [topics.start] atau pilih perhentian: ayatnya muncul, kemudian hadisnya, kemudian babnya dalam kitab Sirah.\nPerhentian yang dibuka ditanda pada peranti anda sahaja.",
+    "f22": "Empat Khulafa al-Rasyidin, dan tahun pemerintahan mereka menurut Sunan Abi Dawud.\nTekan satu nama untuk membaca hadis dan kisahnya dalam Sirah.",
+    "f21": "Apa yang disebut oleh kitab hadis dan Sirah tentang setiap sahabat.\nTulis nama dalam [lives.search] atau pilih kumpulan.\nTekan namanya untuk membaca bab-babnya.",
+    "f51": "Ulama Islam mengikut susunan wafat.\nTekan nama seorang ulama untuk melihat kitabnya yang ada di sini, kemudian kitab itu untuk membacanya."
   },
   "study": {
     "noMeanings": "Kedua-dua kitab tidak menerangkan perkataan daripada ayat ini."
@@ -732,6 +737,59 @@
       "creation": "Penciptaan dan alam semesta",
       "hereafter": "Kematian dan akhirat",
       "worship": "Ibadah"
+    }
+  },
+  "lives": {
+    "sub": "Para nabi, Sirah, khalifah, sahabat dan ulama, daripada kitab seadanya",
+    "prophetsSub": "Para nabi yang disebut namanya dalam al-Quran, dengan kisah mereka daripada kitab Ibnu Kathir",
+    "seerahSub": "Mengikut susunan bab Ibnu Hisyam, setiap tarikh dengan kata-kata kitab",
+    "companionsSub": "Setiap seorang ada bab dalam kitab hadis atau kisah dalam Sirah",
+    "scholarsSub": "Mengikut susunan wafat, dengan kitab mereka yang ada di sini",
+    "nNames": "Nama: {{n}}",
+    "nBooks": "Kitab: {{n}}",
+    "whereNamed": "Di mana namanya disebut dalam mushaf",
+    "nTimes": "Disebut: {{n}} kali",
+    "kin": "Kekerabatan mereka dalam al-Quran",
+    "kinHint": "Tekan garisan untuk membaca ayatnya",
+    "kind": {
+      "CHILD": "anaknya",
+      "BROTHER": "saudaranya"
+    },
+    "also": "Juga dalam kitab Ibnu Kathir",
+    "inQuran": "Dalam al-Quran",
+    "inHadith": "Dalam hadis",
+    "story": "Kisahnya",
+    "quoted": "Ayat yang dipetik oleh {{name}}",
+    "allPlaces": "Semua tempat: {{n}}",
+    "inSeerah": "Dalam kitab Sirah",
+    "columns": "Tinggi tiang ialah bilangan bab Ibnu Hisyam pada peringkat itu",
+    "allChapters": "Semua bab peringkat ini: {{n}}",
+    "search": "Cari nama",
+    "everyone": "Semua nama",
+    "lists": "Ahli Badar dan Aqabah dengan nama mereka",
+    "span": "Panjang garisan daripada kata-kata Safinah radhiyallahu ‘anhu",
+    "books": "Kitabnya di sini",
+    "dot": "Titik penuh: ada kitabnya yang boleh dibaca di sini",
+    "previous": "Sebelumnya",
+    "next": "Seterusnya",
+    "year": "Tahun {{n}} Hijrah",
+    "group": {
+      "before": "Sebelum kenabian",
+      "makkah": "Makkah selepas kenabian",
+      "hijrah": "Hijrah",
+      "last-days": "Sakit dan wafat baginda ﷺ",
+      "ten": "Sepuluh sahabat yang dijanjikan syurga",
+      "mothers": "Ummahatul Mukminin",
+      "kin": "Daripada kerabat baginda ﷺ",
+      "madhhabs": "Imam mazhab",
+      "salaf": "Daripada kalangan salaf",
+      "hadith-masters": "Ahli hadis",
+      "commentators": "Hafiz dan pensyarah hadis",
+      "mufassirun": "Ahli tafsir",
+      "fiqh-aqidah": "Fiqah dan akidah",
+      "seerah-history": "Sirah dan sejarah",
+      "readings": "Qiraat",
+      "later": "Ulama masa kini"
     }
   },
   "book_b": "Sahih al-Bukhari {{n}}",

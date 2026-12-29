@@ -634,7 +634,12 @@
     "f23": "Le suppliche da tre libri, così come sono, in arabo: «ad-Dua min al-Kitab was-Sunnah» di al-Qahtani, «ad-Daawat al-Kabir» di al-Bayhaqi e «ad-Dua» di at-Tabarani.\nSopra i capitoli scegli il libro, o [dictionary.allBooks]. I capitoli di «ad-Daawat al-Kabir» sono dentro i suoi due volumi: premi un volume per aprirlo.\nScrivi una parola: appaiono i capitoli che la contengono, poi i testi stessi.\n[d6_from_quran] e [d6_from_sunnah]: le suppliche del libro di al-Qahtani, che si cercano per parola o per numero.\nSulla scheda di un versetto: un pulsante lo riproduce con il tuo recitatore, e il nome della sura lo apre nel mushaf.",
     "f38": "La ruqyah e la medicina da due libri, così come sono, in arabo: «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah» di al-Qahtani e «at-Tibb an-Nabawi» di Ibn al-Qayyim.\nSopra i capitoli scegli il libro, o [dictionary.allBooks]. I capitoli di «at-Tibb an-Nabawi» sono dentro le sue parti: premi una parte per aprirla.\nScrivi una parola: appaiono i capitoli che la contengono, poi i testi stessi.\nSulla scheda di un versetto: un pulsante lo riproduce con il tuo recitatore, e il nome della sura lo apre nel mushaf.\nDove il libro indica un numero, c’è un cerchio per contare.",
     "f39": "I Nomi di Allah e la loro spiegazione da tre libri, ognuno con il suo ordine e i suoi numeri, in arabo: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» di al-Qahtani, «Tafsir Asma’ Allah al-Husna» di al-Zajjaj e «Sha’n ad-Du‘a’» di al-Khattabi (la parte sui Nomi).\nSopra i Nomi scegli il libro, o [dictionary.allBooks].\nCerca un Nome, o il suo numero.\nPremi un Nome per leggerne la spiegazione e le prove. Sotto un paragrafo, il nome della sura apre il versetto nel mushaf.\nSotto i Nomi, [names.rest]: l’introduzione, i capitoli e le fatwa.",
-    "f54": "Ogni tema è un percorso di tappe: prima i versetti e il loro tafsir, poi gli hadith dai loro libri, quindi capitoli dai libri dei sapienti, ogni testo con la sua fonte.\nScegli un tema, poi premi [topics.start].\nLa tappa mostra [topics.one]; il pulsante accanto mostra tutti i testi.\nIn [topics.where] tocca una sura per leggerne i versetti."
+    "f54": "Ogni tema è un percorso di tappe: prima i versetti e il loro tafsir, poi gli hadith dai loro libri, quindi capitoli dai libri dei sapienti, ogni testo con la sua fonte.\nScegli un tema, poi premi [topics.start].\nLa tappa mostra [topics.one]; il pulsante accanto mostra tutti i testi.\nIn [topics.where] tocca una sura per leggerne i versetti.",
+    "f20": "I profeti nominati nel Corano e dove è nominato ciascuno.\nPremi il nome di un profeta: compaiono i suoi versetti, poi gli hadith, poi la sua storia da «Storie dei profeti» di Ibn Kathir.\nIn [lives.kin], premi la linea tra due nomi per leggere il versetto.",
+    "f55": "La biografia del Profeta ﷺ, tappa per tappa, nell’ordine di Ibn Hisham.\nPremi [topics.start] o scegli una tappa: compaiono i suoi versetti, poi i suoi hadith, poi i suoi capitoli nei libri della Sira.\nLe tappe aperte sono segnate solo sul tuo dispositivo.",
+    "f22": "I quattro califfi ben guidati e gli anni del loro califfato secondo Sunan Abi Dawud.\nPremi un nome per leggere i suoi hadith e il suo racconto nella Sira.",
+    "f21": "Ciò che i libri di hadith e della Sira dicono di ogni Compagno.\nScrivi un nome in [lives.search] o scegli un gruppo.\nPremi il nome per leggere i capitoli.",
+    "f51": "I sapienti dell’Islam secondo l’anno di morte.\nPremi il nome di un sapiente per vedere i suoi libri presenti qui, poi un libro per leggerlo."
   },
   "study": {
     "noMeanings": "Nessuno dei due libri spiega una parola di questo versetto."
@@ -732,6 +737,59 @@
       "creation": "La creazione e l’universo",
       "hereafter": "La morte e l’aldilà",
       "worship": "Gli atti di adorazione"
+    }
+  },
+  "lives": {
+    "sub": "I profeti, la Sira, i califfi, i Compagni e i sapienti, dai libri così come sono",
+    "prophetsSub": "I profeti nominati nel Corano, con le loro storie dal libro di Ibn Kathir",
+    "seerahSub": "Nell’ordine dei capitoli di Ibn Hisham, ogni data con le parole del libro",
+    "companionsSub": "Ognuno ha un capitolo nei libri di hadith o un racconto nella Sira",
+    "scholarsSub": "Secondo l’anno di morte, con i loro libri presenti qui",
+    "nNames": "Nomi: {{n}}",
+    "nBooks": "Libri: {{n}}",
+    "whereNamed": "Dove compare il suo nome nel mushaf",
+    "nTimes": "Volte nominato: {{n}}",
+    "kin": "La loro parentela nel Corano",
+    "kinHint": "Premi la linea per leggere il versetto",
+    "kind": {
+      "CHILD": "suo figlio",
+      "BROTHER": "suo fratello"
+    },
+    "also": "Anche nel libro di Ibn Kathir",
+    "inQuran": "Nel Corano",
+    "inHadith": "Negli hadith",
+    "story": "La storia",
+    "quoted": "I versetti citati da {{name}}",
+    "allPlaces": "Tutti i passi: {{n}}",
+    "inSeerah": "Nei libri della Sira",
+    "columns": "L’altezza della colonna è il numero dei capitoli di Ibn Hisham nella tappa",
+    "allChapters": "Tutti i capitoli della tappa: {{n}}",
+    "search": "Cerca un nome",
+    "everyone": "Tutti i nomi",
+    "lists": "Quelli di Badr e di al-Aqaba, per nome",
+    "span": "Le lunghezze della linea vengono dalle parole di Safina, che Allah sia soddisfatto di lui",
+    "books": "I suoi libri qui",
+    "dot": "Punto pieno: un suo libro si può leggere qui",
+    "previous": "Precedente",
+    "next": "Successivo",
+    "year": "Anno {{n}} dell’Egira",
+    "group": {
+      "before": "Prima della missione",
+      "makkah": "La Mecca dopo la missione",
+      "hijrah": "L’Egira",
+      "last-days": "La sua malattia e la sua morte ﷺ",
+      "ten": "I dieci a cui fu promesso il Paradiso",
+      "mothers": "Le Madri dei Credenti",
+      "kin": "Della sua famiglia ﷺ",
+      "madhhabs": "Imam delle scuole",
+      "salaf": "Delle prime generazioni",
+      "hadith-masters": "Maestri di hadith",
+      "commentators": "Esperti e commentatori di hadith",
+      "mufassirun": "Commentatori del Corano",
+      "fiqh-aqidah": "Fiqh e credo",
+      "seerah-history": "Sira e storia",
+      "readings": "Le letture",
+      "later": "Sapienti recenti"
     }
   },
   "book_b": "Sahih al-Bukhari {{n}}",

@@ -1,0 +1,8 @@
+@for (p of parts(); track p.code) {
+  <a [routerLink]="['/', lang(), 'lives', 'companions', p.code]" [style.flex-grow]="p.length">
+    <i aria-hidden="true"></i><b lang="ar">{{ p.name }}</b>
+    @if (p.years) {
+      <span>{{ p.years }}</span>
+    }
+  </a>
+}

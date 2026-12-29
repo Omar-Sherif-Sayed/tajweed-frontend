@@ -45,6 +45,7 @@ const FEATURES: Record<(typeof TILES | typeof LIVES)[number]['key'], string> = {
   'nav.settings': 'f18',
   'sections.title': 'sections',
   'nav.prophets': 'f20',
+  'feature.f55': 'f55',
   'nav.companions': 'f21',
   'nav.caliphs': 'f22',
   'nav.scholars': 'f51',

@@ -1,0 +1,20 @@
+@for (b of books(); track b.list) {
+  <section [attr.data-book]="b.list">
+    <h3 lang="ar" dir="rtl">{{ b.title }} <small>{{ b.author }}</small></h3>
+    <ul>
+      @for (c of b.chapters; track c.number) {
+        <li>
+          <a [routerLink]="['/', lang(), 'books', c.number]" [queryParams]="{ list: b.list }">
+            <span class="title" lang="ar" dir="rtl">{{ c.title }}</span>
+            @if (c.opening) {
+              <span class="opening" lang="ar" dir="rtl">{{ c.opening }}</span>
+            }
+            @if (c.time) {
+              <small>{{ c.time }}</small>
+            }
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+}

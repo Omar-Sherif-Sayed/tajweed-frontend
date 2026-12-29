@@ -1,0 +1,8 @@
+.design-title { margin-top: 14px; }
+tj-caliph-band { margin-top: 34px; }
+.years { margin-top: 2px; font: 700 1.3rem/2 'Amiri', serif; color: var(--t-ink); }
+ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0 36px; margin: 50px 0 0; padding: 0; list-style: none; }
+li a { display: block; height: 100%; padding: 18px 0 22px; border-top: 2px solid var(--t-border); }
+li a:hover { border-color: var(--t-dot); }
+h2 { font: 700 1.6rem/1.5 'Amiri', serif; color: var(--t-ink); }
+li p { margin-top: 10px; color: var(--t-muted); }

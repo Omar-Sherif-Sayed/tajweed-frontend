@@ -1,0 +1,82 @@
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { injectQuery } from '@tanstack/angular-query-experimental';
+import { listOf } from '@component/duas/dua-items';
+import { DtoLifeSummary } from '@shared/schema/response/life';
+import { LifeService } from '@shared/service/integration/life/life.service';
+import { LifeProgressService } from '@shared/service/life-progress.service';
+import { SettingsService } from '@shared/service/settings.service';
+import { localNumber } from '@shared/utils/quran-text';
+import { injectGroupNames } from './life-texts';
+import { StageBarsComponent } from './stage-bars';
+
+/** The Prophet's biography (F55): its stages in the order of Ibn Hisham, the events of each on a path with the date in the book's words, and all the chapters of the stage. */
+@Component({
+  host: { class: 'design-page' },
+  selector: 'tj-seerah-index',
+  imports: [RouterLink, TranslatePipe, StageBarsComponent],
+  templateUrl: './seerah-index.html',
+  styleUrl: './seerah-index.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SeerahIndexComponent {
+  /** The Lives. */
+  private readonly service = inject(LifeService);
+
+  /** The part. */
+  protected readonly data = injectQuery(() => ({
+    queryKey: ['lives', 'seerah'],
+    queryFn: () => this.service.getPart('seerah'),
+    staleTime: 60 * 60 * 1000,
+  }));
+
+  /** The events opened. */
+  protected readonly opened = inject(LifeProgressService).opened;
+
+  /** The interface language. */
+  private readonly settings = inject(SettingsService);
+
+  /** The interface language's code. */
+  protected readonly lang = computed(() => this.settings.preferences().lang);
+
+  /** The groups' names. */
+  protected readonly names = injectGroupNames();
+
+  /** The stages with their events and their chapters. */
+  protected readonly stages = computed(() => {
+    const d = this.data.data();
+    return (d?.part.groups ?? []).map((stage) => ({
+      stage,
+      events: d!.part.lives.filter((l) => l.groups.includes(stage.code)).map((event) => ({ event, date: this.date(event), books: event.books.map((b) => b.titleAr).join('، ') })),
+      chapters: d!.chapters.filter((c) => c.number >= (stage.chapterFrom ?? 0) && c.number <= (stage.chapterTo ?? 0)).map((c) => ({ ...c, list: listOf(c.book) })),
+    }));
+  });
+
+  /** The first event not opened yet, or the first of all when every one was. */
+  protected readonly next = computed(() => {
+    const lives = this.data.data()?.part.lives ?? [];
+    return lives.find((l) => !this.opened().has(l.code)) ?? lives[0];
+  });
+
+  /**
+   * The date of an event in the words of its first book, unless its title already says it.
+   *
+   * @param event the event
+   * @returns the words, or null
+   */
+  private date(event: DtoLifeSummary): string | null {
+    const words = event.dates[0]?.words;
+    return words && !event.nameAr.includes(words) ? words : null;
+  }
+
+  /**
+   * A number in the interface language.
+   *
+   * @param n the number
+   * @returns the number, formatted
+   */
+  protected num(n: number): string {
+    return localNumber(n, this.lang());
+  }
+}

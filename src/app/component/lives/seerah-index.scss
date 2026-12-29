@@ -1,0 +1,18 @@
+@use '../topics/path';
+
+.main { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 8px 26px; border-radius: 26px; background: var(--t-primary); color: var(--t-onprimary); font-weight: 700; }
+.main:hover { filter: brightness(1.12); }
+.design-title { margin-top: 14px; }
+.main { margin-top: 14px; }
+tj-stage-bars { margin-top: 34px; }
+section { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px 40px; margin-top: 46px; scroll-margin-top: 90px; }
+.stage { position: sticky; top: 90px; align-self: start; }
+.stage h2 { margin-bottom: 0; }
+.path small { display: block; }
+.when { font-weight: 600; color: var(--t-ink); }
+summary { min-height: 44px; padding-block: 9px; color: var(--t-muted); cursor: pointer; }
+summary:focus-visible { outline: 2px solid var(--t-dot); outline-offset: 2px; }
+details ul { margin: 0; padding: 0; list-style: none; }
+details a { display: block; min-height: 44px; padding: 9px 0; border-bottom: 1px solid var(--t-border); }
+details a:hover { color: var(--t-dot); }
+@media (max-width: 860px) { section { grid-template-columns: minmax(0, 1fr); } .stage { position: static; } }

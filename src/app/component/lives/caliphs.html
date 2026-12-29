@@ -1,0 +1,33 @@
+<a class="design-chip" [routerLink]="['/', lang(), 'lives']">{{ 'nav.lives' | translate }}</a>
+<h1 class="design-title">{{ 'feature.f22' | translate }}</h1>
+@if (lang() !== 'ar') {
+  <p class="design-meta">{{ 'dictionary.arabicOnly' | translate }}</p>
+}
+@if (data.isPending()) {
+  <p class="mt-6 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (data.isError()) {
+  <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (data.data()) {
+  @for (h of hadiths(); track h.hadith.number) {
+    @if (h !== years()?.hit) {
+      <tj-hadith-card class="mt-6 block" [hadith]="h.hadith" [place]="h.place" [placed]="true" />
+    }
+  }
+  <tj-caliph-band [caliphs]="caliphs()" />
+  @if (years(); as y) {
+    <p class="design-meta mt-4">{{ 'lives.span' | translate }}</p>
+    <p class="years" lang="ar" dir="rtl">«{{ y.words }}»</p>
+    <tj-hadith-card class="mt-4 block" [hadith]="y.hit.hadith" [place]="y.hit.place" [placed]="true" />
+  }
+  <ul>
+    @for (c of caliphs(); track c.code) {
+      <li>
+        <a [routerLink]="['/', lang(), 'lives', 'companions', c.code]">
+          <h2 lang="ar">{{ c.nameAr }}</h2>
+          <span class="design-meta" lang="ar">{{ honorific('companions', c.nameAr) }}</span>
+          <p>{{ 'topics.nHadiths' | translate: { n: num(c.hadiths) } }}@if (c.chapters) { · {{ 'books.nChapters' | translate: { n: num(c.chapters) } }}}</p>
+        </a>
+      </li>
+    }
+  </ul>
+}

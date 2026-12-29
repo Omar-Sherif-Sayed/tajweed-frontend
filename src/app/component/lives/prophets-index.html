@@ -1,0 +1,58 @@
+<a class="design-chip" [routerLink]="['/', lang(), 'lives']">{{ 'nav.lives' | translate }}</a>
+<h1 class="design-title">{{ 'feature.f20' | translate }}</h1>
+<p class="design-sub">{{ 'lives.prophetsSub' | translate }}</p>
+@if (lang() !== 'ar') {
+  <p class="design-meta">{{ 'dictionary.arabicOnly' | translate }}</p>
+}
+@if (data.isPending()) {
+  <p class="mt-6 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (data.isError()) {
+  <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (data.data(); as d) {
+  <div class="rows">
+    <div class="head" aria-hidden="true"><span></span><span class="ends"><span>{{ surahOf(1) }}</span><span>{{ 'lives.whereNamed' | translate }}</span><span>{{ surahOf(114) }}</span></span><span></span></div>
+    @for (p of prophets(); track p.life.code) {
+      <a [routerLink]="['/', lang(), 'lives'].concat(p.life.code === 'muhammad' ? ['seerah'] : ['prophets', p.life.code])">
+        <b lang="ar">{{ p.life.nameAr }}@if (p.life.code === 'muhammad') { ﷺ}</b>
+        <tj-surah-strip [surahs]="p.life.surahs" />
+        <span><span class="sr-only">{{ 'lives.nTimes' | translate: { n: num(p.times) } }}</span><span aria-hidden="true">{{ num(p.times) }}</span></span>
+      </a>
+    }
+  </div>
+  <section>
+    <h2 class="design-heading">{{ 'lives.kin' | translate }}</h2>
+    <p class="design-meta">{{ 'lives.kinHint' | translate }}</p>
+    <div class="kin" data-kin>
+      @for (k of kin(); track k.code) {
+        <ng-container [ngTemplateOutlet]="tree" [ngTemplateOutletContext]="{ $implicit: k }" />
+      }
+    </div>
+    @if (chosen(); as c) {
+      <div aria-live="polite"><tj-topic-passage [passage]="c.passage" [tafsirName]="null" /></div>
+    }
+  </section>
+  @if (d.chapters.length) {
+    <section>
+      <h2 class="design-heading">{{ 'lives.also' | translate }}</h2>
+      <tj-life-chapters [chapters]="d.chapters" />
+    </section>
+  }
+}
+
+<ng-template #tree let-k>
+  <div class="kr">
+    <a [routerLink]="['/', lang(), 'lives', 'prophets', k.code]" lang="ar">{{ k.name }}</a>
+    @if (k.others.length) {
+      <div [class.fork]="k.others.length > 1">
+        @for (o of k.others; track o.link.linked) {
+          <div class="kr">
+            <span class="line" [class.on]="chosen() === o.link">
+              <tj-choice look="block w-full pb-7 text-xs min-h-12" [framed]="false" [selected]="chosen() === o.link" (pressed)="chosen.set(o.link)">{{ 'lives.kind.' + o.link.kind | translate }}</tj-choice>
+            </span>
+            <ng-container [ngTemplateOutlet]="tree" [ngTemplateOutletContext]="{ $implicit: o.kin }" />
+          </div>
+        }
+      </div>
+    }
+  </div>
+</ng-template>

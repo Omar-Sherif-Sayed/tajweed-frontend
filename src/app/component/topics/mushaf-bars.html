@@ -1,0 +1,23 @@
+<p class="said">
+  @if (said(); as s) {
+    {{ 'd6_surah' | translate: { name: surahOf(s.surah) } }} · {{ counted() | translate: { n: num(s.ayahs) } }}
+  } @else {
+    {{ counted() | translate: { n: num(total()) } }} · {{ 'topics.nSurahs' | translate: { n: num(surahs().length) } }}
+  }
+</p>
+<!-- The list of numbers under the drawing is its form for the keyboard and for screen readers. -->
+<svg aria-hidden="true" [attr.viewBox]="frame" preserveAspectRatio="none" (pointermove)="point($event)" (pointerleave)="pointed.set(null)" (click)="press($event)">
+  @for (b of bars(); track b.surah) {
+    <rect width="7" [attr.x]="b.x" [attr.y]="146 - b.height" [attr.height]="b.height" [class.some]="b.ayahs" [class.dim]="said() && said()!.surah !== b.surah" />
+  }
+</svg>
+<div class="ends"><span>{{ surahOf(1) }}</span><span>{{ surahOf(114) }}</span></div>
+<p class="design-meta">{{ 'topics.pick' | translate }}</p>
+<details>
+  <summary>{{ 'topics.numbers' | translate }}</summary>
+  <div class="numbers">
+    @for (s of surahs(); track s.surah) {
+      <tj-choice look="rounded-full px-3 py-2 text-sm" [selected]="chosen() === s.surah" (pressed)="chosen.set(s.surah)">{{ surahOf(s.surah) }} {{ num(s.ayahs) }}</tj-choice>
+    }
+  </div>
+</details>

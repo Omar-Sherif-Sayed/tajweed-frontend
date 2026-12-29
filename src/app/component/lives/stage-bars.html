@@ -1,0 +1,10 @@
+@for (c of columns(); track c.code) {
+  <a
+    [routerLink]="['/', lang(), 'lives', 'seerah']"
+    [fragment]="c.code"
+    [attr.aria-label]="c.name + ' · ' + ('books.nChapters' | translate: { n: num(c.chapters) })"
+    [attr.title]="c.name + ' · ' + ('books.nChapters' | translate: { n: num(c.chapters) })"
+  >
+    <i [style.height.px]="c.height"></i><span>{{ c.short }}</span>
+  </a>
+}

@@ -634,7 +634,12 @@
     "f23": "Doa dari tiga kitab, apa adanya, dalam bahasa Arab: «ad-Du’a min al-Kitab was-Sunnah» karya al-Qahthani, «ad-Da’awat al-Kabir» karya al-Baihaqi, dan «ad-Du’a» karya ath-Thabrani.\nDi atas daftar bab pilih kitabnya, atau [dictionary.allBooks]. Bab-bab «ad-Da’awat al-Kabir» ada di dalam dua jilidnya: tekan jilid untuk membukanya.\nKetik sebuah kata: muncul bab yang memuatnya, lalu teksnya sendiri.\n[d6_from_quran] dan [d6_from_sunnah]: doa-doa dari kitab al-Qahthani, dicari dengan kata atau nomornya.\nDi kartu ayat: satu tombol memutarnya dengan qari pilihan Anda, dan nama surah membukanya di mushaf.",
     "f38": "Ruqyah dan pengobatan dari dua kitab, apa adanya, dalam bahasa Arab: «al-‘Ilaj bir-Ruqa min al-Kitab was-Sunnah» karya al-Qahthani dan «ath-Thibb an-Nabawi» karya Ibnul Qayyim.\nDi atas daftar bab pilih kitabnya, atau [dictionary.allBooks]. Bab-bab «ath-Thibb an-Nabawi» ada di dalam bagiannya: tekan bagian untuk membukanya.\nKetik sebuah kata: muncul bab yang memuatnya, lalu teksnya sendiri.\nDi kartu ayat: satu tombol memutarnya dengan qari pilihan Anda, dan nama surah membukanya di mushaf.\nBila buku menyebut jumlah, ada lingkaran untuk menghitung.",
     "f39": "Nama-nama Allah dan penjelasannya dari tiga kitab, masing-masing dengan urutan dan nomornya sendiri, dalam bahasa Arab: «Syarh Asma’ Allah al-Husna fi Dhau’ al-Kitab was-Sunnah» karya al-Qahthani, «Tafsir Asma’ Allah al-Husna» karya az-Zajjaj, dan «Sya’n ad-Du‘a’» karya al-Khaththabi (bagian tentang nama-nama).\nDi atas nama-nama, pilih kitabnya, atau [dictionary.allBooks].\nCari nama, atau nomornya.\nTekan sebuah nama untuk membaca penjelasan dan dalilnya. Di bawah paragraf, nama surah membuka ayatnya di mushaf.\nDi bawah nama-nama itu, [names.rest]: pengantar, bab-bab, dan fatwa.",
-    "f54": "Setiap tema adalah jalur tahapan: ayat dan tafsirnya lebih dahulu, lalu hadis dari kitabnya, kemudian bab dari kitab para ulama, setiap teks dengan sumbernya.\nPilih tema, lalu tekan [topics.start].\nTahap menampilkan [topics.one]; tombol di sebelahnya menampilkan semua teks.\nDi bawah [topics.where] sentuh surah untuk membaca ayatnya."
+    "f54": "Setiap tema adalah jalur tahapan: ayat dan tafsirnya lebih dahulu, lalu hadis dari kitabnya, kemudian bab dari kitab para ulama, setiap teks dengan sumbernya.\nPilih tema, lalu tekan [topics.start].\nTahap menampilkan [topics.one]; tombol di sebelahnya menampilkan semua teks.\nDi bawah [topics.where] sentuh surah untuk membaca ayatnya.",
+    "f20": "Para nabi yang disebut namanya dalam Al-Qur’an, dan di mana masing-masing disebut.\nTekan nama seorang nabi: muncul ayat-ayatnya, lalu hadis, lalu kisahnya dari “Kisah Para Nabi” karya Ibnu Katsir.\nDi [lives.kin], tekan garis antara dua nama untuk membaca ayatnya.",
+    "f55": "Sirah Nabi ﷺ, perhentian demi perhentian, menurut urutan Ibnu Hisyam.\nTekan [topics.start] atau pilih perhentian: muncul ayatnya, lalu hadisnya, lalu babnya dalam kitab Sirah.\nPerhentian yang sudah dibuka ditandai di perangkat Anda saja.",
+    "f22": "Empat Khulafaur Rasyidin, dan tahun kekhalifahan mereka menurut Sunan Abi Dawud.\nTekan sebuah nama untuk membaca hadis dan kisahnya dalam Sirah.",
+    "f21": "Apa yang disebut kitab hadis dan Sirah tentang setiap sahabat.\nTulis nama di [lives.search] atau pilih kelompok.\nTekan namanya untuk membaca bab-babnya.",
+    "f51": "Ulama Islam menurut urutan wafat.\nTekan nama seorang ulama untuk melihat kitabnya yang ada di sini, lalu kitabnya untuk membacanya."
   },
   "study": {
     "noMeanings": "Kedua kitab tidak menjelaskan kata dari ayat ini."
@@ -732,6 +737,59 @@
       "creation": "Penciptaan dan alam semesta",
       "hereafter": "Kematian dan akhirat",
       "worship": "Ibadah"
+    }
+  },
+  "lives": {
+    "sub": "Para nabi, Sirah, khalifah, sahabat, dan ulama, dari kitab apa adanya",
+    "prophetsSub": "Para nabi yang disebut namanya dalam Al-Qur’an, dengan kisah mereka dari kitab Ibnu Katsir",
+    "seerahSub": "Menurut urutan bab Ibnu Hisyam, setiap tanggal dengan kata-kata kitab",
+    "companionsSub": "Masing-masing punya bab dalam kitab hadis atau kisah dalam Sirah",
+    "scholarsSub": "Menurut urutan wafat, dengan kitab mereka yang ada di sini",
+    "nNames": "Nama: {{n}}",
+    "nBooks": "Kitab: {{n}}",
+    "whereNamed": "Di mana namanya disebut dalam mushaf",
+    "nTimes": "Disebut: {{n}} kali",
+    "kin": "Kekerabatan mereka dalam Al-Qur’an",
+    "kinHint": "Tekan garis untuk membaca ayatnya",
+    "kind": {
+      "CHILD": "putranya",
+      "BROTHER": "saudaranya"
+    },
+    "also": "Juga dalam kitab Ibnu Katsir",
+    "inQuran": "Dalam Al-Qur’an",
+    "inHadith": "Dalam hadis",
+    "story": "Kisahnya",
+    "quoted": "Ayat yang dikutip {{name}}",
+    "allPlaces": "Semua tempat: {{n}}",
+    "inSeerah": "Dalam kitab Sirah",
+    "columns": "Tinggi batang adalah jumlah bab Ibnu Hisyam pada tahap itu",
+    "allChapters": "Semua bab tahap ini: {{n}}",
+    "search": "Cari nama",
+    "everyone": "Semua nama",
+    "lists": "Ahli Badar dan Aqabah dengan nama mereka",
+    "span": "Panjang garis dari perkataan Safinah radhiyallahu ‘anhu",
+    "books": "Kitabnya di sini",
+    "dot": "Titik penuh: ada kitabnya yang bisa dibaca di sini",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "year": "Tahun {{n}} Hijriah",
+    "group": {
+      "before": "Sebelum kenabian",
+      "makkah": "Makkah setelah kenabian",
+      "hijrah": "Hijrah",
+      "last-days": "Sakit dan wafatnya ﷺ",
+      "ten": "Sepuluh sahabat yang dijamin surga",
+      "mothers": "Ummahatul Mukminin",
+      "kin": "Dari kerabatnya ﷺ",
+      "madhhabs": "Imam mazhab",
+      "salaf": "Dari kalangan salaf",
+      "hadith-masters": "Ahli hadis",
+      "commentators": "Hafiz dan pensyarah hadis",
+      "mufassirun": "Ahli tafsir",
+      "fiqh-aqidah": "Fikih dan akidah",
+      "seerah-history": "Sirah dan sejarah",
+      "readings": "Qiraat",
+      "later": "Ulama masa kini"
     }
   },
   "book_b": "Sahih al-Bukhari {{n}}",

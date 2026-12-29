@@ -1,0 +1,53 @@
+<a class="design-chip" [routerLink]="['/', lang(), 'lives']">{{ 'nav.lives' | translate }}</a>
+<h1 class="design-title">{{ 'feature.f21' | translate }} <small lang="ar">رضي الله عنهم</small></h1>
+<p class="design-sub">{{ 'lives.companionsSub' | translate }}</p>
+@if (lang() !== 'ar') {
+  <p class="design-meta">{{ 'dictionary.arabicOnly' | translate }}</p>
+}
+@if (data.isPending()) {
+  <p class="mt-6 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (data.isError()) {
+  <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (data.data(); as d) {
+  <tj-text-field
+    type="search"
+    icon="search"
+    class="mt-4 block max-w-xl"
+    [label]="'lives.search' | translate"
+    [placeholder]="'lives.search' | translate"
+    [value]="query()"
+    (valueChange)="query.set($event)"
+  />
+  <div class="groups" role="group" [attr.aria-label]="'feature.f21' | translate">
+    <tj-choice look="rounded-full px-4 py-2 text-sm" [selected]="!shown()" (pressed)="shown.set('')">{{ 'lives.everyone' | translate }}</tj-choice>
+    @for (g of d.part.groups; track g.code) {
+      <tj-choice look="rounded-full px-4 py-2 text-sm" [selected]="shown() === g.code" (pressed)="shown.set(g.code)">{{ names.whole(g) }}</tj-choice>
+    }
+  </div>
+  @if (!query()) {
+    @for (h of hadiths(); track h.hadith.number) {
+      <tj-hadith-card class="mt-6 block max-w-3xl" [hadith]="h.hadith" [place]="h.place" [placed]="true" [titled]="false" />
+    }
+  }
+  <ul class="people" data-people>
+    @for (l of lives(); track l.code) {
+      <li>
+        <a [routerLink]="['/', lang(), 'lives', 'companions', l.code]">
+          <b lang="ar">{{ l.nameAr }}</b>
+          <small>@if (l.hadiths) {{{ 'topics.nHadiths' | translate: { n: num(l.hadiths) } }}}@if (l.hadiths && l.chapters) { · }@if (l.chapters) {{{ 'books.nChapters' | translate: { n: num(l.chapters) } }}}</small>
+        </a>
+      </li>
+    }
+  </ul>
+  @if (!lives().length) {
+    <p class="mt-6 text-sm text-muted" role="status">{{ 'common.noMatch' | translate }}</p>
+  }
+  @if (chapters().length) {
+    <section>
+      @if (!shown()) {
+        <h2 class="design-heading">{{ 'lives.lists' | translate }}</h2>
+      }
+      <tj-life-chapters [chapters]="chapters()" />
+    </section>
+  }
+}

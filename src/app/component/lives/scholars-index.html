@@ -1,0 +1,28 @@
+<a class="design-chip" [routerLink]="['/', lang(), 'lives']">{{ 'nav.lives' | translate }}</a>
+<h1 class="design-title">{{ 'feature.f51' | translate }} <small lang="ar">رحمهم الله</small></h1>
+<p class="design-sub">{{ 'lives.scholarsSub' | translate }}. {{ 'lives.dot' | translate }}</p>
+@if (lang() !== 'ar') {
+  <p class="design-meta">{{ 'dictionary.arabicOnly' | translate }}</p>
+}
+@if (data.isPending()) {
+  <p class="mt-6 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (data.isError()) {
+  <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (data.data(); as d) {
+  <div class="groups" role="group" [attr.aria-label]="'feature.f51' | translate">
+    <tj-choice look="rounded-full px-4 py-2 text-sm" [selected]="!shown()" (pressed)="shown.set('')">{{ 'lives.everyone' | translate }}</tj-choice>
+    @for (g of d.part.groups; track g.code) {
+      <tj-choice look="rounded-full px-4 py-2 text-sm" [selected]="shown() === g.code" (pressed)="shown.set(g.code)">{{ names.whole(g) }}</tj-choice>
+    }
+  </div>
+  <ol data-people>
+    @for (l of lives(); track l.code) {
+      <li [class.has]="l.books.length">
+        <a [routerLink]="['/', lang(), 'lives', 'scholars', l.code]">
+          <b lang="ar">{{ l.nameAr }}</b>
+          <small>@if (l.diedAh) {{{ 'dictionary.died' | translate: { y: num(l.diedAh) } }}}@if (l.diedAh && l.books.length) { · }@if (l.books.length) {{{ 'lives.nBooks' | translate: { n: num(l.books.length) } }}}</small>
+        </a>
+      </li>
+    }
+  </ol>
+}

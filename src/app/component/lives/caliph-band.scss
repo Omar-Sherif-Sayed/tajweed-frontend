@@ -1,0 +1,8 @@
+:host { display: flex; gap: 2px; }
+a { flex: 1 1 0; min-width: 56px; }
+i { display: block; height: 14px; background: var(--t-dot); }
+a:first-child i { border-start-start-radius: 7px; border-end-start-radius: 7px; }
+a:last-child i { border-start-end-radius: 7px; border-end-end-radius: 7px; }
+b { display: block; margin-top: 8px; font: 700 1.25rem/1.5 'Amiri', serif; color: var(--t-ink); }
+span { font-size: .84rem; color: var(--t-muted); }
+a:hover b { color: var(--t-dot); }

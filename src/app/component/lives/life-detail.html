@@ -1,0 +1,128 @@
+<a class="design-chip" [routerLink]="['/', lang(), 'lives', part()]" [fragment]="part() === 'seerah' ? data.data()?.groups?.[0]?.code : undefined">{{ title() | translate }}</a>
+@if (data.isPending()) {
+  <p class="mt-6 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (data.isError()) {
+  <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (data.data(); as d) {
+  @if (d.path.length > 1) {
+    <nav class="progress" [attr.aria-label]="'topics.stations' | translate">
+      @for (e of d.path; track e.code) {
+        <a
+          [routerLink]="['/', lang(), 'lives', 'seerah', e.code]"
+          [class.done]="opened().has(e.code)"
+          [class.here]="d.life.code === e.code"
+          [attr.aria-current]="d.life.code === e.code ? 'step' : null"
+          [attr.aria-label]="e.nameAr"
+          [attr.title]="e.nameAr"
+        ></a>
+      }
+    </nav>
+  }
+  @if (d.part === 'seerah') {
+    <p class="design-meta">{{ names.whole(d.groups[0]) }} · {{ 'topics.station' | translate: { n: num(d.position), k: num(d.total) } }}</p>
+  }
+  <h1 class="design-title" [class.event]="d.part === 'seerah'" lang="ar">{{ d.life.nameAr }}@if (honorific()) {&ngsp;<small>{{ honorific() }}</small>}</h1>
+  @if (d.part === 'companions' || d.part === 'scholars') {
+    <p class="groups">
+      @for (g of d.groups; track g.code) {
+        @if (d.part === 'scholars') {
+          <span>{{ names.whole(g) }}</span>
+        } @else if (g.code === 'caliphs') {
+          <a [routerLink]="['/', lang(), 'lives', 'caliphs']">{{ names.whole(g) }}</a>
+        } @else {
+          <a [routerLink]="['/', lang(), 'lives', 'companions']" [queryParams]="{ group: g.code }">{{ names.whole(g) }}</a>
+        }
+      }
+      @if (d.life.diedAh) {
+        <span>{{ 'dictionary.died' | translate: { y: num(d.life.diedAh) } }}</span>
+      }
+    </p>
+  }
+  @if (lang() !== 'ar') {
+    <p class="design-meta">{{ 'dictionary.arabicOnly' | translate }}</p>
+  }
+  @if (d.part === 'prophets') {
+    <nav class="jump">
+      <a class="design-chip" [routerLink]="[]" fragment="quran">{{ 'lives.inQuran' | translate }} {{ num(times()) }}</a>
+      @if (d.life.hadiths) {
+        <a class="design-chip" [routerLink]="[]" fragment="hadith">{{ 'lives.inHadith' | translate }} {{ num(d.life.hadiths) }}</a>
+      }
+      <a class="main" [routerLink]="[]" fragment="story">{{ 'lives.story' | translate }}: {{ time() }}</a>
+    </nav>
+  }
+  @if (dates().length) {
+    <dl class="dates">
+      @for (t of dates(); track t.book) {
+        <div><dt lang="ar">{{ t.author }}</dt><dd lang="ar" dir="rtl">«{{ t.words }}»</dd></div>
+      }
+    </dl>
+  }
+
+  @if (d.named.length) {
+    <section id="quran">
+      <h2 class="design-heading">{{ 'lives.whereNamed' | translate }}</h2>
+      <tj-mushaf-bars [surahs]="d.life.surahs" counted="lives.nTimes" [(chosen)]="surah" />
+      <div class="texts" aria-live="polite" data-named>
+        @for (p of named(); track p.surah + ':' + p.ayahFrom) {
+          <tj-topic-passage [passage]="p" [tafsirName]="d.tafsirName" />
+        }
+        @if (named().length < d.named.length) {
+          <tj-button (pressed)="all()">{{ 'topics.allAyahs' | translate: { n: num(d.named.length) } }}</tj-button>
+        }
+      </div>
+    </section>
+  }
+  @if (d.quoted.length) {
+    <section>
+      <h2 class="design-heading">{{ 'lives.quoted' | translate: { name: author() } }}</h2>
+      <tj-life-places [places]="d.quoted" />
+    </section>
+  }
+  @if (d.hadithChapters.length) {
+    <section id="hadith">
+      <h2 class="design-heading">{{ 'lives.inHadith' | translate }}</h2>
+      <tj-hadith-chapters class="texts" [chapters]="d.hadithChapters" />
+    </section>
+  }
+  @if (d.chapters.length) {
+    <section id="story">
+      <h2 class="design-heading">{{ (d.part === 'prophets' ? 'lives.story' : 'lives.inSeerah') | translate }}</h2>
+      <tj-life-chapters [chapters]="d.chapters" />
+    </section>
+  }
+  @if (books().length) {
+    <section>
+      <h2 class="design-heading">{{ 'lives.books' | translate }}</h2>
+      <ul class="design-grid" data-books>
+        @for (b of books(); track b.book.code) {
+          <li><a class="design-row" [routerLink]="['/', lang()].concat($any(b.link.path))" [queryParams]="b.link.query"><span class="design-name" lang="ar" dir="rtl">{{ b.book.titleAr }}</span></a></li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (d.part === 'prophets' || d.part === 'seerah') {
+    <div class="two">
+      @if (d.previous && d.part === 'prophets') {
+        <a class="following" [routerLink]="['/', lang(), 'lives', d.part, d.previous.code]">
+          <span class="design-meta">{{ 'lives.previous' | translate }}</span><span class="design-name" lang="ar">{{ d.previous.nameAr }}</span>
+        </a>
+      }
+      @if (d.next && d.next.code !== 'muhammad') {
+        <a class="following" [routerLink]="['/', lang(), 'lives', d.part, d.next.code]">
+          <span class="design-meta">{{ (d.part === 'seerah' ? 'topics.next' : 'lives.next') | translate }}</span><span class="design-name" lang="ar">{{ d.next.nameAr }}</span>
+        </a>
+      } @else {
+        <a class="following" [routerLink]="['/', lang(), 'lives', 'seerah']">
+          <span class="design-meta">{{ (d.part === 'seerah' ? 'topics.last' : 'lives.next') | translate }}</span><span class="design-name">{{ 'feature.f55' | translate }}</span>
+        </a>
+      }
+    </div>
+  }
+  <p class="design-meta mt-6">
+    @for (c of d.credits; track c.url) {
+      <a class="underline" rel="noopener" target="_blank" [href]="c.url">{{ c.name }}</a> ·
+    }
+    <a class="underline" rel="noopener" [href]="report()">{{ 'common.report' | translate }}</a>
+  </p>
+}
