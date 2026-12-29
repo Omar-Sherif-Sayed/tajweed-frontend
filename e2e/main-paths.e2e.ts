@@ -834,15 +834,16 @@ test('al-Tabarani’s book of duas opens with his preface, and its hadiths keep 
   await expect(chapter.locator('li[data-print-card]').first()).toContainText('١');
 });
 
-test('the virtues are read and searched in four sources, one or all', { tag: '@content' }, async ({ page }) => {
+test('the virtues are read and searched in five sources, one or all', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/virtues');
   const book = page.locator('[data-book="ibnkathir"]');
   await expect(book.locator('li')).toHaveCount(31);
   await expect(page.locator('[data-book="nasai"] li')).toHaveCount(62);
+  await expect(page.locator('[data-book="tibyan"] li')).toHaveCount(122);
   await expect(page.locator('#hisn > ul > li').first()).toBeVisible();
   await page.getByRole('searchbox').fill('البقرة');
   await expect(page.locator('[data-found-hadiths] li a').first()).toBeVisible();
-  // The texts of the two books are one list, each with its book and its author.
+  // The texts of the books are one list, each with its book and its author.
   await expect(page.locator('[data-found]')).toHaveCount(1);
   await expect(page.locator('[data-found] > li').first()).toContainText('فضائل القرآن — ابن كثير');
   await expect(page.getByRole('button', { name: /فضائل القرآن.*النسائي.*\([٠-٩]+\)/ })).toBeVisible();
@@ -860,6 +861,14 @@ test('the virtues are read and searched in four sources, one or all', { tag: '@c
   await page.goto('/ar/virtues/1?list=nasai');
   await expect(page.locator('tj-dua-chapter')).toContainText('النسائي');
   await expect(page.locator('tj-dua-chapter li[data-print-card]')).toHaveCount(8);
+  // Al-Nawawi's book: its chapters under their parts, and prose without cards.
+  await page.goto('/ar/virtues?list=tibyan');
+  await expect(page.locator('[data-book="tibyan"]')).toContainText('الباب العاشر');
+  await page.locator('[data-book="tibyan"] summary').first().click();
+  await page.locator('[data-book="tibyan"] li a').nth(1).click();
+  await expect(page).toHaveURL(/virtues\/2\?list=tibyan/);
+  await expect(page.locator('tj-dua-chapter')).toContainText('النووي');
+  await expect(page.locator('tj-dua-chapter li[data-print-card]')).toHaveCount(0);
 });
 
 test('the reciter of the memorisation is chosen on its page and kept', async ({ page }) => {

@@ -27,6 +27,7 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
   YAWM_SUNNI: { path: 'adhkar', title: 'feature.f12' },
   WABIL_SAYYIB: { path: 'adhkar', title: 'feature.f12' },
   DUA_TABARANI: { path: 'duas', title: 'feature.f23' },
+  TIBYAN_NAWAWI: { path: 'virtues', title: 'nav.virtues' },
 };
 
 /** The books that explain the Names beside the first one, by their name in the address (`?list=`), in the order they are shown. */
@@ -59,6 +60,7 @@ export const RUQYAH_BOOKS: Readonly<Record<string, DuaBookCode>> = {
 export const VIRTUE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   ibnkathir: 'FADAIL_QURAN',
   nasai: 'FADAIL_NASAI',
+  tibyan: 'TIBYAN_NAWAWI',
 };
 
 /** «حصن المسلم» in the backend's search. */

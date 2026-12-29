@@ -36,6 +36,8 @@ describe('dua items', () => {
     expect(listedBook('RUQYAH_KITAB_SUNNAH', 'tibb')).toBe('TIBB_NABAWI');
     expect(listedBook('FADAIL_QURAN', 'ibnkathir')).toBe('FADAIL_QURAN');
     expect(listedBook('FADAIL_QURAN', 'nasai')).toBe('FADAIL_NASAI');
+    expect(listedBook('FADAIL_QURAN', 'tibyan')).toBe('TIBYAN_NAWAWI');
+    expect(listedBook('FADAIL_QURAN', 'nawawi')).toBeUndefined();
     expect(listedBook('ADHKAR_NAWAWI', 'kalim')).toBe('KALIM_TAYYIB');
     expect(listedBook('ADHKAR_NAWAWI', 'yawm')).toBe('YAWM_NASAI');
     expect(listedBook('ADHKAR_NAWAWI', 'sunni')).toBe('YAWM_SUNNI');

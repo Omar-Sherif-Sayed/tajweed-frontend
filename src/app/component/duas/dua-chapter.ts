@@ -22,7 +22,7 @@ import { localNumber, mushafNumber, reportLink } from '@shared/utils/quran-text'
 import { DUA_SECTIONS, DuaOrigin, isSaid, listedBook, listOf, originOf, shownItems } from './dua-items';
 
 /**
- * One chapter of the duas (F23), the ruqyah (F38), the Names of Allah (F39), a second book of adhkar (F12) or Ibn Kathir's virtues (F29), as printed: its paragraphs and points as
+ * One chapter of the duas (F23), the ruqyah (F38), the Names of Allah (F39), a second book of adhkar (F12) or a book of the virtues (F29), as printed: its paragraphs and points as
  * text — those of the books that explain with a link to each of their ayahs in the reader — and every dua, ayah or dhikr in a card with its takhrij, copy, share and print. An ayah's card plays it in the reciter the visitor chose
  * and opens it in the reader; where the book states a count, a counter. The chapter of the duas has a search and a
  * filter: from the Quran, from the Sunnah (the author, 2026-11-20). In the adhkar every numbered hadith has its card, in «الكلم الطيب», «عمل اليوم والليلة», «الدعوات الكبير» and al-Tabarani's «الدعاء» every text.
@@ -96,7 +96,7 @@ export class DuaChapterComponent {
   protected readonly path = computed(() => DUA_SECTIONS[this.book()].path);
 
   /** Whether the book explains — the Names, «الطب النبوي», the virtues — and is not a list of words to be said. */
-  protected readonly explains = computed(() => this.path() === 'names' || ['TIBB_NABAWI', 'FADAIL_QURAN', 'FADAIL_NASAI'].includes(this.code()));
+  protected readonly explains = computed(() => this.path() === 'names' || ['TIBB_NABAWI', 'FADAIL_QURAN', 'FADAIL_NASAI', 'TIBYAN_NAWAWI'].includes(this.code()));
 
   /** Whether its text is from the OpenITI corpus. */
   protected readonly openiti = computed(() => listOf(this.code()) !== null);
