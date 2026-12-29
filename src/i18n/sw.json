@@ -541,7 +541,8 @@
     "all": "Milango yote"
   },
   "books": {
-    "searchAll": "Tafuta mlango, au neno katika vitabu"
+    "searchAll": "Tafuta mlango, au neno katika vitabu",
+    "nChapters": "Milango: {{n}}"
   },
   "text": {
     "tashkeel": "Irabu (tashkil)",
@@ -618,6 +619,7 @@
     "f32": "Madokezo yako mwenyewe juu ya aya, kwenye kifaa chako tu.\nBonyeza aya, kisha [notes.add]. Madokezo yako yote yapo katika sehemu hii.",
     "f13": "Hadithi za Mtume ﷺ pamoja na chanzo chake.\nKatika [hadith.tabEncyclopedia] chagua kundi, kisha hadithi, usome maandishi, daraja na maelezo yake.\nKatika [hadith.tabCollections] chagua mkusanyiko, kisha kitabu.\nMiongoni mwake ni Muwatta ya Imam Malik na Sunan ya al-Darimi, kwa Kiarabu.\n[hadith.searchAll].",
     "f29": "Fadhila kutoka vyanzo vitano, kama vilivyo: hadithi sahihi za Ensaiklopidia ya Hadithi za Mtume, «Fada’il al-Quran» cha an-Nasa’i, «Fada’il al-Quran» cha Ibn Kathir, «at-Tibyan fi Adab Hamalat al-Quran» cha an-Nawawi (vyote kwa Kiarabu), na yaliyotajwa na «Hisn al-Muslim».\nJuu chagua chanzo, au [dictionary.allBooks].\nBonyeza mada uone hadithi zake, au mlango wa kimojawapo cha vitabu hivyo uusome.\nAndika neno: hutafutwa katika vyanzo vilivyoonyeshwa.",
+    "f14": "Vitabu vya wanazuoni kwa maneno yao wenyewe (kwa Kiarabu), kila kimoja na mwandishi na toleo lake.\nBonyeza kitabu uone milango yake, kisha mlango uusome.\nAndika neno: litatafutwa katika kitabu ulichochagua au katika vitabu vyote.",
     "f52": "Kamusi za Kiarabu na vitabu vya maneno adimu ya Qur’ani na hadithi, kama waandishi wake walivyoandika.\nAndika mzizi, neno au sentensi, yenye tashkili au isiyo nayo, kisha bonyeza [common.search].\nTafuta katika vitabu vyote, katika aina moja, au kwa [dictionary.choose].\n[dictionary.browse]: chagua herufi, kisha mzizi.\nIngizo huonyesha aya zenye mzizi wake: bonyeza moja kuifungua.",
     "f41": "Sura fupi za kusikiliza na kurudia, na herufi za Kiarabu.\nChagua msomaji, kisha bonyeza sura.",
     "f42": "Huhesabu zaka ya fedha na akiba.\nAndika bei za leo za dhahabu na fedha (madini), kisha ulicho nacho.\nMatokeo huonekana chini ya jina la kila taasisi ya fatwa, pamoja na fatwa zake.",
@@ -631,7 +633,7 @@
     "f23": "Dua kutoka vitabu vitatu, kama zilivyo, kwa Kiarabu: «ad-Dua min al-Kitab was-Sunnah» cha al-Qahtani, «ad-Daawat al-Kabir» cha al-Bayhaqi na «ad-Dua» cha at-Tabarani.\nJuu ya milango chagua kitabu, au [dictionary.allBooks]. Milango ya «ad-Daawat al-Kabir» iko ndani ya majuzuu yake mawili: bonyeza juzuu ili kulifungua.\nAndika neno: milango yenye neno hilo hutokea, kisha matini yenyewe.\n[d6_from_quran] na [d6_from_sunnah]: dua za kitabu cha al-Qahtani, hutafutwa kwa neno au kwa namba.\nKwenye kadi ya aya: kitufe huicheza kwa msomaji uliyemchagua, na jina la sura huifungua katika msahafu.",
     "f38": "Ruqya na tiba kutoka vitabu viwili, kama vilivyo, kwa Kiarabu: «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah» cha al-Qahtani na «at-Tibb an-Nabawi» cha Ibn al-Qayyim.\nJuu ya milango chagua kitabu, au [dictionary.allBooks]. Milango ya «at-Tibb an-Nabawi» iko ndani ya sehemu zake: bonyeza sehemu uifungue.\nAndika neno: milango yenye neno hilo hutokea, kisha matini yenyewe.\nKwenye kadi ya aya: kitufe huicheza kwa msomaji uliyemchagua, na jina la sura huifungua katika msahafu.\nPale kitabu kinapotaja idadi, kuna duara la kuhesabu.",
     "f39": "Majina ya Allah na maelezo yake kutoka vitabu vitatu, kila kimoja kwa mpangilio na namba zake, kwa Kiarabu: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» cha al-Qahtani, «Tafsir Asma’ Allah al-Husna» cha az-Zajjaj na «Sha’n ad-Du‘a’» cha al-Khattabi (sehemu yake ya Majina).\nJuu ya Majina chagua kitabu, au [dictionary.allBooks].\nTafuta Jina, au namba yake.\nBonyeza Jina usome maelezo na dalili zake. Chini ya aya ya maandishi, jina la sura hufungua aya ya Qurani katika msahafu.\nChini ya Majina, [names.rest]: utangulizi, milango na fatwa.",
-    "f54": "Kila mada ni njia ya vituo: kwanza aya na tafsiri yake, kisha hadithi kutoka vitabu vyake, kila andiko na chanzo chake.\nChagua mada, kisha bonyeza [topics.start].\nKituo huonyesha [topics.one]; kitufe cha pembeni huonyesha maandiko yote.\nChini ya [topics.where] gusa sura usome aya zake."
+    "f54": "Kila mada ni njia ya vituo: kwanza aya na tafsiri yake, kisha hadithi kutoka vitabu vyake, kisha milango ya vitabu vya wanazuoni, kila andiko na chanzo chake.\nChagua mada, kisha bonyeza [topics.start].\nKituo huonyesha [topics.one]; kitufe cha pembeni huonyesha maandiko yote.\nChini ya [topics.where] gusa sura usome aya zake."
   },
   "study": {
     "noMeanings": "Hakuna kati ya vitabu viwili kinachoeleza neno la aya hii."
@@ -713,6 +715,7 @@
     "opening": "Mwanzoni mwa mlango",
     "readAll": "Soma lote",
     "weak": "Hadithi ambazo chanzo chake kimezihukumu kuwa dhaifu: {{n}}",
+    "scholars": "Kutoka vitabu vya wanazuoni",
     "next": "Kituo kinachofuata",
     "last": "Kituo cha mwisho",
     "allAyahs": "Aya zote: {{n}}",

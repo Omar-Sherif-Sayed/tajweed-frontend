@@ -36,7 +36,7 @@ test('design 7 shows the painting, a place prompt and the destinations that are 
   await expect(home.locator('.acts a').first()).toHaveAttribute('href', '/ar/quran/page/1');
   await expect(home.locator('.choose')).toHaveAttribute('href', '/ar/prayer');
   await expect(home.locator('.stops')).toHaveCount(0);
-  await expect(home.locator('.directory ul').first().locator('li')).toHaveCount(26);
+  await expect(home.locator('.directory ul').first().locator('li')).toHaveCount(27);
   // A section that is not ready stands in «كل الأقسام» only; the Lives come back with their first book.
   await expect(home.locator('.biographies')).toHaveCount(0);
   await expect(home.locator('.directory').getByRole('link', { name: 'أبواب العلم' })).toHaveAttribute('href', '/ar/topics');
@@ -499,7 +499,7 @@ test('the guide explains every working section and opens it', async ({ page }) =
   await page.goto('/ar/settings');
   await page.locator('tj-settings').getByRole('link', { name: 'دليل الاستخدام' }).click();
   await expect(page).toHaveURL(/\/ar\/guide$/);
-  await expect(page.locator('tj-guide article')).toHaveCount(39);
+  await expect(page.locator('tj-guide article')).toHaveCount(40);
   // The steps call a button what the pages call it.
   await expect(page.locator('#f34')).toContainText('ثم معاني الكلمات: تظهر المعاني');
   await expect(page.locator('tj-guide')).not.toContainText('[');
@@ -909,6 +909,27 @@ test('the virtues are read and searched in five sources, one or all', { tag: '@c
   await page.locator('[data-book="tibyan"] li a').nth(1).click();
   await expect(page).toHaveURL(/virtues\/2\?list=tibyan/);
   await expect(page.locator('tj-dua-chapter')).toContainText('النووي');
+  await expect(page.locator('tj-dua-chapter li[data-print-card]')).toHaveCount(0);
+});
+
+test('the books of the scholars: chosen, read, searched, and reached from the station of a subject', { tag: '@content' }, async ({ page }) => {
+  await page.goto('/ar/books');
+  await expect(page.locator('[data-books] li')).toHaveCount(5);
+  await page.locator('[data-books] a[href*="list=tadhkira"]').click();
+  await expect(page.locator('[data-book="tadhkira"] li')).toHaveCount(296);
+  await page.getByRole('searchbox').fill('الصراط');
+  await expect(page.locator('[data-found] > li').first()).toBeVisible();
+  await page.getByRole('button', { name: 'كل الكتب' }).click();
+  await expect(page).toHaveURL(/books\?q=/);
+  await expect(page.locator('[data-book]')).toHaveCount(5);
+  await expect(page.locator('[data-found] > li').first()).toContainText('البيهقي');
+  // A station ends with the chapters of these books, by the years their authors died in; one opens in its book.
+  await page.goto('/ar/topics/fire/1');
+  const scholars = page.locator('[data-scholars]');
+  await expect(scholars.locator('h3')).toHaveText([/البيهقي/, /القرطبي/, /ابن رجب/]);
+  await scholars.locator('a').last().click();
+  await expect(page).toHaveURL(/\/ar\/books\/17\?list=takhwif/);
+  await expect(page.locator('tj-dua-chapter')).toContainText('ابن رجب');
   await expect(page.locator('tj-dua-chapter li[data-print-card]')).toHaveCount(0);
 });
 

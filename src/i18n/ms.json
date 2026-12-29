@@ -541,7 +541,8 @@
     "all": "Semua bab"
   },
   "books": {
-    "searchAll": "Cari bab, atau perkataan dalam kitab"
+    "searchAll": "Cari bab, atau perkataan dalam kitab",
+    "nChapters": "Bab: {{n}}"
   },
   "text": {
     "tashkeel": "Baris (harakat)",
@@ -618,6 +619,7 @@
     "f32": "Nota anda sendiri pada ayat, hanya pada peranti anda.\nTekan ayat, kemudian [notes.add]. Semua nota anda ada dalam bahagian ini.",
     "f13": "Hadis Nabi ﷺ dengan sumbernya.\nDalam [hadith.tabEncyclopedia] pilih kategori dan hadis untuk membaca teks, darjat dan huraiannya.\nDalam [hadith.tabCollections] pilih kitab hadis, kemudian bahagiannya.\nAntaranya Muwatta’ Imam Malik dan Sunan al-Darimi, dalam bahasa Arab.\n[hadith.searchAll].",
     "f29": "Kelebihan daripada lima sumber, seadanya: hadis sahih Ensiklopedia Hadis Nabi, «Fada’il al-Quran» karya an-Nasa’i, «Fada’il al-Quran» karya Ibn Kathir, «at-Tibyan fi Adab Hamalat al-Quran» karya an-Nawawi (semuanya dalam bahasa Arab), dan apa yang disebut «Hisnul Muslim».\nDi atas pilih sumbernya, atau [dictionary.allBooks].\nTekan tajuk untuk melihat hadisnya, atau bab salah satu daripada kitab itu untuk membacanya.\nTaip satu perkataan: ia dicari dalam sumber yang dipaparkan.",
+    "f14": "Kitab para ulama dengan kata-katanya sendiri (dalam bahasa Arab), setiap satu dengan pengarang dan edisinya.\nTekan sebuah kitab untuk melihat babnya, kemudian sebuah bab untuk membacanya.\nTaip satu perkataan: ia dicari dalam kitab yang dipilih atau dalam semua kitab.",
     "f52": "Kamus bahasa Arab dan kitab perkataan jarang dalam al-Quran dan hadis, seperti yang ditulis pengarangnya.\nTulis akar kata, perkataan atau ayat, dengan atau tanpa baris, kemudian tekan [common.search].\nCari dalam semua kitab, dalam satu jenis, atau dengan [dictionary.choose].\n[dictionary.browse]: pilih huruf, kemudian akar kata.\nEntri memaparkan ayat al-Quran yang ada akarnya: tekan satu untuk membukanya.",
     "f41": "Surah pendek untuk didengar dan diulang, dan huruf Arab.\nPilih qari, kemudian tekan surah.",
     "f42": "Mengira zakat wang dan simpanan.\nTulis harga emas dan perak hari ini, kemudian apa yang anda miliki.\nHasilnya dipaparkan di bawah nama setiap badan fatwa, bersama fatwanya.",
@@ -631,7 +633,7 @@
     "f23": "Doa daripada tiga kitab, seadanya, dalam bahasa Arab: «ad-Du’a min al-Kitab was-Sunnah» oleh al-Qahtani, «ad-Da’awat al-Kabir» oleh al-Baihaqi dan «ad-Du’a» oleh at-Tabarani.\nDi atas senarai bab pilih kitabnya, atau [dictionary.allBooks]. Bab-bab «ad-Da’awat al-Kabir» berada di dalam dua jilidnya: tekan jilid untuk membukanya.\nTaip satu perkataan: muncul bab yang memuatkannya, kemudian teksnya sendiri.\n[d6_from_quran] dan [d6_from_sunnah]: doa-doa daripada kitab al-Qahtani, dicari dengan perkataan atau nombornya.\nPada kad ayat: satu butang memainkannya dengan qari pilihan anda, dan nama surah membukanya dalam mushaf.",
     "f38": "Ruqyah dan perubatan daripada dua kitab, seadanya, dalam bahasa Arab: «al-‘Ilaj bir-Ruqa min al-Kitab was-Sunnah» karya al-Qahtani dan «at-Tibb an-Nabawi» karya Ibn al-Qayyim.\nDi atas senarai bab pilih kitabnya, atau [dictionary.allBooks]. Bab-bab «at-Tibb an-Nabawi» berada di dalam bahagiannya: tekan bahagian untuk membukanya.\nTaip satu perkataan: muncul bab yang memuatkannya, kemudian teksnya sendiri.\nPada kad ayat: satu butang memainkannya dengan qari pilihan anda, dan nama surah membukanya dalam mushaf.\nDi tempat buku menyebut bilangan, ada bulatan untuk mengira.",
     "f39": "Nama-nama Allah dan huraiannya daripada tiga kitab, setiap satu dengan susunan dan nombornya sendiri, dalam bahasa Arab: «Syarh Asma’ Allah al-Husna fi Dhau’ al-Kitab was-Sunnah» karya al-Qahtani, «Tafsir Asma’ Allah al-Husna» karya az-Zajjaj dan «Sya’n ad-Du‘a’» karya al-Khattabi (bahagian tentang nama-nama).\nDi atas nama-nama, pilih kitabnya, atau [dictionary.allBooks].\nCari nama, atau nombornya.\nTekan satu nama untuk membaca huraian dan dalilnya. Di bawah perenggan, nama surah membuka ayatnya dalam mushaf.\nDi bawah nama-nama itu, [names.rest]: mukadimah, bab-bab dan fatwa.",
-    "f54": "Setiap topik ialah laluan berperingkat: ayat dan tafsirnya dahulu, kemudian hadis daripada kitabnya, setiap teks dengan sumbernya.\nPilih topik, kemudian tekan [topics.start].\nPeringkat memaparkan [topics.one]; butang di sebelahnya memaparkan semua teks.\nDi bawah [topics.where] sentuh surah untuk membaca ayatnya."
+    "f54": "Setiap topik ialah laluan berperingkat: ayat dan tafsirnya dahulu, kemudian hadis daripada kitabnya, kemudian bab daripada kitab para ulama, setiap teks dengan sumbernya.\nPilih topik, kemudian tekan [topics.start].\nPeringkat memaparkan [topics.one]; butang di sebelahnya memaparkan semua teks.\nDi bawah [topics.where] sentuh surah untuk membaca ayatnya."
   },
   "study": {
     "noMeanings": "Kedua-dua kitab tidak menerangkan perkataan daripada ayat ini."
@@ -713,6 +715,7 @@
     "opening": "Di awal bab",
     "readAll": "Baca sepenuhnya",
     "weak": "Hadis yang dinilai lemah oleh sumbernya: {{n}}",
+    "scholars": "Daripada kitab para ulama",
     "next": "Peringkat seterusnya",
     "last": "Peringkat terakhir",
     "allAyahs": "Semua ayat: {{n}}",

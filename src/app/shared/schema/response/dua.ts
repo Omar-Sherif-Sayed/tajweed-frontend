@@ -1,6 +1,6 @@
 import { DtoAdhkarText } from '@shared/schema/response/adhkar';
 
-/** The books of duas, ruqyah, the Names of Allah, the adhkar and the virtues by their code in the backend's addresses. */
+/** The books of duas, ruqyah, the Names of Allah, the adhkar, the virtues and the books of knowledge by their code in the backend's addresses. */
 export type DuaBookCode =
   | 'DUA_KITAB_SUNNAH'
   | 'RUQYAH_KITAB_SUNNAH'
@@ -17,10 +17,15 @@ export type DuaBookCode =
   | 'YAWM_SUNNI'
   | 'WABIL_SAYYIB'
   | 'DUA_TABARANI'
-  | 'TIBYAN_NAWAWI';
+  | 'TIBYAN_NAWAWI'
+  | 'BATH_NUSHUR'
+  | 'TADHKIRA'
+  | 'HADI_ARWAH'
+  | 'TAKHWIF_NAR'
+  | 'AHWAL_QUBUR';
 
 /** What a book holds: the section it is shown in. */
-export type DuaBookKind = 'DUA' | 'RUQYAH' | 'NAMES' | 'ADHKAR' | 'VIRTUES';
+export type DuaBookKind = 'DUA' | 'RUQYAH' | 'NAMES' | 'ADHKAR' | 'VIRTUES' | 'KNOWLEDGE';
 
 /** The printed book a text comes from (`DtoDuaSource`) — shown with every answer. */
 export interface DtoDuaSource {

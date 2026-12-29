@@ -541,7 +541,8 @@
     "all": "Alle Kapitel"
   },
   "books": {
-    "searchAll": "Ein Kapitel oder ein Wort in den Büchern suchen"
+    "searchAll": "Ein Kapitel oder ein Wort in den Büchern suchen",
+    "nChapters": "Kapitel: {{n}}"
   },
   "text": {
     "tashkeel": "Vokalzeichen",
@@ -618,6 +619,7 @@
     "f32": "Ihre eigenen Notizen zu den Versen, nur auf Ihrem Gerät.\nDrücken Sie auf einen Vers, dann auf [notes.add]. Alle Ihre Notizen sind in diesem Bereich.",
     "f13": "Die Hadithe des Propheten ﷺ mit ihrer Quelle.\nUnter [hadith.tabEncyclopedia] wählen Sie eine Kategorie und einen Hadith, um Text, Grad und Erklärung zu lesen.\nUnter [hadith.tabCollections] wählen Sie die Sammlung, dann das Buch.\nDarunter sind die Muwatta von Imam Malik und die Sunan von ad-Darimi, auf Arabisch.\n[hadith.searchAll].",
     "f29": "Die Vorzüge aus fünf Quellen, wie sie dort stehen: die authentischen Hadithe der Enzyklopädie der prophetischen Hadithe, «Fada’il al-Quran» von an-Nasa’i, «Fada’il al-Quran» von Ibn Kathir, «at-Tibyan fi Adab Hamalat al-Quran» von an-Nawawi (alle auf Arabisch) und was «Hisn al-Muslim» nennt.\nWählen Sie oben die Quelle oder [dictionary.allBooks].\nDrücken Sie auf ein Thema, um seine Hadithe zu sehen, oder auf ein Kapitel eines der Bücher, um es zu lesen.\nGeben Sie ein Wort ein: Es wird in den gezeigten Quellen gesucht.",
+    "f14": "Die Bücher der Gelehrten im eigenen Wortlaut (auf Arabisch), jedes mit Verfasser und Ausgabe.\nTippen Sie auf ein Buch, um seine Kapitel zu sehen, dann auf ein Kapitel, um es zu lesen.\nGeben Sie ein Wort ein: Es wird im gewählten Buch oder in allen Büchern gesucht.",
     "f52": "Wörterbücher des Arabischen und Bücher über seltene Wörter in Koran und Hadith, wie ihre Verfasser sie schrieben.\nSchreiben Sie eine Wurzel, ein Wort oder einen Satz, mit oder ohne Taschkil, dann drücken Sie [common.search].\nSuchen Sie in allen Büchern, in einer Art oder mit [dictionary.choose].\n[dictionary.browse]: Wählen Sie einen Buchstaben, dann eine Wurzel.\nDer Eintrag zeigt die Verse mit seiner Wurzel: Drücken Sie auf einen, um ihn zu öffnen.",
     "f41": "Kurze Suren zum Hören und Nachsprechen, und die arabischen Buchstaben.\nWählen Sie den Rezitator, dann drücken Sie auf eine Sure.",
     "f42": "Berechnet die Zakat auf Geld und Ersparnisse.\nSchreiben Sie die heutigen Preise von Gold und Silber, dann Ihr Vermögen.\nDas Ergebnis steht unter dem Namen jeder Fatwa-Stelle, mit ihren Fatwas.",
@@ -631,7 +633,7 @@
     "f23": "Die Bittgebete aus drei Büchern, wie sie dort stehen, auf Arabisch: «ad-Dua min al-Kitab was-Sunna» von al-Qahtani, «ad-Daawat al-Kabir» von al-Bayhaqi und «ad-Dua» von at-Tabarani.\nWählen Sie über den Kapiteln das Buch oder [dictionary.allBooks]. Die Kapitel von «ad-Daawat al-Kabir» stehen in zwei Bänden: Drücken Sie auf einen Band, um ihn zu öffnen.\nGeben Sie ein Wort ein: Es erscheinen die Kapitel damit, dann die Texte selbst.\n[d6_from_quran] und [d6_from_sunnah]: die Bittgebete aus dem Buch von al-Qahtani; man sucht sie nach einem Wort oder einer Nummer.\nAuf der Karte einer Aya: Eine Taste spielt sie mit Ihrem Rezitator ab, der Name der Sure öffnet sie im Mushaf.",
     "f38": "Ruqya und Medizin aus zwei Büchern, wie sie dort stehen, auf Arabisch: «al-Iladsch bir-Ruqa min al-Kitab was-Sunna» von al-Qahtani und «at-Tibb an-Nabawi» von Ibn al-Qayyim.\nWählen Sie über den Kapiteln das Buch oder [dictionary.allBooks]. Die Kapitel von «at-Tibb an-Nabawi» stehen in Teilen: Drücken Sie auf einen Teil, um ihn zu öffnen.\nGeben Sie ein Wort ein: Es erscheinen die Kapitel damit, dann die Texte selbst.\nAuf der Karte einer Aya: Eine Taste spielt sie mit Ihrem Rezitator ab, der Name der Sure öffnet sie im Mushaf.\nWo das Buch eine Anzahl nennt, gibt es einen Kreis zum Zählen.",
     "f39": "Die Namen Allahs und ihre Erklärung aus drei Büchern, jedes in eigener Reihenfolge und Nummerierung, auf Arabisch: «Scharh Asma’ Allah al-Husna fi Dau’ al-Kitab was-Sunna» von al-Qahtani, «Tafsir Asma’ Allah al-Husna» von az-Zaddschadsch und «Scha’n ad-Du‘a’» von al-Chattabi (der Teil über die Namen).\nÜber den Namen wählen Sie das Buch oder [dictionary.allBooks].\nSuchen Sie einen Namen oder seine Nummer.\nTippen Sie auf einen Namen, um seine Erklärung und die Belege zu lesen. Unter einem Absatz öffnet der Name der Sure die Aya im Mushaf.\nUnter den Namen: [names.rest] – die Einleitung, die Kapitel und die Fatwas.",
-    "f54": "Jedes Thema ist ein Weg aus Stationen: zuerst die Verse und ihr Tafsir, dann die Hadithe aus ihren Büchern, jeder Text mit Quelle.\nWählen Sie ein Thema und drücken Sie [topics.start].\nEine Station zeigt [topics.one]; die Taste daneben zeigt alle Texte.\nUnter [topics.where] tippen Sie auf eine Sure, um ihre Verse zu lesen."
+    "f54": "Jedes Thema ist ein Weg aus Stationen: zuerst die Verse und ihr Tafsir, dann die Hadithe aus ihren Büchern, danach Kapitel aus den Büchern der Gelehrten, jeder Text mit Quelle.\nWählen Sie ein Thema und drücken Sie [topics.start].\nEine Station zeigt [topics.one]; die Taste daneben zeigt alle Texte.\nUnter [topics.where] tippen Sie auf eine Sure, um ihre Verse zu lesen."
   },
   "study": {
     "noMeanings": "Keines der beiden Bücher erklärt ein Wort dieses Verses."
@@ -713,6 +715,7 @@
     "opening": "Am Anfang des Kapitels",
     "readAll": "Ganz lesen",
     "weak": "Hadithe, die ihre Quelle als schwach einstuft: {{n}}",
+    "scholars": "Aus den Büchern der Gelehrten",
     "next": "Nächste Station",
     "last": "Letzte Station",
     "allAyahs": "Alle Verse: {{n}}",

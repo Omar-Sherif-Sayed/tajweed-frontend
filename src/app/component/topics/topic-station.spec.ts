@@ -52,6 +52,7 @@ const STATION: DtoTopicStation = {
     texts: [{ language: 'ar', number: '1', title: 'CHAPTER <a href="https://quran.com/2/9">' + name + '</a>', intro: '<p>INTRO <a href="https://quran.com/2/9">linked</a></p>' }],
     hadiths: name === 'one' ? [hadith('10', 'a longer text', 'صحيح'), hadith('11', 'short', 'حسن')] : [hadith('20', 'only', 'Sahih'), hadith('21', 'weak one', "Da'if")],
   })),
+  scholars: ([['TADHKIRA', 4], ['TADHKIRA', 7], ['HADI_ARWAH', 2]] as const).map(([book, number]) => ({ book, bookTitle: 'TEST ' + book, author: 'TEST AUTHOR', number, title: 'SCHOLAR ' + number })),
   links: [],
   credits: [{ name: 'TEST SOURCE', url: 'https://example.test', terms: '' }],
 };
@@ -91,6 +92,10 @@ describe('TopicStationComponent', () => {
     expect(el.querySelector('.intro a')).toBeNull();
     expect(el.querySelector('.intro')!.textContent).toContain('linked');
     expect(open).toHaveBeenCalledWith('test-topic', 1);
+    // The scholars come last, each book once, and a chapter opens in its book.
+    expect(text.indexOf('CHAPTER two')).toBeLessThan(text.indexOf('SCHOLAR 4'));
+    expect([...el.querySelectorAll('[data-scholars] h3')].map((h) => h.textContent)).toEqual(['TEST TADHKIRA — TEST AUTHOR', 'TEST HADI_ARWAH — TEST AUTHOR']);
+    expect([...el.querySelectorAll('[data-scholars] a')].map((a) => a.getAttribute('href')!.slice(3))).toEqual(['/books/4?list=tadhkira', '/books/7?list=tadhkira', '/books/2?list=hadi']);
 
     el.querySelectorAll<HTMLButtonElement>('.choices button')[1].click();
     fixture.detectChanges();

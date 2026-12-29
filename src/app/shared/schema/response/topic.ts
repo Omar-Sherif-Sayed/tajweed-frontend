@@ -1,5 +1,6 @@
 import { DtoAdhkarAyah } from './adhkar';
 import { DtoCredit } from './credit';
+import { DuaBookCode } from './dua';
 import { DtoCollectionHadith, DtoHadithPlace } from './hadith';
 
 /** A passage of the Quran in a subject, from the Tanzil text (`DtoTopicPassage`). */
@@ -140,6 +141,20 @@ export interface DtoHadithChapter {
   readonly hadiths: readonly DtoCollectionHadith[];
 }
 
+/** A chapter of a scholar's book in a station, by its title (`DtoTopicScholarChapter`). */
+export interface DtoTopicScholarChapter {
+  /** The book's code. */
+  readonly book: DuaBookCode;
+  /** The book's title. */
+  readonly bookTitle: string;
+  /** Its author. */
+  readonly author: string;
+  /** The chapter's place in the book. */
+  readonly number: number;
+  /** The chapter's title. */
+  readonly title: string;
+}
+
 /** A station whole (`GET /v1/topics/{code}/stations/{position}` — `DtoTopicStation`). */
 export interface DtoTopicStation {
   /** Its subject. */
@@ -156,8 +171,10 @@ export interface DtoTopicStation {
   readonly tafsirName: string | null;
   /** The passages whose explanation names the station, without those of `quoted`. */
   readonly explained: readonly DtoTopicPassage[];
-  /** The chapters, whole. */
+  /** The chapters of the books of hadith, whole. */
   readonly chapters: readonly DtoHadithChapter[];
+  /** The chapters of the scholars' books, by the years their authors died in. */
+  readonly scholars: readonly DtoTopicScholarChapter[];
   /** The subjects this station leads to. */
   readonly links: readonly DtoTopicSummary[];
   /** Whose copies the texts are. */

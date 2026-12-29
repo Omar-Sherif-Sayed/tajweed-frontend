@@ -95,8 +95,8 @@ export class DuaChapterComponent {
   /** The section's path. */
   protected readonly path = computed(() => DUA_SECTIONS[this.book()].path);
 
-  /** Whether the book explains — the Names, «الطب النبوي», the virtues — and is not a list of words to be said. */
-  protected readonly explains = computed(() => this.path() === 'names' || ['TIBB_NABAWI', 'FADAIL_QURAN', 'FADAIL_NASAI', 'TIBYAN_NAWAWI'].includes(this.code()));
+  /** Whether the book explains — the Names, «الطب النبوي», the virtues, the books of knowledge — and is not a list of words to be said. */
+  protected readonly explains = computed(() => ['names', 'books'].includes(this.path()) || ['TIBB_NABAWI', 'FADAIL_QURAN', 'FADAIL_NASAI', 'TIBYAN_NAWAWI'].includes(this.code()));
 
   /** Whether its text is from the OpenITI corpus. */
   protected readonly openiti = computed(() => listOf(this.code()) !== null);

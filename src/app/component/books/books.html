@@ -1,0 +1,49 @@
+<h1 class="design-title">{{ 'feature.f14' | translate }}</h1>
+@if (lang() !== 'ar') {
+  <p class="design-sub">{{ 'dictionary.arabicOnly' | translate }}</p>
+}
+@if (chosen() || search.query().trim()) {
+  <tj-book-options [attr.aria-label]="'dictionary.books' | translate" [options]="options()" [chosen]="chosen()" (choose)="choose($event)" />
+}
+<tj-text-field
+  type="search"
+  icon="search"
+  class="mt-3 block max-w-xl"
+  [label]="'books.searchAll' | translate"
+  [placeholder]="'books.searchAll' | translate"
+  [value]="search.query()"
+  (valueChange)="search.query.set($event)"
+/>
+
+@if (data.isPending()) {
+  <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+} @else if (data.isError()) {
+  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (chosen() || search.query().trim()) {
+  @for (b of shown(); track b.list) {
+    <section class="mt-10">
+      <h2 class="design-section" lang="ar">{{ b.book.source.title }} — {{ b.book.source.author }}</h2>
+      <tj-book-chapters [book]="b.book" [list]="b.list" path="books" [query]="search.query()" />
+    </section>
+  }
+  <tj-book-found [search]="search" path="books" section="duas" [named]="!chosen()" />
+  @for (b of shown(); track b.list) {
+    <tj-book-source [source]="b.book.source" />
+  }
+} @else {
+  <ul class="design-grid mt-6" data-books>
+    @for (b of books(); track b.list) {
+      <li>
+        <a [routerLink]="[]" [queryParams]="{ list: b.list }" class="design-row h-full">
+          <span class="min-w-0 flex-1" lang="ar" dir="rtl">
+            <span class="design-name block">{{ b.book.source.title }}</span>
+            <span class="design-meta">{{ b.book.source.author }}</span>
+          </span>
+          <span class="design-meta">{{ 'books.nChapters' | translate: { n: num(b.book.chapters.length) } }}</span>
+        </a>
+      </li>
+    } @empty {
+      <li class="text-sm text-muted" role="status">{{ 'hadith.notLoaded' | translate }}</li>
+    }
+  </ul>
+}

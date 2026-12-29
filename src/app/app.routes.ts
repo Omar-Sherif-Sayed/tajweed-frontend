@@ -79,6 +79,12 @@ export const routes: Routes = [
         loadComponent: () => import('@component/duas/dua-chapter').then((m) => m.DuaChapterComponent),
         data: { book: 'FADAIL_QURAN' },
       },
+      { path: 'books', loadComponent: () => import('@component/books/books').then((m) => m.BooksComponent) },
+      {
+        path: 'books/:chapter',
+        loadComponent: () => import('@component/duas/dua-chapter').then((m) => m.DuaChapterComponent),
+        data: { book: 'BATH_NUSHUR' },
+      },
       { path: 'islamic-days', loadComponent: () => import('@component/islamic-days/islamic-days').then((m) => m.IslamicDaysComponent) },
       { path: 'adhkar', loadComponent: () => import('@component/adhkar/adhkar-index').then((m) => m.AdhkarIndexComponent) },
       {

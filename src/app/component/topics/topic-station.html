@@ -77,6 +77,24 @@
     </details>
   }
 
+  @if (scholars().length) {
+    <section class="book" data-scholars>
+      <h2 class="design-section">{{ 'topics.scholars' | translate }}</h2>
+      @for (b of scholars(); track b.list) {
+        <h3 lang="ar" dir="rtl">{{ b.title }}</h3>
+        <ul>
+          @for (c of b.chapters; track c.number) {
+            <li>
+              <a class="design-row" [routerLink]="['/', lang(), 'books', c.number]" [queryParams]="{ list: b.list }">
+                <span class="design-name min-w-0 flex-1" lang="ar" dir="rtl">{{ c.title }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  }
+
   @if (d.links.length) {
     <div class="choices">
       @for (l of d.links; track l.code) {

@@ -28,6 +28,11 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
   WABIL_SAYYIB: { path: 'adhkar', title: 'feature.f12' },
   DUA_TABARANI: { path: 'duas', title: 'feature.f23' },
   TIBYAN_NAWAWI: { path: 'virtues', title: 'nav.virtues' },
+  BATH_NUSHUR: { path: 'books', title: 'feature.f14' },
+  TADHKIRA: { path: 'books', title: 'feature.f14' },
+  HADI_ARWAH: { path: 'books', title: 'feature.f14' },
+  TAKHWIF_NAR: { path: 'books', title: 'feature.f14' },
+  AHWAL_QUBUR: { path: 'books', title: 'feature.f14' },
 };
 
 /** The books that explain the Names beside the first one, by their name in the address (`?list=`), in the order they are shown. */
@@ -63,11 +68,20 @@ export const VIRTUE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   tibyan: 'TIBYAN_NAWAWI',
 };
 
+/** The books of knowledge (F14), by their name in the address (`?list=`), by the years their authors died in. */
+export const KNOWLEDGE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
+  bath: 'BATH_NUSHUR',
+  tadhkira: 'TADHKIRA',
+  hadi: 'HADI_ARWAH',
+  takhwif: 'TAKHWIF_NAR',
+  ahwal: 'AHWAL_QUBUR',
+};
+
 /** «حصن المسلم» in the backend's search. */
 export const HISN = 'HISN_ALMUSLIM';
 
 /** Every book that stands beside a section's first one: their texts are from the OpenITI corpus. */
-const BESIDE: Readonly<Record<string, DuaBookCode>> = { ...NAME_BOOKS, ...ADHKAR_BOOKS, ...DUA_BOOKS, ...RUQYAH_BOOKS, ...VIRTUE_BOOKS };
+const BESIDE: Readonly<Record<string, DuaBookCode>> = { ...NAME_BOOKS, ...ADHKAR_BOOKS, ...DUA_BOOKS, ...RUQYAH_BOOKS, ...VIRTUE_BOOKS, ...KNOWLEDGE_BOOKS };
 
 /**
  * The name in the address (`?list=`) of a book that stands beside a section's first one.
@@ -108,6 +122,7 @@ const LISTED: Readonly<Partial<Record<DuaBookCode, Readonly<Record<string, DuaBo
   DUA_KITAB_SUNNAH: DUA_BOOKS,
   RUQYAH_KITAB_SUNNAH: RUQYAH_BOOKS,
   FADAIL_QURAN: VIRTUE_BOOKS,
+  BATH_NUSHUR: KNOWLEDGE_BOOKS,
 };
 
 /**

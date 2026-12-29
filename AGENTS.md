@@ -320,6 +320,8 @@ public/paintings/              GENERATED watercolours, three widths per theme an
 - **«أبواب العلم»** (F54, `/topics`, `/topics/:topic`, `/topics/:topic/:station`, 2026-12-29, [plan](../tajweed-docs/docs/plan/topics-plan.md)): `component/topics`. In a station the
   ayahs come first, in two lists never joined (quoted in the chapters; named by «التفسير الميسر»), then the chapters. The first hadith of a chapter is the book's own first; one graded weak by its source
   (`gradedWeak`) is behind a button. The stations opened are kept on the device (`TopicProgressService`). A new subject of the backend needs its name in `topics.name.<code>` (22 languages).
+- **The books** (F14, `/books?list=bath|tadhkira|hadi|takhwif|ahwal`, `/books/:chapter?list=`, 2026-12-29, the first step of the library): `component/books`, over the shared parts of `component/duas`. The books of the kind `KNOWLEDGE`
+  are `KNOWLEDGE_BOOKS` in `duas/dua-items.ts`, by the years their authors died in: a new one needs a line there, in `DuaBookCode` and in `DUA_SECTIONS`. A station of a subject ends with their chapters («من كتب العلماء»), linked here.
 - **The home shows only what is ready** (the author, 2026-12-29): a tile whose section is `waiting` in `sections.ts` is not drawn, and returns by itself when the section is `ready`.
 - **The user guide** (F53, `/guide`, 2026-12-26): every `ready` or `inside` section of `sections.ts` has a text `guide.f<n>` in the 22 languages: its first line says what
   it offers, each other line is a step. **A button is written by its key**, `[actions.share]`, never by its words: the page shows the interface's own name
