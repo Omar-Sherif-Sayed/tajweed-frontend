@@ -724,10 +724,12 @@
     "name": {
       "day-of-judgement": "Der Tag der Auferstehung",
       "paradise": "Das Paradies",
-      "fire": "Das Feuer"
+      "fire": "Das Feuer",
+      "prayer": "Das Gebet"
     },
     "group": {
-      "hereafter": "Tod und Jenseits"
+      "hereafter": "Tod und Jenseits",
+      "worship": "Gottesdienst"
     }
   },
   "book_b": "Sahih al-Buchari {{n}}",

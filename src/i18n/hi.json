@@ -724,10 +724,12 @@
     "name": {
       "day-of-judgement": "क़ियामत का दिन",
       "paradise": "जन्नत",
-      "fire": "जहन्नम"
+      "fire": "जहन्नम",
+      "prayer": "नमाज़"
     },
     "group": {
-      "hereafter": "मौत और आख़िरत"
+      "hereafter": "मौत और आख़िरत",
+      "worship": "इबादतें"
     }
   },
   "book_b": "सहीह बुख़ारी {{n}}",

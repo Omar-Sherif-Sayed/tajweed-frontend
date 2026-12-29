@@ -724,10 +724,12 @@
     "name": {
       "day-of-judgement": "يوم القيامة",
       "paradise": "الجنة",
-      "fire": "النار"
+      "fire": "النار",
+      "prayer": "الصلاة"
     },
     "group": {
-      "hereafter": "الموت والآخرة"
+      "hereafter": "الموت والآخرة",
+      "worship": "العبادات"
     }
   },
   "book_b": "صحيح البخاري {{n}}",

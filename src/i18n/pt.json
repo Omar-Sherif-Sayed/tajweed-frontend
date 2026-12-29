@@ -724,10 +724,12 @@
     "name": {
       "day-of-judgement": "O Dia da Ressurreição",
       "paradise": "O Paraíso",
-      "fire": "O Fogo"
+      "fire": "O Fogo",
+      "prayer": "A oração"
     },
     "group": {
-      "hereafter": "A morte e a outra vida"
+      "hereafter": "A morte e a outra vida",
+      "worship": "Os atos de adoração"
     }
   },
   "book_b": "Sahih al-Bukhari {{n}}",

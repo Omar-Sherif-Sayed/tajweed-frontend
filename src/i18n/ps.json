@@ -724,10 +724,12 @@
     "name": {
       "day-of-judgement": "د قیامت ورځ",
       "paradise": "جنت",
-      "fire": "دوزخ"
+      "fire": "دوزخ",
+      "prayer": "لمونځ"
     },
     "group": {
-      "hereafter": "مرګ او آخرت"
+      "hereafter": "مرګ او آخرت",
+      "worship": "عبادتونه"
     }
   },
   "book_b": "صحیح بخاري {{n}}",

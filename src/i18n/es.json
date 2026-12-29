@@ -724,10 +724,12 @@
     "name": {
       "day-of-judgement": "El Día de la Resurrección",
       "paradise": "El Paraíso",
-      "fire": "El Fuego"
+      "fire": "El Fuego",
+      "prayer": "La oración"
     },
     "group": {
-      "hereafter": "La muerte y la otra vida"
+      "hereafter": "La muerte y la otra vida",
+      "worship": "Los actos de adoración"
     }
   },
   "book_b": "Sahih al-Bujari {{n}}",

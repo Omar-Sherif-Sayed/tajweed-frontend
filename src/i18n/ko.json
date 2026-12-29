@@ -724,10 +724,12 @@
     "name": {
       "day-of-judgement": "부활의 날",
       "paradise": "천국",
-      "fire": "불지옥"
+      "fire": "불지옥",
+      "prayer": "예배"
     },
     "group": {
-      "hereafter": "죽음과 내세"
+      "hereafter": "죽음과 내세",
+      "worship": "경배 행위"
     }
   },
   "book_b": "사히흐 알부카리 {{n}}",

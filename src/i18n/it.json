@@ -724,10 +724,12 @@
     "name": {
       "day-of-judgement": "Il Giorno della Resurrezione",
       "paradise": "Il Paradiso",
-      "fire": "Il Fuoco"
+      "fire": "Il Fuoco",
+      "prayer": "La preghiera"
     },
     "group": {
-      "hereafter": "La morte e l’aldilà"
+      "hereafter": "La morte e l’aldilà",
+      "worship": "Gli atti di adorazione"
     }
   },
   "book_b": "Sahih al-Bukhari {{n}}",

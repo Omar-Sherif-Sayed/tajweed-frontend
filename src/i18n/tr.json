@@ -724,10 +724,12 @@
     "name": {
       "day-of-judgement": "Kıyamet günü",
       "paradise": "Cennet",
-      "fire": "Cehennem"
+      "fire": "Cehennem",
+      "prayer": "Namaz"
     },
     "group": {
-      "hereafter": "Ölüm ve ahiret"
+      "hereafter": "Ölüm ve ahiret",
+      "worship": "İbadetler"
     }
   },
   "book_b": "Sahîh-i Buhârî {{n}}",

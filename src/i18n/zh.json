@@ -724,10 +724,12 @@
     "name": {
       "day-of-judgement": "复生日",
       "paradise": "天堂",
-      "fire": "火狱"
+      "fire": "火狱",
+      "prayer": "礼拜"
     },
     "group": {
-      "hereafter": "死亡与后世"
+      "hereafter": "死亡与后世",
+      "worship": "功修"
     }
   },
   "book_b": "《布哈里圣训实录》{{n}}",

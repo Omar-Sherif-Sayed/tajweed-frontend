@@ -724,10 +724,12 @@
     "name": {
       "day-of-judgement": "Ranar Alƙiyama",
       "paradise": "Aljanna",
-      "fire": "Wuta"
+      "fire": "Wuta",
+      "prayer": "Sallah"
     },
     "group": {
-      "hereafter": "Mutuwa da Lahira"
+      "hereafter": "Mutuwa da Lahira",
+      "worship": "Ibadu"
     }
   },
   "book_b": "Sahih al-Bukhari {{n}}",

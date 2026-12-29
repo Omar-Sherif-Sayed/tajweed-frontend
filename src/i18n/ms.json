@@ -724,10 +724,12 @@
     "name": {
       "day-of-judgement": "Hari Kiamat",
       "paradise": "Syurga",
-      "fire": "Neraka"
+      "fire": "Neraka",
+      "prayer": "Solat"
     },
     "group": {
-      "hereafter": "Kematian dan akhirat"
+      "hereafter": "Kematian dan akhirat",
+      "worship": "Ibadah"
     }
   },
   "book_b": "Sahih al-Bukhari {{n}}",

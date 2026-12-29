@@ -724,10 +724,12 @@
     "name": {
       "day-of-judgement": "復活の日",
       "paradise": "楽園",
-      "fire": "業火"
+      "fire": "業火",
+      "prayer": "礼拝"
     },
     "group": {
-      "hereafter": "死と来世"
+      "hereafter": "死と来世",
+      "worship": "崇拝行為"
     }
   },
   "book_b": "サヒーフ・ブハーリー {{n}}",

@@ -724,10 +724,12 @@
     "name": {
       "day-of-judgement": "Qiyomat kuni",
       "paradise": "Jannat",
-      "fire": "Do‘zax"
+      "fire": "Do‘zax",
+      "prayer": "Namoz"
     },
     "group": {
-      "hereafter": "O‘lim va oxirat"
+      "hereafter": "O‘lim va oxirat",
+      "worship": "Ibodatlar"
     }
   },
   "book_b": "Sahihi Buxoriy {{n}}",

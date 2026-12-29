@@ -724,10 +724,12 @@
     "name": {
       "day-of-judgement": "قیامت کا دن",
       "paradise": "جنت",
-      "fire": "جہنم"
+      "fire": "جہنم",
+      "prayer": "نماز"
     },
     "group": {
-      "hereafter": "موت اور آخرت"
+      "hereafter": "موت اور آخرت",
+      "worship": "عبادات"
     }
   },
   "book_b": "صحیح بخاری {{n}}",

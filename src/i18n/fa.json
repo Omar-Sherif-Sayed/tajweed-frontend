@@ -724,10 +724,12 @@
     "name": {
       "day-of-judgement": "روز قیامت",
       "paradise": "بهشت",
-      "fire": "دوزخ"
+      "fire": "دوزخ",
+      "prayer": "نماز"
     },
     "group": {
-      "hereafter": "مرگ و آخرت"
+      "hereafter": "مرگ و آخرت",
+      "worship": "عبادات"
     }
   },
   "book_b": "صحیح بخاری {{n}}",
