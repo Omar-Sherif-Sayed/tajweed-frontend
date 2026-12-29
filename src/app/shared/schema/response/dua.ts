@@ -22,7 +22,10 @@ export type DuaBookCode =
   | 'TADHKIRA'
   | 'HADI_ARWAH'
   | 'TAKHWIF_NAR'
-  | 'AHWAL_QUBUR';
+  | 'AHWAL_QUBUR'
+  | 'SIRA_IBN_HISHAM'
+  | 'ZAD_MAAD'
+  | 'QISAS_ANBIYA';
 
 /** What a book holds: the section it is shown in. */
 export type DuaBookKind = 'DUA' | 'RUQYAH' | 'NAMES' | 'ADHKAR' | 'VIRTUES' | 'KNOWLEDGE';

@@ -19,6 +19,7 @@ export const SHELVES: readonly Shelf[] = [
   { title: 'feature.f23', books: { tabarani: 'DUA_TABARANI', bayhaqi: 'DAWAT_KABIR', dua: 'DUA_KITAB_SUNNAH' } },
   { title: 'feature.f38', books: { tibb: 'TIBB_NABAWI', ruqyah: 'RUQYAH_KITAB_SUNNAH' } },
   { title: 'topics.group.hereafter', books: { bath: 'BATH_NUSHUR', tadhkira: 'TADHKIRA', hadi: 'HADI_ARWAH', takhwif: 'TAKHWIF_NAR', ahwal: 'AHWAL_QUBUR' } },
+  { title: 'sections.group.lives', books: { hisham: 'SIRA_IBN_HISHAM', zad: 'ZAD_MAAD', qisas: 'QISAS_ANBIYA' } },
 ];
 
 /** The shelf that «حصن المسلم» stands on: it is read dhikr by dhikr in its own section. */

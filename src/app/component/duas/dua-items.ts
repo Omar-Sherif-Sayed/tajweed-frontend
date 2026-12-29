@@ -33,6 +33,9 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
   HADI_ARWAH: { path: 'books', title: 'feature.f14' },
   TAKHWIF_NAR: { path: 'books', title: 'feature.f14' },
   AHWAL_QUBUR: { path: 'books', title: 'feature.f14' },
+  SIRA_IBN_HISHAM: { path: 'books', title: 'feature.f14' },
+  ZAD_MAAD: { path: 'books', title: 'feature.f14' },
+  QISAS_ANBIYA: { path: 'books', title: 'feature.f14' },
 };
 
 /** The books that explain the Names beside the first one, by their name in the address (`?list=`), in the order they are shown. */
@@ -68,13 +71,16 @@ export const VIRTUE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   tibyan: 'TIBYAN_NAWAWI',
 };
 
-/** The books of knowledge (F14), by their name in the address (`?list=`), by the years their authors died in. */
+/** The books of knowledge (F14), by their name in the address (`?list=`): those of the hereafter, then those of the Lives, each by the years their authors died in. */
 export const KNOWLEDGE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   bath: 'BATH_NUSHUR',
   tadhkira: 'TADHKIRA',
   hadi: 'HADI_ARWAH',
   takhwif: 'TAKHWIF_NAR',
   ahwal: 'AHWAL_QUBUR',
+  hisham: 'SIRA_IBN_HISHAM',
+  zad: 'ZAD_MAAD',
+  qisas: 'QISAS_ANBIYA',
 };
 
 /** «حصن المسلم» in the backend's search. */

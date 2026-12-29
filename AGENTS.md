@@ -324,7 +324,7 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   stopped at, `?tafsir=<id>`), the collections of hadith (`/hadith/collections`), and `SHELVES` in `books/library.ts`: every book of `DuaBookCode`, by the years their authors died in. `/books?list=` shows a
   book's contents; its chapters keep the address of their own section (`DUA_SECTIONS`). **A new book needs a line in `DuaBookCode`, in `DUA_SECTIONS`, in its section's list of `duas/dua-items.ts` and on a shelf**:
   `library.spec.ts` fails without the last. A search without a kind searches all these books; the shelves then keep those that answer. The books of `KNOWLEDGE_BOOKS` have no section but this one
-  (`/books/:chapter?list=`), and a station of a subject ends with their chapters («من كتب العلماء»).
+  (`/books/:chapter?list=`), and a station of a subject ends with their chapters («من كتب العلماء»). Those on the Prophet ﷺ and the prophets (2026-12-30) stand on the shelf «السِّيَر» until F20 and F55 have their pages.
 - **Where the visitor stopped in a book** (`BookPlaceService`, on the device only): `dua-chapter` keeps the chapter and the text at the top of the screen (`data-item`), and opens at it with `?at=`; a collection of hadith keeps its book.
   The library offers the last three, a book's contents its own.
 - **The home shows only what is ready** (the author, 2026-12-29): a tile whose section is `waiting` in `sections.ts` is not drawn, and returns by itself when the section is `ready`.

@@ -914,9 +914,9 @@ test('the virtues are read and searched in five sources, one or all', { tag: '@c
 
 test('the books of the scholars: chosen, read, searched, and reached from the station of a subject', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/books');
-  // Eight shelves: the tafsirs, the collections of hadith, and the books read by chapters.
-  await expect(page.locator('[data-shelf]')).toHaveCount(8);
-  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(21);
+  // Nine shelves: the tafsirs, the collections of hadith, and the books read by chapters.
+  await expect(page.locator('[data-shelf]')).toHaveCount(9);
+  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(24);
   await expect(page.locator('[data-shelf] a[href*="tafsir="]')).toHaveCount(7);
   await expect(page.locator('[data-begun]')).toHaveCount(0);
   await page.locator('[data-shelf] a[href*="list=tadhkira"]').click();
