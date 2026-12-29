@@ -26,6 +26,7 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
   YAWM_NASAI: { path: 'adhkar', title: 'feature.f12' },
   YAWM_SUNNI: { path: 'adhkar', title: 'feature.f12' },
   WABIL_SAYYIB: { path: 'adhkar', title: 'feature.f12' },
+  DUA_TABARANI: { path: 'duas', title: 'feature.f23' },
 };
 
 /** The books that explain the Names beside the first one, by their name in the address (`?list=`), in the order they are shown. */
@@ -43,9 +44,10 @@ export const ADHKAR_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   wabil: 'WABIL_SAYYIB',
 };
 
-/** The books of duas beside al-Qahtani's, by their name in the address (`?list=`). */
+/** The books of duas beside al-Qahtani's, by their name in the address (`?list=`), in the order they are shown. */
 export const DUA_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   bayhaqi: 'DAWAT_KABIR',
+  tabarani: 'DUA_TABARANI',
 };
 
 /** The books of ruqyah and medicine beside al-Qahtani's, by their name in the address (`?list=`). */

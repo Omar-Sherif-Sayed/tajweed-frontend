@@ -797,7 +797,7 @@ for (const { list, author, chapters } of [
   });
 }
 
-test('the duas are read from two books, one or both, and searched in their texts', { tag: '@content' }, async ({ page }) => {
+test('the duas are read from their books, one or all, and searched in their texts', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/duas');
   await page.getByRole('button', { name: 'الدعوات الكبير' }).click();
   await expect(page).toHaveURL(/list=bayhaqi/);
@@ -817,6 +817,21 @@ test('the duas are read from two books, one or both, and searched in their texts
   await expect(page.getByRole('button', { name: /الدعوات الكبير.*\([٠-٩]+\)/ })).toBeVisible();
   await page.locator('[data-found] a[href*="list=bayhaqi"]').first().click();
   await expect(chapter).toContainText('البيهقي');
+});
+
+test('al-Tabarani’s book of duas opens with his preface, and its hadiths keep their numbers', { tag: '@content' }, async ({ page }) => {
+  await page.goto('/ar/duas');
+  await page.getByRole('button', { name: 'الدعاء — الطبراني', exact: true }).click();
+  await expect(page).toHaveURL(/list=tabarani/);
+  const book = page.locator('[data-book="tabarani"]');
+  await expect(book.locator('li')).toHaveCount(346);
+  await book.getByRole('link').first().click();
+  const chapter = page.locator('tj-dua-chapter');
+  await expect(chapter).toContainText('الطبراني');
+  await expect(chapter.locator('tj-adhkar-text').first()).toBeVisible();
+  await chapter.getByRole('link', { name: 'الباب التالي' }).click();
+  await expect(page).toHaveURL(/duas\/2\?list=tabarani/);
+  await expect(chapter.locator('li[data-print-card]').first()).toContainText('١');
 });
 
 test('the virtues are read and searched in four sources, one or all', { tag: '@content' }, async ({ page }) => {

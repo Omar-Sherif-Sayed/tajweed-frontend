@@ -25,7 +25,7 @@ import { DUA_SECTIONS, DuaOrigin, isSaid, listedBook, listOf, originOf, shownIte
  * One chapter of the duas (F23), the ruqyah (F38), the Names of Allah (F39), a second book of adhkar (F12) or Ibn Kathir's virtues (F29), as printed: its paragraphs and points as
  * text — those of the books that explain with a link to each of their ayahs in the reader — and every dua, ayah or dhikr in a card with its takhrij, copy, share and print. An ayah's card plays it in the reciter the visitor chose
  * and opens it in the reader; where the book states a count, a counter. The chapter of the duas has a search and a
- * filter: from the Quran, from the Sunnah (the author, 2026-11-20). In the adhkar every numbered hadith has its card, in «الكلم الطيب», «عمل اليوم والليلة» and «الدعوات الكبير» every text.
+ * filter: from the Quran, from the Sunnah (the author, 2026-11-20). In the adhkar every numbered hadith has its card, in «الكلم الطيب», «عمل اليوم والليلة», «الدعوات الكبير» and al-Tabarani's «الدعاء» every text.
  */
 @Component({
   host: { class: 'design-page' },
@@ -161,7 +161,7 @@ export class DuaChapterComponent {
    * @returns whether it is words to be said
    */
   protected said(i: DtoDuaItem): boolean {
-    if (['KALIM_TAYYIB', 'DAWAT_KABIR', 'FADAIL_NASAI', 'YAWM_NASAI', 'YAWM_SUNNI'].includes(this.code())) {
+    if (['KALIM_TAYYIB', 'DAWAT_KABIR', 'DUA_TABARANI', 'FADAIL_NASAI', 'YAWM_NASAI', 'YAWM_SUNNI'].includes(this.code())) {
       return !i.heading;
     }
     return this.path() === 'adhkar' ? i.number !== null : !this.explains() && isSaid(i);

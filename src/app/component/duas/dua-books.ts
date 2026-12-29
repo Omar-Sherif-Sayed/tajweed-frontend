@@ -19,9 +19,9 @@ const DUAS_CHAPTER = 6;
 
 /**
  * The duas (F23) and the ruqyah (F38): al-Qahtani's book, its chapters in its own order, and beside it al-Bayhaqi's
- * «الدعوات الكبير» or Ibn al-Qayyim's «الطب النبوي» with its chapters under its parts; one book or both (`?list=`; the
+ * «الدعوات الكبير» and al-Tabarani's «الدعاء», or Ibn al-Qayyim's «الطب النبوي», with their chapters under their parts; one book or all (`?list=`; the
  * author, 2026-12-26: never one source). The duas open with their two parts — from the Quran, from the Sunnah (the author, 2026-11-20).
- * What is typed filters the chapters, then searches the texts of the book chosen, or of both (`?q=`). Under the list: each
+ * What is typed filters the chapters, then searches the texts of the book chosen, or of all (`?q=`). Under the list: each
  * book shown, its edition and its notice.
  */
 @Component({

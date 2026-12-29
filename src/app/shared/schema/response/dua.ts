@@ -15,7 +15,8 @@ export type DuaBookCode =
   | 'FADAIL_NASAI'
   | 'YAWM_NASAI'
   | 'YAWM_SUNNI'
-  | 'WABIL_SAYYIB';
+  | 'WABIL_SAYYIB'
+  | 'DUA_TABARANI';
 
 /** What a book holds: the section it is shown in. */
 export type DuaBookKind = 'DUA' | 'RUQYAH' | 'NAMES' | 'ADHKAR' | 'VIRTUES';
