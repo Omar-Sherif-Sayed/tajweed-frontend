@@ -542,7 +542,8 @@
   },
   "books": {
     "searchAll": "Ein Kapitel oder ein Wort in den Büchern suchen",
-    "nChapters": "Kapitel: {{n}}"
+    "nChapters": "Kapitel: {{n}}",
+    "nFound": "Stellen: {{n}}"
   },
   "text": {
     "tashkeel": "Vokalzeichen",
@@ -619,7 +620,7 @@
     "f32": "Ihre eigenen Notizen zu den Versen, nur auf Ihrem Gerät.\nDrücken Sie auf einen Vers, dann auf [notes.add]. Alle Ihre Notizen sind in diesem Bereich.",
     "f13": "Die Hadithe des Propheten ﷺ mit ihrer Quelle.\nUnter [hadith.tabEncyclopedia] wählen Sie eine Kategorie und einen Hadith, um Text, Grad und Erklärung zu lesen.\nUnter [hadith.tabCollections] wählen Sie die Sammlung, dann das Buch.\nDarunter sind die Muwatta von Imam Malik und die Sunan von ad-Darimi, auf Arabisch.\n[hadith.searchAll].",
     "f29": "Die Vorzüge aus fünf Quellen, wie sie dort stehen: die authentischen Hadithe der Enzyklopädie der prophetischen Hadithe, «Fada’il al-Quran» von an-Nasa’i, «Fada’il al-Quran» von Ibn Kathir, «at-Tibyan fi Adab Hamalat al-Quran» von an-Nawawi (alle auf Arabisch) und was «Hisn al-Muslim» nennt.\nWählen Sie oben die Quelle oder [dictionary.allBooks].\nDrücken Sie auf ein Thema, um seine Hadithe zu sehen, oder auf ein Kapitel eines der Bücher, um es zu lesen.\nGeben Sie ein Wort ein: Es wird in den gezeigten Quellen gesucht.",
-    "f14": "Die Bücher der Gelehrten im eigenen Wortlaut (auf Arabisch), jedes mit Verfasser und Ausgabe.\nTippen Sie auf ein Buch, um seine Kapitel zu sehen, dann auf ein Kapitel, um es zu lesen.\nGeben Sie ein Wort ein: Es wird im gewählten Buch oder in allen Büchern gesucht.",
+    "f14": "Alle Bücher der Anwendung, in Regalen nach Themen, jedes mit seinem Verfasser.\nTippen Sie auf ein Buch, um seine Kapitel zu sehen, dann auf ein Kapitel, um es zu lesen.\nGeben Sie ein Wort ein: Es wird im gewählten Buch oder in allen Büchern gesucht. Die Hadith-Sammlungen haben ihre eigene Suche: Ihre Schaltfläche steht über den Ergebnissen.\n„[home.continue]“ bringt Sie dorthin zurück, wo Sie aufgehört haben; es wird nur auf Ihrem Gerät gespeichert.",
     "f52": "Wörterbücher des Arabischen und Bücher über seltene Wörter in Koran und Hadith, wie ihre Verfasser sie schrieben.\nSchreiben Sie eine Wurzel, ein Wort oder einen Satz, mit oder ohne Taschkil, dann drücken Sie [common.search].\nSuchen Sie in allen Büchern, in einer Art oder mit [dictionary.choose].\n[dictionary.browse]: Wählen Sie einen Buchstaben, dann eine Wurzel.\nDer Eintrag zeigt die Verse mit seiner Wurzel: Drücken Sie auf einen, um ihn zu öffnen.",
     "f41": "Kurze Suren zum Hören und Nachsprechen, und die arabischen Buchstaben.\nWählen Sie den Rezitator, dann drücken Sie auf eine Sure.",
     "f42": "Berechnet die Zakat auf Geld und Ersparnisse.\nSchreiben Sie die heutigen Preise von Gold und Silber, dann Ihr Vermögen.\nDas Ergebnis steht unter dem Namen jeder Fatwa-Stelle, mit ihren Fatwas.",

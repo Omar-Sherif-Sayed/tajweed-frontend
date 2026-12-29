@@ -12,7 +12,7 @@ import { chapterParts } from './dua-items';
  * that answer what is typed. A part opens when it is pressed, and by itself during a search.
  */
 @Component({
-  host: { class: 'mt-4 block space-y-3', '[attr.data-book]': 'list()' },
+  host: { class: 'mt-4 block space-y-3', '[attr.data-book]': 'list() ?? book().source.code' },
   selector: 'tj-book-chapters',
   imports: [NgTemplateOutlet, TranslatePipe, RouterLink],
   templateUrl: './book-chapters.html',
@@ -22,8 +22,8 @@ export class BookChaptersComponent {
   /** The book. */
   readonly book = input.required<DtoDuaBook>();
 
-  /** Its name in the address (`?list=`). */
-  readonly list = input.required<string>();
+  /** Its name in the address (`?list=`), or `null` for a section's first book. */
+  readonly list = input.required<string | null>();
 
   /** The section's path. */
   readonly path = input.required<string>();

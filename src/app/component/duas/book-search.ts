@@ -34,14 +34,14 @@ export interface BookSearch {
 }
 
 /**
- * The search in the texts of the books of one section (the author, 2026-12-26: a search in one book or in all). It starts
+ * The search in the texts of the books of one section, or of the whole library (the author, 2026-12-26: a search in one book or in all). It starts
  * once the typing rests and stays in the address (`?q=`). Called where a component is created.
  *
- * @param kind the kind of the books
+ * @param kind the kind of the books, or `null` for every book
  * @param book the code of the book chosen, or `null` for all
  * @returns the search
  */
-export function injectBookSearch(kind: () => DuaBookKind, book: () => string | null): BookSearch {
+export function injectBookSearch(kind: () => DuaBookKind | null, book: () => string | null): BookSearch {
   const router = inject(Router);
   const duas = inject(DuaService);
   const query = signal('');

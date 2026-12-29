@@ -542,7 +542,8 @@
   },
   "books": {
     "searchAll": "Cerca un capitolo o una parola nei libri",
-    "nChapters": "Capitoli: {{n}}"
+    "nChapters": "Capitoli: {{n}}",
+    "nFound": "Passi: {{n}}"
   },
   "text": {
     "tashkeel": "Vocali (tashkil)",
@@ -619,7 +620,7 @@
     "f32": "Le tue note sui versetti, solo sul tuo dispositivo.\nPremi un versetto, poi [notes.add]. Tutte le tue note sono in questa sezione.",
     "f13": "Gli hadith del Profeta ﷺ con la loro fonte.\nIn [hadith.tabEncyclopedia] scegli una categoria e un hadith per leggerne testo, grado e spiegazione.\nIn [hadith.tabCollections] scegli la raccolta, poi il libro.\nTra queste ci sono la Muwatta dell’imam Malik e i Sunan di al-Darimi, in arabo.\n[hadith.searchAll].",
     "f29": "I meriti da cinque fonti, così come sono: gli hadith autentici dell’Enciclopedia degli hadith profetici, «Fada’il al-Quran» di an-Nasa’i, «Fada’il al-Quran» di Ibn Kathir, «at-Tibyan fi Adab Hamalat al-Quran» di an-Nawawi (tutti in arabo) e ciò che menziona «Hisn al-Muslim».\nIn alto scegli la fonte, o [dictionary.allBooks].\nPremi un tema per vedere i suoi hadith, o un capitolo di uno dei libri per leggerlo.\nScrivi una parola: viene cercata nelle fonti mostrate.",
-    "f14": "I libri dei sapienti con le loro parole (in arabo), ciascuno con il suo autore e la sua edizione.\nPremi un libro per vederne i capitoli, poi un capitolo per leggerlo.\nScrivi una parola: viene cercata nel libro scelto o in tutti i libri.",
+    "f14": "Tutti i libri dell’applicazione, su scaffali per argomento, ciascuno con il suo autore.\nPremi un libro per vederne i capitoli, poi un capitolo per leggerlo.\nScrivi una parola: viene cercata nel libro scelto o in tutti i libri. Le raccolte di hadith hanno la loro ricerca: il pulsante è sopra i risultati.\n«[home.continue]» ti riporta dove ti eri fermato; è conservato solo sul tuo dispositivo.",
     "f52": "Dizionari dell’arabo e libri sulle parole rare del Corano e degli hadith, come li hanno scritti i loro autori.\nScrivi una radice, una parola o una frase, con o senza tashkil, poi premi [common.search].\nCerca in tutti i libri, in un genere, o con [dictionary.choose].\n[dictionary.browse]: scegli una lettera, poi una radice.\nLa voce mostra i versetti che hanno la sua radice: premine uno per aprirlo.",
     "f41": "Sure brevi da ascoltare e ripetere, e le lettere arabe.\nScegli il recitatore, poi premi una sura.",
     "f42": "Calcola la zakat su denaro e risparmi.\nScrivi i prezzi di oggi di oro e argento, poi quanto possiedi.\nIl risultato compare sotto il nome di ogni ente di fatwa, con le sue fatwa.",

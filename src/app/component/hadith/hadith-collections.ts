@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, PLATFORM_ID, untracked } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectInfiniteQuery, injectQuery } from '@tanstack/angular-query-experimental';
+import { BookPlaceService } from '@shared/service/book-place.service';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
@@ -47,6 +49,12 @@ export class HadithCollectionsComponent {
   /** Puts the search in the address. */
   private readonly router = inject(Router);
 
+  /** Where the visitor stopped in the books. */
+  private readonly places = inject(BookPlaceService);
+
+  /** Whether the page runs in a browser. */
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+
   /** The search. */
   protected readonly query = computed(() => (this.q() ?? '').trim());
 
@@ -73,6 +81,17 @@ export class HadithCollectionsComponent {
 
   /** The first page of the book opened (for its titles and credit). */
   protected readonly bookPage = computed(() => this.hadiths.data()?.pages[0] ?? null);
+
+  /** Remembers the book opened as the place where the visitor stopped in its collection (F14). */
+  constructor() {
+    effect(() => {
+      const page = this.bookPage();
+      if (this.browser && page) {
+        const { number, nameAr, nameEn } = page.book;
+        untracked(() => this.places.keep(page.collection.name, { chapter: number, title: this.title(nameAr, nameEn), item: null }));
+      }
+    });
+  }
 
   /**
    * A title in the interface language: the Arabic one for Arabic, otherwise the English one; the other when missing.

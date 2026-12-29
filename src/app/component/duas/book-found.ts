@@ -5,12 +5,13 @@ import { AdhkarTextComponent } from '@shared/component/business/adhkar-text/adhk
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { DtoAdhkarSearchHit } from '@shared/schema/response/adhkar';
+import { DuaBookCode } from '@shared/schema/response/dua';
 import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService, TextSection } from '@shared/service/text-display.service';
 import { adhkarPlainText } from '@shared/utils/adhkar-text';
 import { localNumber, mushafNumber } from '@shared/utils/quran-text';
 import { BookSearch } from './book-search';
-import { HISN, listOf } from './dua-items';
+import { DUA_SECTIONS, HISN, listOf } from './dua-items';
 
 /**
  * The texts a search found in the books of a section, whole, each with its book, its chapter, its page and its tools:
@@ -27,9 +28,6 @@ export class BookFoundComponent {
   /** The search. */
   readonly search = input.required<BookSearch>();
 
-  /** The section's path, for the links to the chapters. */
-  readonly path = input.required<string>();
-
   /** Whose tashkeel the visitor shows or hides here. */
   readonly section = input.required<TextSection>();
 
@@ -44,6 +42,16 @@ export class BookFoundComponent {
 
   /** The interface language's code. */
   protected readonly lang = computed(() => this.settings.preferences().lang);
+
+  /**
+   * The path of the section a text found is read in.
+   *
+   * @param h the text
+   * @returns the path
+   */
+  protected path(h: DtoAdhkarSearchHit): string {
+    return h.book === HISN ? 'adhkar' : DUA_SECTIONS[h.book as DuaBookCode].path;
+  }
 
   /**
    * What the link to a text found adds to its chapter's address: its book, or its number in «حصن المسلم».

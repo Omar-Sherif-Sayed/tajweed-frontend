@@ -94,7 +94,7 @@
   </section>
 }
 @if (shownBooks().length) {
-  <tj-book-found [search]="search" path="virtues" section="virtues" [named]="shownBooks().length > 1" />
+  <tj-book-found [search]="search" section="virtues" [named]="shownBooks().length > 1" />
 }
 @for (o of shownBooks(); track o.list) {
   <tj-book-source [source]="o.book.source" />

@@ -542,7 +542,8 @@
   },
   "books": {
     "searchAll": "Tafuta mlango, au neno katika vitabu",
-    "nChapters": "Milango: {{n}}"
+    "nChapters": "Milango: {{n}}",
+    "nFound": "Mahali: {{n}}"
   },
   "text": {
     "tashkeel": "Irabu (tashkil)",
@@ -619,7 +620,7 @@
     "f32": "Madokezo yako mwenyewe juu ya aya, kwenye kifaa chako tu.\nBonyeza aya, kisha [notes.add]. Madokezo yako yote yapo katika sehemu hii.",
     "f13": "Hadithi za Mtume ﷺ pamoja na chanzo chake.\nKatika [hadith.tabEncyclopedia] chagua kundi, kisha hadithi, usome maandishi, daraja na maelezo yake.\nKatika [hadith.tabCollections] chagua mkusanyiko, kisha kitabu.\nMiongoni mwake ni Muwatta ya Imam Malik na Sunan ya al-Darimi, kwa Kiarabu.\n[hadith.searchAll].",
     "f29": "Fadhila kutoka vyanzo vitano, kama vilivyo: hadithi sahihi za Ensaiklopidia ya Hadithi za Mtume, «Fada’il al-Quran» cha an-Nasa’i, «Fada’il al-Quran» cha Ibn Kathir, «at-Tibyan fi Adab Hamalat al-Quran» cha an-Nawawi (vyote kwa Kiarabu), na yaliyotajwa na «Hisn al-Muslim».\nJuu chagua chanzo, au [dictionary.allBooks].\nBonyeza mada uone hadithi zake, au mlango wa kimojawapo cha vitabu hivyo uusome.\nAndika neno: hutafutwa katika vyanzo vilivyoonyeshwa.",
-    "f14": "Vitabu vya wanazuoni kwa maneno yao wenyewe (kwa Kiarabu), kila kimoja na mwandishi na toleo lake.\nBonyeza kitabu uone milango yake, kisha mlango uusome.\nAndika neno: litatafutwa katika kitabu ulichochagua au katika vitabu vyote.",
+    "f14": "Vitabu vyote vya programu, kwenye rafu kwa mada, kila kimoja na mwandishi wake.\nBonyeza kitabu uone milango yake, kisha mlango uusome.\nAndika neno: litatafutwa katika kitabu ulichochagua au katika vitabu vyote. Vitabu vya hadithi vina utafutaji wake: kitufe chake kiko juu ya matokeo.\n“[home.continue]” hukurudisha pale ulipoishia; huhifadhiwa kwenye kifaa chako tu.",
     "f52": "Kamusi za Kiarabu na vitabu vya maneno adimu ya Qur’ani na hadithi, kama waandishi wake walivyoandika.\nAndika mzizi, neno au sentensi, yenye tashkili au isiyo nayo, kisha bonyeza [common.search].\nTafuta katika vitabu vyote, katika aina moja, au kwa [dictionary.choose].\n[dictionary.browse]: chagua herufi, kisha mzizi.\nIngizo huonyesha aya zenye mzizi wake: bonyeza moja kuifungua.",
     "f41": "Sura fupi za kusikiliza na kurudia, na herufi za Kiarabu.\nChagua msomaji, kisha bonyeza sura.",
     "f42": "Huhesabu zaka ya fedha na akiba.\nAndika bei za leo za dhahabu na fedha (madini), kisha ulicho nacho.\nMatokeo huonekana chini ya jina la kila taasisi ya fatwa, pamoja na fatwa zake.",

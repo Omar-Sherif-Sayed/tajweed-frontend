@@ -1,9 +1,12 @@
-<h1 class="design-title">{{ 'feature.f14' | translate }}</h1>
+@if (chosen(); as b) {
+  <nav class="mb-5"><a [routerLink]="[]" [queryParams]="{ list: null }" queryParamsHandling="merge" class="design-chip">{{ 'dictionary.allBooks' | translate }}</a></nav>
+  <h1 class="design-title" lang="ar" dir="rtl">{{ b.source.title }}</h1>
+  <p class="design-sub"><bdi lang="ar">{{ b.source.author }}</bdi></p>
+} @else {
+  <h1 class="design-title">{{ 'feature.f14' | translate }}</h1>
+}
 @if (lang() !== 'ar') {
   <p class="design-sub">{{ 'dictionary.arabicOnly' | translate }}</p>
-}
-@if (chosen() || search.query().trim()) {
-  <tj-book-options [attr.aria-label]="'dictionary.books' | translate" [options]="options()" [chosen]="chosen()" (choose)="choose($event)" />
 }
 <tj-text-field
   type="search"
@@ -19,31 +22,75 @@
   <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
 } @else if (data.isError()) {
   <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
-} @else if (chosen() || search.query().trim()) {
-  @for (b of shown(); track b.list) {
-    <section class="mt-10">
-      <h2 class="design-section" lang="ar">{{ b.book.source.title }} — {{ b.book.source.author }}</h2>
-      <tj-book-chapters [book]="b.book" [list]="b.list" path="books" [query]="search.query()" />
+} @else {
+  @if (begun().length && !typed()) {
+    <section data-begun>
+      <h2 class="design-section">{{ 'home.continue' | translate }}</h2>
+      <ul class="design-grid">
+        @for (p of begun(); track p.book) {
+          <li>
+            <a [routerLink]="['/', lang(), ...p.link.path]" [queryParams]="p.link.query" class="design-row h-full">
+              <span class="min-w-0 flex-1">
+                <bdi class="design-name block">{{ p.title }}</bdi>
+                @if (!chosen()) {
+                  <bdi class="design-meta">{{ p.name }}</bdi>
+                }
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
     </section>
   }
-  <tj-book-found [search]="search" path="books" section="duas" [named]="!chosen()" />
-  @for (b of shown(); track b.list) {
-    <tj-book-source [source]="b.book.source" />
-  }
-} @else {
-  <ul class="design-grid mt-6" data-books>
-    @for (b of books(); track b.list) {
-      <li>
-        <a [routerLink]="[]" [queryParams]="{ list: b.list }" class="design-row h-full">
-          <span class="min-w-0 flex-1" lang="ar" dir="rtl">
-            <span class="design-name block">{{ b.book.source.title }}</span>
-            <span class="design-meta">{{ b.book.source.author }}</span>
-          </span>
-          <span class="design-meta">{{ 'books.nChapters' | translate: { n: num(b.book.chapters.length) } }}</span>
-        </a>
-      </li>
+
+  @if (chosen(); as b) {
+    <section>
+      <h2 class="design-section">{{ 'books.nChapters' | translate: { n: num(b.chapters.length) } }}</h2>
+      <tj-book-chapters [book]="b" [list]="listed()" [path]="path()" [query]="search.query()" />
+    </section>
+    <tj-book-found [search]="search" section="duas" />
+    <tj-book-source [source]="b.source" />
+  } @else {
+    @for (s of shelves(); track s.title) {
+      <section data-shelf>
+        <h2 class="design-section">{{ s.title | translate }}</h2>
+        <ul class="design-grid">
+          @for (b of s.books; track b.key) {
+            <li>
+              <a [routerLink]="['/', lang(), ...b.link.path]" [queryParams]="b.link.query" class="design-row h-full">
+                <span class="min-w-0 flex-1">
+                  <bdi class="design-name block" [attr.lang]="b.titleLang">{{ b.title }}</bdi>
+                  @if (b.author) {
+                    <bdi class="design-meta" lang="ar">{{ b.author }}</bdi>
+                  }
+                </span>
+                @if (b.answer; as a) {
+                  <span class="design-meta text-end">
+                    @if (a.chapters) {
+                      <span class="block">{{ 'books.nChapters' | translate: { n: num(a.chapters) } }}</span>
+                    }
+                    @if (a.texts) {
+                      <span class="block">{{ 'books.nFound' | translate: { n: num(a.texts) } }}</span>
+                    }
+                  </span>
+                } @else if (b.holds; as holds) {
+                  <span class="design-meta">{{ holds | translate: { n: num(b.count) } }}</span>
+                }
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
     } @empty {
-      <li class="text-sm text-muted" role="status">{{ 'hadith.notLoaded' | translate }}</li>
+      @if (!typed()) {
+        <p class="mt-6 text-sm text-muted" role="status">{{ 'hadith.notLoaded' | translate }}</p>
+      }
     }
-  </ul>
+    @if (typed()) {
+      <p class="mt-6">
+        <a [routerLink]="['/', lang(), 'hadith', 'collections']" [queryParams]="{ q: typed() }" class="design-chip">{{ 'hadith.searchIn' | translate: { n: 'hadith.tabCollections' | translate } }}</a>
+      </p>
+    }
+    <tj-book-found [search]="search" section="duas" [named]="true" />
+  }
 }

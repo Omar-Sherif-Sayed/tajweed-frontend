@@ -60,7 +60,7 @@ export class ReaderComponent {
   /** The ayah to open at, from the query (`?ayah=`). */
   readonly ayah = input<string>();
 
-  /** Opens the tafsirs of that ayah at once (`?tafsir=1`, from «Why this design?»). */
+  /** Opens the tafsirs of that ayah at once (`?tafsir=1`, from «Why this design?»), or one of them by its id (from the library). */
   readonly tafsir = input<string>();
 
   /** The Quran text. */

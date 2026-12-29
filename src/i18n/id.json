@@ -542,7 +542,8 @@
   },
   "books": {
     "searchAll": "Cari bab, atau kata dalam kitab",
-    "nChapters": "Bab: {{n}}"
+    "nChapters": "Bab: {{n}}",
+    "nFound": "Tempat: {{n}}"
   },
   "text": {
     "tashkeel": "Harakat",
@@ -619,7 +620,7 @@
     "f32": "Catatan Anda sendiri atas ayat-ayat, hanya di perangkat Anda.\nTekan ayat, lalu [notes.add]. Semua catatan ada di bagian ini.",
     "f13": "Hadis Nabi ﷺ beserta sumbernya.\nDi [hadith.tabEncyclopedia] pilih kategori lalu hadis, untuk membaca teks, derajat, dan penjelasannya.\nDi [hadith.tabCollections] pilih kitab hadis, lalu babnya.\nDi antaranya Muwatha’ Imam Malik dan Sunan ad-Darimi, dalam bahasa Arab.\n[hadith.searchAll].",
     "f29": "Keutamaan dari lima sumber, apa adanya: hadis sahih dari Ensiklopedia Hadis Nabi, «Fadha’il al-Qur’an» karya an-Nasa’i, «Fadha’il al-Qur’an» karya Ibnu Katsir, «at-Tibyan fi Adab Hamalat al-Qur’an» karya an-Nawawi (semuanya dalam bahasa Arab), dan yang disebut «Hisnul Muslim».\nDi atas pilih sumbernya, atau [dictionary.allBooks].\nTekan tema untuk melihat hadisnya, atau bab salah satu kitab untuk membacanya.\nKetik sebuah kata: kata itu dicari dalam sumber yang tampil.",
-    "f14": "Kitab para ulama dengan kata-katanya sendiri (dalam bahasa Arab), masing-masing dengan penulis dan edisinya.\nTekan sebuah kitab untuk melihat babnya, lalu sebuah bab untuk membacanya.\nKetik sebuah kata: dicari dalam kitab yang dipilih atau dalam semua kitab.",
+    "f14": "Semua kitab dalam aplikasi, di rak menurut topik, masing-masing dengan penulisnya.\nTekan sebuah kitab untuk melihat babnya, lalu sebuah bab untuk membacanya.\nKetik sebuah kata: dicari dalam kitab yang dipilih atau dalam semua kitab. Kitab-kitab hadis punya pencariannya sendiri: tombolnya di atas hasil.\n“[home.continue]” membawa Anda kembali ke tempat Anda berhenti; disimpan hanya di perangkat Anda.",
     "f52": "Kamus bahasa Arab dan kitab kata-kata langka dalam Al-Qur’an dan hadis, sebagaimana ditulis penulisnya.\nTulis akar kata, kata, atau kalimat, dengan atau tanpa harakat, lalu tekan [common.search].\nCari di semua kitab, di satu jenis, atau dengan [dictionary.choose].\n[dictionary.browse]: pilih huruf, lalu akar kata.\nEntri menampilkan ayat yang mengandung akarnya: tekan salah satu untuk membukanya.",
     "f41": "Surah pendek untuk didengar dan ditirukan, dan huruf Arab.\nPilih qari, lalu tekan surah.",
     "f42": "Menghitung zakat uang dan tabungan.\nTulis harga emas dan perak hari ini, lalu harta Anda.\nHasilnya tampil di bawah nama tiap lembaga fatwa, beserta fatwanya.",

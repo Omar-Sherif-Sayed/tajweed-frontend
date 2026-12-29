@@ -542,7 +542,8 @@
   },
   "books": {
     "searchAll": "Chercher un chapitre, ou un mot dans les livres",
-    "nChapters": "Chapitres : {{n}}"
+    "nChapters": "Chapitres : {{n}}",
+    "nFound": "Passages : {{n}}"
   },
   "text": {
     "tashkeel": "Voyelles (tashkil)",
@@ -619,7 +620,7 @@
     "f32": "Vos propres notes sur les versets, sur votre appareil seulement.\nAppuyez sur un verset, puis sur [notes.add]. Toutes vos notes sont dans cette section.",
     "f13": "Les hadiths du Prophète ﷺ avec leur source.\nDans [hadith.tabEncyclopedia], choisissez une catégorie puis un hadith pour lire son texte, son degré et son explication.\nDans [hadith.tabCollections], choisissez le recueil, puis le livre.\nOn y trouve la Mouwatta de l’imam Malik et les Sounan d’ad-Darimi, en arabe.\n[hadith.searchAll].",
     "f29": "Les mérites de cinq sources, tels quels : les hadiths authentiques de l’Encyclopédie des hadiths prophétiques, « Fada’il al-Quran » d’an-Nasa’i, « Fada’il al-Quran » d’Ibn Kathir, « at-Tibyan fi Adab Hamalat al-Quran » d’an-Nawawi (tous en arabe) et ce que mentionne « Hisn al-Muslim ».\nEn haut, choisissez la source, ou [dictionary.allBooks].\nAppuyez sur un sujet pour voir ses hadiths, ou sur un chapitre de l’un des livres pour le lire.\nTapez un mot : il est cherché dans les sources affichées.",
-    "f14": "Les livres des savants dans leurs propres mots (en arabe), chacun avec son auteur et son édition.\nAppuyez sur un livre pour voir ses chapitres, puis sur un chapitre pour le lire.\nÉcrivez un mot : il est cherché dans le livre choisi ou dans tous les livres.",
+    "f14": "Tous les livres de l’application, sur des rayons par sujet, chacun avec son auteur.\nAppuyez sur un livre pour voir ses chapitres, puis sur un chapitre pour le lire.\nÉcrivez un mot : il est cherché dans le livre choisi ou dans tous les livres. Les recueils de hadiths ont leur propre recherche : son bouton est au-dessus des résultats.\n« [home.continue] » vous ramène là où vous vous êtes arrêté ; c’est conservé sur votre appareil seulement.",
     "f52": "Des dictionnaires de l’arabe et des livres sur les mots rares du Coran et du hadith, tels que leurs auteurs les ont écrits.\nÉcrivez une racine, un mot ou une phrase, avec ou sans tashkil, puis appuyez sur [common.search].\nCherchez dans tous les livres, dans un genre, ou avec [dictionary.choose].\n[dictionary.browse] : choisissez une lettre, puis une racine.\nL’article montre les versets qui ont sa racine : appuyez sur l’un d’eux pour l’ouvrir.",
     "f41": "Des sourates courtes à écouter et à répéter, et les lettres arabes.\nChoisissez le récitateur, puis appuyez sur une sourate.",
     "f42": "Calcule la zakat de l’argent et de l’épargne.\nÉcrivez les prix de l’or et de l’argent du jour, puis ce que vous possédez.\nLe résultat apparaît sous le nom de chaque instance de fatwa, avec ses fatwas.",

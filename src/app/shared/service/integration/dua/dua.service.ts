@@ -22,16 +22,19 @@ export class DuaService {
   }
 
   /**
-   * Searches the texts of the books of one kind; «حصن المسلم» is among those of the adhkar.
+   * Searches the texts of the books of one kind, or of every book; «حصن المسلم» is among those of the adhkar.
    *
-   * @param kind the kind of the books
+   * @param kind the kind of the books, or `null` for every book
    * @param q words, with or without tashkeel
-   * @param book the code of the book searched in, or `null` for all of the kind
+   * @param book the code of the book searched in, or `null` for all of them
    * @param page the page, from 0
    * @returns the page
    */
-  search(kind: DuaBookKind, q: string, book: string | null, page = 0): Promise<DtoAdhkarSearch> {
-    const params = new URLSearchParams({ kind, q, page: String(page), size: '10' });
+  search(kind: DuaBookKind | null, q: string, book: string | null, page = 0): Promise<DtoAdhkarSearch> {
+    const params = new URLSearchParams({ q, page: String(page), size: '10' });
+    if (kind) {
+      params.set('kind', kind);
+    }
     if (book) {
       params.set('book', book);
     }

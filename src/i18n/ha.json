@@ -542,7 +542,8 @@
   },
   "books": {
     "searchAll": "Nemo babi, ko kalma a cikin littattafai",
-    "nChapters": "Babi: {{n}}"
+    "nChapters": "Babi: {{n}}",
+    "nFound": "Wurare: {{n}}"
   },
   "text": {
     "tashkeel": "Wasula (tashkil)",
@@ -619,7 +620,7 @@
     "f32": "Bayananka na kanka a kan ayoyi, a na’urarka kawai.\nDanna aya, sannan [notes.add]. Duk bayananka suna cikin wannan sashe.",
     "f13": "Hadisan Annabi ﷺ tare da tushensu.\nA [hadith.tabEncyclopedia] zaɓi rukuni, sannan hadisi, don karanta rubutunsa, darajarsa da bayaninsa.\nA [hadith.tabCollections] zaɓi tarin hadisai, sannan littafi.\nDaga cikinsu akwai Muwatta na Imam Malik da Sunan na al-Darimi, da Larabci.\n[hadith.searchAll].",
     "f29": "Falaloli daga tushe biyar, kamar yadda suke: sahihan hadisai na Kundin Hadisan Annabi, «Fada’il al-Quran» na an-Nasa’i, «Fada’il al-Quran» na Ibn Kathir, «at-Tibyan fi Adab Hamalat al-Quran» na an-Nawawi (duka da Larabci), da abin da «Hisn al-Muslim» ya ambata.\nA sama zaɓi tushen, ko [dictionary.allBooks].\nDanna batu don ganin hadisansa, ko babi na ɗaya daga littattafan don karanta shi.\nRubuta kalma: ana nemanta a cikin tushen da aka nuna.",
-    "f14": "Littattafan malamai da kalmominsu (da Larabci), kowane da mawallafinsa da bugunsa.\nDanna littafi don ganin babinsa, sannan danna babi don karanta shi.\nRubuta kalma: za a neme ta a littafin da aka zaɓa ko a dukkan littattafai.",
+    "f14": "Dukkan littattafan manhajar, a kan kantoci bisa ga batu, kowane da mawallafinsa.\nDanna littafi don ganin babinsa, sannan danna babi don karanta shi.\nRubuta kalma: za a neme ta a littafin da aka zaɓa ko a dukkan littattafai. Littattafan hadisi suna da nasu binciken: maɓallinsa yana saman sakamakon.\n“[home.continue]” yana mayar da kai inda ka tsaya; ana adana shi a na’urarka kaɗai.",
     "f52": "Ƙamusoshin Larabci da littattafan baƙin kalmomin Alƙur’ani da hadisi, kamar yadda marubutansu suka rubuta.\nRubuta tushe, kalma ko jimla, mai wasali ko marar wasali, sannan danna [common.search].\nNema a duk littattafai, a nau’i ɗaya, ko da [dictionary.choose].\n[dictionary.browse]: zaɓi harafi, sannan tushe.\nShigarwa tana nuna ayoyin da ke da tushenta: danna ɗaya don buɗe ta.",
     "f41": "Gajerun surori don sauraro da maimaitawa, da haruffan Larabci.\nZaɓi makaranci, sannan danna sura.",
     "f42": "Yana lissafa zakkar kuɗi da ajiya.\nRubuta farashin zinariya da azurfa na yau, sannan abin da ka mallaka.\nSakamakon yana fitowa a ƙarƙashin sunan kowace hukumar fatawa, tare da fatawoyinta.",

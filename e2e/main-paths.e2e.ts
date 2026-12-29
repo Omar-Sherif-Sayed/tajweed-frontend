@@ -914,15 +914,21 @@ test('the virtues are read and searched in five sources, one or all', { tag: '@c
 
 test('the books of the scholars: chosen, read, searched, and reached from the station of a subject', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/books');
-  await expect(page.locator('[data-books] li')).toHaveCount(5);
-  await page.locator('[data-books] a[href*="list=tadhkira"]').click();
+  // Eight shelves: the tafsirs, the collections of hadith, and the books read by chapters.
+  await expect(page.locator('[data-shelf]')).toHaveCount(8);
+  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(21);
+  await expect(page.locator('[data-shelf] a[href*="tafsir="]')).toHaveCount(7);
+  await expect(page.locator('[data-begun]')).toHaveCount(0);
+  await page.locator('[data-shelf] a[href*="list=tadhkira"]').click();
   await expect(page.locator('[data-book="tadhkira"] li')).toHaveCount(296);
   await page.getByRole('searchbox').fill('الصراط');
   await expect(page.locator('[data-found] > li').first()).toBeVisible();
-  await page.getByRole('button', { name: 'كل الكتب' }).click();
+  // The search stays on the shelves: only the books that answer, then the texts, each with its book.
+  await page.getByRole('link', { name: 'كل الكتب' }).click();
   await expect(page).toHaveURL(/books\?q=/);
-  await expect(page.locator('[data-book]')).toHaveCount(5);
-  await expect(page.locator('[data-found] > li').first()).toContainText('البيهقي');
+  await expect(page.locator('[data-shelf] a[href*="list=bath"]')).toContainText('المواضع');
+  await expect(page.locator('[data-shelf] a[href*="list=zajjaj"]')).toHaveCount(0);
+  await expect(page.locator('[data-found] > li').first()).toBeVisible();
   // A station ends with the chapters of these books, by the years their authors died in; one opens in its book.
   await page.goto('/ar/topics/fire/1');
   const scholars = page.locator('[data-scholars]');
@@ -931,6 +937,22 @@ test('the books of the scholars: chosen, read, searched, and reached from the st
   await expect(page).toHaveURL(/\/ar\/books\/17\?list=takhwif/);
   await expect(page.locator('tj-dua-chapter')).toContainText('ابن رجب');
   await expect(page.locator('tj-dua-chapter li[data-print-card]')).toHaveCount(0);
+});
+
+test('a book is continued where the visitor stopped, also one of another section', { tag: '@content' }, async ({ page }) => {
+  await page.goto('/ar/books?list=nawawi');
+  await page.locator('[data-book="nawawi"] a').nth(20).click();
+  await expect(page).toHaveURL(/\/ar\/adhkar\/\d+\?list=nawawi/);
+  await page.goto('/ar/books/17?list=takhwif');
+  const third = page.locator('[data-item]').nth(3);
+  await third.evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  const place = await third.getAttribute('data-item');
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('tajweed.books') ?? '{}').TAKHWIF_NAR?.item)).toBe(Number(place));
+  await page.goto('/ar/books');
+  await expect(page.locator('[data-begun] li')).toHaveCount(2);
+  await page.locator('[data-begun] a').first().click();
+  await expect(page).toHaveURL(new RegExp(`/ar/books/17\\?list=takhwif&at=${place}$`));
+  await expect(page.locator(`[data-item="${place}"]`)).toBeInViewport();
 });
 
 test('the reciter of the memorisation is chosen on its page and kept', async ({ page }) => {

@@ -542,7 +542,8 @@
   },
   "books": {
     "searchAll": "Pesquisar um capítulo, ou uma palavra nos livros",
-    "nChapters": "Capítulos: {{n}}"
+    "nChapters": "Capítulos: {{n}}",
+    "nFound": "Passagens: {{n}}"
   },
   "text": {
     "tashkeel": "Vogais (tashkil)",
@@ -619,7 +620,7 @@
     "f32": "As suas próprias notas sobre os versículos, só no seu dispositivo.\nToque num versículo e depois em [notes.add]. Todas as suas notas estão nesta secção.",
     "f13": "Os hadiths do Profeta ﷺ com a sua fonte.\nEm [hadith.tabEncyclopedia] escolha uma categoria e um hadith para ler o texto, o grau e a explicação.\nEm [hadith.tabCollections] escolha a coleção e depois o livro.\nEntre elas estão a Muwatta do imã Malik e os Sunan de al-Darimi, em árabe.\n[hadith.searchAll].",
     "f29": "Os méritos de cinco fontes, tal como são: os hadiths autênticos da Enciclopédia dos Hadiths Proféticos, «Fada’il al-Quran» de an-Nasa’i, «Fada’il al-Quran» de Ibn Kathir, «at-Tibyan fi Adab Hamalat al-Quran» de an-Nawawi (todos em árabe) e o que «Hisn al-Muslim» menciona.\nEm cima escolha a fonte, ou [dictionary.allBooks].\nToque num tema para ver os seus hadiths, ou num capítulo de um dos livros para o ler.\nEscreva uma palavra: é procurada nas fontes mostradas.",
-    "f14": "Os livros dos sábios nas suas próprias palavras (em árabe), cada um com o seu autor e a sua edição.\nPrima um livro para ver os seus capítulos, depois um capítulo para o ler.\nEscreva uma palavra: é procurada no livro escolhido ou em todos os livros.",
+    "f14": "Todos os livros da aplicação, em estantes por tema, cada um com o seu autor.\nPrima um livro para ver os seus capítulos, depois um capítulo para o ler.\nEscreva uma palavra: é procurada no livro escolhido ou em todos os livros. As coletâneas de hadiths têm a sua própria pesquisa: o botão está acima dos resultados.\n“[home.continue]” leva-o de volta ao ponto onde parou; fica guardado apenas no seu dispositivo.",
     "f52": "Dicionários do árabe e livros sobre as palavras raras do Alcorão e do hadith, tal como os seus autores os escreveram.\nEscreva uma raiz, uma palavra ou uma frase, com ou sem tashkil, e toque em [common.search].\nPesquise em todos os livros, num tipo, ou com [dictionary.choose].\n[dictionary.browse]: escolha uma letra e depois uma raiz.\nA entrada mostra os versículos com a sua raiz: toque num para o abrir.",
     "f41": "Suratas curtas para ouvir e repetir, e as letras árabes.\nEscolha o recitador e toque numa surata.",
     "f42": "Calcula o zakat do dinheiro e das poupanças.\nEscreva os preços de hoje do ouro e da prata, e depois o que tem.\nO resultado aparece sob o nome de cada entidade de fatwas, com as suas fatwas.",

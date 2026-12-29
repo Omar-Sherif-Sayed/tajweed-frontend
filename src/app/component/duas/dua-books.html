@@ -65,7 +65,7 @@
     <tj-book-chapters [book]="o.book" [list]="o.list" [path]="section().path" [query]="search.query()" />
   }
 
-  <tj-book-found [search]="search" [path]="section().path" section="duas" [named]="chosen() === 'all'" />
+  <tj-book-found [search]="search" section="duas" [named]="chosen() === 'all'" />
 
   @if (!chosen() || chosen() === 'all') {
     <tj-book-source [source]="d.source" />

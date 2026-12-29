@@ -165,7 +165,7 @@ export interface ChapterPart {
 export function chapterParts(chapters: readonly DtoDuaChapterSummary[], query: string): readonly ChapterPart[] {
   const parts: ChapterPart[] = [];
   for (const c of chapters) {
-    if (!matchesSearch(`${c.part ?? ''} ${c.title}`, query)) {
+    if (!matchesChapter(c, query)) {
       continue;
     }
     const last = parts.at(-1);
@@ -176,6 +176,17 @@ export function chapterParts(chapters: readonly DtoDuaChapterSummary[], query: s
     }
   }
   return parts;
+}
+
+/**
+ * Whether a chapter answers a search by its title or its part's.
+ *
+ * @param chapter the chapter
+ * @param query what the visitor typed
+ * @returns whether it does
+ */
+export function matchesChapter(chapter: DtoDuaChapterSummary, query: string): boolean {
+  return matchesSearch(`${chapter.part ?? ''} ${chapter.title}`, query);
 }
 
 /** Which duas are shown (the author, 2026-11-20): all, those from the Quran, or those from the Sunnah. */

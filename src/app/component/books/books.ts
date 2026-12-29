@@ -1,43 +1,97 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { BookChaptersComponent } from '@component/duas/book-chapters';
 import { BookFoundComponent } from '@component/duas/book-found';
-import { BookOption, BookOptionsComponent } from '@component/duas/book-options';
 import { injectBookSearch } from '@component/duas/book-search';
 import { BookSourceComponent } from '@component/duas/book-source';
-import { booksBeside, KNOWLEDGE_BOOKS } from '@component/duas/dua-items';
+import { DUA_SECTIONS, HISN, listOf } from '@component/duas/dua-items';
+import { chosenTitle } from '@component/hadith/hadith-titles';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
+import { BookPlaceService, PlacedBook } from '@shared/service/book-place.service';
+import { AdhkarService } from '@shared/service/integration/adhkar/adhkar.service';
 import { DuaService } from '@shared/service/integration/dua/dua.service';
+import { HadithService } from '@shared/service/integration/hadith/hadith.service';
+import { TafsirService } from '@shared/service/integration/tafsir/tafsir.service';
+import { ReadingService } from '@shared/service/reading.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
+import { matchesSearch } from '@shared/utils/search-key';
+import { BookAnswer, bookAnswer, HISN_SHELF, libraryBook, placeLink, PlaceLink, SHELVES } from './library';
+
+/** How many of the books begun are offered at the top. */
+const RECENT = 3;
+
+/** An hour, in milliseconds. */
+const HOUR = 60 * 60 * 1000;
+
+/** A book on its shelf. */
+interface ShelfBook {
+  /** What tells it apart from the others. */
+  readonly key: string;
+  /** Its title. */
+  readonly title: string;
+  /** The title's language. */
+  readonly titleLang: 'ar' | 'en';
+  /** Its author, or `null` when its source gives none. */
+  readonly author: string | null;
+  /** Where it opens. */
+  readonly link: PlaceLink;
+  /** The text key of what it holds, or `null`. */
+  readonly holds: string | null;
+  /** How many it holds. */
+  readonly count: number;
+  /** What answers the search in it, or `null` without one. */
+  readonly answer: BookAnswer | null;
+}
+
+/** The books of one subject. */
+interface ShownShelf {
+  /** The text key of the subject. */
+  readonly title: string;
+  /** Its books shown. */
+  readonly books: readonly ShelfBook[];
+}
 
 /**
- * The books (F14): the whole books of the scholars, by the years their authors died in — first the five on death and the
- * hereafter (the author, 2026-12-29). Without a choice each book is one row with the number of its chapters; the book
- * chosen (`?list=`) shows its chapters. What is typed searches the book chosen, or all of them (`?q=`): the titles of the
- * chapters at once, then the texts.
+ * The library (F14): every book the application holds, on shelves by subject (the author, 2026-11-21 and 2026-12-29),
+ * each opening where it is read: a tafsir in the reader, a collection of hadith among the hadiths, the others here with
+ * their contents (`?list=`) and their chapters in their own section. What is typed searches the book opened, or all of
+ * them (`?q=`): a shelf keeps the books that answer, then come the texts. The books begun stand first, each at the place
+ * where the visitor stopped.
  */
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-books',
-  imports: [TranslatePipe, RouterLink, TextFieldComponent, BookOptionsComponent, BookChaptersComponent, BookFoundComponent, BookSourceComponent],
+  imports: [TranslatePipe, RouterLink, TextFieldComponent, BookChaptersComponent, BookFoundComponent, BookSourceComponent],
   templateUrl: './books.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BooksComponent implements OnInit {
-  /** The book chosen (`?list=`), or all without it. */
+  /** The book opened (`?list=`), or the shelves without it. */
   readonly list = input<string>();
 
   /** What the address asks to search. */
   readonly q = input<string>();
 
-  /** Puts the book in the address. */
-  private readonly router = inject(Router);
-
-  /** The books. */
+  /** The books read chapter by chapter. */
   private readonly duas = inject(DuaService);
+
+  /** «حصن المسلم». */
+  private readonly adhkar = inject(AdhkarService);
+
+  /** The collections of hadith. */
+  private readonly hadith = inject(HadithService);
+
+  /** The tafsirs. */
+  private readonly tafsir = inject(TafsirService);
+
+  /** The ayah the visitor stopped at: a tafsir opens there. */
+  private readonly reading = inject(ReadingService);
+
+  /** Where the visitor stopped in the books. */
+  private readonly places = inject(BookPlaceService);
 
   /** The interface language. */
   private readonly settings = inject(SettingsService);
@@ -49,42 +103,78 @@ export class BooksComponent implements OnInit {
   protected readonly data = injectQuery(() => ({
     queryKey: ['dua-books'],
     queryFn: () => this.duas.getBooks(),
-    staleTime: 24 * 60 * 60 * 1000,
+    staleTime: 24 * HOUR,
   }));
 
-  /** The books of knowledge the backend has. */
-  protected readonly books = computed(() => booksBeside(KNOWLEDGE_BOOKS, this.data.data()?.books));
+  /** The chapters of «حصن المسلم». */
+  private readonly hisn = injectQuery(() => ({
+    queryKey: ['adhkar-chapters'],
+    queryFn: () => this.adhkar.getChapters(),
+    staleTime: 24 * HOUR,
+  }));
 
-  /** The book chosen, one of those there are: empty for all. */
+  /** The collections of hadith. */
+  private readonly collections = injectQuery(() => ({
+    queryKey: ['hadith-collections'],
+    queryFn: () => this.hadith.getCollections(),
+    staleTime: HOUR,
+  }));
+
+  /** The tafsirs. */
+  private readonly tafsirs = injectQuery(() => ({
+    queryKey: ['tafsirs'],
+    queryFn: () => this.tafsir.getTafsirs(),
+    staleTime: 24 * HOUR,
+  }));
+
+  /** The book opened, or `null` for the shelves. */
   protected readonly chosen = computed(() => {
-    const list = this.list() ?? '';
-    return this.books().some((b) => b.list === list) ? list : '';
+    const code = libraryBook(this.list());
+    return code ? (this.data.data()?.books.find((b) => b.source.code === code) ?? null) : null;
   });
 
-  /** The books whose chapters are shown. */
-  protected readonly shown = computed(() => this.books().filter((b) => !this.chosen() || this.chosen() === b.list));
+  /** The path of the section the opened book's chapters are read in. */
+  protected readonly path = computed(() => {
+    const book = this.chosen();
+    return book ? DUA_SECTIONS[book.source.code].path : '';
+  });
+
+  /** What that section calls the opened book in its addresses (`?list=`). */
+  protected readonly listed = computed(() => listOf(this.chosen()?.source.code ?? ''));
 
   /** The search in the texts. */
-  protected readonly search = injectBookSearch(() => 'KNOWLEDGE', () => KNOWLEDGE_BOOKS[this.chosen()] ?? null);
+  protected readonly search = injectBookSearch(() => null, () => libraryBook(this.list()));
 
-  /** The books to choose from, with what the search found in each. */
-  protected readonly options = computed<readonly BookOption[]>(() => [
-    { list: '', title: '', found: null },
-    ...this.books().map((b) => ({ list: b.list, title: `${b.book.source.title} — ${b.book.source.author}`, found: this.search.count(b.book.source.code) })),
-  ]);
+  /** What the visitor typed. */
+  protected readonly typed = computed(() => this.search.query().trim());
+
+  /** The shelves with their books: those that answer what is typed. */
+  protected readonly shelves = computed<readonly ShownShelf[]>(() => {
+    const [reading, ...others] = SHELVES.map((s) => this.shelf(s.title, s.books));
+    return [
+      { title: 'feature.f5', books: this.tafsirBooks() },
+      reading,
+      { title: 'hadith.tabCollections', books: this.hadithBooks() },
+      ...others,
+    ].filter((s) => s.books.length > 0);
+  });
+
+  /** The books begun: of the opened book its own, on the shelves the last ones read. */
+  protected readonly begun = computed(() => {
+    const opened = this.chosen()?.source.code;
+    return this.places
+      .recent()
+      .filter((p) => !opened || p.book === opened)
+      .flatMap((p) => {
+        const title = this.bookTitle(p);
+        return title ? [{ ...p, name: title, link: placeLink(p) }] : [];
+      })
+      .slice(0, RECENT);
+  });
 
   /** Starts with the address's search. */
   ngOnInit(): void {
     this.search.start(this.q());
-  }
-
-  /**
-   * Chooses the book shown and searched; the search stays.
-   *
-   * @param list its name in the address
-   */
-  protected choose(list: string): void {
-    void this.router.navigate([], { queryParams: { list: list || null }, queryParamsHandling: 'merge' });
   }
 
   /**
@@ -95,5 +185,88 @@ export class BooksComponent implements OnInit {
    */
   protected num(n: number): string {
     return localNumber(n, this.lang());
+  }
+
+  /**
+   * The title of a book begun.
+   *
+   * @param place the place in it
+   * @returns the title, or `null` when the backend has no such book
+   */
+  private bookTitle(place: PlacedBook): string | null {
+    const book = this.data.data()?.books.find((b) => b.source.code === place.book);
+    if (book) {
+      return `${book.source.title} — ${book.source.author}`;
+    }
+    const collection = this.collections.data()?.collections.find((c) => c.name === place.book);
+    return collection ? chosenTitle(collection.titleAr, collection.titleEn, this.lang()).text : null;
+  }
+
+  /**
+   * A shelf of books read chapter by chapter.
+   *
+   * @param title the text key of its subject
+   * @param books its books by their name in the address
+   * @returns those the backend has and that answer what is typed
+   */
+  private shelf(title: string, books: Readonly<Record<string, string>>): ShownShelf {
+    const typed = this.typed();
+    const held = this.data.data()?.books ?? [];
+    const shown = Object.entries(books).flatMap(([list, code]): ShelfBook[] => {
+      const book = held.find((b) => b.source.code === code);
+      const answer = book && typed ? bookAnswer(book, typed, this.search.count(code)) : null;
+      if (!book || (typed && !answer)) {
+        return [];
+      }
+      const { source } = book;
+      return [{ key: code, title: source.title, titleLang: 'ar', author: source.author, link: { path: ['books'], query: { list, q: typed || null } }, holds: 'books.nChapters', count: book.chapters.length, answer }];
+    });
+    return { title, books: title === HISN_SHELF ? [...shown, ...this.hisnBook()] : shown };
+  }
+
+  /**
+   * «حصن المسلم», which opens in its own section.
+   *
+   * @returns the book, or nothing when it is not read or does not answer what is typed
+   */
+  private hisnBook(): readonly ShelfBook[] {
+    const typed = this.typed();
+    const book = this.hisn.data();
+    if (!book) {
+      return [];
+    }
+    const parts = book.chapters.filter((c) => c.number > 0);
+    const chapters = parts.filter((c) => matchesSearch(`${c.title} ${c.number}`, typed)).length;
+    const texts = this.search.count(HISN) ?? 0;
+    if (typed && !chapters && !texts && !matchesSearch(`${book.source.title} ${book.source.author}`, typed)) {
+      return [];
+    }
+    return [{ key: HISN, title: book.source.title, titleLang: 'ar', author: book.source.author, link: { path: ['adhkar'], query: { q: typed || null } }, holds: 'books.nChapters', count: parts.length, answer: typed ? { chapters, texts } : null }];
+  }
+
+  /**
+   * The tafsirs, each opening at the ayah the visitor stopped at.
+   *
+   * @returns those whose name answers what is typed
+   */
+  private tafsirBooks(): readonly ShelfBook[] {
+    const at = this.reading.position();
+    return (this.tafsirs.data()?.tafsirs ?? [])
+      .filter((t) => matchesSearch(t.nameAr, this.typed()))
+      .map((t) => ({ key: `tafsir-${t.id}`, title: t.nameAr, titleLang: 'ar', author: null, link: { path: ['quran', at?.surah ?? 1], query: { ayah: at?.ayah ?? 1, tafsir: t.id } }, holds: null, count: 0, answer: null }));
+  }
+
+  /**
+   * The collections of hadith, in their source's order.
+   *
+   * @returns those whose title answers what is typed
+   */
+  private hadithBooks(): readonly ShelfBook[] {
+    return (this.collections.data()?.collections ?? [])
+      .filter((c) => matchesSearch(`${c.titleAr ?? ''} ${c.titleEn ?? ''}`, this.typed()))
+      .map((c) => {
+        const title = chosenTitle(c.titleAr, c.titleEn, this.lang());
+        return { key: `hadith-${c.name}`, title: title.text, titleLang: title.lang, author: c.edition?.author ?? null, link: { path: ['hadith', 'collections', c.name], query: {} }, holds: 'topics.nHadiths', count: c.hadithCount, answer: null };
+      });
   }
 }

@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, PLATFORM_ID, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, DOCUMENT, effect, inject, input, linkedSignal, PLATFORM_ID, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
@@ -13,6 +13,7 @@ import { DtoAdhkarQuran } from '@shared/schema/response/adhkar';
 import { DtoDuaChapter, DtoDuaItem, DuaBookCode } from '@shared/schema/response/dua';
 import { PlayerService } from '@shared/service/audio/player.service';
 import { RecitationChoice } from '@shared/service/audio/recitation-choice';
+import { BookPlaceService } from '@shared/service/book-place.service';
 import { DuaService } from '@shared/service/integration/dua/dua.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
 import { SettingsService } from '@shared/service/settings.service';
@@ -21,14 +22,21 @@ import { adhkarPlainText, hasTashkeel } from '@shared/utils/adhkar-text';
 import { localNumber, mushafNumber, reportLink } from '@shared/utils/quran-text';
 import { DUA_SECTIONS, DuaOrigin, isSaid, listedBook, listOf, originOf, shownItems } from './dua-items';
 
+/** How long the router may still put a page just opened at its top, in milliseconds. */
+const SETTLE = 60;
+
+/** The height the site's header covers, in pixels. */
+const HEADER = 120;
+
 /**
  * One chapter of the duas (F23), the ruqyah (F38), the Names of Allah (F39), a second book of adhkar (F12) or a book of the virtues (F29), as printed: its paragraphs and points as
  * text — those of the books that explain with a link to each of their ayahs in the reader — and every dua, ayah or dhikr in a card with its takhrij, copy, share and print. An ayah's card plays it in the reciter the visitor chose
  * and opens it in the reader; where the book states a count, a counter. The chapter of the duas has a search and a
  * filter: from the Quran, from the Sunnah (the author, 2026-11-20). In the adhkar every numbered hadith has its card, in «الكلم الطيب», «عمل اليوم والليلة», «الدعوات الكبير» and al-Tabarani's «الدعاء» every text.
+ * The page remembers on the device where the visitor stopped (F14) and opens there when the address asks for it.
  */
 @Component({
-  host: { class: 'design-page' },
+  host: { class: 'design-page', '(window:scroll)': 'onScroll()' },
   selector: 'tj-dua-chapter',
   imports: [
     TranslatePipe,
@@ -56,11 +64,19 @@ export class DuaChapterComponent {
   /** The book asked for in the address (`?list=`): of the Names, al-Qahtani's without it; or of the adhkar. */
   readonly list = input<string | undefined>();
 
+  /** The place of the text to open at (`?at=`), where the visitor stopped. */
+  readonly at = input<string | undefined>();
   /** The books. */
   private readonly duas = inject(DuaService);
 
   /** The interface language. */
   private readonly settings = inject(SettingsService);
+
+  /** Where the visitor stopped in the books. */
+  private readonly places = inject(BookPlaceService);
+
+  /** The page. */
+  private readonly document = inject(DOCUMENT);
 
   /** The one player. */
   private readonly player = inject(PlayerService);
@@ -153,6 +169,56 @@ export class DuaChapterComponent {
 
   /** The link that reports a mistake in this chapter. */
   protected readonly report = computed(() => reportLink(`${this.path()} ${this.keep().list ?? ''} ${this.number()}`.replace('  ', ' ')));
+
+  /** The wait before the place is kept, so scrolling keeps it at most twice a second and always its end; `null` without one. */
+  private keeping: ReturnType<typeof setTimeout> | null = null;
+
+  /** Opens at the text the address asks for once the chapter is drawn and the router has scrolled, and remembers the chapter. */
+  constructor() {
+    effect(() => {
+      const chapter = this.data.data();
+      const at = Number(this.at() ?? 0);
+      if (!this.browser || !chapter) {
+        return;
+      }
+      untracked(() => this.keepPlace(chapter, at || null));
+      if (at) {
+        setTimeout(() => this.document.querySelector(`[data-item="${at}"]`)?.scrollIntoView({ block: 'start' }), SETTLE);
+      }
+    });
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.keeping ?? undefined));
+  }
+
+  /** Remembers the text at the top of the screen, once the scrolling has gone on for a moment. */
+  protected onScroll(): void {
+    this.keeping ??= setTimeout(() => {
+      this.keeping = null;
+      this.keepTop();
+    }, 500);
+  }
+
+  /** Remembers the text at the top of the screen. */
+  private keepTop(): void {
+    const chapter = this.data.data();
+    if (!chapter) {
+      return;
+    }
+    const shown = Array.from(this.document.querySelectorAll<HTMLElement>('[data-item]'));
+    const top = shown.findIndex((el) => el.getBoundingClientRect().bottom > HEADER);
+    if (top >= 0) {
+      this.keepPlace(chapter, top === 0 ? null : Number(shown[top].dataset['item']));
+    }
+  }
+
+  /**
+   * Remembers a place in the book.
+   *
+   * @param chapter the chapter
+   * @param item the place of its text, or `null` at its beginning
+   */
+  private keepPlace(chapter: DtoDuaChapter, item: number | null): void {
+    this.places.keep(chapter.source.code, { chapter: chapter.number, title: chapter.title, item });
+  }
 
   /**
    * Whether an item gets a card.

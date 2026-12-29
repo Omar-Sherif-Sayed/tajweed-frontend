@@ -61,8 +61,8 @@ export class AyahActionsComponent {
   /** The ayah. */
   readonly ayah = input.required<DtoAyah>();
 
-  /** Whether the sheet opens on the tafsirs, for a link that promises them. */
-  readonly openTafsirs = input(false);
+  /** Whether the sheet opens on the tafsirs, for a link that promises them: a tafsir's id opens at that one, 0 on none. */
+  readonly openTafsirs = input(0);
 
   /** Emitted when the sheet is closed. */
   readonly closed = output<void>();
@@ -118,7 +118,7 @@ export class AyahActionsComponent {
   protected readonly repeat = signal(1);
 
   /** Whether the tafsirs are shown. */
-  protected readonly showTafsirs = linkedSignal(() => this.openTafsirs());
+  protected readonly showTafsirs = linkedSignal(() => this.openTafsirs() > 0);
 
   /** Whether the words are shown with their way to the dictionary. */
   protected readonly showWords = signal(false);
@@ -158,10 +158,12 @@ export class AyahActionsComponent {
   /** The heading of the tafsirs, once they are shown. */
   private readonly tafsirsTitle = viewChild<ElementRef<HTMLElement>>('tafsirsTitle');
 
-  /** They stand under everything else in the sheet: when they arrive, the sheet moves to them. */
+  /** They stand under everything else in the sheet: when they arrive, the sheet moves to them, or to the one asked for. */
   private readonly toTafsirs = afterRenderEffect(() => {
     if (this.tafsirs.data()) {
-      this.tafsirsTitle()?.nativeElement.scrollIntoView({ block: 'start' });
+      const title = this.tafsirsTitle()?.nativeElement;
+      const asked = title?.parentElement?.querySelector(`[data-tafsir="${this.openTafsirs()}"]`);
+      (asked ?? title)?.scrollIntoView({ block: 'start' });
     }
   });
 

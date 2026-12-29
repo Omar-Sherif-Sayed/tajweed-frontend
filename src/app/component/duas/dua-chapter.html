@@ -38,11 +38,11 @@
   <ol class="mt-4 space-y-4" [attr.aria-label]="c.title">
     @for (i of items(); track i.position) {
       @if (i.heading) {
-        <li><h2 class="design-section" lang="ar" dir="rtl">
+        <li [attr.data-item]="i.position"><h2 class="design-section" lang="ar" dir="rtl">
           <tj-adhkar-text [body]="i.body" [tashkeel]="shown()" size="base" />
         </h2></li>
       } @else if (!said(i)) {
-        <li class="flex gap-3" dir="rtl">
+        <li class="flex gap-3" [attr.data-item]="i.position" dir="rtl">
           @if (i.number !== null) {
             <span class="design-number shrink-0">{{ num(i.number) }}</span>
           }
@@ -58,7 +58,7 @@
           </div>
         </li>
       } @else {
-        <li data-print-card class="rounded-2xl border border-border bg-surface p-4 sm:p-6">
+        <li data-print-card [attr.data-item]="i.position" class="rounded-2xl border border-border bg-surface p-4 sm:p-6">
           <div class="mb-2 flex flex-wrap items-center gap-x-3 border-b border-border pb-1">
             @if (i.number !== null) {
               <span class="design-number">{{ num(i.number) }}</span>
