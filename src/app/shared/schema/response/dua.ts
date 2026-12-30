@@ -43,7 +43,8 @@ export type DuaBookCode =
   | 'HUSN_MUHADARA'
   | 'JABR_KHWARIZMI'
   | 'MANAZIR_HAYTHAM'
-  | 'NUZHAT_IDRISI';
+  | 'NUZHAT_IDRISI'
+  | 'BULDAN_YAQUT';
 
 /** What a book holds: the section it is shown in. */
 export type DuaBookKind = 'DUA' | 'RUQYAH' | 'NAMES' | 'ADHKAR' | 'VIRTUES' | 'KNOWLEDGE';

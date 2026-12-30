@@ -54,6 +54,7 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
   JABR_KHWARIZMI: { path: 'books', title: 'feature.f14' },
   MANAZIR_HAYTHAM: { path: 'books', title: 'feature.f14' },
   NUZHAT_IDRISI: { path: 'books', title: 'feature.f14' },
+  BULDAN_YAQUT: { path: 'books', title: 'feature.f14' },
 };
 
 /** The books that explain the Names beside the first one, by their name in the address (`?list=`), in the order they are shown. */
@@ -117,6 +118,7 @@ export const KNOWLEDGE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   jabr: 'JABR_KHWARIZMI',
   manazir: 'MANAZIR_HAYTHAM',
   nuzhat: 'NUZHAT_IDRISI',
+  buldan: 'BULDAN_YAQUT',
 };
 
 /** «حصن المسلم» in the backend's search. */

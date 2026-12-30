@@ -85,9 +85,11 @@ test('a station of the lands shows the maps of al-Idrisi, each opening its part 
   await expect(station.locator('tj-book-maps li')).toHaveCount(1);
   await station.locator('tj-book-maps a').click();
   await expect(page).toHaveURL(/\/ar\/books\/16\?list=nuzhat/);
-  // A part whose map is not known is a title only.
+  // A part whose map is not known is a title only; Yaqut's entries stand after it, the land first and then its towns.
   await page.goto('/ar/topics/lands/15');
-  await expect(station.locator('[data-scholars] li')).toHaveCount(1);
+  await expect(station.locator('[data-scholars] li')).toHaveCount(8);
+  await expect(station.locator('[data-scholars] h3').last()).toContainText('ياقوت');
+  await expect(station.locator('[data-scholars] li').nth(1)).toContainText('الأندلس');
   await expect(station.locator('tj-book-maps li')).toHaveCount(0);
 });
 
@@ -190,6 +192,10 @@ test('the Companions are found by a group and by a name, and the caliphs have th
   await page.goto('/ar/books/2?list=nuzhat');
   await expect(page.locator('[data-map] img')).toHaveCount(1);
   await expect.poll(() => page.locator('[data-map] img').evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  // Yaqut's dictionary of the lands, its chosen entries without a map.
+  await page.goto('/ar/books?list=buldan');
+  await expect(page.locator('[data-book=buldan] li')).toHaveCount(60);
+  await expect(page.locator('[data-maps]')).toHaveCount(0);
   // A passage that is not shown says so, in the visitor's language.
   await page.goto('/ar/books/19?list=nuzhat');
   await expect(page.locator('[data-hidden]').first()).toHaveText('[غير ظاهر لتعارضه مع سياسات الموقع]');
@@ -1030,7 +1036,7 @@ test('the books of the scholars: chosen, read, searched, and reached from the st
   await page.goto('/ar/books');
   // Eleven shelves: the tafsirs, the collections of hadith, and the books read by chapters.
   await expect(page.locator('[data-shelf]')).toHaveCount(11);
-  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(42);
+  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(43);
   await expect(page.locator('[data-shelf] a[href*="tafsir="]')).toHaveCount(7);
   await expect(page.locator('[data-begun]')).toHaveCount(0);
   await page.locator('[data-shelf] a[href*="list=tadhkira"]').click();
