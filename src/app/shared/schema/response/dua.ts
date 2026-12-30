@@ -25,7 +25,8 @@ export type DuaBookCode =
   | 'AHWAL_QUBUR'
   | 'SIRA_IBN_HISHAM'
   | 'ZAD_MAAD'
-  | 'QISAS_ANBIYA';
+  | 'QISAS_ANBIYA'
+  | 'TARIKH_KHULAFA';
 
 /** What a book holds: the section it is shown in. */
 export type DuaBookKind = 'DUA' | 'RUQYAH' | 'NAMES' | 'ADHKAR' | 'VIRTUES' | 'KNOWLEDGE';

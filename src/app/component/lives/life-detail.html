@@ -86,7 +86,7 @@
   }
   @if (d.chapters.length) {
     <section id="story">
-      <h2 class="design-heading">{{ (d.part === 'prophets' ? 'lives.story' : 'lives.inSeerah') | translate }}</h2>
+      <h2 class="design-heading">{{ storyHeading() | translate }}</h2>
       <tj-life-chapters [chapters]="d.chapters" />
     </section>
   }

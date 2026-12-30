@@ -122,6 +122,12 @@ test('the Companions are found by a group and by a name, and the caliphs have th
   await expect(people).toHaveCount(1);
   await page.goto('/ar/lives/caliphs');
   await expect(page.locator('tj-caliphs tj-hadith-card')).toHaveCount(2);
+  // Each of the four has his chapters of al-Suyuti's history, after those of the Seerah; one opens in the book.
+  await page.locator('tj-caliphs').getByRole('link', { name: 'أبو بكر الصديق' }).last().click();
+  await expect(page.locator('tj-life-chapters section').last()).toHaveAttribute('data-book', 'khulafa');
+  await expect(page.locator('[data-book=khulafa] li')).toHaveCount(34);
+  await page.locator('[data-book=khulafa] li a').first().click();
+  await expect(page).toHaveURL(/\/ar\/books\/11\?list=khulafa/);
   await page.goto('/ar/lives/scholars/ibnqayyim');
   await page.locator('[data-books] a').first().click();
   await expect(page).toHaveURL(/\/ar\/books\?list=/);
@@ -954,7 +960,7 @@ test('the books of the scholars: chosen, read, searched, and reached from the st
   await page.goto('/ar/books');
   // Nine shelves: the tafsirs, the collections of hadith, and the books read by chapters.
   await expect(page.locator('[data-shelf]')).toHaveCount(9);
-  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(24);
+  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(25);
   await expect(page.locator('[data-shelf] a[href*="tafsir="]')).toHaveCount(7);
   await expect(page.locator('[data-begun]')).toHaveCount(0);
   await page.locator('[data-shelf] a[href*="list=tadhkira"]').click();

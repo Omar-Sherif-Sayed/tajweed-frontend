@@ -36,6 +36,7 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
   SIRA_IBN_HISHAM: { path: 'books', title: 'feature.f14' },
   ZAD_MAAD: { path: 'books', title: 'feature.f14' },
   QISAS_ANBIYA: { path: 'books', title: 'feature.f14' },
+  TARIKH_KHULAFA: { path: 'books', title: 'feature.f14' },
 };
 
 /** The books that explain the Names beside the first one, by their name in the address (`?list=`), in the order they are shown. */
@@ -81,6 +82,7 @@ export const KNOWLEDGE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   hisham: 'SIRA_IBN_HISHAM',
   zad: 'ZAD_MAAD',
   qisas: 'QISAS_ANBIYA',
+  khulafa: 'TARIKH_KHULAFA',
 };
 
 /** «حصن المسلم» in the backend's search. */

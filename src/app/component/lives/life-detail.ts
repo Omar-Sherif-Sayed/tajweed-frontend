@@ -75,6 +75,9 @@ export class LifeDetailComponent {
   /** The author of the first book, whose ayahs are listed. */
   protected readonly author = computed(() => this.data.data()?.chapters[0]?.author ?? '');
 
+  /** What the chapters of the scholars' books are called: his story, the books of Seerah, or the scholars' books, as a Companion has chapters of history too. */
+  protected readonly storyHeading = computed(() => (this.part() === 'prophets' ? 'lives.story' : this.part() === 'companions' ? 'topics.scholars' : 'lives.inSeerah'));
+
   /** The dates, when the title does not already say all they say. */
   protected readonly dates = computed(() => {
     const life = this.data.data()?.life;

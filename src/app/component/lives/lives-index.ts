@@ -16,7 +16,7 @@ import { StageBarsComponent } from './stage-bars';
 const SCHOLARS = 14;
 
 /** The books of this section: where the visitor stopped in one of them is offered first. */
-const BOOKS = ['SIRA_IBN_HISHAM', 'ZAD_MAAD', 'QISAS_ANBIYA'];
+const BOOKS = ['SIRA_IBN_HISHAM', 'ZAD_MAAD', 'QISAS_ANBIYA', 'TARIKH_KHULAFA'];
 
 /** «السير»: its five parts in their order on one line, each with a drawing or the names it holds. */
 @Component({

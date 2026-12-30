@@ -637,7 +637,7 @@
     "f54": "Each topic is a path of stations: the ayahs and their tafsir first, then the hadiths from their books, then chapters of the scholars’ books, every text with its source.\nChoose a topic, then press [topics.start].\nA station shows [topics.one]; the button beside it shows all the texts.\nUnder [topics.where] touch a surah to read its ayahs.",
     "f20": "The prophets named in the Quran, and where each is named.\nPress a prophet’s name: his ayahs appear, then the hadiths, then his story from “Stories of the Prophets” by Ibn Kathir.\nIn [lives.kin], press the line between two names to read the ayah.",
     "f55": "The Prophet’s biography ﷺ, station by station, in the order of Ibn Hisham.\nPress [topics.start], or choose a station: its ayahs appear, then its hadiths, then its chapters in the books of Seerah.\nThe stations you opened are marked on your device only.",
-    "f22": "The four Rightly Guided Caliphs, and the years of their caliphate as in Sunan Abi Dawud.\nPress a name to read his hadiths and his account in the Seerah.",
+    "f22": "The four Rightly Guided Caliphs, and the years of their caliphate as in Sunan Abi Dawud.\nPress a name to read his hadiths, his account in the Seerah, and the chapters of his caliphate from al-Suyuti’s History of the Caliphs.",
     "f21": "What the books of hadith and Seerah say of each Companion.\nType a name in [lives.search], or choose a group.\nPress the name to read the chapters.",
     "f51": "The scholars of Islam in the order they died.\nPress a scholar’s name to see his books that are here, then a book to read it."
   },

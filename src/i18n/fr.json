@@ -637,7 +637,7 @@
     "f54": "Chaque thème est un chemin d’étapes : d’abord les versets et leur tafsir, puis les hadiths de leurs livres, puis des chapitres des livres des savants, chaque texte avec sa source.\nChoisissez un thème, puis appuyez sur [topics.start].\nL’étape montre [topics.one] ; le bouton voisin montre tous les textes.\nSous [topics.where], touchez une sourate pour lire ses versets.",
     "f20": "Les prophètes nommés dans le Coran, et où chacun est nommé.\nTouchez le nom d’un prophète : ses versets apparaissent, puis les hadiths, puis son récit tiré des « Histoires des prophètes » d’Ibn Kathir.\nDans [lives.kin], touchez la ligne entre deux noms pour lire le verset.",
     "f55": "La biographie du Prophète ﷺ, étape par étape, dans l’ordre d’Ibn Hicham.\nTouchez [topics.start] ou choisissez une étape : ses versets apparaissent, puis ses hadiths, puis ses chapitres dans les livres de la Sira.\nLes étapes ouvertes sont marquées sur votre appareil seulement.",
-    "f22": "Les quatre califes bien guidés et les années de leur califat selon Sunan Abi Dawud.\nTouchez un nom pour lire ses hadiths et son récit dans la Sira.",
+    "f22": "Les quatre califes bien guidés et les années de leur califat selon Sunan Abi Dawud.\nTouchez un nom pour lire ses hadiths, son récit dans la Sira et les chapitres de son califat dans l’Histoire des califes d’al-Suyuti.",
     "f21": "Ce que les livres de hadith et de la Sira disent de chaque Compagnon.\nÉcrivez un nom dans [lives.search] ou choisissez un groupe.\nTouchez le nom pour lire les chapitres.",
     "f51": "Les savants de l’islam selon l’année de leur mort.\nTouchez le nom d’un savant pour voir ses livres présents ici, puis un livre pour le lire."
   },
