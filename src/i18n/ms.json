@@ -543,7 +543,8 @@
   "books": {
     "searchAll": "Cari bab, atau perkataan dalam kitab",
     "nChapters": "Bab: {{n}}",
-    "nFound": "Tempat: {{n}}"
+    "nFound": "Tempat: {{n}}",
+    "biographies": "Biografi para ulama"
   },
   "text": {
     "tashkeel": "Baris (harakat)",
@@ -639,7 +640,7 @@
     "f55": "Sirah Nabi ﷺ, perhentian demi perhentian, mengikut susunan Ibnu Hisyam.\nTekan [topics.start] atau pilih perhentian: ayatnya muncul, kemudian hadisnya, kemudian babnya dalam kitab Sirah.\nPerhentian yang dibuka ditanda pada peranti anda sahaja.",
     "f22": "Empat Khulafa al-Rasyidin, dan tahun pemerintahan mereka menurut Sunan Abi Dawud.\nTekan satu nama untuk membaca hadis dan kisahnya dalam Sirah, serta bab-bab pemerintahannya daripada Tarikh al-Khulafa karya al-Suyuti.",
     "f21": "Apa yang disebut oleh kitab hadis dan Sirah tentang setiap sahabat.\nTulis nama dalam [lives.search] atau pilih kumpulan.\nTekan namanya untuk membaca bab-babnya.",
-    "f51": "Ulama Islam mengikut susunan wafat.\nTekan nama seorang ulama untuk melihat kitabnya yang ada di sini, kemudian kitab itu untuk membacanya."
+    "f51": "Para ulama Islam mengikut urutan wafat mereka.\nTekan nama seorang ulama untuk membaca riwayat hidupnya daripada kitab biografi yang ada di sini dan melihat kitabnya, kemudian tekan kitab untuk membacanya."
   },
   "study": {
     "noMeanings": "Kedua-dua kitab tidak menerangkan perkataan daripada ayat ini."
@@ -762,6 +763,7 @@
     "quoted": "Ayat yang dipetik oleh {{name}}",
     "allPlaces": "Semua tempat: {{n}}",
     "inSeerah": "Dalam kitab Sirah",
+    "inBiographies": "Riwayat hidupnya dalam kitab biografi",
     "columns": "Tinggi tiang ialah bilangan bab Ibnu Hisyam pada peringkat itu",
     "allChapters": "Semua bab peringkat ini: {{n}}",
     "search": "Cari nama",
@@ -789,6 +791,12 @@
       "fiqh-aqidah": "Fiqah dan akidah",
       "seerah-history": "Sirah dan sejarah",
       "readings": "Qiraat",
+      "medicine": "Perubatan",
+      "mathematics": "Matematik dan astronomi",
+      "optics-chemistry": "Optik dan kimia",
+      "philosophy": "Falsafah",
+      "geography": "Geografi dan pengembaraan",
+      "language": "Bahasa dan sastera",
       "later": "Ulama masa kini"
     }
   },

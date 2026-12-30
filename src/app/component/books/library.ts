@@ -20,6 +20,26 @@ export const SHELVES: readonly Shelf[] = [
   { title: 'feature.f38', books: { tibb: 'TIBB_NABAWI', ruqyah: 'RUQYAH_KITAB_SUNNAH' } },
   { title: 'topics.group.hereafter', books: { bath: 'BATH_NUSHUR', tadhkira: 'TADHKIRA', hadi: 'HADI_ARWAH', takhwif: 'TAKHWIF_NAR', ahwal: 'AHWAL_QUBUR' } },
   { title: 'sections.group.lives', books: { hisham: 'SIRA_IBN_HISHAM', zad: 'ZAD_MAAD', qisas: 'QISAS_ANBIYA', khulafa: 'TARIKH_KHULAFA' } },
+  {
+    title: 'books.biographies',
+    books: {
+      nadim: 'FIHRIST_NADIM',
+      siwan: 'SIWAN_HIKMA',
+      udaba: 'UDABA_YAQUT',
+      hukama: 'HUKAMA_QIFTI',
+      mujib: 'MUJIB_MARRAKUSHI',
+      uyun: 'UYUN_ANBA',
+      wafayat: 'WAFAYAT_AYAN',
+      siyar: 'SIYAR_NUBALA',
+      islam: 'TARIKH_ISLAM',
+      wafi: 'WAFI_SAFADI',
+      fawat: 'FAWAT_WAFAYAT',
+      ihata: 'IHATA_GHARNATA',
+      durar: 'DURAR_KAMINA',
+      inba: 'INBA_GHUMR',
+      daw: 'DAW_LAMI',
+    },
+  },
 ];
 
 /** The shelf that «حصن المسلم» stands on: it is read dhikr by dhikr in its own section. */

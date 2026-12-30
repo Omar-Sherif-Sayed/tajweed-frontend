@@ -128,6 +128,14 @@ test('the Companions are found by a group and by a name, and the caliphs have th
   await expect(page.locator('[data-book=khulafa] li')).toHaveCount(34);
   await page.locator('[data-book=khulafa] li a').first().click();
   await expect(page).toHaveURL(/\/ar\/books\/11\?list=khulafa/);
+  // A scholar of another science: his life in the books of biographies, and a book of his that is here.
+  await page.goto('/ar/lives/scholars');
+  await page.getByRole('button', { name: 'الطب', exact: true }).click();
+  await page.locator('[data-people] a', { hasText: 'ابن سينا' }).click();
+  await expect(page.getByRole('heading', { name: 'سيرته في كتب التراجم' })).toBeVisible();
+  await expect(page.locator('tj-life-chapters section')).toHaveCount(5);
+  await page.locator('[data-book=uyun] li a').first().click();
+  await expect(page).toHaveURL(/\/ar\/books\/4\?list=uyun/);
   await page.goto('/ar/lives/scholars/ibnqayyim');
   await page.locator('[data-books] a').first().click();
   await expect(page).toHaveURL(/\/ar\/books\?list=/);
@@ -959,8 +967,8 @@ test('the virtues are read and searched in five sources, one or all', { tag: '@c
 test('the books of the scholars: chosen, read, searched, and reached from the station of a subject', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/books');
   // Nine shelves: the tafsirs, the collections of hadith, and the books read by chapters.
-  await expect(page.locator('[data-shelf]')).toHaveCount(9);
-  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(25);
+  await expect(page.locator('[data-shelf]')).toHaveCount(10);
+  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(40);
   await expect(page.locator('[data-shelf] a[href*="tafsir="]')).toHaveCount(7);
   await expect(page.locator('[data-begun]')).toHaveCount(0);
   await page.locator('[data-shelf] a[href*="list=tadhkira"]').click();

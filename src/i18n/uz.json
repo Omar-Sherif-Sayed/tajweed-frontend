@@ -543,7 +543,8 @@
   "books": {
     "searchAll": "Bob yoki kitoblardagi soʻzni qidiring",
     "nChapters": "Boblar: {{n}}",
-    "nFound": "Joylar: {{n}}"
+    "nFound": "Joylar: {{n}}",
+    "biographies": "Olimlar tarjimai holi"
   },
   "text": {
     "tashkeel": "Harakatlar",
@@ -639,7 +640,7 @@
     "f55": "Payg‘ambarimiz ﷺ siyrati, bekatma-bekat, Ibn Hishom tartibida.\n[topics.start] tugmasini bosing yoki bekat tanlang: avval oyatlari, keyin hadislari, keyin siyrat kitoblaridagi boblari chiqadi.\nOchilgan bekatlar faqat qurilmangizda belgilanadi.",
     "f22": "To‘rt Roshid xalifa va Sunani Abu Dovuddagi xalifalik yillari.\nHadislari, siyratdagi xabari va Suyutiyning «Tarix al-xulafo» kitobidan xalifaligi boblarini o‘qish uchun ismni bosing.",
     "f21": "Hadis va siyrat kitoblarida har bir sahoba haqida kelganlari.\nIsmni [lives.search] maydoniga yozing yoki guruhni tanlang.\nBoblarni o‘qish uchun ismni bosing.",
-    "f51": "Islom olimlari vafoti tartibida.\nOlim nomini bosib, shu yerdagi kitoblarini ko‘ring, keyin o‘qish uchun kitobni bosing."
+    "f51": "Islom olimlari vafot etgan tartibida.\nOlimning ismini bosing: bu yerdagi tarjimai hol kitoblaridan hayotini o‘qing va kitoblarini ko‘ring, so‘ng o‘qish uchun kitobni bosing."
   },
   "study": {
     "noMeanings": "Ikkala kitobda ham bu oyatning biror soʻzi izohlanmagan."
@@ -762,6 +763,7 @@
     "quoted": "{{name}} keltirgan oyatlar",
     "allPlaces": "Barcha joylar: {{n}}",
     "inSeerah": "Siyrat kitoblarida",
+    "inBiographies": "Tarjimai hol kitoblarida uning hayoti",
     "columns": "Ustun balandligi — bosqichdagi Ibn Hishom boblari soni",
     "allChapters": "Bosqichning barcha boblari: {{n}}",
     "search": "Ismni qidiring",
@@ -789,6 +791,12 @@
       "fiqh-aqidah": "Fiqh va aqida",
       "seerah-history": "Siyrat va tarix",
       "readings": "Qiroatlar",
+      "medicine": "Tibbiyot",
+      "mathematics": "Matematika va astronomiya",
+      "optics-chemistry": "Optika va kimyo",
+      "philosophy": "Falsafa",
+      "geography": "Geografiya va sayohatlar",
+      "language": "Til va adabiyot",
       "later": "Zamonaviy olimlar"
     }
   },

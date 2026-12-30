@@ -37,6 +37,21 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
   ZAD_MAAD: { path: 'books', title: 'feature.f14' },
   QISAS_ANBIYA: { path: 'books', title: 'feature.f14' },
   TARIKH_KHULAFA: { path: 'books', title: 'feature.f14' },
+  FIHRIST_NADIM: { path: 'books', title: 'feature.f14' },
+  SIWAN_HIKMA: { path: 'books', title: 'feature.f14' },
+  UDABA_YAQUT: { path: 'books', title: 'feature.f14' },
+  HUKAMA_QIFTI: { path: 'books', title: 'feature.f14' },
+  MUJIB_MARRAKUSHI: { path: 'books', title: 'feature.f14' },
+  UYUN_ANBA: { path: 'books', title: 'feature.f14' },
+  WAFAYAT_AYAN: { path: 'books', title: 'feature.f14' },
+  SIYAR_NUBALA: { path: 'books', title: 'feature.f14' },
+  TARIKH_ISLAM: { path: 'books', title: 'feature.f14' },
+  WAFI_SAFADI: { path: 'books', title: 'feature.f14' },
+  FAWAT_WAFAYAT: { path: 'books', title: 'feature.f14' },
+  IHATA_GHARNATA: { path: 'books', title: 'feature.f14' },
+  DURAR_KAMINA: { path: 'books', title: 'feature.f14' },
+  INBA_GHUMR: { path: 'books', title: 'feature.f14' },
+  DAW_LAMI: { path: 'books', title: 'feature.f14' },
 };
 
 /** The books that explain the Names beside the first one, by their name in the address (`?list=`), in the order they are shown. */
@@ -72,7 +87,7 @@ export const VIRTUE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   tibyan: 'TIBYAN_NAWAWI',
 };
 
-/** The books of knowledge (F14), by their name in the address (`?list=`): those of the hereafter, then those of the Lives, each by the years their authors died in. */
+/** The books of knowledge (F14), by their name in the address (`?list=`): those of the hereafter, those of the Lives, then the biographies of the scholars, each by the years their authors died in. */
 export const KNOWLEDGE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   bath: 'BATH_NUSHUR',
   tadhkira: 'TADHKIRA',
@@ -83,6 +98,21 @@ export const KNOWLEDGE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   zad: 'ZAD_MAAD',
   qisas: 'QISAS_ANBIYA',
   khulafa: 'TARIKH_KHULAFA',
+  nadim: 'FIHRIST_NADIM',
+  siwan: 'SIWAN_HIKMA',
+  udaba: 'UDABA_YAQUT',
+  hukama: 'HUKAMA_QIFTI',
+  mujib: 'MUJIB_MARRAKUSHI',
+  uyun: 'UYUN_ANBA',
+  wafayat: 'WAFAYAT_AYAN',
+  siyar: 'SIYAR_NUBALA',
+  islam: 'TARIKH_ISLAM',
+  wafi: 'WAFI_SAFADI',
+  fawat: 'FAWAT_WAFAYAT',
+  ihata: 'IHATA_GHARNATA',
+  durar: 'DURAR_KAMINA',
+  inba: 'INBA_GHUMR',
+  daw: 'DAW_LAMI',
 };
 
 /** «حصن المسلم» in the backend's search. */

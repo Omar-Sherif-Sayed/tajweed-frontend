@@ -26,7 +26,22 @@ export type DuaBookCode =
   | 'SIRA_IBN_HISHAM'
   | 'ZAD_MAAD'
   | 'QISAS_ANBIYA'
-  | 'TARIKH_KHULAFA';
+  | 'TARIKH_KHULAFA'
+  | 'FIHRIST_NADIM'
+  | 'SIWAN_HIKMA'
+  | 'UDABA_YAQUT'
+  | 'HUKAMA_QIFTI'
+  | 'MUJIB_MARRAKUSHI'
+  | 'UYUN_ANBA'
+  | 'WAFAYAT_AYAN'
+  | 'SIYAR_NUBALA'
+  | 'TARIKH_ISLAM'
+  | 'WAFI_SAFADI'
+  | 'FAWAT_WAFAYAT'
+  | 'IHATA_GHARNATA'
+  | 'DURAR_KAMINA'
+  | 'INBA_GHUMR'
+  | 'DAW_LAMI';
 
 /** What a book holds: the section it is shown in. */
 export type DuaBookKind = 'DUA' | 'RUQYAH' | 'NAMES' | 'ADHKAR' | 'VIRTUES' | 'KNOWLEDGE';

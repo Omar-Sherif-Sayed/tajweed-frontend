@@ -543,7 +543,8 @@
   "books": {
     "searchAll": "Bölüm veya kitaplarda bir kelime arayın",
     "nChapters": "Bölümler: {{n}}",
-    "nFound": "Yerler: {{n}}"
+    "nFound": "Yerler: {{n}}",
+    "biographies": "Âlimlerin biyografileri"
   },
   "text": {
     "tashkeel": "Harekeler",
@@ -639,7 +640,7 @@
     "f55": "Peygamber’in ﷺ hayatı, durak durak, İbn Hişâm’ın sırasıyla.\n[topics.start] düğmesine dokun veya bir durak seç: ayetleri, sonra hadisleri, sonra siyer kitaplarındaki bölümleri gelir.\nAçtığın duraklar yalnız senin cihazında işaretlenir.",
     "f22": "Dört Râşid Halife ve Sünen-i Ebû Dâvûd’a göre hilafet yılları.\nHadislerini, siyerdeki haberini ve Süyûtî’nin Târîhu’l-Hulefâ’sından hilafetinin bölümlerini okumak için bir isme dokun.",
     "f21": "Hadis ve siyer kitaplarının her sahabi hakkında söyledikleri.\n[lives.search] alanına isim yaz veya bir grup seç.\nBölümleri okumak için isme dokun.",
-    "f51": "İslam âlimleri, vefat sırasıyla.\nBurada bulunan kitaplarını görmek için bir âlimin adına, okumak için kitaba dokun."
+    "f51": "İslam âlimleri vefat sırasına göre.\nBir âlimin adına bas: burada bulunan biyografi kitaplarından hayatını oku ve kitaplarını gör, sonra okumak için kitaba bas."
   },
   "study": {
     "noMeanings": "İki kitapta da bu ayetin bir kelimesi açıklanmıyor."
@@ -762,6 +763,7 @@
     "quoted": "{{name}} tarafından zikredilen ayetler",
     "allPlaces": "Bütün yerler: {{n}}",
     "inSeerah": "Siyer kitaplarında",
+    "inBiographies": "Biyografi kitaplarında hayatı",
     "columns": "Sütunun yüksekliği, dönemdeki İbn Hişâm bölümlerinin sayısıdır",
     "allChapters": "Dönemin bütün bölümleri: {{n}}",
     "search": "İsim ara",
@@ -789,6 +791,12 @@
       "fiqh-aqidah": "Fıkıh ve akide",
       "seerah-history": "Siyer ve tarih",
       "readings": "Kıraatler",
+      "medicine": "Tıp",
+      "mathematics": "Matematik ve astronomi",
+      "optics-chemistry": "Optik ve kimya",
+      "philosophy": "Felsefe",
+      "geography": "Coğrafya ve seyahatler",
+      "language": "Dil ve edebiyat",
       "later": "Yakın dönem âlimleri"
     }
   },

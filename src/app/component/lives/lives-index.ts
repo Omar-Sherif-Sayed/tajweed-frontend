@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
-import { placeLink } from '@component/books/library';
+import { placeLink, SHELVES } from '@component/books/library';
 import { DtoLifePart, LifePartName } from '@shared/schema/response/life';
 import { BookPlaceService } from '@shared/service/book-place.service';
 import { LifeService } from '@shared/service/integration/life/life.service';
@@ -16,7 +16,7 @@ import { StageBarsComponent } from './stage-bars';
 const SCHOLARS = 14;
 
 /** The books of this section: where the visitor stopped in one of them is offered first. */
-const BOOKS = ['SIRA_IBN_HISHAM', 'ZAD_MAAD', 'QISAS_ANBIYA', 'TARIKH_KHULAFA'];
+const BOOKS = ['SIRA_IBN_HISHAM', 'ZAD_MAAD', 'QISAS_ANBIYA', 'TARIKH_KHULAFA', ...Object.values(SHELVES.find((s) => s.title === 'books.biographies')!.books)];
 
 /** «السير»: its five parts in their order on one line, each with a drawing or the names it holds. */
 @Component({

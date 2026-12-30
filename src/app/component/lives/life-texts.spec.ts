@@ -20,6 +20,7 @@ describe('the texts of the Lives', () => {
     expect(honorific('companions', 'عبد الله بن مسعود')).toBe('رضي الله عنه');
     expect(honorific('companions', 'عبد الله بن عمر')).toBe('رضي الله عنهما');
     expect(honorific('scholars', 'النووي')).toBe('رحمه الله');
+    expect(honorific('scholars', 'بنو موسى')).toBe('رحمهم الله');
     expect(honorific('seerah', 'TEST')).toBe('');
   });
 

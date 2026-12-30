@@ -543,7 +543,8 @@
   "books": {
     "searchAll": "Buscar un capítulo o una palabra en los libros",
     "nChapters": "Capítulos: {{n}}",
-    "nFound": "Pasajes: {{n}}"
+    "nFound": "Pasajes: {{n}}",
+    "biographies": "Biografías de los sabios"
   },
   "text": {
     "tashkeel": "Vocales (tashkil)",
@@ -639,7 +640,7 @@
     "f55": "La biografía del Profeta ﷺ, estación por estación, en el orden de Ibn Hisham.\nPulsa [topics.start] o elige una estación: aparecen sus aleyas, luego sus hadices y luego sus capítulos en los libros de la Sira.\nLas estaciones que abriste se marcan solo en tu dispositivo.",
     "f22": "Los cuatro califas bien guiados y los años de su califato según Sunan Abi Dawud.\nPulsa un nombre para leer sus hadices, su relato en la Sira y los capítulos de su califato en la Historia de los califas de al-Suyuti.",
     "f21": "Lo que dicen de cada Compañero los libros de hadiz y de la Sira.\nEscribe un nombre en [lives.search] o elige un grupo.\nPulsa el nombre para leer los capítulos.",
-    "f51": "Los sabios del islam por el año de su muerte.\nPulsa el nombre de un sabio para ver sus libros que están aquí, y luego un libro para leerlo."
+    "f51": "Los sabios del islam por orden de su muerte.\nPulsa el nombre de un sabio para leer su vida en los libros de biografías que hay aquí y ver sus libros, y luego un libro para leerlo."
   },
   "study": {
     "noMeanings": "Ninguno de los dos libros explica una palabra de esta aleya."
@@ -762,6 +763,7 @@
     "quoted": "Las aleyas que cita {{name}}",
     "allPlaces": "Todos los lugares: {{n}}",
     "inSeerah": "En los libros de la Sira",
+    "inBiographies": "Su vida en los libros de biografías",
     "columns": "La altura de la columna es el número de capítulos de Ibn Hisham en la etapa",
     "allChapters": "Todos los capítulos de la etapa: {{n}}",
     "search": "Busca un nombre",
@@ -789,6 +791,12 @@
       "fiqh-aqidah": "Fiqh y credo",
       "seerah-history": "Sira e historia",
       "readings": "Las lecturas",
+      "medicine": "Medicina",
+      "mathematics": "Matemáticas y astronomía",
+      "optics-chemistry": "Óptica y química",
+      "philosophy": "Filosofía",
+      "geography": "Geografía y viajes",
+      "language": "Lengua y literatura",
       "later": "Sabios recientes"
     }
   },

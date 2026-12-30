@@ -543,7 +543,8 @@
   "books": {
     "searchAll": "Search for a chapter, or a word in the books",
     "nChapters": "Chapters: {{n}}",
-    "nFound": "Passages: {{n}}"
+    "nFound": "Passages: {{n}}",
+    "biographies": "Biographies of the scholars"
   },
   "text": {
     "tashkeel": "Tashkeel",
@@ -639,7 +640,7 @@
     "f55": "The Prophet’s biography ﷺ, station by station, in the order of Ibn Hisham.\nPress [topics.start], or choose a station: its ayahs appear, then its hadiths, then its chapters in the books of Seerah.\nThe stations you opened are marked on your device only.",
     "f22": "The four Rightly Guided Caliphs, and the years of their caliphate as in Sunan Abi Dawud.\nPress a name to read his hadiths, his account in the Seerah, and the chapters of his caliphate from al-Suyuti’s History of the Caliphs.",
     "f21": "What the books of hadith and Seerah say of each Companion.\nType a name in [lives.search], or choose a group.\nPress the name to read the chapters.",
-    "f51": "The scholars of Islam in the order they died.\nPress a scholar’s name to see his books that are here, then a book to read it."
+    "f51": "The scholars of Islam in the order they died.\nPress a scholar’s name to read his life in the books of biographies that are here and to see his books, then a book to read it."
   },
   "study": {
     "noMeanings": "Neither book explains a word of this ayah."
@@ -762,6 +763,7 @@
     "quoted": "The ayahs quoted by {{name}}",
     "allPlaces": "All the places: {{n}}",
     "inSeerah": "In the books of Seerah",
+    "inBiographies": "His life in the books of biographies",
     "columns": "A column’s height is the number of Ibn Hisham’s chapters in the stage",
     "allChapters": "All the chapters of the stage: {{n}}",
     "search": "Search for a name",
@@ -789,6 +791,12 @@
       "fiqh-aqidah": "Fiqh and creed",
       "seerah-history": "Seerah and history",
       "readings": "The readings",
+      "medicine": "Medicine",
+      "mathematics": "Mathematics and astronomy",
+      "optics-chemistry": "Optics and chemistry",
+      "philosophy": "Philosophy",
+      "geography": "Geography and travels",
+      "language": "Language and literature",
       "later": "Recent scholars"
     }
   },

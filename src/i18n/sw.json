@@ -543,7 +543,8 @@
   "books": {
     "searchAll": "Tafuta mlango, au neno katika vitabu",
     "nChapters": "Milango: {{n}}",
-    "nFound": "Mahali: {{n}}"
+    "nFound": "Mahali: {{n}}",
+    "biographies": "Wasifu wa wanazuoni"
   },
   "text": {
     "tashkeel": "Irabu (tashkil)",
@@ -639,7 +640,7 @@
     "f55": "Sira ya Mtume ﷺ, kituo kwa kituo, kwa mpangilio wa Ibn Hisham.\nBonyeza [topics.start] au chagua kituo: zinatokea aya zake, kisha hadithi zake, kisha milango yake katika vitabu vya Sira.\nVituo ulivyofungua vinawekwa alama kwenye kifaa chako tu.",
     "f22": "Makhalifa wanne waongofu, na miaka ya ukhalifa wao kama ilivyo katika Sunan Abi Dawud.\nBonyeza jina kusoma hadithi zake, habari zake katika Sira, na milango ya ukhalifa wake kutoka Tarikh al-Khulafa cha as-Suyuti.",
     "f21": "Yaliyokuja kuhusu kila Sahaba katika vitabu vya hadithi na Sira.\nAndika jina katika [lives.search] au chagua kundi.\nBonyeza jina kusoma milango.",
-    "f51": "Wanazuoni wa Uislamu kwa mpangilio wa kufariki kwao.\nBonyeza jina la mwanazuoni kuona vitabu vyake vilivyopo hapa, kisha kitabu kukisoma."
+    "f51": "Wanazuoni wa Uislamu kwa mpangilio wa kufariki kwao.\nBonyeza jina la mwanazuoni usome maisha yake katika vitabu vya wasifu vilivyopo hapa na uone vitabu vyake, kisha bonyeza kitabu ukisome."
   },
   "study": {
     "noMeanings": "Hakuna kati ya vitabu viwili kinachoeleza neno la aya hii."
@@ -762,6 +763,7 @@
     "quoted": "Aya alizozitaja {{name}}",
     "allPlaces": "Mahali pote: {{n}}",
     "inSeerah": "Katika vitabu vya Sira",
+    "inBiographies": "Maisha yake katika vitabu vya wasifu",
     "columns": "Urefu wa nguzo ni idadi ya milango ya Ibn Hisham katika hatua hiyo",
     "allChapters": "Milango yote ya hatua: {{n}}",
     "search": "Tafuta jina",
@@ -789,6 +791,12 @@
       "fiqh-aqidah": "Fiqhi na itikadi",
       "seerah-history": "Sira na historia",
       "readings": "Visomo",
+      "medicine": "Tiba",
+      "mathematics": "Hisabati na falaki",
+      "optics-chemistry": "Elimu ya mwanga na kemia",
+      "philosophy": "Falsafa",
+      "geography": "Jiografia na safari",
+      "language": "Lugha na fasihi",
       "later": "Wanazuoni wa karibuni"
     }
   },

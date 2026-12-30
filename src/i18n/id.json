@@ -543,7 +543,8 @@
   "books": {
     "searchAll": "Cari bab, atau kata dalam kitab",
     "nChapters": "Bab: {{n}}",
-    "nFound": "Tempat: {{n}}"
+    "nFound": "Tempat: {{n}}",
+    "biographies": "Biografi para ulama"
   },
   "text": {
     "tashkeel": "Harakat",
@@ -639,7 +640,7 @@
     "f55": "Sirah Nabi ﷺ, perhentian demi perhentian, menurut urutan Ibnu Hisyam.\nTekan [topics.start] atau pilih perhentian: muncul ayatnya, lalu hadisnya, lalu babnya dalam kitab Sirah.\nPerhentian yang sudah dibuka ditandai di perangkat Anda saja.",
     "f22": "Empat Khulafaur Rasyidin, dan tahun kekhalifahan mereka menurut Sunan Abi Dawud.\nTekan sebuah nama untuk membaca hadis dan kisahnya dalam Sirah, serta bab-bab kekhalifahannya dari Tarikh al-Khulafa karya as-Suyuthi.",
     "f21": "Apa yang disebut kitab hadis dan Sirah tentang setiap sahabat.\nTulis nama di [lives.search] atau pilih kelompok.\nTekan namanya untuk membaca bab-babnya.",
-    "f51": "Ulama Islam menurut urutan wafat.\nTekan nama seorang ulama untuk melihat kitabnya yang ada di sini, lalu kitabnya untuk membacanya."
+    "f51": "Para ulama Islam menurut urutan wafatnya.\nTekan nama seorang ulama untuk membaca riwayat hidupnya dari kitab biografi yang ada di sini dan melihat kitabnya, lalu tekan kitab untuk membacanya."
   },
   "study": {
     "noMeanings": "Kedua kitab tidak menjelaskan kata dari ayat ini."
@@ -762,6 +763,7 @@
     "quoted": "Ayat yang dikutip {{name}}",
     "allPlaces": "Semua tempat: {{n}}",
     "inSeerah": "Dalam kitab Sirah",
+    "inBiographies": "Riwayat hidupnya dalam kitab biografi",
     "columns": "Tinggi batang adalah jumlah bab Ibnu Hisyam pada tahap itu",
     "allChapters": "Semua bab tahap ini: {{n}}",
     "search": "Cari nama",
@@ -789,6 +791,12 @@
       "fiqh-aqidah": "Fikih dan akidah",
       "seerah-history": "Sirah dan sejarah",
       "readings": "Qiraat",
+      "medicine": "Kedokteran",
+      "mathematics": "Matematika dan astronomi",
+      "optics-chemistry": "Optika dan kimia",
+      "philosophy": "Filsafat",
+      "geography": "Geografi dan perjalanan",
+      "language": "Bahasa dan sastra",
       "later": "Ulama masa kini"
     }
   },

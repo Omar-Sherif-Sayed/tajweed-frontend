@@ -543,7 +543,8 @@
   "books": {
     "searchAll": "Nemo babi, ko kalma a cikin littattafai",
     "nChapters": "Babi: {{n}}",
-    "nFound": "Wurare: {{n}}"
+    "nFound": "Wurare: {{n}}",
+    "biographies": "Tarihin malamai"
   },
   "text": {
     "tashkeel": "Wasula (tashkil)",
@@ -639,7 +640,7 @@
     "f55": "Sirar Annabi ﷺ, tasha bayan tasha, bisa tsarin Ibn Hisham.\nDanna [topics.start] ko ka zaɓi tasha: ayoyinta za su bayyana, sannan hadisanta, sannan babukanta a littattafan Sira.\nTashoshin da ka buɗe ana yi musu alama a na’urarka kawai.",
     "f22": "Halifofi huɗu shiryayyu, da shekarun halifancinsu kamar yadda yake a Sunan Abi Dawud.\nDanna suna don karanta hadisansa, labarinsa a Sira, da babukan halifancinsa daga Tarikh al-Khulafa na al-Suyuti.",
     "f21": "Abin da ya zo game da kowane Sahabi a littattafan hadisi da Sira.\nRubuta suna a [lives.search] ko ka zaɓi rukuni.\nDanna sunan don karanta babukan.",
-    "f51": "Malaman Musulunci bisa tsarin rasuwarsu.\nDanna sunan malami don ganin littattafansa da ke nan, sannan littafin don karanta shi."
+    "f51": "Malaman Musulunci bisa jerin rasuwarsu.\nDanna sunan malami ka karanta rayuwarsa daga littattafan tarihin malamai da ke nan, ka kuma ga littattafansa, sannan ka danna littafi don karanta shi."
   },
   "study": {
     "noMeanings": "Babu ɗaya daga cikin littattafan biyu da ya bayyana wata kalma ta wannan aya."
@@ -762,6 +763,7 @@
     "quoted": "Ayoyin da {{name}} ya kawo",
     "allPlaces": "Duk wurare: {{n}}",
     "inSeerah": "A littattafan Sira",
+    "inBiographies": "Rayuwarsa a littattafan tarihin malamai",
     "columns": "Tsayin ginshiƙi shi ne yawan babukan Ibn Hisham a matakin",
     "allChapters": "Duk babukan matakin: {{n}}",
     "search": "Nemi suna",
@@ -789,6 +791,12 @@
       "fiqh-aqidah": "Fiƙihu da aƙida",
       "seerah-history": "Sira da tarihi",
       "readings": "Ƙira’o’i",
+      "medicine": "Likitanci",
+      "mathematics": "Lissafi da ilimin taurari",
+      "optics-chemistry": "Ilimin haske da kimiyya",
+      "philosophy": "Falsafa",
+      "geography": "Labarin ƙasa da tafiye-tafiye",
+      "language": "Harshe da adabi",
       "later": "Malaman zamani"
     }
   },

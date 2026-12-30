@@ -543,7 +543,8 @@
   "books": {
     "searchAll": "Cerca un capitolo o una parola nei libri",
     "nChapters": "Capitoli: {{n}}",
-    "nFound": "Passi: {{n}}"
+    "nFound": "Passi: {{n}}",
+    "biographies": "Biografie dei sapienti"
   },
   "text": {
     "tashkeel": "Vocali (tashkil)",
@@ -639,7 +640,7 @@
     "f55": "La biografia del Profeta ﷺ, tappa per tappa, nell’ordine di Ibn Hisham.\nPremi [topics.start] o scegli una tappa: compaiono i suoi versetti, poi i suoi hadith, poi i suoi capitoli nei libri della Sira.\nLe tappe aperte sono segnate solo sul tuo dispositivo.",
     "f22": "I quattro califfi ben guidati e gli anni del loro califfato secondo Sunan Abi Dawud.\nPremi un nome per leggere i suoi hadith, il suo racconto nella Sira e i capitoli sul suo califfato dalla Storia dei califfi di al-Suyuti.",
     "f21": "Ciò che i libri di hadith e della Sira dicono di ogni Compagno.\nScrivi un nome in [lives.search] o scegli un gruppo.\nPremi il nome per leggere i capitoli.",
-    "f51": "I sapienti dell’Islam secondo l’anno di morte.\nPremi il nome di un sapiente per vedere i suoi libri presenti qui, poi un libro per leggerlo."
+    "f51": "I sapienti dell’Islam in ordine di morte.\nPremi il nome di un sapiente per leggere la sua vita nei libri di biografie presenti qui e vedere i suoi libri, poi un libro per leggerlo."
   },
   "study": {
     "noMeanings": "Nessuno dei due libri spiega una parola di questo versetto."
@@ -762,6 +763,7 @@
     "quoted": "I versetti citati da {{name}}",
     "allPlaces": "Tutti i passi: {{n}}",
     "inSeerah": "Nei libri della Sira",
+    "inBiographies": "La sua vita nei libri di biografie",
     "columns": "L’altezza della colonna è il numero dei capitoli di Ibn Hisham nella tappa",
     "allChapters": "Tutti i capitoli della tappa: {{n}}",
     "search": "Cerca un nome",
@@ -789,6 +791,12 @@
       "fiqh-aqidah": "Fiqh e credo",
       "seerah-history": "Sira e storia",
       "readings": "Le letture",
+      "medicine": "Medicina",
+      "mathematics": "Matematica e astronomia",
+      "optics-chemistry": "Ottica e chimica",
+      "philosophy": "Filosofia",
+      "geography": "Geografia e viaggi",
+      "language": "Lingua e letteratura",
       "later": "Sapienti recenti"
     }
   },

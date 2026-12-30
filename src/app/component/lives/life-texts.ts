@@ -38,7 +38,7 @@ export function honorific(part: LifePartName, name: string): string {
     case 'companions':
       return begins(TWO) ? 'رضي الله عنهما' : begins(WOMEN) ? 'رضي الله عنها' : 'رضي الله عنه';
     case 'scholars':
-      return 'رحمه الله';
+      return name.startsWith('بنو ') ? 'رحمهم الله' : 'رحمه الله';
     default:
       return '';
   }

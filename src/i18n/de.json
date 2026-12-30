@@ -543,7 +543,8 @@
   "books": {
     "searchAll": "Ein Kapitel oder ein Wort in den Büchern suchen",
     "nChapters": "Kapitel: {{n}}",
-    "nFound": "Stellen: {{n}}"
+    "nFound": "Stellen: {{n}}",
+    "biographies": "Biographien der Gelehrten"
   },
   "text": {
     "tashkeel": "Vokalzeichen",
@@ -639,7 +640,7 @@
     "f55": "Das Leben des Propheten ﷺ, Station für Station, in der Reihenfolge von Ibn Hischam.\nTippe auf [topics.start] oder wähle eine Station: Es erscheinen ihre Verse, dann ihre Hadithe, dann ihre Kapitel in den Büchern der Sira.\nGeöffnete Stationen werden nur auf deinem Gerät markiert.",
     "f22": "Die vier rechtgeleiteten Kalifen und die Jahre ihres Kalifats nach Sunan Abi Dawud.\nTippe auf einen Namen, um seine Hadithe, seinen Bericht in der Sira und die Kapitel über sein Kalifat aus as-Suyutis Geschichte der Kalifen zu lesen.",
     "f21": "Was die Bücher des Hadith und der Sira über jeden Gefährten sagen.\nSchreibe einen Namen in [lives.search] oder wähle eine Gruppe.\nTippe auf den Namen, um die Kapitel zu lesen.",
-    "f51": "Die Gelehrten des Islam nach ihrem Todesjahr.\nTippe auf den Namen eines Gelehrten, um seine Bücher zu sehen, die es hier gibt, dann auf ein Buch, um es zu lesen."
+    "f51": "Die Gelehrten des Islam in der Reihenfolge ihres Todes.\nTippe auf den Namen eines Gelehrten, um sein Leben in den hier vorhandenen biographischen Werken zu lesen und seine Bücher zu sehen, dann auf ein Buch, um es zu lesen."
   },
   "study": {
     "noMeanings": "Keines der beiden Bücher erklärt ein Wort dieses Verses."
@@ -762,6 +763,7 @@
     "quoted": "Die Verse, die {{name}} anführt",
     "allPlaces": "Alle Stellen: {{n}}",
     "inSeerah": "In den Büchern der Sira",
+    "inBiographies": "Sein Leben in den biographischen Werken",
     "columns": "Die Höhe der Säule ist die Zahl der Kapitel von Ibn Hischam in diesem Abschnitt",
     "allChapters": "Alle Kapitel des Abschnitts: {{n}}",
     "search": "Nach einem Namen suchen",
@@ -789,6 +791,12 @@
       "fiqh-aqidah": "Fiqh und Glaubenslehre",
       "seerah-history": "Sira und Geschichte",
       "readings": "Die Lesarten",
+      "medicine": "Medizin",
+      "mathematics": "Mathematik und Astronomie",
+      "optics-chemistry": "Optik und Chemie",
+      "philosophy": "Philosophie",
+      "geography": "Geographie und Reisen",
+      "language": "Sprache und Literatur",
       "later": "Gelehrte der neueren Zeit"
     }
   },

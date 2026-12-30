@@ -22,6 +22,9 @@ const FIRST_AYAHS = 2;
 /** The title of each part. */
 const TITLES: Readonly<Record<LifePartName, string>> = { prophets: 'feature.f20', seerah: 'feature.f55', companions: 'feature.f21', scholars: 'feature.f51' };
 
+/** What the chapters of the scholars' books are called in each part. */
+const STORIES: Readonly<Record<LifePartName, string>> = { prophets: 'lives.story', seerah: 'lives.inSeerah', companions: 'topics.scholars', scholars: 'lives.inBiographies' };
+
 /** A life: a prophet, an event of the Seerah, a Companion or a scholar. The ayahs first, then the chapters of hadith, the two Sahihs first, then the chapters of the scholars' books. Every word is the book's (tajweed-docs, AGENTS.md §6.10). */
 @Component({
   host: { class: 'design-page' },
@@ -75,8 +78,8 @@ export class LifeDetailComponent {
   /** The author of the first book, whose ayahs are listed. */
   protected readonly author = computed(() => this.data.data()?.chapters[0]?.author ?? '');
 
-  /** What the chapters of the scholars' books are called: his story, the books of Seerah, or the scholars' books, as a Companion has chapters of history too. */
-  protected readonly storyHeading = computed(() => (this.part() === 'prophets' ? 'lives.story' : this.part() === 'companions' ? 'topics.scholars' : 'lives.inSeerah'));
+  /** What the chapters of the scholars' books are called: his story, the books of Seerah, the books of biographies, or the scholars' books, as a Companion has chapters of history too. */
+  protected readonly storyHeading = computed(() => STORIES[this.part()]);
 
   /** The dates, when the title does not already say all they say. */
   protected readonly dates = computed(() => {
