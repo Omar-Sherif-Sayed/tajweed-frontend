@@ -548,7 +548,8 @@
     "sciences": "Ilm-fan kitoblari",
     "onWikisource": "Kitob Vikimanbada",
     "wikisource": "Matn Vikimanbadan, CC BY-SA 4.0 litsenziyasi bilan, nashrning skanerlangan sahifalariga qarab tuzatilgan; shakllar ham o‘sha sahifalardan.",
-    "figure": "Kitobdagi shakl"
+    "figure": "Kitobdagi shakl",
+    "map": "Kitobdagi xarita, uning qo‘lyozmasidan: {{manuscript}}"
   },
   "text": {
     "tashkeel": "Harakatlar",

@@ -548,7 +548,8 @@
     "sciences": "Kitab-kitab ilmu pengetahuan",
     "onWikisource": "Bukunya di Wikisource",
     "wikisource": "Teks dari Wikisource, berlisensi CC BY-SA 4.0, dikoreksi menurut halaman pindaian edisinya; gambar-gambarnya dari halaman yang sama.",
-    "figure": "Gambar dari kitab"
+    "figure": "Gambar dari kitab",
+    "map": "Peta dari kitab ini, dari manuskripnya: {{manuscript}}"
   },
   "text": {
     "tashkeel": "Harakat",

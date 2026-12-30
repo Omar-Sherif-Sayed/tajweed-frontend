@@ -548,7 +548,8 @@
     "sciences": "科学典籍",
     "onWikisource": "维基文库中的本书",
     "wikisource": "正文取自维基文库，采用 CC BY-SA 4.0 许可，并依该版本的扫描页校正；图形取自这些页面。",
-    "figure": "书中的图形"
+    "figure": "书中的图形",
+    "map": "本书地图，取自其抄本：{{manuscript}}"
   },
   "text": {
     "tashkeel": "元音符号",

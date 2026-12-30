@@ -53,6 +53,7 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
   INBA_GHUMR: { path: 'books', title: 'feature.f14' },
   DAW_LAMI: { path: 'books', title: 'feature.f14' },
   JABR_KHWARIZMI: { path: 'books', title: 'feature.f14' },
+  NUZHAT_IDRISI: { path: 'books', title: 'feature.f14' },
 };
 
 /** The books that explain the Names beside the first one, by their name in the address (`?list=`), in the order they are shown. */
@@ -115,6 +116,7 @@ export const KNOWLEDGE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   inba: 'INBA_GHUMR',
   daw: 'DAW_LAMI',
   jabr: 'JABR_KHWARIZMI',
+  nuzhat: 'NUZHAT_IDRISI',
 };
 
 /** «حصن المسلم» in the backend's search. */

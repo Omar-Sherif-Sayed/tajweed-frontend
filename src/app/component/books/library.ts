@@ -40,7 +40,7 @@ export const SHELVES: readonly Shelf[] = [
       daw: 'DAW_LAMI',
     },
   },
-  { title: 'books.sciences', books: { jabr: 'JABR_KHWARIZMI' } },
+  { title: 'books.sciences', books: { jabr: 'JABR_KHWARIZMI', nuzhat: 'NUZHAT_IDRISI' } },
 ];
 
 /** The shelf that «حصن المسلم» stands on: it is read dhikr by dhikr in its own section. */

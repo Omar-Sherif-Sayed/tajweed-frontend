@@ -548,7 +548,8 @@
     "sciences": "Books of the sciences",
     "onWikisource": "The book on Wikisource",
     "wikisource": "The text is from Wikisource, under the CC BY-SA 4.0 licence, corrected after the scanned pages of the edition; the figures are from those pages.",
-    "figure": "A figure from the book"
+    "figure": "A figure from the book",
+    "map": "A map of the book, from its manuscript: {{manuscript}}"
   },
   "text": {
     "tashkeel": "Tashkeel",

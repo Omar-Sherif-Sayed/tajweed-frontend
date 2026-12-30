@@ -35,6 +35,13 @@
     </section>
   }
 
+  @if (map(); as m) {
+    <figure class="mt-4" data-map>
+      <a [href]="m.src" target="_blank"><img class="mx-auto h-auto max-w-full rounded-xl" [src]="m.src" [width]="m.width" [height]="m.height" [alt]="'books.map' | translate: m" /></a>
+      <figcaption class="mt-2 text-center text-sm text-muted">{{ 'books.map' | translate: m }}</figcaption>
+    </figure>
+  }
+
   <ol class="mt-4 space-y-4" [attr.aria-label]="c.title">
     @for (i of items(); track i.position) {
       @if (i.heading) {

@@ -548,7 +548,8 @@
     "sciences": "諸学の書",
     "onWikisource": "ウィキソースでこの本を見る",
     "wikisource": "本文はウィキソース（CC BY-SA 4.0 ライセンス）によるもので、刊本のスキャン画像に照らして訂正しています。図も同じ画像からです。",
-    "figure": "書中の図"
+    "figure": "書中の図",
+    "map": "本書の地図、写本より：{{manuscript}}"
   },
   "text": {
     "tashkeel": "母音記号",

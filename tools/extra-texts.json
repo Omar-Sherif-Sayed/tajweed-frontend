@@ -10654,5 +10654,29 @@
     "pt": "Os sábios do Islão pela ordem em que morreram.\nToque no nome de um sábio para ler a sua vida nos livros de biografias que há aqui e ver os seus livros, depois num livro para o ler.",
     "ps": "د اسلام علما د هغوی د وفات په ترتیب.\nد یوه عالم نوم کېکاږئ چې دلته د تراجمو له کتابونو د هغه ژوند ولولئ او کتابونه یې ووینئ، بیا کتاب کېکاږئ چې ویې لولئ.",
     "uz": "Islom olimlari vafot etgan tartibida.\nOlimning ismini bosing: bu yerdagi tarjimai hol kitoblaridan hayotini o‘qing va kitoblarini ko‘ring, so‘ng o‘qish uchun kitobni bosing."
+  },
+  "books.map": {
+    "ar": "خريطة من الكتاب، من مخطوطته: {manuscript}",
+    "en": "A map of the book, from its manuscript: {manuscript}",
+    "ru": "Карта из книги, по её рукописи: {manuscript}",
+    "es": "Un mapa del libro, de su manuscrito: {manuscript}",
+    "de": "Eine Karte des Buches, aus seiner Handschrift: {manuscript}",
+    "it": "Una carta del libro, dal suo manoscritto: {manuscript}",
+    "fr": "Une carte du livre, tirée de son manuscrit: {manuscript}",
+    "ur": "کتاب کا ایک نقشہ، اس کے مخطوطے سے: {manuscript}",
+    "hi": "पुस्तक का एक मानचित्र, उसकी पांडुलिपि से: {manuscript}",
+    "ko": "이 책의 지도, 필사본에서: {manuscript}",
+    "id": "Peta dari kitab ini, dari manuskripnya: {manuscript}",
+    "ja": "本書の地図、写本より：{manuscript}",
+    "zh": "本书地图，取自其抄本：{manuscript}",
+    "tr": "Kitabın bir haritası, yazmasından: {manuscript}",
+    "bn": "কিতাবের একটি মানচিত্র, এর পাণ্ডুলিপি থেকে: {manuscript}",
+    "fa": "نقشه‌ای از کتاب، از نسخهٔ خطی آن: {manuscript}",
+    "ms": "Peta daripada kitab ini, daripada manuskripnya: {manuscript}",
+    "sw": "Ramani ya kitabu, kutoka hati yake ya mkono: {manuscript}",
+    "ha": "Taswirar ƙasa ta littafin, daga rubutun hannunsa: {manuscript}",
+    "pt": "Um mapa do livro, do seu manuscrito: {manuscript}",
+    "ps": "د کتاب یوه نقشه، د هغه له خطي نسخې څخه: {manuscript}",
+    "uz": "Kitobdagi xarita, uning qo‘lyozmasidan: {manuscript}"
   }
 }

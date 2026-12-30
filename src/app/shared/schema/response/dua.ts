@@ -42,7 +42,8 @@ export type DuaBookCode =
   | 'DURAR_KAMINA'
   | 'INBA_GHUMR'
   | 'DAW_LAMI'
-  | 'JABR_KHWARIZMI';
+  | 'JABR_KHWARIZMI'
+  | 'NUZHAT_IDRISI';
 
 /** What a book holds: the section it is shown in. */
 export type DuaBookKind = 'DUA' | 'RUQYAH' | 'NAMES' | 'ADHKAR' | 'VIRTUES' | 'KNOWLEDGE';

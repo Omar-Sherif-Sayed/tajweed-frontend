@@ -548,7 +548,8 @@
     "sciences": "Bücher der Wissenschaften",
     "onWikisource": "Das Buch auf Wikisource",
     "wikisource": "Der Text stammt von Wikisource, Lizenz CC BY-SA 4.0, berichtigt nach den Scans der Ausgabe; die Figuren stammen von diesen Seiten.",
-    "figure": "Eine Figur aus dem Buch"
+    "figure": "Eine Figur aus dem Buch",
+    "map": "Eine Karte des Buches, aus seiner Handschrift: {{manuscript}}"
   },
   "text": {
     "tashkeel": "Vokalzeichen",

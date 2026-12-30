@@ -46,3 +46,63 @@ const FIGURES: Readonly<Partial<Record<DuaBookCode, Readonly<Record<string, Book
 export function figureOf(book: DuaBookCode, chapter: number, item: number): BookFigure | null {
   return FIGURES[book]?.[`${chapter}/${item}`] ?? null;
 }
+
+/** A map drawn in an old copy of a book, in its colours by day and by night. */
+export interface BookMap extends BookFigure {
+  /** The manuscript it is from: its library and its number there. */
+  readonly manuscript: string;
+}
+
+/** The copy that holds the first three climates of the seven, each part with its map: the picture is in the public domain at Wikimedia Commons. */
+const OXFORD = 'Bodleian Library, Oxford, MS. Greaves 42';
+
+/** The oldest copy: the map of the world at its beginning, from the same place. */
+const PARIS = 'gallica.bnf.fr / BnF, Arabe 2221';
+
+/** The parts of «نزهة المشتاق» whose map is here, by the chapter. Each stands by what its margin says («الجزء الثامن من الإقليم الأول»), and the file is named after it. */
+const MAPS: Readonly<Partial<Record<DuaBookCode, Readonly<Record<number, BookMap>>>>> = {
+  NUZHAT_IDRISI: {
+    1: { src: 'figures/nuzhat/world.webp', width: 871, height: 899, manuscript: PARIS },
+    2: { src: 'figures/nuzhat/1-1.webp', width: 879, height: 601, manuscript: OXFORD },
+    3: { src: 'figures/nuzhat/1-2.webp', width: 879, height: 585, manuscript: OXFORD },
+    4: { src: 'figures/nuzhat/1-3.webp', width: 879, height: 584, manuscript: OXFORD },
+    5: { src: 'figures/nuzhat/1-4.webp', width: 878, height: 582, manuscript: OXFORD },
+    6: { src: 'figures/nuzhat/1-5.webp', width: 879, height: 583, manuscript: OXFORD },
+    7: { src: 'figures/nuzhat/1-6.webp', width: 878, height: 583, manuscript: OXFORD },
+    8: { src: 'figures/nuzhat/1-7.webp', width: 877, height: 582, manuscript: OXFORD },
+    9: { src: 'figures/nuzhat/1-8.webp', width: 876, height: 581, manuscript: OXFORD },
+    10: { src: 'figures/nuzhat/1-9.webp', width: 876, height: 583, manuscript: OXFORD },
+    11: { src: 'figures/nuzhat/1-10.webp', width: 866, height: 579, manuscript: OXFORD },
+    12: { src: 'figures/nuzhat/2-1.webp', width: 867, height: 578, manuscript: OXFORD },
+    13: { src: 'figures/nuzhat/2-2.webp', width: 864, height: 577, manuscript: OXFORD },
+    14: { src: 'figures/nuzhat/2-3.webp', width: 863, height: 576, manuscript: OXFORD },
+    15: { src: 'figures/nuzhat/2-4.webp', width: 861, height: 574, manuscript: OXFORD },
+    16: { src: 'figures/nuzhat/2-5.webp', width: 863, height: 575, manuscript: OXFORD },
+    17: { src: 'figures/nuzhat/2-6.webp', width: 872, height: 573, manuscript: OXFORD },
+    18: { src: 'figures/nuzhat/2-7.webp', width: 858, height: 573, manuscript: OXFORD },
+    19: { src: 'figures/nuzhat/2-8.webp', width: 855, height: 572, manuscript: OXFORD },
+    20: { src: 'figures/nuzhat/2-9.webp', width: 855, height: 573, manuscript: OXFORD },
+    21: { src: 'figures/nuzhat/2-10.webp', width: 853, height: 572, manuscript: OXFORD },
+    22: { src: 'figures/nuzhat/3-1.webp', width: 851, height: 572, manuscript: OXFORD },
+    23: { src: 'figures/nuzhat/3-2.webp', width: 849, height: 572, manuscript: OXFORD },
+    24: { src: 'figures/nuzhat/3-3.webp', width: 853, height: 573, manuscript: OXFORD },
+    25: { src: 'figures/nuzhat/3-4.webp', width: 853, height: 575, manuscript: OXFORD },
+    26: { src: 'figures/nuzhat/3-5.webp', width: 841, height: 574, manuscript: OXFORD },
+    27: { src: 'figures/nuzhat/3-6.webp', width: 860, height: 577, manuscript: OXFORD },
+    28: { src: 'figures/nuzhat/3-7.webp', width: 866, height: 580, manuscript: OXFORD },
+    29: { src: 'figures/nuzhat/3-8.webp', width: 873, height: 583, manuscript: OXFORD },
+    30: { src: 'figures/nuzhat/3-9.webp', width: 881, height: 584, manuscript: OXFORD },
+    31: { src: 'figures/nuzhat/3-10.webp', width: 810, height: 582, manuscript: OXFORD },
+  },
+};
+
+/**
+ * The map at the head of a chapter.
+ *
+ * @param book the book's code
+ * @param chapter the chapter's place in the book
+ * @returns the map, its size as it is shown, or `null` when none is known
+ */
+export function mapOf(book: DuaBookCode, chapter: number): BookMap | null {
+  return MAPS[book]?.[chapter] ?? null;
+}

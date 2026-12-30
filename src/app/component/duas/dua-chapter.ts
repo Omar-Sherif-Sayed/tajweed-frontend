@@ -20,7 +20,7 @@ import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService, TextSection } from '@shared/service/text-display.service';
 import { adhkarPlainText, hasTashkeel } from '@shared/utils/adhkar-text';
 import { localNumber, mushafNumber, reportLink } from '@shared/utils/quran-text';
-import { BookFigure, figureOf } from './book-figures';
+import { BookFigure, figureOf, mapOf } from './book-figures';
 import { DUA_SECTIONS, DuaOrigin, isSaid, listedBook, listOf, noticeOf, originOf, shownItems } from './dua-items';
 
 /** How long the router may still put a page just opened at its top, in milliseconds. */
@@ -233,6 +233,9 @@ export class DuaChapterComponent {
     }
     return this.path() === 'adhkar' ? i.number !== null : !this.explains() && isSaid(i);
   }
+
+  /** The map that the manuscript draws for this chapter, or `null`. */
+  protected readonly map = computed(() => mapOf(this.code(), this.number()));
 
   /**
    * The figure that follows a text.

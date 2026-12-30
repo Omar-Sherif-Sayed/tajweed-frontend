@@ -548,7 +548,8 @@
     "sciences": "İlim kitapları",
     "onWikisource": "Kitap Vikikaynak’ta",
     "wikisource": "Metin, CC BY-SA 4.0 lisansıyla Vikikaynak’tan alınmış, baskının taranmış sayfalarına göre düzeltilmiştir; şekiller de o sayfalardandır.",
-    "figure": "Kitaptan bir şekil"
+    "figure": "Kitaptan bir şekil",
+    "map": "Kitabın bir haritası, yazmasından: {{manuscript}}"
   },
   "text": {
     "tashkeel": "Harekeler",

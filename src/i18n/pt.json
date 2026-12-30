@@ -548,7 +548,8 @@
     "sciences": "Livros das ciências",
     "onWikisource": "O livro no Wikisource",
     "wikisource": "O texto é do Wikisource, com licença CC BY-SA 4.0, corrigido pelas páginas digitalizadas da edição; as figuras são dessas páginas.",
-    "figure": "Uma figura do livro"
+    "figure": "Uma figura do livro",
+    "map": "Um mapa do livro, do seu manuscrito: {{manuscript}}"
   },
   "text": {
     "tashkeel": "Vogais (tashkil)",
