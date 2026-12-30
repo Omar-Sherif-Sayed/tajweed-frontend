@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
 import { DtoAdhkarQuran, DtoAdhkarText } from '@shared/schema/response/adhkar';
+import { SettingsService } from '@shared/service/settings.service';
 import { adhkarSegments, hasTashkeel } from '@shared/utils/adhkar-text';
 import { FoundPiece, foundPieces } from '@shared/utils/highlight';
 import { mushafNumber } from '@shared/utils/quran-text';
@@ -19,6 +20,9 @@ import { mushafNumber } from '@shared/utils/quran-text';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdhkarTextComponent {
+  /** The visitor's language, in which a passage that is not shown says so. */
+  private readonly settings = inject(SettingsService);
+
   /** The text with its footnotes and passages. */
   readonly body = input.required<DtoAdhkarText>();
 
@@ -33,6 +37,9 @@ export class AdhkarTextComponent {
 
   /** The words searched, tinted in the book's own words; empty for none. */
   readonly query = input('');
+
+  /** The language of the visitor. */
+  protected readonly lang = computed(() => this.settings.preferences().lang);
 
   /** Whether the text holds words of the Quran outside ﴿ ﴾ — a missing flag (an older backend) counts as yes. */
   protected readonly quranWording = computed(() => this.body().quranWording !== false);

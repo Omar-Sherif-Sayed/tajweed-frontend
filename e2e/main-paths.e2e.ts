@@ -149,11 +149,16 @@ test('the Companions are found by a group and by a name, and the caliphs have th
   await page.goto('/ar/lives/scholars/idrisi');
   await page.locator('[data-books] a').first().click();
   await expect(page).toHaveURL(/\/ar\/books\?list=nuzhat/);
-  await expect(page.locator('[data-book=nuzhat] li')).toHaveCount(63);
+  await expect(page.locator('[data-book=nuzhat] li')).toHaveCount(71);
   await page.goto('/ar/books/2?list=nuzhat');
   await expect(page.locator('[data-map] img')).toHaveCount(1);
   await expect.poll(() => page.locator('[data-map] img').evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-  await page.goto('/ar/books/63?list=nuzhat');
+  // A passage that is not shown says so, in the visitor's language.
+  await page.goto('/ar/books/19?list=nuzhat');
+  await expect(page.locator('[data-hidden]').first()).toHaveText('[غير ظاهر لتعارضه مع سياسات الموقع]');
+  await page.goto('/en/books/19?list=nuzhat');
+  await expect(page.locator('[data-hidden]').first()).toHaveText(/^\[Not shown/);
+  await page.goto('/ar/books/71?list=nuzhat');
   await expect(page.locator('[data-item]')).toHaveCount(2);
   await expect(page.locator('[data-map]')).toHaveCount(0);
   await page.goto('/ar/lives/scholars/ibnqayyim');

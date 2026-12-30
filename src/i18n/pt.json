@@ -553,6 +553,7 @@
   },
   "text": {
     "tashkeel": "Vogais (tashkil)",
+    "hidden": "[Não exibido: contraria as regras deste site]",
     "keptQuran": "Vogais mantidas: contém palavras do Alcorão.",
     "size": "Tamanho do texto",
     "smaller": "Texto menor",

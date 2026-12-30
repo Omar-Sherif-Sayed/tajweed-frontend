@@ -1,5 +1,5 @@
 import { DtoAdhkarText } from '@shared/schema/response/adhkar';
-import { adhkarPlainText, adhkarSegments } from './adhkar-text';
+import { HIDDEN_PASSAGE, adhkarPlainText, adhkarSegments } from './adhkar-text';
 
 /** A text like the book's «فضل الذكر»: words, two passages and their footnote marks (placeholder words). */
 const BODY: DtoAdhkarText = {
@@ -27,6 +27,12 @@ describe('adhkarSegments', () => {
 
   it('never shows the book letters inside ﴿ ﴾', () => {
     expect(adhkarPlainText(BODY)).toBe('قال:﴿tanzil one﴾، ﴿tanzil two﴾ end');
+  });
+
+  it('sets a passage that is not shown apart from the words, and keeps its place in a copied text', () => {
+    const body = { text: `one ${HIDDEN_PASSAGE} two`, footnotes: [], quran: [] };
+    expect(adhkarSegments(body)).toEqual([{ kind: 'text', text: 'one ' }, { kind: 'hidden' }, { kind: 'text', text: ' two' }]);
+    expect(adhkarPlainText(body)).toBe(body.text);
   });
 
   it('keeps a text without marks or passages whole', () => {

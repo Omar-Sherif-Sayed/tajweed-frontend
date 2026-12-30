@@ -7,6 +7,9 @@
       @case ('mark') {
         <sup class="mx-0.5 text-xs font-semibold text-dot">({{ num(s.index) }})</sup>
       }
+      @case ('hidden') {
+        <bdi class="rounded-md bg-dotsoft px-2 py-0.5 text-sm text-muted" data-hidden [attr.lang]="lang()">{{ 'text.hidden' | translate }}</bdi>
+      }
       @case ('quran') {
         <span class="font-quran text-[1.2em]" [attr.title]="reference(s.passage)">{{ '﴿' }}@for (a of s.passage.ayahs; track a.number) {<span>{{ a.text }}</span>@if (a.toEnd) {<span class="text-dot">{{ ' ' + endMark(a.number) }}</span>}@if (!$last) {{{ ' ' }}}}{{ '﴾' }}</span>
       }

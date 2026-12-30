@@ -553,6 +553,7 @@
   },
   "text": {
     "tashkeel": "Tashkeel",
+    "hidden": "[Not shown: it conflicts with this site's policies]",
     "keptQuran": "Kept with its tashkeel: it contains words of the Quran.",
     "size": "Text size",
     "smaller": "Smaller text",

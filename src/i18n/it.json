@@ -553,6 +553,7 @@
   },
   "text": {
     "tashkeel": "Vocali (tashkil)",
+    "hidden": "[Non mostrato: contrario alle regole di questo sito]",
     "keptQuran": "Vocali mantenute: contiene parole del Corano.",
     "size": "Dimensione del testo",
     "smaller": "Testo più piccolo",

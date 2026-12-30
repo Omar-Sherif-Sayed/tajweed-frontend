@@ -25,11 +25,20 @@ export interface AdhkarPassage {
   readonly passage: DtoAdhkarQuran;
 }
 
-/** A piece of a text of «حصن المسلم», in reading order. */
-export type AdhkarSegment = AdhkarWords | AdhkarMark | AdhkarPassage;
+/** A passage of a book of science or geography that is not shown: the visitor reads why, in their language. */
+export interface AdhkarHidden {
+  /** The piece's kind. */
+  readonly kind: 'hidden';
+}
 
-/** A footnote mark `⟦page:marker⟧` or a Quran passage `﴿…﴾` of the book's text. */
-const TOKEN = /⟦(\d+:\d+)⟧|﴿[^﴾]*﴾/g;
+/** A piece of a text of «حصن المسلم», in reading order. */
+export type AdhkarSegment = AdhkarWords | AdhkarMark | AdhkarPassage | AdhkarHidden;
+
+/** What stands in a text in place of a passage that is not shown (the author's words, 2026-12-30). */
+export const HIDDEN_PASSAGE = '[غير ظاهر لتعارضه مع سياسات الموقع]';
+
+/** A footnote mark `⟦page:marker⟧`, a Quran passage `﴿…﴾` of the book's text, or a passage that is not shown. */
+const TOKEN = /⟦(\d+:\d+)⟧|﴿[^﴾]*﴾|\[غير ظاهر لتعارضه مع سياسات الموقع\]/g;
 
 /**
  * Splits a text of the book into its words, its footnote marks and its Quran passages. The n-th ﴿ ﴾ becomes the
@@ -52,6 +61,8 @@ export function adhkarSegments(body: DtoAdhkarText): AdhkarSegment[] {
       if (index > 0) {
         out.push({ kind: 'mark', index });
       }
+    } else if (m[0] === HIDDEN_PASSAGE) {
+      out.push({ kind: 'hidden' });
     } else {
       occurrence++;
       const passage = body.quran.find((q) => q.occurrence === occurrence);
@@ -86,7 +97,13 @@ export function hasTashkeel(body: DtoAdhkarText): boolean {
 export function adhkarPlainText(body: DtoAdhkarText): string {
   return adhkarSegments(body)
     .map((s) =>
-      s.kind === 'text' ? s.text : s.kind === 'quran' ? '﴿' + s.passage.ayahs.map((a) => a.text).join(' ') + '﴾' : '',
+      s.kind === 'text'
+        ? s.text
+        : s.kind === 'quran'
+          ? '﴿' + s.passage.ayahs.map((a) => a.text).join(' ') + '﴾'
+          : s.kind === 'hidden'
+            ? HIDDEN_PASSAGE
+            : '',
     )
     .join('');
 }
