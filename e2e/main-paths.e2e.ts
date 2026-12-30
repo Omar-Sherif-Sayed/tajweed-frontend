@@ -194,7 +194,7 @@ test('the Companions are found by a group and by a name, and the caliphs have th
   await expect.poll(() => page.locator('[data-map] img').evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   // Yaqut's dictionary of the lands, its chosen entries without a map.
   await page.goto('/ar/books?list=buldan');
-  await expect(page.locator('[data-book=buldan] li')).toHaveCount(83);
+  await expect(page.locator('[data-book=buldan] li')).toHaveCount(90);
   await expect(page.locator('[data-maps]')).toHaveCount(0);
   // A passage that is not shown says so, in the visitor's language.
   await page.goto('/ar/books/19?list=nuzhat');
