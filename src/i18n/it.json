@@ -544,7 +544,11 @@
     "searchAll": "Cerca un capitolo o una parola nei libri",
     "nChapters": "Capitoli: {{n}}",
     "nFound": "Passi: {{n}}",
-    "biographies": "Biografie dei sapienti"
+    "biographies": "Biografie dei sapienti",
+    "sciences": "Libri delle scienze",
+    "onWikisource": "Il libro su Wikisource",
+    "wikisource": "Il testo è di Wikisource, con licenza CC BY-SA 4.0, corretto sulle pagine scansionate dell’edizione; le figure sono di quelle pagine.",
+    "figure": "Una figura del libro"
   },
   "text": {
     "tashkeel": "Vocali (tashkil)",

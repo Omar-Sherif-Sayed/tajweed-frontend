@@ -544,7 +544,11 @@
     "searchAll": "Bob yoki kitoblardagi soʻzni qidiring",
     "nChapters": "Boblar: {{n}}",
     "nFound": "Joylar: {{n}}",
-    "biographies": "Olimlar tarjimai holi"
+    "biographies": "Olimlar tarjimai holi",
+    "sciences": "Ilm-fan kitoblari",
+    "onWikisource": "Kitob Vikimanbada",
+    "wikisource": "Matn Vikimanbadan, CC BY-SA 4.0 litsenziyasi bilan, nashrning skanerlangan sahifalariga qarab tuzatilgan; shakllar ham o‘sha sahifalardan.",
+    "figure": "Kitobdagi shakl"
   },
   "text": {
     "tashkeel": "Harakatlar",

@@ -55,6 +55,9 @@
                 }
               </div>
             }
+            @if (figure(i); as f) {
+              <img class="mx-auto mt-4 h-auto max-w-full in-data-[night=true]:invert" data-figure [src]="f.src" [width]="f.width / 2" [height]="f.height / 2" [alt]="'books.figure' | translate" loading="lazy" />
+            }
           </div>
         </li>
       } @else {
@@ -113,7 +116,7 @@
     <a [href]="c.source.sourceUrl" rel="noopener" target="_blank" class="underline" lang="ar">«{{ c.source.title }}» — {{ c.source.author }}، {{ c.source.edition }}</a>
     · <a [href]="report()" rel="noopener" class="underline">{{ 'common.report' | translate }}</a>
   </p>
-  @if (openiti()) {
-    <p class="design-meta mt-2">{{ 'names.openiti' | translate }}</p>
+  @if (licence(); as l) {
+    <p class="design-meta mt-2">{{ l | translate }}</p>
   }
 }

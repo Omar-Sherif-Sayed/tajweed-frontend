@@ -544,7 +544,11 @@
     "searchAll": "章、または書物の中の言葉を検索",
     "nChapters": "章：{{n}}",
     "nFound": "箇所：{{n}}",
-    "biographies": "学者たちの伝記"
+    "biographies": "学者たちの伝記",
+    "sciences": "諸学の書",
+    "onWikisource": "ウィキソースでこの本を見る",
+    "wikisource": "本文はウィキソース（CC BY-SA 4.0 ライセンス）によるもので、刊本のスキャン画像に照らして訂正しています。図も同じ画像からです。",
+    "figure": "書中の図"
   },
   "text": {
     "tashkeel": "母音記号",

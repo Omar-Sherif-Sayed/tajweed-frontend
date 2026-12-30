@@ -544,7 +544,11 @@
     "searchAll": "Pesquisar um capítulo, ou uma palavra nos livros",
     "nChapters": "Capítulos: {{n}}",
     "nFound": "Passagens: {{n}}",
-    "biographies": "Biografias dos sábios"
+    "biographies": "Biografias dos sábios",
+    "sciences": "Livros das ciências",
+    "onWikisource": "O livro no Wikisource",
+    "wikisource": "O texto é do Wikisource, com licença CC BY-SA 4.0, corrigido pelas páginas digitalizadas da edição; as figuras são dessas páginas.",
+    "figure": "Uma figura do livro"
   },
   "text": {
     "tashkeel": "Vogais (tashkil)",

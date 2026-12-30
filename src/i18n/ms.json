@@ -544,7 +544,11 @@
     "searchAll": "Cari bab, atau perkataan dalam kitab",
     "nChapters": "Bab: {{n}}",
     "nFound": "Tempat: {{n}}",
-    "biographies": "Biografi para ulama"
+    "biographies": "Biografi para ulama",
+    "sciences": "Kitab-kitab sains",
+    "onWikisource": "Buku ini di Wikisource",
+    "wikisource": "Teks daripada Wikisource, berlesen CC BY-SA 4.0, dibetulkan menurut halaman imbasan edisinya; rajah-rajahnya daripada halaman yang sama.",
+    "figure": "Rajah daripada kitab"
   },
   "text": {
     "tashkeel": "Baris (harakat)",

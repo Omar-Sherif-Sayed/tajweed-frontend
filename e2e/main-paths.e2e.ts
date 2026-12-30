@@ -136,6 +136,15 @@ test('the Companions are found by a group and by a name, and the caliphs have th
   await expect(page.locator('tj-life-chapters section')).toHaveCount(5);
   await page.locator('[data-book=uyun] li a').first().click();
   await expect(page).toHaveURL(/\/ar\/books\/4\?list=uyun/);
+  // Al-Khwarizmi's own book, its figures in their places.
+  await page.goto('/ar/lives/scholars/khwarizmi');
+  await page.locator('[data-books] a').first().click();
+  await expect(page).toHaveURL(/\/ar\/books\?list=jabr/);
+  await expect(page.locator('[data-book=jabr] li')).toHaveCount(17);
+  await page.goto('/ar/books/8?list=jabr');
+  await expect(page.locator('img[data-figure]')).toHaveCount(12);
+  await page.locator('img[data-figure]').first().scrollIntoViewIfNeeded();
+  await expect.poll(() => page.locator('img[data-figure]').first().evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await page.goto('/ar/lives/scholars/ibnqayyim');
   await page.locator('[data-books] a').first().click();
   await expect(page).toHaveURL(/\/ar\/books\?list=/);
@@ -966,9 +975,9 @@ test('the virtues are read and searched in five sources, one or all', { tag: '@c
 
 test('the books of the scholars: chosen, read, searched, and reached from the station of a subject', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/books');
-  // Nine shelves: the tafsirs, the collections of hadith, and the books read by chapters.
-  await expect(page.locator('[data-shelf]')).toHaveCount(10);
-  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(40);
+  // Eleven shelves: the tafsirs, the collections of hadith, and the books read by chapters.
+  await expect(page.locator('[data-shelf]')).toHaveCount(11);
+  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(41);
   await expect(page.locator('[data-shelf] a[href*="tafsir="]')).toHaveCount(7);
   await expect(page.locator('[data-begun]')).toHaveCount(0);
   await page.locator('[data-shelf] a[href*="list=tadhkira"]').click();

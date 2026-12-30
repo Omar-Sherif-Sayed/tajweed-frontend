@@ -544,7 +544,11 @@
     "searchAll": "장 또는 책 속 단어 검색",
     "nChapters": "장: {{n}}",
     "nFound": "구절: {{n}}",
-    "biographies": "학자들의 전기"
+    "biographies": "학자들의 전기",
+    "sciences": "여러 학문의 책",
+    "onWikisource": "위키문헌의 책",
+    "wikisource": "본문은 CC BY-SA 4.0 라이선스의 위키문헌에서 가져와 판본의 스캔 쪽을 보고 바로잡았으며, 그림도 그 쪽에서 가져왔습니다.",
+    "figure": "책의 그림"
   },
   "text": {
     "tashkeel": "모음 부호",

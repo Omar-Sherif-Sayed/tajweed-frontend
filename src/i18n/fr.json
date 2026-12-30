@@ -544,7 +544,11 @@
     "searchAll": "Chercher un chapitre, ou un mot dans les livres",
     "nChapters": "Chapitres : {{n}}",
     "nFound": "Passages : {{n}}",
-    "biographies": "Biographies des savants"
+    "biographies": "Biographies des savants",
+    "sciences": "Livres des sciences",
+    "onWikisource": "Le livre sur Wikisource",
+    "wikisource": "Le texte vient de Wikisource, sous licence CC BY-SA 4.0, corrigé d’après les pages numérisées de l’édition ; les figures viennent de ces pages.",
+    "figure": "Une figure du livre"
   },
   "text": {
     "tashkeel": "Voyelles (tashkil)",

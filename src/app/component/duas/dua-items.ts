@@ -52,6 +52,7 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
   DURAR_KAMINA: { path: 'books', title: 'feature.f14' },
   INBA_GHUMR: { path: 'books', title: 'feature.f14' },
   DAW_LAMI: { path: 'books', title: 'feature.f14' },
+  JABR_KHWARIZMI: { path: 'books', title: 'feature.f14' },
 };
 
 /** The books that explain the Names beside the first one, by their name in the address (`?list=`), in the order they are shown. */
@@ -87,7 +88,7 @@ export const VIRTUE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   tibyan: 'TIBYAN_NAWAWI',
 };
 
-/** The books of knowledge (F14), by their name in the address (`?list=`): those of the hereafter, those of the Lives, then the biographies of the scholars, each by the years their authors died in. */
+/** The books of knowledge (F14), by their name in the address (`?list=`): those of the hereafter, those of the Lives, then the biographies of the scholars, then the books of the other sciences, each by the years their authors died in. */
 export const KNOWLEDGE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   bath: 'BATH_NUSHUR',
   tadhkira: 'TADHKIRA',
@@ -113,12 +114,13 @@ export const KNOWLEDGE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   durar: 'DURAR_KAMINA',
   inba: 'INBA_GHUMR',
   daw: 'DAW_LAMI',
+  jabr: 'JABR_KHWARIZMI',
 };
 
 /** «حصن المسلم» in the backend's search. */
 export const HISN = 'HISN_ALMUSLIM';
 
-/** Every book that stands beside a section's first one: their texts are from the OpenITI corpus. */
+/** Every book that stands beside a section's first one: their texts are from the OpenITI corpus, but those of {@link WIKISOURCE}. */
 const BESIDE: Readonly<Record<string, DuaBookCode>> = { ...NAME_BOOKS, ...ADHKAR_BOOKS, ...DUA_BOOKS, ...RUQYAH_BOOKS, ...VIRTUE_BOOKS, ...KNOWLEDGE_BOOKS };
 
 /**
@@ -129,6 +131,22 @@ const BESIDE: Readonly<Record<string, DuaBookCode>> = { ...NAME_BOOKS, ...ADHKAR
  */
 export function listOf(code: string): string | null {
   return Object.keys(BESIDE).find((l) => BESIDE[l] === code) ?? null;
+}
+
+/** The books whose text is from Wikisource. */
+const WIKISOURCE: readonly string[] = ['JABR_KHWARIZMI'];
+
+/**
+ * The text key of what allows a book's text to be used.
+ *
+ * @param code the book's code
+ * @returns the key: Wikisource's licence, that of the OpenITI corpus, or al-Qahtani's own notice
+ */
+export function noticeOf(code: string): string {
+  if (WIKISOURCE.includes(code)) {
+    return 'books.wikisource';
+  }
+  return listOf(code) ? 'names.openiti' : 'dua.notice';
 }
 
 /** A book beside a section's first one, with its name in the address. */

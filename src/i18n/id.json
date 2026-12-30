@@ -544,7 +544,11 @@
     "searchAll": "Cari bab, atau kata dalam kitab",
     "nChapters": "Bab: {{n}}",
     "nFound": "Tempat: {{n}}",
-    "biographies": "Biografi para ulama"
+    "biographies": "Biografi para ulama",
+    "sciences": "Kitab-kitab ilmu pengetahuan",
+    "onWikisource": "Bukunya di Wikisource",
+    "wikisource": "Teks dari Wikisource, berlisensi CC BY-SA 4.0, dikoreksi menurut halaman pindaian edisinya; gambar-gambarnya dari halaman yang sama.",
+    "figure": "Gambar dari kitab"
   },
   "text": {
     "tashkeel": "Harakat",

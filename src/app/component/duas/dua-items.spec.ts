@@ -1,5 +1,5 @@
 import { DtoDuaBook, DtoDuaItem } from '@shared/schema/response/dua';
-import { booksBeside, chapterParts, HISN, isSaid, listedBook, listOf, NAME_BOOKS, originOf, shownItems, shownNames } from './dua-items';
+import { booksBeside, chapterParts, HISN, isSaid, listedBook, listOf, NAME_BOOKS, noticeOf, originOf, shownItems, shownNames } from './dua-items';
 
 /**
  * An item (placeholder words, not the book's).
@@ -42,6 +42,7 @@ describe('dua items', () => {
     expect(listedBook('BATH_NUSHUR', 'ahwal')).toBe('AHWAL_QUBUR');
     expect(['hisham', 'zad', 'qisas', 'khulafa'].map((l) => listedBook('BATH_NUSHUR', l))).toEqual(['SIRA_IBN_HISHAM', 'ZAD_MAAD', 'QISAS_ANBIYA', 'TARIKH_KHULAFA']);
     expect(['nadim', 'uyun', 'siyar', 'daw'].map((l) => listedBook('BATH_NUSHUR', l))).toEqual(['FIHRIST_NADIM', 'UYUN_ANBA', 'SIYAR_NUBALA', 'DAW_LAMI']);
+    expect(listedBook('BATH_NUSHUR', 'jabr')).toBe('JABR_KHWARIZMI');
     expect(listedBook('FADAIL_QURAN', 'hadi')).toBeUndefined();
     expect(listedBook('ADHKAR_NAWAWI', 'kalim')).toBe('KALIM_TAYYIB');
     expect(listedBook('ADHKAR_NAWAWI', 'yawm')).toBe('YAWM_NASAI');
@@ -58,6 +59,7 @@ describe('dua items', () => {
     const book = { source: { code: 'ASMA_KHATTABI' } } as DtoDuaBook;
     expect(booksBeside(NAME_BOOKS, [book])).toEqual([{ list: 'khattabi', book }]);
     expect(booksBeside(NAME_BOOKS, undefined)).toEqual([]);
+    expect(['JABR_KHWARIZMI', 'TIBB_NABAWI', 'RUQYAH_KITAB_SUNNAH'].map(noticeOf)).toEqual(['books.wikisource', 'names.openiti', 'dua.notice']);
   });
 
   it('puts the chapters under their parts, and finds them by their title or their part’s', () => {

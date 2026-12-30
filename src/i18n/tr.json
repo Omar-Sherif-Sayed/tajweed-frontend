@@ -544,7 +544,11 @@
     "searchAll": "Bölüm veya kitaplarda bir kelime arayın",
     "nChapters": "Bölümler: {{n}}",
     "nFound": "Yerler: {{n}}",
-    "biographies": "Âlimlerin biyografileri"
+    "biographies": "Âlimlerin biyografileri",
+    "sciences": "İlim kitapları",
+    "onWikisource": "Kitap Vikikaynak’ta",
+    "wikisource": "Metin, CC BY-SA 4.0 lisansıyla Vikikaynak’tan alınmış, baskının taranmış sayfalarına göre düzeltilmiştir; şekiller de o sayfalardandır.",
+    "figure": "Kitaptan bir şekil"
   },
   "text": {
     "tashkeel": "Harekeler",

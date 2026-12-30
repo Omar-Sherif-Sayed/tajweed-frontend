@@ -20,7 +20,8 @@ import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService, TextSection } from '@shared/service/text-display.service';
 import { adhkarPlainText, hasTashkeel } from '@shared/utils/adhkar-text';
 import { localNumber, mushafNumber, reportLink } from '@shared/utils/quran-text';
-import { DUA_SECTIONS, DuaOrigin, isSaid, listedBook, listOf, originOf, shownItems } from './dua-items';
+import { BookFigure, figureOf } from './book-figures';
+import { DUA_SECTIONS, DuaOrigin, isSaid, listedBook, listOf, noticeOf, originOf, shownItems } from './dua-items';
 
 /** How long the router may still put a page just opened at its top, in milliseconds. */
 const SETTLE = 60;
@@ -114,8 +115,8 @@ export class DuaChapterComponent {
   /** Whether the book explains — the Names, «الطب النبوي», the virtues, the books of knowledge — and is not a list of words to be said. */
   protected readonly explains = computed(() => ['names', 'books'].includes(this.path()) || ['TIBB_NABAWI', 'FADAIL_QURAN', 'FADAIL_NASAI', 'TIBYAN_NAWAWI'].includes(this.code()));
 
-  /** Whether its text is from the OpenITI corpus. */
-  protected readonly openiti = computed(() => listOf(this.code()) !== null);
+  /** The text key of the licence its text is under, or `null` for a section's first book, whose notice stands with its chapters. */
+  protected readonly licence = computed(() => (listOf(this.code()) === null ? null : noticeOf(this.code())));
 
   /** The book shown. */
   private readonly code = computed(() => listedBook(this.book(), this.list()) ?? this.book());
@@ -231,6 +232,16 @@ export class DuaChapterComponent {
       return !i.heading;
     }
     return this.path() === 'adhkar' ? i.number !== null : !this.explains() && isSaid(i);
+  }
+
+  /**
+   * The figure that follows a text.
+   *
+   * @param i the text
+   * @returns the figure of the book's edition, or `null`
+   */
+  protected figure(i: DtoDuaItem): BookFigure | null {
+    return figureOf(this.code(), this.number(), i.position);
   }
 
   /**

@@ -41,7 +41,8 @@ export type DuaBookCode =
   | 'IHATA_GHARNATA'
   | 'DURAR_KAMINA'
   | 'INBA_GHUMR'
-  | 'DAW_LAMI';
+  | 'DAW_LAMI'
+  | 'JABR_KHWARIZMI';
 
 /** What a book holds: the section it is shown in. */
 export type DuaBookKind = 'DUA' | 'RUQYAH' | 'NAMES' | 'ADHKAR' | 'VIRTUES' | 'KNOWLEDGE';
