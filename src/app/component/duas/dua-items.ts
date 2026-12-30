@@ -37,7 +37,6 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
   ZAD_MAAD: { path: 'books', title: 'feature.f14' },
   QISAS_ANBIYA: { path: 'books', title: 'feature.f14' },
   TARIKH_KHULAFA: { path: 'books', title: 'feature.f14' },
-  FIHRIST_NADIM: { path: 'books', title: 'feature.f14' },
   SIWAN_HIKMA: { path: 'books', title: 'feature.f14' },
   UDABA_YAQUT: { path: 'books', title: 'feature.f14' },
   HUKAMA_QIFTI: { path: 'books', title: 'feature.f14' },
@@ -51,7 +50,7 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
   IHATA_GHARNATA: { path: 'books', title: 'feature.f14' },
   DURAR_KAMINA: { path: 'books', title: 'feature.f14' },
   INBA_GHUMR: { path: 'books', title: 'feature.f14' },
-  DAW_LAMI: { path: 'books', title: 'feature.f14' },
+  HUSN_MUHADARA: { path: 'books', title: 'feature.f14' },
   JABR_KHWARIZMI: { path: 'books', title: 'feature.f14' },
   NUZHAT_IDRISI: { path: 'books', title: 'feature.f14' },
 };
@@ -100,7 +99,6 @@ export const KNOWLEDGE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   zad: 'ZAD_MAAD',
   qisas: 'QISAS_ANBIYA',
   khulafa: 'TARIKH_KHULAFA',
-  nadim: 'FIHRIST_NADIM',
   siwan: 'SIWAN_HIKMA',
   udaba: 'UDABA_YAQUT',
   hukama: 'HUKAMA_QIFTI',
@@ -114,7 +112,7 @@ export const KNOWLEDGE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   ihata: 'IHATA_GHARNATA',
   durar: 'DURAR_KAMINA',
   inba: 'INBA_GHUMR',
-  daw: 'DAW_LAMI',
+  husn: 'HUSN_MUHADARA',
   jabr: 'JABR_KHWARIZMI',
   nuzhat: 'NUZHAT_IDRISI',
 };

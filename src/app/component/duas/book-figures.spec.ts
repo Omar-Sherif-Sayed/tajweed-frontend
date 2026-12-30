@@ -9,9 +9,9 @@ describe('book figures', () => {
 
   it('gives a part of «نزهة المشتاق» the map of its own climate and part, and no map where none is known', () => {
     expect(mapOf('NUZHAT_IDRISI', 1)?.src).toBe('figures/nuzhat/world.webp');
-    expect(mapOf('NUZHAT_IDRISI', 9)?.src).toBe('figures/nuzhat/1-8.webp');
-    expect(mapOf('NUZHAT_IDRISI', 31)?.src).toBe('figures/nuzhat/3-10.webp');
-    expect(mapOf('NUZHAT_IDRISI', 32)).toBeNull();
+    expect(mapOf('NUZHAT_IDRISI', 8)?.src).toBe('figures/nuzhat/1-9.webp');
+    expect(mapOf('NUZHAT_IDRISI', 25)?.src).toBe('figures/nuzhat/3-10.webp');
+    expect(mapOf('NUZHAT_IDRISI', 26)).toBeNull();
     expect(mapOf('JABR_KHWARIZMI', 1)).toBeNull();
   });
 });

@@ -27,7 +27,6 @@ export type DuaBookCode =
   | 'ZAD_MAAD'
   | 'QISAS_ANBIYA'
   | 'TARIKH_KHULAFA'
-  | 'FIHRIST_NADIM'
   | 'SIWAN_HIKMA'
   | 'UDABA_YAQUT'
   | 'HUKAMA_QIFTI'
@@ -41,7 +40,7 @@ export type DuaBookCode =
   | 'IHATA_GHARNATA'
   | 'DURAR_KAMINA'
   | 'INBA_GHUMR'
-  | 'DAW_LAMI'
+  | 'HUSN_MUHADARA'
   | 'JABR_KHWARIZMI'
   | 'NUZHAT_IDRISI';
 

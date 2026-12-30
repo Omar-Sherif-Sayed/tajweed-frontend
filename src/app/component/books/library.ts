@@ -23,7 +23,6 @@ export const SHELVES: readonly Shelf[] = [
   {
     title: 'books.biographies',
     books: {
-      nadim: 'FIHRIST_NADIM',
       siwan: 'SIWAN_HIKMA',
       udaba: 'UDABA_YAQUT',
       hukama: 'HUKAMA_QIFTI',
@@ -37,7 +36,7 @@ export const SHELVES: readonly Shelf[] = [
       ihata: 'IHATA_GHARNATA',
       durar: 'DURAR_KAMINA',
       inba: 'INBA_GHUMR',
-      daw: 'DAW_LAMI',
+      husn: 'HUSN_MUHADARA',
     },
   },
   { title: 'books.sciences', books: { jabr: 'JABR_KHWARIZMI', nuzhat: 'NUZHAT_IDRISI' } },

@@ -133,9 +133,9 @@ test('the Companions are found by a group and by a name, and the caliphs have th
   await page.getByRole('button', { name: 'الطب', exact: true }).click();
   await page.locator('[data-people] a', { hasText: 'ابن سينا' }).click();
   await expect(page.getByRole('heading', { name: 'سيرته في كتب التراجم' })).toBeVisible();
-  await expect(page.locator('tj-life-chapters section')).toHaveCount(5);
-  await page.locator('[data-book=uyun] li a').first().click();
-  await expect(page).toHaveURL(/\/ar\/books\/4\?list=uyun/);
+  await expect(page.locator('tj-life-chapters section')).toHaveCount(2);
+  await page.locator('[data-book=wafayat] li a').first().click();
+  await expect(page).toHaveURL(/\/ar\/books\/5\?list=wafayat/);
   // Al-Khwarizmi's own book, its figures in their places.
   await page.goto('/ar/lives/scholars/khwarizmi');
   await page.locator('[data-books] a').first().click();
@@ -149,11 +149,11 @@ test('the Companions are found by a group and by a name, and the caliphs have th
   await page.goto('/ar/lives/scholars/idrisi');
   await page.locator('[data-books] a').first().click();
   await expect(page).toHaveURL(/\/ar\/books\?list=nuzhat/);
-  await expect(page.locator('[data-book=nuzhat] li')).toHaveCount(71);
+  await expect(page.locator('[data-book=nuzhat] li')).toHaveCount(63);
   await page.goto('/ar/books/2?list=nuzhat');
   await expect(page.locator('[data-map] img')).toHaveCount(1);
   await expect.poll(() => page.locator('[data-map] img').evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-  await page.goto('/ar/books/71?list=nuzhat');
+  await page.goto('/ar/books/63?list=nuzhat');
   await expect(page.locator('[data-item]')).toHaveCount(2);
   await expect(page.locator('[data-map]')).toHaveCount(0);
   await page.goto('/ar/lives/scholars/ibnqayyim');
@@ -988,7 +988,7 @@ test('the books of the scholars: chosen, read, searched, and reached from the st
   await page.goto('/ar/books');
   // Eleven shelves: the tafsirs, the collections of hadith, and the books read by chapters.
   await expect(page.locator('[data-shelf]')).toHaveCount(11);
-  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(42);
+  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(41);
   await expect(page.locator('[data-shelf] a[href*="tafsir="]')).toHaveCount(7);
   await expect(page.locator('[data-begun]')).toHaveCount(0);
   await page.locator('[data-shelf] a[href*="list=tadhkira"]').click();
