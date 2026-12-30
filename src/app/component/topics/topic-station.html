@@ -51,10 +51,15 @@
       @for (b of scholars(); track b.list) {
         <h3 lang="ar" dir="rtl">{{ b.title }}</h3>
         <ul>
-          @for (c of b.chapters; track c.number) {
+          @for (c of b.places; track c.number + ':' + c.itemFrom) {
             <li>
-              <a class="design-row" [routerLink]="['/', lang(), 'books', c.number]" [queryParams]="{ list: b.list }">
-                <span class="design-name min-w-0 flex-1" lang="ar" dir="rtl">{{ c.title }}</span>
+              <a class="design-row" [routerLink]="['/', lang(), 'books', c.number]" [queryParams]="{ list: b.list, at: c.itemFrom, to: c.itemTo }">
+                <span class="min-w-0 flex-1" lang="ar" dir="rtl">
+                  <span class="design-name block">{{ c.title }}</span>
+                  @if (c.opening) {
+                    <span class="opening">{{ c.opening }}</span>
+                  }
+                </span>
               </a>
             </li>
           }

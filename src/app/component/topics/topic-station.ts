@@ -2,10 +2,10 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input, li
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
-import { BookMapsComponent } from '@component/duas/book-maps';
+import { BookMapsComponent, MappedChapter } from '@component/duas/book-maps';
 import { listOf } from '@component/duas/dua-items';
 import { ButtonComponent } from '@shared/component/general/button/button';
-import { DtoTopicScholarChapter, DtoTopicSummary } from '@shared/schema/response/topic';
+import { DtoTopicScholarPlace, DtoTopicSummary } from '@shared/schema/response/topic';
 import { TopicService } from '@shared/service/integration/topic/topic.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { TopicProgressService } from '@shared/service/topic-progress.service';
@@ -17,22 +17,24 @@ import { topicKey } from './topic-texts';
 /** How many ayahs of the explanation's list are shown before the visitor asks for all. */
 const FIRST_AYAHS = 3;
 
-/** A scholar's book with its chapters on the station. */
+/** A scholar's book with its places on the station. */
 interface ScholarBook {
   /** Its code. */
-  readonly book: DtoTopicScholarChapter['book'];
+  readonly book: DtoTopicScholarPlace['book'];
   /** Its name in the address of its chapters (`?list=`). */
   readonly list: string;
   /** Its title and its author. */
   readonly title: string;
-  /** Its chapters, in its order. */
-  readonly chapters: readonly DtoTopicScholarChapter[];
+  /** Its chapters, or the texts of them that are meant, in its order. */
+  readonly places: readonly DtoTopicScholarPlace[];
+  /** Its chapters, each once. */
+  readonly chapters: readonly MappedChapter[];
 }
 
 /**
  * A station of a subject (F54): the ayahs and their explanation first, then the chapters of the books of hadith, each
  * with the book's own title and opening words ({@link HadithChaptersComponent}). Then the chapters of the scholars' books, by their titles, each
- * opening in its book (`/books`), with the maps of those that have one ({@link BookMapsComponent}). Every word is the book's (AGENTS.md §6.10).
+ * opening in its book (`/books`), at the texts meant when it is not the whole chapter, their first words under its title; with the maps of those that have one ({@link BookMapsComponent}). Every word is the book's (AGENTS.md §6.10).
  */
 @Component({
   host: { class: 'design-page' },
@@ -85,8 +87,9 @@ export class TopicStationComponent {
     const all = this.data.data()?.scholars ?? [];
     return [...new Set(all.map((c) => c.book))].flatMap((book) => {
       const list = listOf(book);
-      const chapters = all.filter((c) => c.book === book);
-      return list ? [{ book, list, title: `${chapters[0].bookTitle} — ${chapters[0].author}`, chapters }] : [];
+      const places = all.filter((c) => c.book === book);
+      const chapters = places.filter((c, i) => places.findIndex((o) => o.number === c.number) === i);
+      return list ? [{ book, list, title: `${places[0].bookTitle} — ${places[0].author}`, places, chapters }] : [];
     });
   });
 

@@ -49,7 +49,7 @@
           <tj-adhkar-text [body]="i.body" [tashkeel]="shown()" size="base" />
         </h2></li>
       } @else if (!said(i)) {
-        <li class="flex gap-3" [attr.data-item]="i.position" dir="rtl">
+        <li class="flex gap-3" [class]="meant(i) ? 'border-s-2 border-dot ps-4' : ''" [attr.data-item]="i.position" [attr.data-meant]="meant(i) || null" dir="rtl">
           @if (i.number !== null) {
             <span class="design-number shrink-0">{{ num(i.number) }}</span>
           }

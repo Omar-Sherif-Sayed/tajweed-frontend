@@ -141,7 +141,7 @@ export interface DtoHadithChapter {
   readonly hadiths: readonly DtoCollectionHadith[];
 }
 
-/** A chapter of a scholar's book in a station, by its title (`DtoTopicScholarChapter`). */
+/** A chapter of a scholar's book, by its title (`DtoTopicScholarChapter`). */
 export interface DtoTopicScholarChapter {
   /** The book's code. */
   readonly book: DuaBookCode;
@@ -153,6 +153,16 @@ export interface DtoTopicScholarChapter {
   readonly number: number;
   /** The chapter's title. */
   readonly title: string;
+}
+
+/** A chapter of a scholar's book in a station, or some texts of one (`DtoTopicScholarPlace`). */
+export interface DtoTopicScholarPlace extends DtoTopicScholarChapter {
+  /** The place in the chapter of the first text meant, or `null` for the whole chapter. */
+  readonly itemFrom: number | null;
+  /** The place of the last one, or `null`. */
+  readonly itemTo: number | null;
+  /** The first words of the first text, or `null` for the whole chapter. */
+  readonly opening: string | null;
 }
 
 /** A station whole (`GET /v1/topics/{code}/stations/{position}` — `DtoTopicStation`). */
@@ -173,8 +183,8 @@ export interface DtoTopicStation {
   readonly explained: readonly DtoTopicPassage[];
   /** The chapters of the books of hadith, whole. */
   readonly chapters: readonly DtoHadithChapter[];
-  /** The chapters of the scholars' books, by the years their authors died in. */
-  readonly scholars: readonly DtoTopicScholarChapter[];
+  /** The chapters of the scholars' books, or some texts of them, by the years their authors died in. */
+  readonly scholars: readonly DtoTopicScholarPlace[];
   /** The subjects this station leads to. */
   readonly links: readonly DtoTopicSummary[];
   /** Whose copies the texts are. */

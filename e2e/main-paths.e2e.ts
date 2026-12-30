@@ -91,6 +91,20 @@ test('a station of the lands shows the maps of al-Idrisi, each opening its part 
   await expect(station.locator('tj-book-maps li')).toHaveCount(0);
 });
 
+test('a station of the trade opens the text itself inside a long part @content', async ({ page }) => {
+  await page.goto('/ar/topics/trade/7');
+  const texts = page.locator('tj-topic-station [data-scholars] li a.design-row');
+  await expect(texts).toHaveCount(11);
+  // Texts of one part are told apart by their first words.
+  const mercury = texts.filter({ hasText: 'وبشمال مدينة قرطبة' });
+  await expect(mercury).toHaveCount(1);
+  await mercury.click();
+  await expect(page).toHaveURL(/\/ar\/books\/32\?list=nuzhat&at=124&to=124/);
+  await expect(page.locator('[data-meant]')).toHaveCount(1);
+  await expect(page.locator('[data-item="124"]')).toBeInViewport();
+  await expect(page.locator('[data-item="124"]')).toContainText('الزيبق');
+});
+
 test('the mushaf of a subject shows the ayahs of the surah chosen @content', async ({ page }) => {
   await page.goto('/ar/topics/paradise');
   const mushaf = page.locator('tj-topic-mushaf');

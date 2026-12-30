@@ -52,7 +52,9 @@ const STATION: DtoTopicStation = {
     texts: [{ language: 'ar', number: '1', title: 'CHAPTER <a href="https://quran.com/2/9">' + name + '</a>', intro: '<p>INTRO <a href="https://quran.com/2/9">linked</a></p>' }],
     hadiths: name === 'one' ? [hadith('10', 'a longer text', 'صحيح'), hadith('11', 'short', 'حسن')] : [hadith('20', 'only', 'Sahih'), hadith('21', 'weak one', "Da'if")],
   })),
-  scholars: ([['TADHKIRA', 4], ['TADHKIRA', 7], ['HADI_ARWAH', 2], ['NUZHAT_IDRISI', 16], ['NUZHAT_IDRISI', 53]] as const).map(([book, number]) => ({ book, bookTitle: 'TEST ' + book, author: 'TEST AUTHOR', number, title: 'SCHOLAR ' + number })),
+  scholars: ([['TADHKIRA', 4], ['TADHKIRA', 7], ['HADI_ARWAH', 2], ['NUZHAT_IDRISI', 16, 18, 19], ['NUZHAT_IDRISI', 16, 31, 31], ['NUZHAT_IDRISI', 53]] as const).map(([book, number, itemFrom = null, itemTo = null]) => ({
+    book, bookTitle: 'TEST ' + book, author: 'TEST AUTHOR', number, title: 'SCHOLAR ' + number, itemFrom, itemTo, opening: itemFrom && 'OPENING ' + itemFrom,
+  })),
   links: [],
   credits: [{ name: 'TEST SOURCE', url: 'https://example.test', terms: '' }],
 };
@@ -95,8 +97,10 @@ describe('TopicStationComponent', () => {
     // The scholars come last, each book once, and a chapter opens in its book.
     expect(text.indexOf('CHAPTER two')).toBeLessThan(text.indexOf('SCHOLAR 4'));
     expect([...el.querySelectorAll('[data-scholars] h3')].map((h) => h.textContent)).toEqual(['TEST TADHKIRA — TEST AUTHOR', 'TEST HADI_ARWAH — TEST AUTHOR', 'TEST NUZHAT_IDRISI — TEST AUTHOR']);
-    expect([...el.querySelectorAll('[data-scholars] a.design-row')].map((a) => a.getAttribute('href')!.slice(3))).toEqual(['/books/4?list=tadhkira', '/books/7?list=tadhkira', '/books/2?list=hadi', '/books/16?list=nuzhat', '/books/53?list=nuzhat']);
-    // A part with a map shows it, and it opens the part.
+    expect([...el.querySelectorAll('[data-scholars] a.design-row')].map((a) => a.getAttribute('href')!.slice(3))).toEqual(['/books/4?list=tadhkira', '/books/7?list=tadhkira', '/books/2?list=hadi', '/books/16?list=nuzhat&at=18&to=19', '/books/16?list=nuzhat&at=31&to=31', '/books/53?list=nuzhat']);
+    // Texts of a part are told apart by their first words; a whole part is a title alone.
+    expect([...el.querySelectorAll('[data-scholars] .opening')].map((o) => o.textContent)).toEqual(['OPENING 18', 'OPENING 31']);
+    // A part with a map shows it once, and it opens the part.
     expect([...el.querySelectorAll('tj-book-maps a')].map((a) => a.getAttribute('href')!.slice(3))).toEqual(['/books/16?list=nuzhat']);
     expect(el.querySelector('tj-book-maps img')!.getAttribute('src')).toBe('figures/nuzhat/2-5.webp');
 

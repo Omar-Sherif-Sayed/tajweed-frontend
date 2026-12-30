@@ -67,6 +67,10 @@ export class DuaChapterComponent {
 
   /** The place of the text to open at (`?at=`), where the visitor stopped. */
   readonly at = input<string | undefined>();
+
+  /** The place of the last text asked for in the address (`?to=`), with {@link at}: a subject means those texts of the chapter. */
+  readonly to = input<string | undefined>();
+
   /** The books. */
   private readonly duas = inject(DuaService);
 
@@ -232,6 +236,16 @@ export class DuaChapterComponent {
       return !i.heading;
     }
     return this.path() === 'adhkar' ? i.number !== null : !this.explains() && isSaid(i);
+  }
+
+  /**
+   * Whether an item is one of the texts a subject means.
+   *
+   * @param i the item
+   * @returns whether it lies between the two places of the address
+   */
+  protected meant(i: DtoDuaItem): boolean {
+    return i.position >= Number(this.at() ?? 0) && i.position <= Number(this.to() ?? 0);
   }
 
   /** The map that the manuscript draws for this chapter, or `null`. */
