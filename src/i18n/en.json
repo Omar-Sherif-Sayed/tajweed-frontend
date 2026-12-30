@@ -549,11 +549,12 @@
     "onWikisource": "The book on Wikisource",
     "wikisource": "The text is from Wikisource, under the CC BY-SA 4.0 licence, corrected after the scanned pages of the edition; the figures are from those pages.",
     "figure": "A figure from the book",
-    "map": "A map of the book, from its manuscript: {{manuscript}}"
+    "map": "A map of the book, from its manuscript: {{manuscript}}",
+    "maps": "The book’s maps: {{n}}",
+    "southUp": "South is at the top of the map."
   },
   "text": {
     "tashkeel": "Tashkeel",
-    "hidden": "[Not shown: it conflicts with this site's policies]",
     "keptQuran": "Kept with its tashkeel: it contains words of the Quran.",
     "size": "Text size",
     "smaller": "Smaller text",
@@ -563,7 +564,8 @@
     "share": "Share",
     "print": "Print",
     "copied": "Copied",
-    "copyFailed": "Couldn’t copy"
+    "copyFailed": "Couldn’t copy",
+    "hidden": "[Not shown: it conflicts with this site's policies]"
   },
   "dictionary": {
     "placeholder": "Search a root, a word or a sentence",
@@ -627,7 +629,7 @@
     "f32": "Your own notes on the ayahs, on your device only.\nPress an ayah, then [notes.add]. All your notes are in this section.",
     "f13": "The hadiths of the Prophet ﷺ with their source.\nIn [hadith.tabEncyclopedia] choose a category, then a hadith, to read its text, grade and explanation.\nIn [hadith.tabCollections] choose the collection, then the book.\nAmong them are the Muwatta of Imam Malik and the Sunan of al-Darimi, in Arabic.\n[hadith.searchAll].",
     "f29": "The virtues from five sources, as they are: the authentic hadiths of the Encyclopedia of Prophetic Hadiths, «Fada’il al-Quran» by al-Nasa’i and «Fada’il al-Quran» by Ibn Kathir, «al-Tibyan fi Adab Hamalat al-Quran» by al-Nawawi (all in Arabic), and what «Hisn al-Muslim» states.\nAt the top choose the source, or [dictionary.allBooks].\nPress a subject to see its hadiths, or a chapter of one of the books to read it.\nType a word: it is searched in the sources shown.",
-    "f14": "Every book the application holds, on shelves by subject, each with its author.\nPress a book to see its chapters, then a chapter to read it.\nType a word: it is searched in the book chosen, or in all the books. The hadith collections have their own search: its button is above the results.\n“[home.continue]” takes you back to where you stopped; it is kept on your device only.",
+    "f14": "Every book the application holds, on shelves by subject, each with its author.\nPress a book to see its chapters, then a chapter to read it.\nType a word: it is searched in the book chosen, or in all the books. The hadith collections have their own search: its button is above the results.\n“[home.continue]” takes you back to where you stopped; it is kept on your device only.\nWhere a map from a book’s manuscript appears, touch it to read its chapter.",
     "f52": "Dictionaries of Arabic and books on the rare words of the Quran and hadith, as their authors wrote them.\nType a root, a word or a sentence, with or without tashkeel, then press [common.search].\nSearch in all the books, in one kind, or with [dictionary.choose].\n[dictionary.browse]: choose a letter, then a root.\nAn entry shows the ayahs that have its root: press one to open it.",
     "f41": "Short surahs to listen to and repeat, and the Arabic letters.\nChoose the reciter, then press a surah.",
     "f42": "Calculates the zakat on money and savings.\nType today's prices of gold and silver, then what you have.\nThe result appears under the name of each fatwa body, with its fatwas.",
@@ -641,7 +643,7 @@
     "f23": "The duas from three books, as they are, in Arabic: «ad-Dua min al-Kitab was-Sunnah» by al-Qahtani, «al-Daawat al-Kabir» by al-Bayhaqi and «ad-Dua» by at-Tabarani.\nAbove the chapters choose the book, or [dictionary.allBooks]. The chapters of «al-Daawat al-Kabir» are inside its two volumes: press a volume to open it.\nType a word: the chapters that hold it appear, then the texts themselves.\n[d6_from_quran] and [d6_from_sunnah]: the duas of al-Qahtani’s book, searched by a word or by number.\nOn an ayah’s card: a button plays it in the reciter you chose, and the surah’s name opens it in the mushaf.",
     "f38": "Ruqyah and medicine from two books, as they are, in Arabic: «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah» by al-Qahtani and «al-Tibb al-Nabawi» by Ibn al-Qayyim.\nAbove the chapters choose the book, or [dictionary.allBooks]. The chapters of «al-Tibb al-Nabawi» are inside its parts: press a part to open it.\nType a word: the chapters that hold it appear, then the texts themselves.\nOn an ayah’s card: a button plays it in the reciter you chose, and the surah’s name opens it in the mushaf.\nWhere the book states a count, there is a circle to count.",
     "f39": "The Names of Allah and their explanation from three books, each in its own order and numbers, in Arabic: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» by al-Qahtani, «Tafsir Asma’ Allah al-Husna» by al-Zajjaj and «Sha’n ad-Du‘a’» by al-Khattabi (its part on the Names).\nAbove the Names choose the book, or [dictionary.allBooks].\nSearch for a Name, or its number.\nPress a Name for its explanation and evidence. Under a paragraph, the surah’s name opens the ayah in the mushaf.\nBelow the Names, [names.rest]: the introduction, the chapters and the fatwas.",
-    "f54": "Each topic is a path of stations: the ayahs and their tafsir first, then the hadiths from their books, then chapters of the scholars’ books, every text with its source.\nChoose a topic, then press [topics.start].\nA station shows [topics.one]; the button beside it shows all the texts.\nUnder [topics.where] touch a surah to read its ayahs.",
+    "f54": "Each topic is a path of stations: the ayahs and their tafsir first, then the hadiths from their books, then chapters of the scholars’ books, every text with its source.\nChoose a topic, then press [topics.start].\nA station shows [topics.one]; the button beside it shows all the texts.\nUnder [topics.where] touch a surah to read its ayahs.\nWhere a map from a book’s manuscript appears, touch it to read its chapter.",
     "f20": "The prophets named in the Quran, and where each is named.\nPress a prophet’s name: his ayahs appear, then the hadiths, then his story from “Stories of the Prophets” by Ibn Kathir.\nIn [lives.kin], press the line between two names to read the ayah.",
     "f55": "The Prophet’s biography ﷺ, station by station, in the order of Ibn Hisham.\nPress [topics.start], or choose a station: its ayahs appear, then its hadiths, then its chapters in the books of Seerah.\nThe stations you opened are marked on your device only.",
     "f22": "The four Rightly Guided Caliphs, and the years of their caliphate as in Sunan Abi Dawud.\nPress a name to read his hadiths, his account in the Seerah, and the chapters of his caliphate from al-Suyuti’s History of the Caliphs.",
@@ -738,12 +740,17 @@
       "paradise": "Paradise",
       "fire": "The Fire",
       "prayer": "Prayer",
-      "heavens": "The heavens"
+      "heavens": "The heavens",
+      "earth": "The earth, the sea and the mountains",
+      "trade": "Trade, crafts and minerals",
+      "lands": "Lands and cities"
     },
     "group": {
       "creation": "Creation and the universe",
       "hereafter": "Death and the hereafter",
-      "worship": "Acts of worship"
+      "worship": "Acts of worship",
+      "history": "The Prophet’s biography and history",
+      "dealings": "Wealth and rights"
     }
   },
   "lives": {

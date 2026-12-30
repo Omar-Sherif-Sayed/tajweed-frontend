@@ -42,7 +42,7 @@ describe('dua items', () => {
     expect(listedBook('BATH_NUSHUR', 'ahwal')).toBe('AHWAL_QUBUR');
     expect(['hisham', 'zad', 'qisas', 'khulafa'].map((l) => listedBook('BATH_NUSHUR', l))).toEqual(['SIRA_IBN_HISHAM', 'ZAD_MAAD', 'QISAS_ANBIYA', 'TARIKH_KHULAFA']);
     expect(['siwan', 'uyun', 'siyar', 'husn'].map((l) => listedBook('BATH_NUSHUR', l))).toEqual(['SIWAN_HIKMA', 'UYUN_ANBA', 'SIYAR_NUBALA', 'HUSN_MUHADARA']);
-    expect(['jabr', 'nuzhat'].map((l) => listedBook('BATH_NUSHUR', l))).toEqual(['JABR_KHWARIZMI', 'NUZHAT_IDRISI']);
+    expect(['jabr', 'manazir', 'nuzhat'].map((l) => listedBook('BATH_NUSHUR', l))).toEqual(['JABR_KHWARIZMI', 'MANAZIR_HAYTHAM', 'NUZHAT_IDRISI']);
     expect(listedBook('FADAIL_QURAN', 'hadi')).toBeUndefined();
     expect(listedBook('ADHKAR_NAWAWI', 'kalim')).toBe('KALIM_TAYYIB');
     expect(listedBook('ADHKAR_NAWAWI', 'yawm')).toBe('YAWM_NASAI');

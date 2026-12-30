@@ -39,7 +39,7 @@ export const SHELVES: readonly Shelf[] = [
       husn: 'HUSN_MUHADARA',
     },
   },
-  { title: 'books.sciences', books: { jabr: 'JABR_KHWARIZMI', nuzhat: 'NUZHAT_IDRISI' } },
+  { title: 'books.sciences', books: { jabr: 'JABR_KHWARIZMI', manazir: 'MANAZIR_HAYTHAM', nuzhat: 'NUZHAT_IDRISI' } },
 ];
 
 /** The shelf that «حصن المسلم» stands on: it is read dhikr by dhikr in its own section. */

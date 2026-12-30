@@ -549,11 +549,12 @@
     "onWikisource": "Kitap Vikikaynak’ta",
     "wikisource": "Metin, CC BY-SA 4.0 lisansıyla Vikikaynak’tan alınmış, baskının taranmış sayfalarına göre düzeltilmiştir; şekiller de o sayfalardandır.",
     "figure": "Kitaptan bir şekil",
-    "map": "Kitabın bir haritası, yazmasından: {{manuscript}}"
+    "map": "Kitabın bir haritası, yazmasından: {{manuscript}}",
+    "maps": "Kitabın haritaları: {{n}}",
+    "southUp": "Haritanın üst tarafı güneydir."
   },
   "text": {
     "tashkeel": "Harekeler",
-    "hidden": "[Gösterilmiyor: bu sitenin ilkelerine aykırı]",
     "keptQuran": "Harekeleri korundu: Kur'an'dan kelimeler içeriyor.",
     "size": "Yazı boyutu",
     "smaller": "Daha küçük yazı",
@@ -563,7 +564,8 @@
     "share": "Paylaş",
     "print": "Yazdır",
     "copied": "Kopyalandı",
-    "copyFailed": "Kopyalanamadı"
+    "copyFailed": "Kopyalanamadı",
+    "hidden": "[Gösterilmiyor: bu sitenin ilkelerine aykırı]"
   },
   "dictionary": {
     "placeholder": "Kök, kelime veya cümle arayın",
@@ -627,7 +629,7 @@
     "f32": "Ayetler üzerine kendi notlarınız, yalnızca cihazınızda.\nBir ayete, sonra [notes.add] düğmesine basın. Bütün notlarınız bu bölümdedir.",
     "f13": "Peygamber’in ﷺ hadisleri, kaynaklarıyla.\n[hadith.tabEncyclopedia] içinde bir kategori ve hadis seçip metnini, derecesini ve açıklamasını okuyun.\n[hadith.tabCollections] içinde eseri, sonra kitabı seçin.\nAralarında İmam Malik’in Muvatta’ı ve Dârimî’nin Sünen’i de vardır, Arapça olarak.\n[hadith.searchAll].",
     "f29": "Faziletler beş kaynaktan, olduğu gibi: Nebevî Hadisler Ansiklopedisi’nin sahih hadisleri, Nesâî’nin «Fezâilü’l-Kur’ân»ı, İbn Kesîr’in «Fezâilü’l-Kur’ân»ı, Nevevî’nin «et-Tibyân fî Âdâbi Hameleti’l-Kur’ân»ı (hepsi Arapça) ve «Hısnü’l-Müslim»in zikrettikleri.\nÜstte kaynağı veya [dictionary.allBooks] seçeneğini seçin.\nHadislerini görmek için konuya, okumak için kitaplardan birinin bir bölümüne basın.\nBir kelime yazın: gösterilen kaynaklarda aranır.",
-    "f14": "Uygulamadaki bütün kitaplar, konularına göre raflarda, her biri yazarıyla.\nBölümlerini görmek için bir kitaba, okumak için bir bölüme basın.\nBir kelime yazın: seçilen kitapta veya bütün kitaplarda aranır. Hadis kitaplarının kendi araması vardır: düğmesi sonuçların üstündedir.\n“[home.continue]” sizi kaldığınız yere geri götürür; yalnızca cihazınızda saklanır.",
+    "f14": "Uygulamadaki bütün kitaplar, konularına göre raflarda, her biri yazarıyla.\nBölümlerini görmek için bir kitaba, okumak için bir bölüme basın.\nBir kelime yazın: seçilen kitapta veya bütün kitaplarda aranır. Hadis kitaplarının kendi araması vardır: düğmesi sonuçların üstündedir.\n“[home.continue]” sizi kaldığınız yere geri götürür; yalnızca cihazınızda saklanır.\nBir kitabın yazmasından harita göründüğünde, bölümünü okumak için haritaya dokunun.",
     "f52": "Arapça sözlükler ve Kur’an ile hadisin nadir kelimelerine dair kitaplar, müelliflerinin yazdığı gibi.\nHarekeli veya harekesiz bir kök, kelime ya da cümle yazın, sonra [common.search] düğmesine basın.\nBütün kitaplarda, bir türde veya [dictionary.choose] ile arayın.\n[dictionary.browse]: bir harf, sonra bir kök seçin.\nMaddede kökünün geçtiği ayetler görünür: açmak için birine basın.",
     "f41": "Dinleyip tekrar etmek için kısa sureler ve Arap harfleri.\nKariyi seçin, sonra bir sureye basın.",
     "f42": "Para ve birikimin zekâtını hesaplar.\nBugünkü altın ve gümüş fiyatlarını, sonra sahip olduğunuz tutarı yazın.\nSonuç, her fetva kurumunun adı altında fetvalarıyla birlikte görünür.",
@@ -641,7 +643,7 @@
     "f23": "Dualar üç kitaptan, olduğu gibi, Arapça: Kahtânî’nin «ed-Duâ mine’l-Kitâb ve’s-Sünne»si, Beyhakî’nin «ed-Daavâtü’l-Kebîr»i ve Taberânî’nin «ed-Duâ»sı.\nBölümlerin üstünde kitabı veya [dictionary.allBooks] seçeneğini seçin. «ed-Daavâtü’l-Kebîr»in bölümleri iki cildinin içindedir: açmak için cilde basın.\nBir kelime yazın: önce onu içeren bölümler, sonra metinlerin kendisi görünür.\n[d6_from_quran] ve [d6_from_sunnah]: Kahtânî’nin kitabındaki dualar; kelimeyle veya numarayla aranır.\nAyet kartında: düğme onu seçtiğiniz kâriden dinletir, sure adı da mushafta açar.",
     "f38": "Rukye ve tıp iki kitaptan, olduğu gibi, Arapça: Kahtânî’nin «el-İlâc bi’r-Rukâ mine’l-Kitâb ve’s-Sünne»si ve İbn Kayyim’in «et-Tıbbü’n-Nebevî»si.\nBölümlerin üstünde kitabı veya [dictionary.allBooks] seçeneğini seçin. «et-Tıbbü’n-Nebevî»nin bölümleri kısımlarının içindedir: açmak için kısma basın.\nBir kelime yazın: önce onu içeren bölümler, sonra metinlerin kendisi görünür.\nAyet kartında: düğme onu seçtiğiniz kâriden dinletir, sure adı da mushafta açar.\nKitabın sayı belirttiği yerde saymak için bir daire vardır.",
     "f39": "Allah’ın isimleri ve açıklamaları üç kitaptan, her kitap kendi sırası ve numaralarıyla, Arapça: Kahtânî’nin «Şerhu Esmâillâhi’l-Hüsnâ fî Dav’i’l-Kitâb ve’s-Sünne», Zeccâc’ın «Tefsîru Esmâillâhi’l-Hüsnâ» ve Hattâbî’nin «Şe’nü’d-Duâ» kitabı (isimlerle ilgili bölümü).\nİsimlerin üstünden kitabı veya [dictionary.allBooks] seçeneğini seçin.\nBir isim veya numarasını arayın.\nBir isme basınca açıklaması ve delilleri açılır. Paragrafın altındaki sure adı ayeti mushafta açar.\nİsimlerin altında [names.rest]: önsöz, bölümler ve fetvalar.",
-    "f54": "Her konu duraklardan oluşan bir yoldur: önce ayetler ve tefsiri, sonra kitaplarından hadisler, ardından âlimlerin kitaplarından bölümler, her metin kaynağıyla.\nBir konu seçin, sonra [topics.start] düğmesine basın.\nDurakta [topics.one] görünür; yanındaki düğme bütün metinleri gösterir.\n[topics.where] altında bir sureye dokunup ayetlerini okuyun.",
+    "f54": "Her konu duraklardan oluşan bir yoldur: önce ayetler ve tefsiri, sonra kitaplarından hadisler, ardından âlimlerin kitaplarından bölümler, her metin kaynağıyla.\nBir konu seçin, sonra [topics.start] düğmesine basın.\nDurakta [topics.one] görünür; yanındaki düğme bütün metinleri gösterir.\n[topics.where] altında bir sureye dokunup ayetlerini okuyun.\nBir kitabın yazmasından harita göründüğünde, bölümünü okumak için haritaya dokunun.",
     "f20": "Kur’an’da adı geçen peygamberler ve her birinin nerede geçtiği.\nBir peygamberin adına dokun: ayetleri, sonra hadisler, sonra İbn Kesîr’in “Kısasu’l-Enbiyâ”sından kıssası gelir.\n[lives.kin] bölümünde iki isim arasındaki çizgiye dokunarak ayeti oku.",
     "f55": "Peygamber’in ﷺ hayatı, durak durak, İbn Hişâm’ın sırasıyla.\n[topics.start] düğmesine dokun veya bir durak seç: ayetleri, sonra hadisleri, sonra siyer kitaplarındaki bölümleri gelir.\nAçtığın duraklar yalnız senin cihazında işaretlenir.",
     "f22": "Dört Râşid Halife ve Sünen-i Ebû Dâvûd’a göre hilafet yılları.\nHadislerini, siyerdeki haberini ve Süyûtî’nin Târîhu’l-Hulefâ’sından hilafetinin bölümlerini okumak için bir isme dokun.",
@@ -738,12 +740,17 @@
       "paradise": "Cennet",
       "fire": "Cehennem",
       "prayer": "Namaz",
-      "heavens": "Gökler"
+      "heavens": "Gökler",
+      "earth": "Yeryüzü, deniz ve dağlar",
+      "trade": "Ticaret, zanaatlar ve madenler",
+      "lands": "Ülkeler ve şehirler"
     },
     "group": {
       "creation": "Yaratılış ve evren",
       "hereafter": "Ölüm ve ahiret",
-      "worship": "İbadetler"
+      "worship": "İbadetler",
+      "history": "Siyer ve tarih",
+      "dealings": "Mal ve haklar"
     }
   },
   "lives": {

@@ -1,0 +1,18 @@
+@if (maps().length) {
+  <ul class="grid gap-5 sm:grid-cols-2">
+    @for (m of maps(); track m.chapter) {
+      <li>
+        <a class="block" [routerLink]="['/', lang(), 'books', m.chapter]" [queryParams]="{ list: list() }">
+          <img class="h-auto w-full rounded-xl" loading="lazy" [src]="m.map.src" [width]="m.map.width" [height]="m.map.height" [alt]="'books.map' | translate: m.map" />
+          <span class="design-name mt-2 block text-center" lang="ar" dir="rtl">{{ m.title }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+  <p class="design-meta mt-3">
+    {{ 'books.southUp' | translate }}
+    @for (m of manuscripts(); track m) {
+      <span class="block">{{ 'books.map' | translate: { manuscript: m } }}</span>
+    }
+  </p>
+}

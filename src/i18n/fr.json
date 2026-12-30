@@ -549,11 +549,12 @@
     "onWikisource": "Le livre sur Wikisource",
     "wikisource": "Le texte vient de Wikisource, sous licence CC BY-SA 4.0, corrigé d’après les pages numérisées de l’édition ; les figures viennent de ces pages.",
     "figure": "Une figure du livre",
-    "map": "Une carte du livre, tirée de son manuscrit: {{manuscript}}"
+    "map": "Une carte du livre, tirée de son manuscrit: {{manuscript}}",
+    "maps": "Cartes du livre : {{n}}",
+    "southUp": "Le sud est en haut de la carte."
   },
   "text": {
     "tashkeel": "Voyelles (tashkil)",
-    "hidden": "[Non affiché : contraire aux règles de ce site]",
     "keptQuran": "Voyelles conservées : ce texte contient des mots du Coran.",
     "size": "Taille du texte",
     "smaller": "Texte plus petit",
@@ -563,7 +564,8 @@
     "share": "Partager",
     "print": "Imprimer",
     "copied": "Copié",
-    "copyFailed": "Copie impossible"
+    "copyFailed": "Copie impossible",
+    "hidden": "[Non affiché : contraire aux règles de ce site]"
   },
   "dictionary": {
     "placeholder": "Cherchez une racine, un mot ou une phrase",
@@ -627,7 +629,7 @@
     "f32": "Vos propres notes sur les versets, sur votre appareil seulement.\nAppuyez sur un verset, puis sur [notes.add]. Toutes vos notes sont dans cette section.",
     "f13": "Les hadiths du Prophète ﷺ avec leur source.\nDans [hadith.tabEncyclopedia], choisissez une catégorie puis un hadith pour lire son texte, son degré et son explication.\nDans [hadith.tabCollections], choisissez le recueil, puis le livre.\nOn y trouve la Mouwatta de l’imam Malik et les Sounan d’ad-Darimi, en arabe.\n[hadith.searchAll].",
     "f29": "Les mérites de cinq sources, tels quels : les hadiths authentiques de l’Encyclopédie des hadiths prophétiques, « Fada’il al-Quran » d’an-Nasa’i, « Fada’il al-Quran » d’Ibn Kathir, « at-Tibyan fi Adab Hamalat al-Quran » d’an-Nawawi (tous en arabe) et ce que mentionne « Hisn al-Muslim ».\nEn haut, choisissez la source, ou [dictionary.allBooks].\nAppuyez sur un sujet pour voir ses hadiths, ou sur un chapitre de l’un des livres pour le lire.\nTapez un mot : il est cherché dans les sources affichées.",
-    "f14": "Tous les livres de l’application, sur des rayons par sujet, chacun avec son auteur.\nAppuyez sur un livre pour voir ses chapitres, puis sur un chapitre pour le lire.\nÉcrivez un mot : il est cherché dans le livre choisi ou dans tous les livres. Les recueils de hadiths ont leur propre recherche : son bouton est au-dessus des résultats.\n« [home.continue] » vous ramène là où vous vous êtes arrêté ; c’est conservé sur votre appareil seulement.",
+    "f14": "Tous les livres de l’application, sur des rayons par sujet, chacun avec son auteur.\nAppuyez sur un livre pour voir ses chapitres, puis sur un chapitre pour le lire.\nÉcrivez un mot : il est cherché dans le livre choisi ou dans tous les livres. Les recueils de hadiths ont leur propre recherche : son bouton est au-dessus des résultats.\n« [home.continue] » vous ramène là où vous vous êtes arrêté ; c’est conservé sur votre appareil seulement.\nLà où apparaît une carte tirée du manuscrit d’un livre, touchez-la pour lire son chapitre.",
     "f52": "Des dictionnaires de l’arabe et des livres sur les mots rares du Coran et du hadith, tels que leurs auteurs les ont écrits.\nÉcrivez une racine, un mot ou une phrase, avec ou sans tashkil, puis appuyez sur [common.search].\nCherchez dans tous les livres, dans un genre, ou avec [dictionary.choose].\n[dictionary.browse] : choisissez une lettre, puis une racine.\nL’article montre les versets qui ont sa racine : appuyez sur l’un d’eux pour l’ouvrir.",
     "f41": "Des sourates courtes à écouter et à répéter, et les lettres arabes.\nChoisissez le récitateur, puis appuyez sur une sourate.",
     "f42": "Calcule la zakat de l’argent et de l’épargne.\nÉcrivez les prix de l’or et de l’argent du jour, puis ce que vous possédez.\nLe résultat apparaît sous le nom de chaque instance de fatwa, avec ses fatwas.",
@@ -641,7 +643,7 @@
     "f23": "Les invocations de trois livres, telles quelles, en arabe : « ad-Dua min al-Kitab was-Sunnah » d’al-Qahtani, « ad-Daawat al-Kabir » d’al-Bayhaqi et « ad-Dua » d’at-Tabarani.\nAu-dessus des chapitres, choisissez le livre, ou [dictionary.allBooks]. Les chapitres d’« ad-Daawat al-Kabir » sont dans ses deux volumes : appuyez sur un volume pour l’ouvrir.\nTapez un mot : les chapitres qui le contiennent apparaissent, puis les textes eux-mêmes.\n[d6_from_quran] et [d6_from_sunnah] : les invocations du livre d’al-Qahtani, que l’on cherche par mot ou par numéro.\nSur la carte d’un verset : un bouton le fait écouter avec votre récitateur, et le nom de la sourate l’ouvre dans le mushaf.",
     "f38": "La ruqyah et la médecine de deux livres, tels quels, en arabe : « al-Ilaj bir-Ruqa min al-Kitab was-Sunnah » d’al-Qahtani et « at-Tibb an-Nabawi » d’Ibn al-Qayyim.\nAu-dessus des chapitres, choisissez le livre, ou [dictionary.allBooks]. Les chapitres d’« at-Tibb an-Nabawi » sont dans ses parties : appuyez sur une partie pour l’ouvrir.\nTapez un mot : les chapitres qui le contiennent apparaissent, puis les textes eux-mêmes.\nSur la carte d’un verset : un bouton le fait écouter avec votre récitateur, et le nom de la sourate l’ouvre dans le mushaf.\nLà où le livre indique un nombre, un cercle permet de compter.",
     "f39": "Les Noms d’Allah et leur explication dans trois livres, chacun avec son ordre et sa numérotation, en arabe : « Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah » d’al-Qahtani, « Tafsir Asma’ Allah al-Husna » d’az-Zajjaj et « Sha’n ad-Du‘a’ » d’al-Khattabi (sa partie sur les Noms).\nAu-dessus des Noms, choisissez le livre, ou [dictionary.allBooks].\nCherchez un Nom, ou son numéro.\nTouchez un Nom pour lire son explication et ses preuves. Sous un paragraphe, le nom de la sourate ouvre le verset dans le mushaf.\nSous les Noms, [names.rest] : l’introduction, les chapitres et les fatwas.",
-    "f54": "Chaque thème est un chemin d’étapes : d’abord les versets et leur tafsir, puis les hadiths de leurs livres, puis des chapitres des livres des savants, chaque texte avec sa source.\nChoisissez un thème, puis appuyez sur [topics.start].\nL’étape montre [topics.one] ; le bouton voisin montre tous les textes.\nSous [topics.where], touchez une sourate pour lire ses versets.",
+    "f54": "Chaque thème est un chemin d’étapes : d’abord les versets et leur tafsir, puis les hadiths de leurs livres, puis des chapitres des livres des savants, chaque texte avec sa source.\nChoisissez un thème, puis appuyez sur [topics.start].\nL’étape montre [topics.one] ; le bouton voisin montre tous les textes.\nSous [topics.where], touchez une sourate pour lire ses versets.\nLà où apparaît une carte tirée du manuscrit d’un livre, touchez-la pour lire son chapitre.",
     "f20": "Les prophètes nommés dans le Coran, et où chacun est nommé.\nTouchez le nom d’un prophète : ses versets apparaissent, puis les hadiths, puis son récit tiré des « Histoires des prophètes » d’Ibn Kathir.\nDans [lives.kin], touchez la ligne entre deux noms pour lire le verset.",
     "f55": "La biographie du Prophète ﷺ, étape par étape, dans l’ordre d’Ibn Hicham.\nTouchez [topics.start] ou choisissez une étape : ses versets apparaissent, puis ses hadiths, puis ses chapitres dans les livres de la Sira.\nLes étapes ouvertes sont marquées sur votre appareil seulement.",
     "f22": "Les quatre califes bien guidés et les années de leur califat selon Sunan Abi Dawud.\nTouchez un nom pour lire ses hadiths, son récit dans la Sira et les chapitres de son califat dans l’Histoire des califes d’al-Suyuti.",
@@ -738,12 +740,17 @@
       "paradise": "Le Paradis",
       "fire": "Le Feu",
       "prayer": "La prière",
-      "heavens": "Les cieux"
+      "heavens": "Les cieux",
+      "earth": "La terre, la mer et les montagnes",
+      "trade": "Commerce, métiers et minerais",
+      "lands": "Pays et villes"
     },
     "group": {
       "creation": "La création et l’univers",
       "hereafter": "La mort et l’au-delà",
-      "worship": "Les actes d’adoration"
+      "worship": "Les actes d’adoration",
+      "history": "La biographie du Prophète et l’histoire",
+      "dealings": "Les biens et les droits"
     }
   },
   "lives": {

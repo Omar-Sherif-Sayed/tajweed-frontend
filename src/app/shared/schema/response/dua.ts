@@ -42,6 +42,7 @@ export type DuaBookCode =
   | 'INBA_GHUMR'
   | 'HUSN_MUHADARA'
   | 'JABR_KHWARIZMI'
+  | 'MANAZIR_HAYTHAM'
   | 'NUZHAT_IDRISI';
 
 /** What a book holds: the section it is shown in. */

@@ -52,6 +52,7 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
   INBA_GHUMR: { path: 'books', title: 'feature.f14' },
   HUSN_MUHADARA: { path: 'books', title: 'feature.f14' },
   JABR_KHWARIZMI: { path: 'books', title: 'feature.f14' },
+  MANAZIR_HAYTHAM: { path: 'books', title: 'feature.f14' },
   NUZHAT_IDRISI: { path: 'books', title: 'feature.f14' },
 };
 
@@ -114,6 +115,7 @@ export const KNOWLEDGE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
   inba: 'INBA_GHUMR',
   husn: 'HUSN_MUHADARA',
   jabr: 'JABR_KHWARIZMI',
+  manazir: 'MANAZIR_HAYTHAM',
   nuzhat: 'NUZHAT_IDRISI',
 };
 

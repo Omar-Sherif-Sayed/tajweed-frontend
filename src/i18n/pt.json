@@ -549,11 +549,12 @@
     "onWikisource": "O livro no Wikisource",
     "wikisource": "O texto é do Wikisource, com licença CC BY-SA 4.0, corrigido pelas páginas digitalizadas da edição; as figuras são dessas páginas.",
     "figure": "Uma figura do livro",
-    "map": "Um mapa do livro, do seu manuscrito: {{manuscript}}"
+    "map": "Um mapa do livro, do seu manuscrito: {{manuscript}}",
+    "maps": "Mapas do livro: {{n}}",
+    "southUp": "O sul está no topo do mapa."
   },
   "text": {
     "tashkeel": "Vogais (tashkil)",
-    "hidden": "[Não exibido: contraria as regras deste site]",
     "keptQuran": "Vogais mantidas: contém palavras do Alcorão.",
     "size": "Tamanho do texto",
     "smaller": "Texto menor",
@@ -563,7 +564,8 @@
     "share": "Partilhar",
     "print": "Imprimir",
     "copied": "Copiado",
-    "copyFailed": "Não foi possível copiar"
+    "copyFailed": "Não foi possível copiar",
+    "hidden": "[Não exibido: contraria as regras deste site]"
   },
   "dictionary": {
     "placeholder": "Procure uma raiz, uma palavra ou uma frase",
@@ -627,7 +629,7 @@
     "f32": "As suas próprias notas sobre os versículos, só no seu dispositivo.\nToque num versículo e depois em [notes.add]. Todas as suas notas estão nesta secção.",
     "f13": "Os hadiths do Profeta ﷺ com a sua fonte.\nEm [hadith.tabEncyclopedia] escolha uma categoria e um hadith para ler o texto, o grau e a explicação.\nEm [hadith.tabCollections] escolha a coleção e depois o livro.\nEntre elas estão a Muwatta do imã Malik e os Sunan de al-Darimi, em árabe.\n[hadith.searchAll].",
     "f29": "Os méritos de cinco fontes, tal como são: os hadiths autênticos da Enciclopédia dos Hadiths Proféticos, «Fada’il al-Quran» de an-Nasa’i, «Fada’il al-Quran» de Ibn Kathir, «at-Tibyan fi Adab Hamalat al-Quran» de an-Nawawi (todos em árabe) e o que «Hisn al-Muslim» menciona.\nEm cima escolha a fonte, ou [dictionary.allBooks].\nToque num tema para ver os seus hadiths, ou num capítulo de um dos livros para o ler.\nEscreva uma palavra: é procurada nas fontes mostradas.",
-    "f14": "Todos os livros da aplicação, em estantes por tema, cada um com o seu autor.\nPrima um livro para ver os seus capítulos, depois um capítulo para o ler.\nEscreva uma palavra: é procurada no livro escolhido ou em todos os livros. As coletâneas de hadiths têm a sua própria pesquisa: o botão está acima dos resultados.\n“[home.continue]” leva-o de volta ao ponto onde parou; fica guardado apenas no seu dispositivo.",
+    "f14": "Todos os livros da aplicação, em estantes por tema, cada um com o seu autor.\nPrima um livro para ver os seus capítulos, depois um capítulo para o ler.\nEscreva uma palavra: é procurada no livro escolhido ou em todos os livros. As coletâneas de hadiths têm a sua própria pesquisa: o botão está acima dos resultados.\n“[home.continue]” leva-o de volta ao ponto onde parou; fica guardado apenas no seu dispositivo.\nOnde aparecer um mapa do manuscrito de um livro, toque nele para ler o seu capítulo.",
     "f52": "Dicionários do árabe e livros sobre as palavras raras do Alcorão e do hadith, tal como os seus autores os escreveram.\nEscreva uma raiz, uma palavra ou uma frase, com ou sem tashkil, e toque em [common.search].\nPesquise em todos os livros, num tipo, ou com [dictionary.choose].\n[dictionary.browse]: escolha uma letra e depois uma raiz.\nA entrada mostra os versículos com a sua raiz: toque num para o abrir.",
     "f41": "Suratas curtas para ouvir e repetir, e as letras árabes.\nEscolha o recitador e toque numa surata.",
     "f42": "Calcula o zakat do dinheiro e das poupanças.\nEscreva os preços de hoje do ouro e da prata, e depois o que tem.\nO resultado aparece sob o nome de cada entidade de fatwas, com as suas fatwas.",
@@ -641,7 +643,7 @@
     "f23": "As súplicas de três livros, tal como são, em árabe: «ad-Dua min al-Kitab was-Sunnah» de al-Qahtani, «ad-Daawat al-Kabir» de al-Bayhaqi e «ad-Dua» de at-Tabarani.\nAcima dos capítulos escolha o livro, ou [dictionary.allBooks]. Os capítulos de «ad-Daawat al-Kabir» estão dentro dos seus dois volumes: toque num volume para o abrir.\nEscreva uma palavra: aparecem os capítulos que a contêm e depois os próprios textos.\n[d6_from_quran] e [d6_from_sunnah]: as súplicas do livro de al-Qahtani, que se procuram por palavra ou por número.\nNo cartão de um versículo: um botão reproduz-o com o recitador escolhido, e o nome da surata abre-o no mushaf.",
     "f38": "A ruqyah e a medicina de dois livros, tal como são, em árabe: «al-Ilaj bir-Ruqa min al-Kitab was-Sunnah» de al-Qahtani e «at-Tibb an-Nabawi» de Ibn al-Qayyim.\nAcima dos capítulos escolha o livro, ou [dictionary.allBooks]. Os capítulos de «at-Tibb an-Nabawi» estão dentro das suas partes: toque numa parte para a abrir.\nEscreva uma palavra: aparecem os capítulos que a contêm e depois os próprios textos.\nNo cartão de um versículo: um botão reproduz-o com o recitador escolhido, e o nome da surata abre-o no mushaf.\nOnde o livro indica um número, há um círculo para contar.",
     "f39": "Os Nomes de Allah e a sua explicação em três livros, cada um com a sua ordem e os seus números, em árabe: «Sharh Asma’ Allah al-Husna fi Daw’ al-Kitab was-Sunnah» de al-Qahtani, «Tafsir Asma’ Allah al-Husna» de az-Zajjaj e «Sha’n ad-Du‘a’» de al-Khattabi (a parte sobre os Nomes).\nAcima dos Nomes escolha o livro, ou [dictionary.allBooks].\nProcure um Nome, ou o seu número.\nToque num Nome para ler a explicação e as provas. Sob um parágrafo, o nome da surata abre o versículo no mushaf.\nAbaixo dos Nomes, [names.rest]: a introdução, os capítulos e as fatwas.",
-    "f54": "Cada tema é um caminho de etapas: primeiro os versículos e o seu tafsir, depois os hadiths dos seus livros, a seguir capítulos dos livros dos sábios, cada texto com a sua fonte.\nEscolha um tema e prima [topics.start].\nA etapa mostra [topics.one]; o botão ao lado mostra todos os textos.\nEm [topics.where] toque numa surata para ler os seus versículos.",
+    "f54": "Cada tema é um caminho de etapas: primeiro os versículos e o seu tafsir, depois os hadiths dos seus livros, a seguir capítulos dos livros dos sábios, cada texto com a sua fonte.\nEscolha um tema e prima [topics.start].\nA etapa mostra [topics.one]; o botão ao lado mostra todos os textos.\nEm [topics.where] toque numa surata para ler os seus versículos.\nOnde aparecer um mapa do manuscrito de um livro, toque nele para ler o seu capítulo.",
     "f20": "Os profetas nomeados no Alcorão, e onde cada um é nomeado.\nToque no nome de um profeta: aparecem os seus versículos, depois os hadiths, depois a sua história de «Histórias dos Profetas» de Ibn Kathir.\nEm [lives.kin], toque na linha entre dois nomes para ler o versículo.",
     "f55": "A biografia do Profeta ﷺ, estação a estação, na ordem de Ibn Hisham.\nToque em [topics.start] ou escolha uma estação: aparecem os seus versículos, depois os hadiths, depois os capítulos nos livros da Sira.\nAs estações abertas ficam marcadas apenas no seu dispositivo.",
     "f22": "Os quatro califas bem guiados, e os anos do seu califado segundo Sunan Abi Dawud.\nToque num nome para ler os seus hadiths, o seu relato na Sira e os capítulos do seu califado na História dos Califas de al-Suyuti.",
@@ -738,12 +740,17 @@
       "paradise": "O Paraíso",
       "fire": "O Fogo",
       "prayer": "A oração",
-      "heavens": "Os céus"
+      "heavens": "Os céus",
+      "earth": "A terra, o mar e as montanhas",
+      "trade": "Comércio, ofícios e minerais",
+      "lands": "Terras e cidades"
     },
     "group": {
       "creation": "A criação e o universo",
       "hereafter": "A morte e a outra vida",
-      "worship": "Os atos de adoração"
+      "worship": "Os atos de adoração",
+      "history": "A biografia do Profeta e a história",
+      "dealings": "Bens e direitos"
     }
   },
   "lives": {

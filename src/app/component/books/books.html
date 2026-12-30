@@ -49,6 +49,12 @@
       <tj-book-chapters [book]="b" [list]="listed()" [path]="path()" [query]="search.query()" />
     </section>
     <tj-book-found [search]="search" section="duas" />
+    @if (nMaps() && !typed()) {
+      <section data-maps>
+        <h2 class="design-section">{{ 'books.maps' | translate: { n: num(nMaps()) } }}</h2>
+        <tj-book-maps [book]="b.source.code" [list]="listed() ?? ''" [chapters]="b.chapters" />
+      </section>
+    }
     <tj-book-source [source]="b.source" />
   } @else {
     @for (s of shelves(); track s.title) {

@@ -549,11 +549,12 @@
     "onWikisource": "Buku ini di Wikisource",
     "wikisource": "Teks daripada Wikisource, berlesen CC BY-SA 4.0, dibetulkan menurut halaman imbasan edisinya; rajah-rajahnya daripada halaman yang sama.",
     "figure": "Rajah daripada kitab",
-    "map": "Peta daripada kitab ini, daripada manuskripnya: {{manuscript}}"
+    "map": "Peta daripada kitab ini, daripada manuskripnya: {{manuscript}}",
+    "maps": "Peta dalam kitab: {{n}}",
+    "southUp": "Selatan berada di bahagian atas peta."
   },
   "text": {
     "tashkeel": "Baris (harakat)",
-    "hidden": "[Tidak dipaparkan: bercanggah dengan dasar laman ini]",
     "keptQuran": "Baris dikekalkan: ia mengandungi kata-kata al-Quran.",
     "size": "Saiz teks",
     "smaller": "Teks lebih kecil",
@@ -563,7 +564,8 @@
     "share": "Kongsi",
     "print": "Cetak",
     "copied": "Disalin",
-    "copyFailed": "Tidak dapat menyalin"
+    "copyFailed": "Tidak dapat menyalin",
+    "hidden": "[Tidak dipaparkan: bercanggah dengan dasar laman ini]"
   },
   "dictionary": {
     "placeholder": "Cari akar kata, perkataan atau ayat",
@@ -627,7 +629,7 @@
     "f32": "Nota anda sendiri pada ayat, hanya pada peranti anda.\nTekan ayat, kemudian [notes.add]. Semua nota anda ada dalam bahagian ini.",
     "f13": "Hadis Nabi ﷺ dengan sumbernya.\nDalam [hadith.tabEncyclopedia] pilih kategori dan hadis untuk membaca teks, darjat dan huraiannya.\nDalam [hadith.tabCollections] pilih kitab hadis, kemudian bahagiannya.\nAntaranya Muwatta’ Imam Malik dan Sunan al-Darimi, dalam bahasa Arab.\n[hadith.searchAll].",
     "f29": "Kelebihan daripada lima sumber, seadanya: hadis sahih Ensiklopedia Hadis Nabi, «Fada’il al-Quran» karya an-Nasa’i, «Fada’il al-Quran» karya Ibn Kathir, «at-Tibyan fi Adab Hamalat al-Quran» karya an-Nawawi (semuanya dalam bahasa Arab), dan apa yang disebut «Hisnul Muslim».\nDi atas pilih sumbernya, atau [dictionary.allBooks].\nTekan tajuk untuk melihat hadisnya, atau bab salah satu daripada kitab itu untuk membacanya.\nTaip satu perkataan: ia dicari dalam sumber yang dipaparkan.",
-    "f14": "Semua kitab dalam aplikasi, di rak mengikut topik, setiap satu dengan pengarangnya.\nTekan sebuah kitab untuk melihat babnya, kemudian sebuah bab untuk membacanya.\nTaip satu perkataan: ia dicari dalam kitab yang dipilih atau dalam semua kitab. Kitab-kitab hadis mempunyai cariannya sendiri: butangnya di atas hasil.\n“[home.continue]” membawa anda kembali ke tempat anda berhenti; disimpan pada peranti anda sahaja.",
+    "f14": "Semua kitab dalam aplikasi, di rak mengikut topik, setiap satu dengan pengarangnya.\nTekan sebuah kitab untuk melihat babnya, kemudian sebuah bab untuk membacanya.\nTaip satu perkataan: ia dicari dalam kitab yang dipilih atau dalam semua kitab. Kitab-kitab hadis mempunyai cariannya sendiri: butangnya di atas hasil.\n“[home.continue]” membawa anda kembali ke tempat anda berhenti; disimpan pada peranti anda sahaja.\nDi mana peta daripada manuskrip sesebuah kitab dipaparkan, sentuhnya untuk membaca babnya.",
     "f52": "Kamus bahasa Arab dan kitab perkataan jarang dalam al-Quran dan hadis, seperti yang ditulis pengarangnya.\nTulis akar kata, perkataan atau ayat, dengan atau tanpa baris, kemudian tekan [common.search].\nCari dalam semua kitab, dalam satu jenis, atau dengan [dictionary.choose].\n[dictionary.browse]: pilih huruf, kemudian akar kata.\nEntri memaparkan ayat al-Quran yang ada akarnya: tekan satu untuk membukanya.",
     "f41": "Surah pendek untuk didengar dan diulang, dan huruf Arab.\nPilih qari, kemudian tekan surah.",
     "f42": "Mengira zakat wang dan simpanan.\nTulis harga emas dan perak hari ini, kemudian apa yang anda miliki.\nHasilnya dipaparkan di bawah nama setiap badan fatwa, bersama fatwanya.",
@@ -641,7 +643,7 @@
     "f23": "Doa daripada tiga kitab, seadanya, dalam bahasa Arab: «ad-Du’a min al-Kitab was-Sunnah» oleh al-Qahtani, «ad-Da’awat al-Kabir» oleh al-Baihaqi dan «ad-Du’a» oleh at-Tabarani.\nDi atas senarai bab pilih kitabnya, atau [dictionary.allBooks]. Bab-bab «ad-Da’awat al-Kabir» berada di dalam dua jilidnya: tekan jilid untuk membukanya.\nTaip satu perkataan: muncul bab yang memuatkannya, kemudian teksnya sendiri.\n[d6_from_quran] dan [d6_from_sunnah]: doa-doa daripada kitab al-Qahtani, dicari dengan perkataan atau nombornya.\nPada kad ayat: satu butang memainkannya dengan qari pilihan anda, dan nama surah membukanya dalam mushaf.",
     "f38": "Ruqyah dan perubatan daripada dua kitab, seadanya, dalam bahasa Arab: «al-‘Ilaj bir-Ruqa min al-Kitab was-Sunnah» karya al-Qahtani dan «at-Tibb an-Nabawi» karya Ibn al-Qayyim.\nDi atas senarai bab pilih kitabnya, atau [dictionary.allBooks]. Bab-bab «at-Tibb an-Nabawi» berada di dalam bahagiannya: tekan bahagian untuk membukanya.\nTaip satu perkataan: muncul bab yang memuatkannya, kemudian teksnya sendiri.\nPada kad ayat: satu butang memainkannya dengan qari pilihan anda, dan nama surah membukanya dalam mushaf.\nDi tempat buku menyebut bilangan, ada bulatan untuk mengira.",
     "f39": "Nama-nama Allah dan huraiannya daripada tiga kitab, setiap satu dengan susunan dan nombornya sendiri, dalam bahasa Arab: «Syarh Asma’ Allah al-Husna fi Dhau’ al-Kitab was-Sunnah» karya al-Qahtani, «Tafsir Asma’ Allah al-Husna» karya az-Zajjaj dan «Sya’n ad-Du‘a’» karya al-Khattabi (bahagian tentang nama-nama).\nDi atas nama-nama, pilih kitabnya, atau [dictionary.allBooks].\nCari nama, atau nombornya.\nTekan satu nama untuk membaca huraian dan dalilnya. Di bawah perenggan, nama surah membuka ayatnya dalam mushaf.\nDi bawah nama-nama itu, [names.rest]: mukadimah, bab-bab dan fatwa.",
-    "f54": "Setiap topik ialah laluan berperingkat: ayat dan tafsirnya dahulu, kemudian hadis daripada kitabnya, kemudian bab daripada kitab para ulama, setiap teks dengan sumbernya.\nPilih topik, kemudian tekan [topics.start].\nPeringkat memaparkan [topics.one]; butang di sebelahnya memaparkan semua teks.\nDi bawah [topics.where] sentuh surah untuk membaca ayatnya.",
+    "f54": "Setiap topik ialah laluan berperingkat: ayat dan tafsirnya dahulu, kemudian hadis daripada kitabnya, kemudian bab daripada kitab para ulama, setiap teks dengan sumbernya.\nPilih topik, kemudian tekan [topics.start].\nPeringkat memaparkan [topics.one]; butang di sebelahnya memaparkan semua teks.\nDi bawah [topics.where] sentuh surah untuk membaca ayatnya.\nDi mana peta daripada manuskrip sesebuah kitab dipaparkan, sentuhnya untuk membaca babnya.",
     "f20": "Para nabi yang disebut namanya dalam al-Quran, dan di mana setiap seorang disebut.\nTekan nama seorang nabi: ayat-ayatnya muncul, kemudian hadis, kemudian kisahnya daripada “Kisah Para Nabi” karya Ibnu Kathir.\nDalam [lives.kin], tekan garisan antara dua nama untuk membaca ayatnya.",
     "f55": "Sirah Nabi ﷺ, perhentian demi perhentian, mengikut susunan Ibnu Hisyam.\nTekan [topics.start] atau pilih perhentian: ayatnya muncul, kemudian hadisnya, kemudian babnya dalam kitab Sirah.\nPerhentian yang dibuka ditanda pada peranti anda sahaja.",
     "f22": "Empat Khulafa al-Rasyidin, dan tahun pemerintahan mereka menurut Sunan Abi Dawud.\nTekan satu nama untuk membaca hadis dan kisahnya dalam Sirah, serta bab-bab pemerintahannya daripada Tarikh al-Khulafa karya al-Suyuti.",
@@ -738,12 +740,17 @@
       "paradise": "Syurga",
       "fire": "Neraka",
       "prayer": "Solat",
-      "heavens": "Langit"
+      "heavens": "Langit",
+      "earth": "Bumi, laut dan gunung-ganang",
+      "trade": "Perdagangan, pertukangan dan galian",
+      "lands": "Negeri dan kota"
     },
     "group": {
       "creation": "Penciptaan dan alam semesta",
       "hereafter": "Kematian dan akhirat",
-      "worship": "Ibadah"
+      "worship": "Ibadah",
+      "history": "Sirah dan sejarah",
+      "dealings": "Harta dan hak"
     }
   },
   "lives": {

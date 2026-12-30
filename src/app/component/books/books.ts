@@ -3,7 +3,9 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { BookChaptersComponent } from '@component/duas/book-chapters';
+import { mapOf } from '@component/duas/book-figures';
 import { BookFoundComponent } from '@component/duas/book-found';
+import { BookMapsComponent } from '@component/duas/book-maps';
 import { injectBookSearch } from '@component/duas/book-search';
 import { BookSourceComponent } from '@component/duas/book-source';
 import { DUA_SECTIONS, HISN, listOf } from '@component/duas/dua-items';
@@ -64,7 +66,7 @@ interface ShownShelf {
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-books',
-  imports: [TranslatePipe, RouterLink, TextFieldComponent, BookChaptersComponent, BookFoundComponent, BookSourceComponent],
+  imports: [TranslatePipe, RouterLink, TextFieldComponent, BookChaptersComponent, BookFoundComponent, BookMapsComponent, BookSourceComponent],
   templateUrl: './books.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -141,6 +143,12 @@ export class BooksComponent implements OnInit {
 
   /** What that section calls the opened book in its addresses (`?list=`). */
   protected readonly listed = computed(() => listOf(this.chosen()?.source.code ?? ''));
+
+  /** How many chapters of the opened book have a map. */
+  protected readonly nMaps = computed(() => {
+    const book = this.chosen();
+    return book ? book.chapters.filter((c) => mapOf(book.source.code, c.number)).length : 0;
+  });
 
   /** The search in the texts. */
   protected readonly search = injectBookSearch(() => null, () => libraryBook(this.list()));

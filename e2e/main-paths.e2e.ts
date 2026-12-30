@@ -53,7 +53,7 @@ test('design 7 shows the painting, a place prompt and the destinations that are 
 test('a subject leads from its path to a station, ayahs before hadiths, and remembers it @content', async ({ page }) => {
   await page.goto('/ar/topics');
   const index = page.locator('tj-topics-index');
-  await expect(index.locator('.group li')).toHaveCount(5);
+  await expect(index.locator('.group li')).toHaveCount(8);
   await index.getByRole('searchbox').fill('النار');
   await expect(index.locator('.group li')).toHaveCount(1);
   await index.getByRole('searchbox').fill('');
@@ -75,6 +75,20 @@ test('a subject leads from its path to a station, ayahs before hadiths, and reme
   await station.locator('.design-chip').first().click();
   await expect(subject.locator('.path li.done')).toHaveCount(1);
   await expect(subject.locator('.main')).toContainText('تابع');
+});
+
+test('a station of the lands shows the maps of al-Idrisi, each opening its part @content', async ({ page }) => {
+  await page.goto('/ar/topics/lands/1');
+  const station = page.locator('tj-topic-station');
+  await expect(station.locator('h1')).toContainText('فضل مكة');
+  await expect(station.locator('tj-topic-passage').first()).toContainText('﴿');
+  await expect(station.locator('tj-book-maps li')).toHaveCount(1);
+  await station.locator('tj-book-maps a').click();
+  await expect(page).toHaveURL(/\/ar\/books\/16\?list=nuzhat/);
+  // A part whose map is not known is a title only.
+  await page.goto('/ar/topics/lands/15');
+  await expect(station.locator('[data-scholars] li')).toHaveCount(1);
+  await expect(station.locator('tj-book-maps li')).toHaveCount(0);
 });
 
 test('the mushaf of a subject shows the ayahs of the surah chosen @content', async ({ page }) => {
@@ -145,11 +159,20 @@ test('the Companions are found by a group and by a name, and the caliphs have th
   await expect(page.locator('img[data-figure]')).toHaveCount(12);
   await page.locator('img[data-figure]').first().scrollIntoViewIfNeeded();
   await expect.poll(() => page.locator('img[data-figure]').first().evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  // Ibn al-Haytham's own book, without a map.
+  await page.goto('/ar/lives/scholars/ibnhaytham');
+  await page.locator('[data-books] a').first().click();
+  await expect(page).toHaveURL(/\/ar\/books\?list=manazir/);
+  await expect(page.locator('[data-book=manazir] li')).toHaveCount(39);
+  await expect(page.locator('[data-maps]')).toHaveCount(0);
   // Al-Idrisi's own book, a map of its manuscript at the head of a part, and none where none is known.
   await page.goto('/ar/lives/scholars/idrisi');
   await page.locator('[data-books] a').first().click();
   await expect(page).toHaveURL(/\/ar\/books\?list=nuzhat/);
   await expect(page.locator('[data-book=nuzhat] li')).toHaveCount(71);
+  await expect(page.locator('[data-maps] li')).toHaveCount(31);
+  await page.locator('[data-maps] li a').nth(1).click();
+  await expect(page).toHaveURL(/\/ar\/books\/2\?list=nuzhat/);
   await page.goto('/ar/books/2?list=nuzhat');
   await expect(page.locator('[data-map] img')).toHaveCount(1);
   await expect.poll(() => page.locator('[data-map] img').evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
@@ -993,7 +1016,7 @@ test('the books of the scholars: chosen, read, searched, and reached from the st
   await page.goto('/ar/books');
   // Eleven shelves: the tafsirs, the collections of hadith, and the books read by chapters.
   await expect(page.locator('[data-shelf]')).toHaveCount(11);
-  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(41);
+  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(42);
   await expect(page.locator('[data-shelf] a[href*="tafsir="]')).toHaveCount(7);
   await expect(page.locator('[data-begun]')).toHaveCount(0);
   await page.locator('[data-shelf] a[href*="list=tadhkira"]').click();
