@@ -17,6 +17,26 @@ export function intlLocale(lang: string): string[] {
   return [lang === 'ar' ? 'ar-u-nu-arab' : (NUMBERS_AS[lang] ?? lang), 'en'];
 }
 
+/** The number formats already made. */
+const FORMATS = new Map<string, Intl.NumberFormat>();
+
+/**
+ * A number format, made once: making one is slow, and a page of the mushaf writes hundreds of numbers.
+ *
+ * @param locales the locales in order (`intlLocale`), or `ar-EG` for the mushaf's own digits
+ * @param options the format's options
+ * @returns the format
+ */
+export function numberFormat(locales: string | string[], options: Intl.NumberFormatOptions = {}): Intl.NumberFormat {
+  const name = JSON.stringify([locales, options]);
+  let format = FORMATS.get(name);
+  if (!format) {
+    format = new Intl.NumberFormat(locales, options);
+    FORMATS.set(name, format);
+  }
+  return format;
+}
+
 /**
  * A distance in the interface language.
  *
@@ -28,8 +48,8 @@ export function intlLocale(lang: string): string[] {
 export function localDistance(value: number, unit: 'meter' | 'kilometer', lang: string): string {
   const maximumFractionDigits = unit === 'meter' ? 0 : 1;
   return lang in NUMBERS_AS
-    ? `${new Intl.NumberFormat(intlLocale(lang), { maximumFractionDigits }).format(value)} ${unit === 'meter' ? 'm' : 'km'}`
-    : new Intl.NumberFormat(intlLocale(lang), { style: 'unit', unit, maximumFractionDigits }).format(value);
+    ? `${numberFormat(intlLocale(lang), { maximumFractionDigits }).format(value)} ${unit === 'meter' ? 'm' : 'km'}`
+    : numberFormat(intlLocale(lang), { style: 'unit', unit, maximumFractionDigits }).format(value);
 }
 
 /** A length of time where Chrome lacks the language's. */
@@ -49,8 +69,8 @@ const UNITS: Readonly<Record<string, Readonly<Record<'minute' | 'year', string>>
  */
 export function localDuration(value: number, unit: 'minute' | 'year', lang: string): string {
   return lang in UNITS
-    ? UNITS[lang][unit].replace('{n}', new Intl.NumberFormat(intlLocale(lang)).format(value))
-    : new Intl.NumberFormat(intlLocale(lang), { style: 'unit', unit, unitDisplay: 'long' }).format(value);
+    ? UNITS[lang][unit].replace('{n}', numberFormat(intlLocale(lang)).format(value))
+    : numberFormat(intlLocale(lang), { style: 'unit', unit, unitDisplay: 'long' }).format(value);
 }
 
 /**
@@ -65,7 +85,7 @@ export function localClock(ms: number, lang: string): string {
   const parts = [Math.floor(all / 3600), Math.floor(all / 60) % 60, all % 60];
   const shown = parts[0] > 0 ? parts : parts.slice(1);
   return shown
-    .map((n, i) => new Intl.NumberFormat(intlLocale(lang), { minimumIntegerDigits: i === 0 ? 1 : 2, useGrouping: false }).format(n))
+    .map((n, i) => numberFormat(intlLocale(lang), { minimumIntegerDigits: i === 0 ? 1 : 2, useGrouping: false }).format(n))
     .join(':');
 }
 

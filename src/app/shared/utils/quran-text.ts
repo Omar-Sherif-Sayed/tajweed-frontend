@@ -1,6 +1,6 @@
 import { languageOf } from '@shared/constants/languages';
 import { DtoSurah } from '@shared/schema/response/quran';
-import { intlLocale } from '@shared/utils/digits';
+import { intlLocale, numberFormat } from '@shared/utils/digits';
 
 /**
  * A surah's name in an interface language: the Arabic name for the languages written in Arabic script, Tanzil's
@@ -38,7 +38,7 @@ export function surahMeaning(surah: Pick<DtoSurah, 'nameEn' | 'nameMeaning'>, la
  * @returns the digits
  */
 export function mushafNumber(n: number): string {
-  return n.toLocaleString('ar-EG', { useGrouping: false });
+  return numberFormat('ar-EG', { useGrouping: false }).format(n);
 }
 
 /**
@@ -49,7 +49,7 @@ export function mushafNumber(n: number): string {
  * @returns the number, formatted
  */
 export function localNumber(n: number, lang: string): string {
-  return new Intl.NumberFormat(intlLocale(lang), { useGrouping: false }).format(n);
+  return numberFormat(intlLocale(lang), { useGrouping: false }).format(n);
 }
 
 /** An ayah's text split into the basmala heading and the rest. */

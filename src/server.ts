@@ -7,9 +7,12 @@ import {
 import express from 'express';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { PageReport } from './app/shared/service/page-report';
 import { readPreferences } from './app/shared/service/preferences';
 import { environment } from './environments/environment';
 import { fileAge } from './server/file-age';
+import { sharedPage } from './server/page-request';
+import { madePage, opened, PageStore } from './server/page-store';
 import { robots, sitemap } from './server/search-engines';
 import { inlineScripts, securityPolicy } from './server/security-policy';
 
@@ -72,6 +75,54 @@ app.use(
     setHeaders: (res, path) => res.setHeader('Cache-Control', fileAge(path)),
   }),
 );
+
+/** The pages kept ready for the next visitors. */
+const pages = new PageStore();
+
+/**
+ * A page that is the same for every visitor is drawn once and given to all of them for some minutes (`RT-20`). While
+ * developing every page is drawn anew.
+ */
+app.use((req, res, next) => {
+  const shared = standsAlone
+    ? sharedPage({
+        method: req.method,
+        site: `${req.protocol}://${req.host}`,
+        url: req.originalUrl,
+        cookie: req.headers.cookie,
+        languages: req.headers['accept-language'],
+        visitor: req.get('x-forwarded-for'),
+      })
+    : null;
+  if (!shared) {
+    next();
+    return;
+  }
+  pages
+    .page(shared.name, async () => {
+      const report: PageReport = {};
+      const response = await angularApp.handle(shared.request, report);
+      return response && madePage(await secured(response), !report.incomplete);
+    })
+    .then(async (ready) => {
+      if (!ready) {
+        next();
+        return;
+      }
+      const { page, age } = ready;
+      res.status(page.status);
+      page.headers.forEach(([name, value]) => res.setHeader(name, value));
+      res.vary('Accept-Encoding, Accept-Language, Cookie');
+      res.setHeader('Age', Math.floor(age / 1000));
+      if (req.acceptsEncodings('gzip')) {
+        res.setHeader('Content-Encoding', 'gzip');
+        res.end(page.body);
+      } else {
+        res.end(await opened(page));
+      }
+    })
+    .catch(next);
+});
 
 /**
  * Handle all other requests by rendering the Angular application.

@@ -1,6 +1,7 @@
-import { PLATFORM_ID, TransferState } from '@angular/core';
+import { PLATFORM_ID, REQUEST_CONTEXT, TransferState } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { notifyManager, QueryClient, QueryObserver } from '@tanstack/angular-query-experimental';
+import { PageReport } from './page-report';
 import { ANSWERS, holdPageWhileAsking, QUERY_CLIENT } from './query-client';
 
 describe('the store of answers', () => {
@@ -42,5 +43,29 @@ describe('the store of answers', () => {
     expect(browser.getQueryData(['answer'])).toBe('TEST ONLY');
     expect(browser.getQueryState(['failure'])).toBeUndefined();
     expect(page.hasKey(ANSWERS)).toBe(false);
+  });
+
+  it('tells the server when an answer did not come, and only then', async () => {
+    const report: PageReport = {};
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: PLATFORM_ID, useValue: 'server' },
+        { provide: REQUEST_CONTEXT, useValue: report },
+      ],
+    });
+    const server = TestBed.inject(QUERY_CLIENT);
+    await server.prefetchQuery({ queryKey: ['answer'], queryFn: () => Promise.resolve('TEST ONLY') });
+    expect(report.incomplete).toBeUndefined();
+    await server.prefetchQuery({ queryKey: ['failure'], queryFn: () => Promise.reject(new Error('TEST ONLY')) });
+    expect(report.incomplete).toBe(true);
+  });
+
+  it('takes the answers of a page the server had ready as new, so that nothing is asked again', () => {
+    const page = TestBed.inject(TransferState);
+    const old = Date.now() - 9 * 60_000;
+    page.set(ANSWERS, { mutations: [], queries: [{ queryKey: ['a'], queryHash: '["a"]', state: { data: 'TEST ONLY', dataUpdatedAt: old, status: 'success' } }] } as never);
+    const state = TestBed.inject(QUERY_CLIENT).getQueryState(['a'])!;
+    expect(state.data).toBe('TEST ONLY');
+    expect(Date.now() - state.dataUpdatedAt).toBeLessThan(5_000);
   });
 });

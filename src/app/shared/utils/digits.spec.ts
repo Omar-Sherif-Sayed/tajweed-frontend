@@ -1,8 +1,15 @@
-import { intlLocale, localDigits, localDistance, localDuration, plainNumber, localClock } from './digits';
+import { numberFormat, intlLocale, localDigits, localDistance, localDuration, plainNumber, localClock } from './digits';
 
 describe('the digits of the interface', () => {
   it('writes numbers in Arabic with the digits of the mushaf', () => {
     expect(new Intl.NumberFormat(intlLocale('ar'), { useGrouping: false }).format(604)).toBe('٦٠٤');
+  });
+
+  it('makes a format once for the same locale and options, and another for others', () => {
+    expect(numberFormat('ar-EG', { useGrouping: false })).toBe(numberFormat('ar-EG', { useGrouping: false }));
+    expect(numberFormat('ar-EG', { useGrouping: false }).format(1286)).toBe('١٢٨٦');
+    expect(numberFormat(['en']).format(1286)).toBe('1,286');
+    expect(numberFormat(['en'], { useGrouping: false }).format(1286)).toBe('1286');
   });
 
   it('leaves the other languages as their own locale writes them', () => {

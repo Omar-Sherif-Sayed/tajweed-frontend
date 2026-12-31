@@ -1,4 +1,5 @@
 import { DtoAyah, DtoJuz, DtoPage, DtoSurah } from '@shared/schema/response/quran';
+import { numberFormat } from '@shared/utils/digits';
 
 /** A run of one ayah's glyphs on a line, in the page's QCF V1 font. */
 export interface GlyphRun {
@@ -210,7 +211,7 @@ const QUARTER_MARKS = ['', '¼ ', '½ ', '¾ '] as const;
  */
 export function hizbLabel(hizbQuarter: number): string {
   const hizb = Math.ceil(hizbQuarter / 4);
-  return `${QUARTER_MARKS[(hizbQuarter - 1) % 4]}الحزب ${hizb.toLocaleString('ar-EG')}`;
+  return `${QUARTER_MARKS[(hizbQuarter - 1) % 4]}الحزب ${numberFormat('ar-EG').format(hizb)}`;
 }
 
 /** The thirty juz as the printed page heads them: «الجزء الأول» … «الجزء الثلاثون». */
@@ -228,7 +229,7 @@ const JUZ_NAMES = [
  * @returns e.g. «الجزء الأول»
  */
 export function juzName(juz: number): string {
-  return `الجزء ${JUZ_NAMES[juz - 1] ?? juz.toLocaleString('ar-EG')}`;
+  return `الجزء ${JUZ_NAMES[juz - 1] ?? numberFormat('ar-EG').format(juz)}`;
 }
 
 /** The parts of a hizb as the margin of the printed page names them where a quarter starts. */
@@ -249,7 +250,7 @@ export interface QuarterLabel {
  * @returns its words and its hizb number, e.g. {words: «ربع الحزب», hizb: «٥٢»}
  */
 export function quarterLabel(hizbQuarter: number): QuarterLabel {
-  return { words: QUARTER_NAMES[(hizbQuarter - 1) % 4], hizb: Math.ceil(hizbQuarter / 4).toLocaleString('ar-EG') };
+  return { words: QUARTER_NAMES[(hizbQuarter - 1) % 4], hizb: numberFormat('ar-EG').format(Math.ceil(hizbQuarter / 4)) };
 }
 
 /**

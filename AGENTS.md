@@ -135,6 +135,13 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   `Content-Security-Policy` of every page — of the built site only, not under `ng serve`. **A new outside address that the browser
   itself calls must be added in `server/security-policy.ts`**, or the browser refuses it. An inline
   script of ours belongs in `index.html`, from which the allowed ones are read.
+- **The pages kept ready** (`src/server/page-store.ts`, `page-request.ts`, 2026-12-31, `RT-20`,
+  [record](../tajweed-docs/docs/sessions/2026-12-31-ready-pages.md)): the built site draws a page once and gives it to every visitor for ten
+  minutes at most, so **a page drawn on the server must be the same for all of them**: it may read the address, the language, the design
+  and day or night, and nothing else of the visitor; what is theirs, or the time of day, is drawn in the browser (`afterNextRender`). A
+  page with a question in its address (`?q=`) is drawn for each, except `?list=`. One with a failed answer, or one the backend marks
+  `no-store`, is not kept (`PageReport`). The header `Age` says how old a page is; add `?now` to an address to see it drawn anew.
+- **A number format is made once**: `numberFormat` of `digits.ts`, never `toLocaleString` or `new Intl.NumberFormat` for the numbers of a list.
 - **One functional cookie**, `tajweed_prefs` = `<lang>.<direction>.<0|1>` (`shared/service/preferences.ts`): written only
   in the browser, after the visitor chooses; read by the server to render in the visitor's language and colours.
   Nothing else is stored, nothing is sent anywhere but our own server; the privacy policy says so.

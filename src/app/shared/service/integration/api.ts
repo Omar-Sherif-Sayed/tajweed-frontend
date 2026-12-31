@@ -1,8 +1,9 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { inject, Injectable, REQUEST } from '@angular/core';
+import { inject, Injectable, REQUEST, REQUEST_CONTEXT } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '@environment/environment';
 import { BaseResponse } from '@shared/schema/response/general';
+import { PageReport } from '@shared/service/page-report';
 import { SettingsService } from '@shared/service/settings.service';
 
 /**
@@ -24,6 +25,9 @@ export class ApiClient {
   /** The visitor's address behind the reverse proxy; only on the server (`NG_TRUST_PROXY_HEADERS`). */
   private readonly visitor = inject(REQUEST, { optional: true })?.headers.get('x-forwarded-for');
 
+  /** What the server is told about the page; only there. */
+  private readonly report = inject(REQUEST_CONTEXT, { optional: true }) as PageReport | null;
+
   /**
    * One `GET`.
    *
@@ -37,6 +41,11 @@ export class ApiClient {
     if (this.visitor) {
       headers = headers.set('X-Forwarded-For', this.visitor);
     }
-    return firstValueFrom(this.http.get<BaseResponse<T>>(environment.apiUrl + path, { headers, cache })).then((r) => r.data);
+    return firstValueFrom(this.http.get<BaseResponse<T>>(environment.apiUrl + path, { headers, cache, observe: 'response' })).then((r) => {
+      if (this.report && r.headers.get('Cache-Control')?.includes('no-store')) {
+        this.report.incomplete = true;
+      }
+      return r.body!.data;
+    });
   }
 }
