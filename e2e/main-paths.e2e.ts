@@ -799,6 +799,23 @@ test('prayer times are calculated for the visitor\'s place', async ({ page }) =>
   await expect(page.getByText('الفجر').first()).toBeVisible();
 });
 
+test('a hadith opens its explanation, each book apart, and the library leads to the commentaries', { tag: '@content' }, async ({ page }) => {
+  await page.goto('/ar/books');
+  await page.locator('[data-shelf] a', { hasText: 'فتح الباري' }).click();
+  await expect(page).toHaveURL(/\/ar\/hadith\/collections\/bukhari/);
+  await page.goto('/ar/topics/tongue/13');
+  const card = page.locator('[data-chapter] tj-hadith-card').first();
+  const button = card.locator('tj-hadith-explanations button').first();
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await button.click();
+  const books = card.locator('tj-hadith-explanations section');
+  await expect(books).toHaveCount(2);
+  await expect(books.nth(1).locator('h3')).toContainText('النووي');
+  await expect(books.nth(1).locator('.place').first()).toContainText('الجزء ١٦');
+  await button.click();
+  await expect(books).toHaveCount(0);
+});
+
 test('an empty hadith chapter is not offered, and says so when opened by its address', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/hadith?category=415');
   await expect(page.locator('tj-hadith-categories .design-row').first()).toBeVisible();

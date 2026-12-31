@@ -20,7 +20,7 @@ import { ReadingService } from '@shared/service/reading.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
 import { matchesSearch } from '@shared/utils/search-key';
-import { BookAnswer, bookAnswer, HISN_SHELF, libraryBook, placeLink, PlaceLink, SHELVES } from './library';
+import { BookAnswer, bookAnswer, COMMENTARY_SHELF, HISN_SHELF, libraryBook, placeLink, PlaceLink, SHELVES } from './library';
 
 /** How many of the books begun are offered at the top. */
 const RECENT = 3;
@@ -229,7 +229,19 @@ export class BooksComponent implements OnInit {
       const { source } = book;
       return [{ key: code, title: source.title, titleLang: 'ar', author: source.author, link: { path: ['books'], query: { list, q: typed || null } }, holds: 'books.nChapters', count: book.chapters.length, answer }];
     });
-    return { title, books: title === HISN_SHELF ? [...shown, ...this.hisnBook()] : shown };
+    const beside = title === HISN_SHELF ? this.hisnBook() : title === COMMENTARY_SHELF ? this.commentaries() : [];
+    return { title, books: [...shown, ...beside] };
+  }
+
+  /**
+   * The commentaries on the collections of hadith, each opening the collection it is read under.
+   *
+   * @returns those whose title or author answers what is typed
+   */
+  private commentaries(): readonly ShelfBook[] {
+    return (this.collections.data()?.commentaries ?? [])
+      .filter((c) => matchesSearch(`${c.title} ${c.author}`, this.typed()))
+      .map((c) => ({ key: c.code, title: c.title, titleLang: 'ar', author: c.author, link: { path: ['hadith', 'collections', c.collection], query: {} }, holds: 'topics.nHadiths', count: c.hadiths, answer: null }));
   }
 
   /**

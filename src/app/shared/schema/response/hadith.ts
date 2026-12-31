@@ -133,10 +133,28 @@ export interface DtoHadithCollection {
   readonly edition?: DtoHadithEdition | null;
 }
 
+/** A scholar's commentary on a collection, read under its hadiths (`DtoHadithCommentary`). */
+export interface DtoHadithCommentary {
+  /** Its code: `FATH_BARI` … */
+  readonly code: string;
+  /** Its title. */
+  readonly title: string;
+  /** Its author. */
+  readonly author: string;
+  /** The hijri year its author died. */
+  readonly authorDied: number;
+  /** The name of the collection it explains. */
+  readonly collection: string;
+  /** How many of its hadiths it explains here. */
+  readonly hadiths: number;
+}
+
 /** The collections (`GET /v1/hadith-collections` — `DtoHadithCollections`). */
 export interface DtoHadithCollections {
   /** The collections that have hadiths stored, in sunnah.com's order. */
   readonly collections: readonly DtoHadithCollection[];
+  /** The commentaries on them, by the years their authors died; missing from an older backend. */
+  readonly commentaries?: readonly DtoHadithCommentary[];
   /** sunnah.com's credit. */
   readonly credit: DtoCredit;
 }
@@ -205,6 +223,46 @@ export interface DtoCollectionHadith {
   readonly sourceUrl: string;
   /** Its page in the printed edition, or null. */
   readonly page?: number | null;
+  /** The key its explanations are asked for with; null, or missing from an older backend, when no book here explains it. */
+  readonly explained?: number | null;
+}
+
+/** A passage of an explanation (`DtoHadithExplanationPassage`). */
+export interface DtoHadithExplanationPassage {
+  /** The hadith's number as the book prints it, or null for what it says of the whole chapter. */
+  readonly number: number | null;
+  /** Its volume, or null. */
+  readonly volume: number | null;
+  /** Its page, or null. */
+  readonly page: number | null;
+  /** The text, a line break between paragraphs. */
+  readonly text: string;
+}
+
+/** What one book says of a hadith (`DtoHadithExplanation`). */
+export interface DtoHadithExplanation {
+  /** The book's code: `HADEETHENC`, `FATH_BARI` … */
+  readonly code: string;
+  /** Its title. */
+  readonly title: string;
+  /** Its author, or null. */
+  readonly author: string | null;
+  /** The hijri year its author died, or null. */
+  readonly authorDied: number | null;
+  /** The edition the text follows, or null. */
+  readonly edition: string | null;
+  /** The language of the passages. */
+  readonly language: string;
+  /** Its page: the hadith's own on HadeethEnc, or the book's. */
+  readonly sourceUrl: string;
+  /** Its passages: those on the hadith itself first, then those on its chapter. */
+  readonly passages: readonly DtoHadithExplanationPassage[];
+}
+
+/** The explanations of a hadith (`GET /v1/hadith-collections/explanations/{key}` — `DtoHadithExplanations`). */
+export interface DtoHadithExplanations {
+  /** HadeethEnc's short one first, then the commentaries by the years their authors died. */
+  readonly explanations: readonly DtoHadithExplanation[];
 }
 
 /** Where a hadith stands: a book of a collection (`DtoHadithPlace`). */

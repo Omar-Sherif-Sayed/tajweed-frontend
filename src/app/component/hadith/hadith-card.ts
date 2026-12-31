@@ -13,6 +13,7 @@ import { TextDisplayService } from '@shared/service/text-display.service';
 import { adhkarPlainText } from '@shared/utils/adhkar-text';
 import { markFound } from '@shared/utils/highlight';
 import { displayHtml } from '@shared/utils/tashkeel';
+import { HadithExplanationsComponent } from './hadith-explanations';
 import { gradesBesideEnglish } from './hadith-grades';
 import { chosenTitle } from './hadith-titles';
 
@@ -21,11 +22,11 @@ import { chosenTitle } from './hadith-titles';
  * text, its number and page as printed, and no grade, since the book gives none. Of sunnah.com, as sunnah.com gives it: the Arabic, and for an interface in another
  * language the English beside it, with every grade and the scholar who gave it, its text tools and its page there. In a
  * search it also says where it stands, and the words found are tinted. A grade given only beside the English is shown
- * under the Arabic alone too.
+ * under the Arabic alone too. What the books say of it opens under it, when one does.
  */
 @Component({
   selector: 'tj-hadith-card',
-  imports: [AdhkarTextComponent, ButtonComponent, LocalDigitsPipe, TranslatePipe, RouterLink, TextToolbarComponent, TashkeelPipe],
+  imports: [AdhkarTextComponent, ButtonComponent, HadithExplanationsComponent, LocalDigitsPipe, TranslatePipe, RouterLink, TextToolbarComponent, TashkeelPipe],
   templateUrl: './hadith-card.html',
   styleUrl: './hadith-card.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

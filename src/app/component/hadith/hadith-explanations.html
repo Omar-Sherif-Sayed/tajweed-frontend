@@ -1,0 +1,41 @@
+<tj-button [expanded]="open()" (pressed)="open.set(!open())">{{ 'hadith.explanation' | translate }}</tj-button>
+@if (open()) {
+  @if (data.isPending()) {
+    <p class="text-sm text-muted" role="status">{{ 'common.loading' | translate }}</p>
+  } @else if (data.isError()) {
+    <p class="rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+  } @else {
+    @for (e of data.data()!.explanations; track $index) {
+      @let cut = folded(e, $index);
+      <section class="book">
+        <h3>
+          <bdi lang="ar">{{ e.title }}</bdi>
+          @if (e.author && e.authorDied) {
+            <small><bdi lang="ar">{{ e.author }}</bdi> ({{ 'dictionary.died' | translate: { y: num(e.authorDied) } }})</small>
+          }
+        </h3>
+        @if (e.language !== lang()) {
+          <p class="text-sm text-muted">{{ 'hadith.arabicOnly' | translate }}</p>
+        }
+        <div [class.folded]="cut" [attr.lang]="e.language" [attr.dir]="dir(e.language)" [style.zoom]="display.scale()">
+          @for (p of e.passages; track $index) {
+            <p class="text">{{ p.text | tashkeel: marks(e.language) }}</p>
+            @if (p.volume && p.page) {
+              <p class="place" [attr.lang]="lang()"><bdi>{{ 'dictionary.place' | translate: { v: num(p.volume), p: num(p.page) } }}</bdi></p>
+            }
+          }
+        </div>
+        @if (cut) {
+          <tj-button variant="text" [expanded]="false" (pressed)="unfold(e, $index)">{{ 'topics.readAll' | translate }}</tj-button>
+        }
+        <p class="text-sm"><a [href]="e.sourceUrl" rel="noopener" target="_blank" class="text-muted underline">
+          @if (e.author) {
+            {{ 'dua.onShamela' | translate }}
+          } @else {
+            <bdi>{{ e.sourceUrl.split('/')[2] }}</bdi>
+          }
+        </a></p>
+      </section>
+    }
+  }
+}

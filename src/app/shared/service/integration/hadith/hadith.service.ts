@@ -5,6 +5,7 @@ import {
   DtoHadithBooks,
   DtoHadithCategories,
   DtoHadithCollections,
+  DtoHadithExplanations,
   DtoHadithNameLists,
   DtoHadithPage,
   DtoHadithSearch,
@@ -79,6 +80,16 @@ export class HadithService {
       params.set('book', book);
     }
     return this.api.get<DtoHadithSearch>(`/v1/hadith-collections/search?${params}`);
+  }
+
+  /**
+   * What the books say of a hadith of the collections, each book apart.
+   *
+   * @param key the key the hadith gives as `explained`
+   * @returns the explanations
+   */
+  getExplanations(key: number): Promise<DtoHadithExplanations> {
+    return this.api.get<DtoHadithExplanations>(`/v1/hadith-collections/explanations/${key}`);
   }
 
   /**

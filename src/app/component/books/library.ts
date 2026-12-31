@@ -53,6 +53,9 @@ export const SHELVES: readonly Shelf[] = [
   },
 ];
 
+/** The shelf that the commentaries on the collections of hadith stand on: they are read under the hadiths. */
+export const COMMENTARY_SHELF = 'books.explanations';
+
 /** The shelf that «حصن المسلم» stands on: it is read dhikr by dhikr in its own section. */
 export const HISN_SHELF = 'feature.f12';
 

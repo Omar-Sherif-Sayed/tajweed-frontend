@@ -57,5 +57,8 @@
       }
     </dl>
   }
+  @if (h.explained) {
+    <tj-hadith-explanations class="mt-2" [key]="h.explained" />
+  }
   <p class="mt-3 text-sm"><a [href]="h.sourceUrl" rel="noopener" target="_blank" class="text-muted underline">{{ (printed() ? 'dua.onShamela' : 'hadith.onSunnahCom') | translate }}</a></p>
 </div>
