@@ -11446,5 +11446,29 @@
     "pt": "A recordação de Allah e a súplica",
     "ps": "ذکر او دعا",
     "uz": "Zikr va duo"
+  },
+  "topics.name.fasting": {
+    "ar": "الصيام ورمضان",
+    "en": "Fasting and Ramadan",
+    "ru": "Пост и Рамадан",
+    "es": "El ayuno y Ramadán",
+    "de": "Fasten und Ramadan",
+    "it": "Il digiuno e il Ramadan",
+    "fr": "Le jeûne et le Ramadan",
+    "ur": "روزہ اور رمضان",
+    "hi": "रोज़ा और रमज़ान",
+    "ko": "단식과 라마단",
+    "id": "Puasa dan Ramadan",
+    "ja": "断食とラマダーン",
+    "zh": "斋戒与斋月",
+    "tr": "Oruç ve Ramazan",
+    "bn": "রোজা ও রমজান",
+    "fa": "روزه و رمضان",
+    "ms": "Puasa dan Ramadan",
+    "sw": "Funga na Ramadhani",
+    "ha": "Azumi da Ramadan",
+    "pt": "O jejum e o Ramadão",
+    "ps": "روژه او رمضان",
+    "uz": "Roʻza va Ramazon"
   }
 }
