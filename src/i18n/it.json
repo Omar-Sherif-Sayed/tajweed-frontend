@@ -761,6 +761,14 @@
       "learning": "La conoscenza e il suo merito",
       "kinship": "La bontà verso i genitori e i legami di parentela",
       "remembrance": "Il ricordo di Allah e l'invocazione",
+      "charity": "La zakat e l’elemosina",
+      "hajj": "Hajj e Umra",
+      "funerals": "La morte e i funerali",
+      "sickness": "La visita al malato",
+      "food": "Il cibo e le bevande",
+      "sleep": "Il sonno",
+      "travel": "Il viaggio",
+      "revelation": "Le cause della rivelazione e le scienze del Corano",
       "fasting": "Il digiuno e il Ramadan"
     },
     "group": {

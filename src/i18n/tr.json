@@ -761,6 +761,14 @@
       "learning": "İlim ve fazileti",
       "kinship": "Ana babaya iyilik ve sıla-i rahim",
       "remembrance": "Zikir ve dua",
+      "charity": "Zekât ve sadaka",
+      "hajj": "Hac ve umre",
+      "funerals": "Ölüm ve cenazeler",
+      "sickness": "Hasta ziyareti",
+      "food": "Yiyecek ve içecek",
+      "sleep": "Uyku",
+      "travel": "Yolculuk",
+      "revelation": "Nüzul sebepleri ve Kur’an ilimleri",
       "fasting": "Oruç ve Ramazan"
     },
     "group": {

@@ -761,6 +761,14 @@
       "learning": "Ilm va uning fazilati",
       "kinship": "Ota-onaga yaxshilik va qarindoshlik rishtalari",
       "remembrance": "Zikr va duo",
+      "charity": "Zakot va sadaqa",
+      "hajj": "Haj va umra",
+      "funerals": "O‘lim va janoza",
+      "sickness": "Bemorni ziyorat qilish",
+      "food": "Taom va ichimlik",
+      "sleep": "Uyqu",
+      "travel": "Safar",
+      "revelation": "Nozil bo‘lish sabablari va Qur’on ilmlari",
       "fasting": "Roʻza va Ramazon"
     },
     "group": {

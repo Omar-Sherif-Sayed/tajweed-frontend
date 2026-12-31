@@ -761,6 +761,14 @@
       "learning": "Knowledge and its virtue",
       "kinship": "Kindness to parents and ties of kinship",
       "remembrance": "Remembrance and supplication",
+      "charity": "Zakat and charity",
+      "hajj": "Hajj and Umrah",
+      "funerals": "Death and funerals",
+      "sickness": "Visiting the sick",
+      "food": "Food and drink",
+      "sleep": "Sleep",
+      "travel": "Travel",
+      "revelation": "Causes of revelation and Quranic sciences",
       "fasting": "Fasting and Ramadan"
     },
     "group": {

@@ -761,6 +761,14 @@
       "learning": "Das Wissen und sein Vorzug",
       "kinship": "Güte zu den Eltern und Verwandtschaftsbande",
       "remembrance": "Gottesgedenken und Bittgebet",
+      "charity": "Zakat und Spende",
+      "hajj": "Haddsch und Umra",
+      "funerals": "Tod und Begräbnis",
+      "sickness": "Krankenbesuch",
+      "food": "Essen und Trinken",
+      "sleep": "Der Schlaf",
+      "travel": "Das Reisen",
+      "revelation": "Offenbarungsanlässe und Koranwissenschaften",
       "fasting": "Fasten und Ramadan"
     },
     "group": {
