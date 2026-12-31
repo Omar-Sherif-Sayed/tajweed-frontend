@@ -11,6 +11,7 @@ import { RecitationChoice } from '@shared/service/audio/recitation-choice';
 import { DictionaryService } from '@shared/service/integration/dictionary/dictionary.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
 import { StudyContentService } from '@shared/service/integration/study/study-content.service';
+import { tafsirAuthor } from '@shared/constants/tafsir-authors';
 import { TafsirService } from '@shared/service/integration/tafsir/tafsir.service';
 import { MARKER_COLOURS, ReadingService } from '@shared/service/reading.service';
 import { SettingsService } from '@shared/service/settings.service';
@@ -333,6 +334,9 @@ export class AyahActionsComponent {
 
   /** How the visitor reads the texts: the tashkeel and the size. */
   protected readonly display = inject(TextDisplayService);
+
+  /** Who wrote a tafsir, in Arabic. */
+  protected readonly author = tafsirAuthor;
 
   /** Whether the tafsirs show their tashkeel. */
   protected readonly tafsirMarks = computed(() => this.display.shown('tafsir'));

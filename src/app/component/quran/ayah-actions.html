@@ -175,8 +175,8 @@
     } @else if (tafsirs.data(); as t) {
       @for (item of t.tafsirs; track item.tafsir.id) {
         <article data-print-card [attr.data-tafsir]="item.tafsir.id" class="mt-3 scroll-mt-4 rounded-xl border border-border bg-page p-3" lang="ar" dir="rtl">
-          <tj-text-toolbar class="mb-2 border-b border-border pb-1" section="tafsir" [text]="item.text" [source]="item.tafsir.nameAr + ' — ' + item.tafsir.authorAr + ' · ' + item.from + (item.from !== item.to ? '–' + item.to : '') + ' · ' + t.credit.name" />
-          <h4 class="font-heading font-bold text-ink">{{ item.tafsir.nameAr }} <span class="text-xs font-normal text-muted">— {{ item.tafsir.authorAr }}</span></h4>
+          <tj-text-toolbar class="mb-2 border-b border-border pb-1" section="tafsir" [text]="item.text" [source]="item.tafsir.nameAr + ' — ' + author(item.tafsir) + ' · ' + item.from + (item.from !== item.to ? '–' + item.to : '') + ' · ' + t.credit.name" />
+          <h4 class="font-heading font-bold text-ink">{{ item.tafsir.nameAr }} <span class="text-xs font-normal text-muted">— {{ author(item.tafsir) }}</span></h4>
           @if (item.from !== item.to) {
             <p class="text-xs text-muted" dir="ltr">{{ item.from }} – {{ item.to }}</p>
           }
