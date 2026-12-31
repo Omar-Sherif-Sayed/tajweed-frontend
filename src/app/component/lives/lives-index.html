@@ -8,6 +8,16 @@
 } @else if (data.isError()) {
   <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
 } @else {
+  <tj-list-search [label]="'lives.search' | translate" [(query)]="query" />
+  @if (found(); as names) {
+    <ul class="design-grid mt-4" data-found>
+      @for (n of names; track n.part + n.code) {
+        <li><a class="design-row" [routerLink]="['/', lang(), 'lives', n.part, n.code]"><span class="design-name" lang="ar">{{ n.name }}</span></a></li>
+      } @empty {
+        <li class="mt-4 text-sm text-muted" role="status">{{ 'common.noMatch' | translate }}</li>
+      }
+    </ul>
+  } @else {
   @let p = parts();
   <ol>
     <li>
@@ -57,4 +67,5 @@
       </p>
     </li>
   </ol>
+  }
 }

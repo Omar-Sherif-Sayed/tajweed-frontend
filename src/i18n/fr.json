@@ -31,7 +31,7 @@
   },
   "nav": {
     "quran": "Coran",
-    "search": "Recherche dans le Coran",
+    "search": "Rechercher dans l’application",
     "recitation": "Récitation",
     "radio": "Radio",
     "hadith": "Hadiths",
@@ -85,7 +85,10 @@
     "noResults": "Aucun résultat.",
     "withTashkeel": "Vous avez saisi des voyelles (tachkil) : elles devaient correspondre.",
     "more": "Plus de résultats",
-    "openAyah": "Ouvrir le verset"
+    "openAyah": "Ouvrir le verset",
+    "anything": "Un mot, un nom ou un numéro de verset",
+    "where": "Cherche dans le Coran, les hadiths, les livres et le dictionnaire, et parmi les noms des savants, des Compagnons, des thèmes et des rubriques.",
+    "names": "Noms et thèmes"
   },
   "actions": {
     "title": "Actions sur le verset",
@@ -371,7 +374,7 @@
     "f13": "Hadiths",
     "f14": "Livres",
     "f15": "À propos",
-    "f16": "Recherche dans le Coran",
+    "f16": "Rechercher dans l’application",
     "f17": "Sources",
     "f18": "Apparence",
     "f19": "Pourquoi ce design ?",
@@ -606,7 +609,7 @@
   "guide": {
     "intro": "Ce que propose chaque section et comment l’utiliser. Appuyez sur le nom d’une section pour l’ouvrir.",
     "f2": "Le Coran dans les pages du mushaf de Médine, ou sourate par sourate.\nChoisissez une sourate ou un juz dans l’index, ou écrivez le nom d’une sourate, un verset comme 2:255 ou un numéro de page.\nTournez les pages avec [reader.previousPage] et [reader.nextPage] ; [reader.bySurah] affiche la sourate en texte continu.\nDans la sourate, vous pouvez agrandir ou réduire le texte, écouter avec [actions.listen] et afficher [reader.translation].",
-    "f16": "Trouve un mot, une sourate ou un verset.\nÉcrivez un mot avec ou sans tashkil, le nom d’une sourate ou un numéro de verset comme 2:255.\nAppuyez sur [search.openAyah] pour le lire à sa place.",
+    "f16": "Cherche dans le Coran, les hadiths, les livres et le dictionnaire, et parmi les noms des savants, des Compagnons, des thèmes et des rubriques.\nÉcrivez un mot avec ou sans tashkil, le nom d’une sourate ou un numéro de verset comme 2:255.\nAppuyez sur [search.openAyah] pour le lire à sa place.",
     "f5": "Les tafsirs d’un verset, chacun sous le nom de son livre et de son auteur.\nAppuyez sur le verset dans le mushaf, puis sur [actions.allTafsirs].",
     "f25": "Colorez un verset pour y revenir : à réviser, à mémoriser ou à méditer.\nAppuyez sur le verset, puis choisissez une couleur sous [markers.title].\n[actions.removeMarker] le remet comme avant.",
     "f26": "Tout ce que vous pouvez faire avec un verset, au même endroit.\nAppuyez sur un verset du mushaf : colorez-le, écoutez-le avec les suivants en répétition par le récitateur de votre choix, copiez-le, lisez ses tafsirs et le sens de ses mots, ou écrivez une note.\nPour écouter, choisissez : [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
@@ -649,7 +652,7 @@
     "f55": "La biographie du Prophète ﷺ, étape par étape, dans l’ordre d’Ibn Hicham.\nTouchez [topics.start] ou choisissez une étape : ses versets apparaissent, puis ses hadiths, puis ses chapitres dans les livres de la Sira.\nLes étapes ouvertes sont marquées sur votre appareil seulement.",
     "f22": "Les quatre califes bien guidés et les années de leur califat selon Sunan Abi Dawud.\nTouchez un nom pour lire ses hadiths, son récit dans la Sira et les chapitres de son califat dans l’Histoire des califes d’al-Suyuti.",
     "f21": "Ce que les livres de hadith et de la Sira disent de chaque Compagnon.\nÉcrivez un nom dans [lives.search] ou choisissez un groupe.\nTouchez le nom pour lire les chapitres.",
-    "f51": "Les savants de l’islam dans l’ordre de leur mort.\nAppuyez sur le nom d’un savant pour lire sa vie dans les livres de biographies présents ici et voir ses livres, puis sur un livre pour le lire."
+    "f51": "Les savants de l’islam dans l’ordre de leur mort.\nAppuyez sur le nom d’un savant pour lire sa vie dans les livres de biographies présents ici et voir ses livres, puis sur un livre pour le lire.\nÉcrivez une partie du nom d’un savant dans le champ de recherche pour le trouver."
   },
   "study": {
     "noMeanings": "Aucun des deux livres n’explique un mot de ce verset."
@@ -753,7 +756,8 @@
       "patience": "La patience et la gratitude",
       "character": "Le bon caractère",
       "tongue": "Préserver sa langue",
-      "greeting": "Le salut et la permission d'entrer"
+      "greeting": "Le salut et la permission d'entrer",
+      "recitation": "Réciter le Coran et le tajwid"
     },
     "group": {
       "creation": "La création et l’univers",
@@ -762,7 +766,8 @@
       "history": "La biographie du Prophète et l’histoire",
       "dealings": "Les biens et les droits",
       "heart": "Le cœur et sa purification",
-      "manners": "Le caractère et les convenances"
+      "manners": "Le caractère et les convenances",
+      "quran": "Coran"
     }
   },
   "lives": {

@@ -31,7 +31,7 @@
   },
   "nav": {
     "quran": "Koran",
-    "search": "Koransuche",
+    "search": "Die App durchsuchen",
     "recitation": "Rezitation",
     "radio": "Radio",
     "hadith": "Hadithe",
@@ -85,7 +85,10 @@
     "noResults": "Nichts gefunden.",
     "withTashkeel": "Sie haben Vokalzeichen (Taschkil) eingegeben; sie mussten übereinstimmen.",
     "more": "Weitere Ergebnisse",
-    "openAyah": "Den Vers öffnen"
+    "openAyah": "Den Vers öffnen",
+    "anything": "Ein Wort, ein Name oder eine Versnummer",
+    "where": "Durchsucht den Koran, die Hadithe, die Bücher und das Wörterbuch sowie die Namen der Gelehrten, Gefährten, Themen und Bereiche.",
+    "names": "Namen und Themen"
   },
   "actions": {
     "title": "Aktionen zum Vers",
@@ -371,7 +374,7 @@
     "f13": "Hadithe",
     "f14": "Bücher",
     "f15": "Über die App",
-    "f16": "Koransuche",
+    "f16": "Die App durchsuchen",
     "f17": "Quellen",
     "f18": "Darstellung",
     "f19": "Warum dieses Design?",
@@ -606,7 +609,7 @@
   "guide": {
     "intro": "Was jeder Bereich bietet und wie man ihn benutzt. Drücken Sie auf den Namen eines Bereichs, um ihn zu öffnen.",
     "f2": "Der Koran auf den Seiten des Mushafs von Medina oder Sure für Sure.\nWählen Sie im Verzeichnis eine Sure oder einen Juz, oder schreiben Sie den Namen einer Sure, einen Vers wie 2:255 oder eine Seitenzahl.\nBlättern Sie mit [reader.previousPage] und [reader.nextPage]; [reader.bySurah] zeigt die Sure als fortlaufenden Text.\nIn der Sure können Sie den Text vergrößern oder verkleinern, mit [actions.listen] zuhören und [reader.translation] anzeigen.",
-    "f16": "Findet ein Wort, eine Sure oder einen Vers.\nSchreiben Sie ein Wort mit oder ohne Taschkil, den Namen einer Sure oder eine Versnummer wie 2:255.\nDrücken Sie [search.openAyah], um den Vers an seiner Stelle zu lesen.",
+    "f16": "Durchsucht den Koran, die Hadithe, die Bücher und das Wörterbuch sowie die Namen der Gelehrten, Gefährten, Themen und Bereiche.\nSchreiben Sie ein Wort mit oder ohne Taschkil, den Namen einer Sure oder eine Versnummer wie 2:255.\nDrücken Sie [search.openAyah], um den Vers an seiner Stelle zu lesen.",
     "f5": "Die Tafsire eines Verses, jeder unter dem Namen seines Buches und Verfassers.\nDrücken Sie im Mushaf auf den Vers, dann auf [actions.allTafsirs].",
     "f25": "Färben Sie einen Vers, um zu ihm zurückzukehren: zum Wiederholen, Auswendiglernen oder Nachdenken.\nDrücken Sie auf den Vers und wählen Sie unter [markers.title] eine Farbe.\n[actions.removeMarker] stellt ihn wieder her.",
     "f26": "Alles, was Sie mit einem Vers tun können, an einem Ort.\nDrücken Sie auf einen Vers im Mushaf: färben, mit den folgenden Versen und mit Wiederholung vom Rezitator Ihrer Wahl anhören, kopieren, seine Tafsire und Wortbedeutungen lesen oder eine Notiz schreiben.\nZum Anhören wählen Sie: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
@@ -649,7 +652,7 @@
     "f55": "Das Leben des Propheten ﷺ, Station für Station, in der Reihenfolge von Ibn Hischam.\nTippe auf [topics.start] oder wähle eine Station: Es erscheinen ihre Verse, dann ihre Hadithe, dann ihre Kapitel in den Büchern der Sira.\nGeöffnete Stationen werden nur auf deinem Gerät markiert.",
     "f22": "Die vier rechtgeleiteten Kalifen und die Jahre ihres Kalifats nach Sunan Abi Dawud.\nTippe auf einen Namen, um seine Hadithe, seinen Bericht in der Sira und die Kapitel über sein Kalifat aus as-Suyutis Geschichte der Kalifen zu lesen.",
     "f21": "Was die Bücher des Hadith und der Sira über jeden Gefährten sagen.\nSchreibe einen Namen in [lives.search] oder wähle eine Gruppe.\nTippe auf den Namen, um die Kapitel zu lesen.",
-    "f51": "Die Gelehrten des Islam in der Reihenfolge ihres Todes.\nTippe auf den Namen eines Gelehrten, um sein Leben in den hier vorhandenen biographischen Werken zu lesen und seine Bücher zu sehen, dann auf ein Buch, um es zu lesen."
+    "f51": "Die Gelehrten des Islam in der Reihenfolge ihres Todes.\nTippe auf den Namen eines Gelehrten, um sein Leben in den hier vorhandenen biographischen Werken zu lesen und seine Bücher zu sehen, dann auf ein Buch, um es zu lesen.\nSchreibe einen Teil des Namens eines Gelehrten in das Suchfeld, um ihn zu finden."
   },
   "study": {
     "noMeanings": "Keines der beiden Bücher erklärt ein Wort dieses Verses."
@@ -753,7 +756,8 @@
       "patience": "Geduld und Dankbarkeit",
       "character": "Der gute Charakter",
       "tongue": "Die Zunge hüten",
-      "greeting": "Der Gruß und das Bitten um Einlass"
+      "greeting": "Der Gruß und das Bitten um Einlass",
+      "recitation": "Koranrezitation und Tadschwid"
     },
     "group": {
       "creation": "Schöpfung und Universum",
@@ -762,7 +766,8 @@
       "history": "Die Prophetenbiografie und Geschichte",
       "dealings": "Vermögen und Rechte",
       "heart": "Das Herz und seine Läuterung",
-      "manners": "Charakter und Umgangsformen"
+      "manners": "Charakter und Umgangsformen",
+      "quran": "Koran"
     }
   },
   "lives": {

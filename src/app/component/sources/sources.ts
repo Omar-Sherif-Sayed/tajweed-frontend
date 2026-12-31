@@ -1,10 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { ListSearchComponent } from '@shared/component/general/list-search/list-search';
 import { CONTENT_SITES, WEB_FONTS, WEB_LIBRARIES } from '@shared/constants/web-credits';
 import { LocalDigitsPipe } from '@shared/pipes/local-digits.pipe';
 import { AppInfoService } from '@shared/service/integration/appinfo/appinfo.service';
 import { SettingsService } from '@shared/service/settings.service';
+import { matchesSearch } from '@shared/utils/search-key';
 
 /**
  * Sources (F17): every content source the backend serves, with its licence, link, checksum and date
@@ -15,7 +17,7 @@ import { SettingsService } from '@shared/service/settings.service';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-sources',
-  imports: [LocalDigitsPipe, TranslatePipe],
+  imports: [ListSearchComponent, LocalDigitsPipe, TranslatePipe],
   templateUrl: './sources.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -32,12 +34,18 @@ export class SourcesComponent {
     queryFn: () => this.appInfo.getContentVersion(),
   }));
 
+  /** What is typed in the search box. */
+  protected readonly query = signal('');
+
+  /** The content sources whose name answers the search. */
+  protected readonly shown = computed(() => (this.content.data()?.sources ?? []).filter((s) => matchesSearch(s.name, this.query())));
+
   /** The sites the content comes from. */
-  protected readonly sites = CONTENT_SITES;
+  protected readonly sites = computed(() => CONTENT_SITES.filter((s) => matchesSearch(`${s.name} ${s.use}`, this.query())));
 
   /** The website's fonts. */
-  protected readonly fonts = WEB_FONTS;
+  protected readonly fonts = computed(() => WEB_FONTS.filter((f) => matchesSearch(`${f.name} ${f.use}`, this.query())));
 
   /** The website's libraries. */
-  protected readonly libraries = WEB_LIBRARIES;
+  protected readonly libraries = computed(() => WEB_LIBRARIES.filter((l) => matchesSearch(`${l.name} ${l.use}`, this.query())));
 }

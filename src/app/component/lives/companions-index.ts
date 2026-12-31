@@ -4,7 +4,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { HadithCardComponent } from '@component/hadith/hadith-card';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
-import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
+import { ListSearchComponent } from '@shared/component/general/list-search/list-search';
 import { LifeService } from '@shared/service/integration/life/life.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
@@ -19,7 +19,7 @@ const MOTHERS = 260;
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-companions-index',
-  imports: [RouterLink, TranslatePipe, ChoiceComponent, HadithCardComponent, LifeChaptersComponent, TextFieldComponent],
+  imports: [RouterLink, TranslatePipe, ChoiceComponent, HadithCardComponent, LifeChaptersComponent, ListSearchComponent],
   templateUrl: './companions-index.html',
   styleUrl: './companions-index.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

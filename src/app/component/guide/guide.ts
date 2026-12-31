@@ -1,11 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { startWith } from 'rxjs';
 import { SECTION_GROUPS, Section, sectionLink } from '@shared/constants/sections';
+import { ListSearchComponent } from '@shared/component/general/list-search/list-search';
 import { SettingsService } from '@shared/service/settings.service';
 import { GuidePart, guideLines } from '@shared/utils/guide-text';
+import { matchesSearch } from '@shared/utils/search-key';
 import { GuidePictureComponent } from './guide-picture';
 import { GUIDE_PICTURES } from './guide-pictures';
 
@@ -29,7 +31,7 @@ interface ExplainedSection {
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-guide',
-  imports: [TranslatePipe, RouterLink, GuidePictureComponent],
+  imports: [TranslatePipe, RouterLink, GuidePictureComponent, ListSearchComponent],
   templateUrl: './guide.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -46,12 +48,15 @@ export class GuideComponent {
   /** The interface language's code. */
   protected readonly lang = computed(() => this.settings.preferences().lang);
 
-  /** The groups that have a working section, with their sections explained. */
+  /** What is typed in the search box. */
+  protected readonly query = signal('');
+
+  /** The groups that have a working section, with their sections explained; with a search, those whose name or words answer. */
   protected readonly groups = computed(() => {
     this.shownLanguage();
     return SECTION_GROUPS.map((g) => ({
       id: g.id,
-      sections: g.sections.filter((s) => s.state === 'ready' || s.state === 'inside').map((s) => this.explain(s)),
+      sections: g.sections.filter((s) => s.state === 'ready' || s.state === 'inside').map((s) => this.explain(s)).filter((e) => matchesSearch(this.words(e), this.query())),
     })).filter((g) => g.sections.length > 0);
   });
 
@@ -60,6 +65,16 @@ export class GuideComponent {
 
   /** The sections that are not ready yet, or are only on the phones. */
   protected readonly others = SECTION_GROUPS.flatMap((g) => g.sections).filter((s) => s.state === 'waiting' || s.state === 'phones');
+
+  /**
+   * All that the guide says of a section.
+   *
+   * @param e the section explained
+   * @returns its name and its words
+   */
+  private words(e: ExplainedSection): string {
+    return [this.translate.instant(`feature.${e.section.id}`), ...[e.what, ...e.steps].flat().map((p) => p.text)].join(' ');
+  }
 
   /**
    * Explains a section.

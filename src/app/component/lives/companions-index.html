@@ -9,15 +9,7 @@
 } @else if (data.isError()) {
   <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
 } @else if (data.data(); as d) {
-  <tj-text-field
-    type="search"
-    icon="search"
-    class="mt-4 block max-w-xl"
-    [label]="'lives.search' | translate"
-    [placeholder]="'lives.search' | translate"
-    [value]="query()"
-    (valueChange)="query.set($event)"
-  />
+  <tj-list-search [label]="'lives.search' | translate" [(query)]="query" />
   <div class="groups" role="group" [attr.aria-label]="'feature.f21' | translate">
     <tj-choice look="rounded-full px-4 py-2 text-sm" [selected]="!shown()" (pressed)="shown.set('')">{{ 'lives.everyone' | translate }}</tj-choice>
     @for (g of d.part.groups; track g.code) {

@@ -212,6 +212,8 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   Since 2026-12-27 also `?list=zajjaj|khattabi` (`NAME_BOOKS` in `dua-items.ts`): books that explain the Names, each in its own order and numbers; `/names/:chapter` and its links keep `list`. Only the
   books the backend has are offered. Their pages show the licence line `names.openiti` (required by CC BY-NC-SA), and a page number only where the text has one.
 - **The index's search** writes `?q=` 300 ms after the typing rests: never while a page is being opened, and Enter writes it first — otherwise it cancelled the page (2026-12-27).
+- **One search of the whole application** (F16, `/search?q=`, 2026-12-31): the header's link opens it. `search/search-places.ts` finds names (sections, subjects, Lives, reciters) and how many texts answer in the hadiths, the books and the dictionary, each
+  opening its own search with the same words; under it the Quran's results. **A page with a list of names gets `tj-list-search`** above it, compared with `matchesSearch`; a page of a few fixed items does not.
 - **Worship and the area around** (2026-11-29): the virtues (F29, `/virtues` — HadeethEnc's own virtue categories,
   `shared/utils/virtues.ts`; each hadith with HadeethEnc's Arabic grade, only sahih and hasan listed); the blessed days
   (F35, `/islamic-days` — the next date of each in the Umm al-Qura calendar with the visitor's adjustment, linked to

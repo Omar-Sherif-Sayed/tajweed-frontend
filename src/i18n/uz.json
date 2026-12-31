@@ -31,7 +31,7 @@
   },
   "nav": {
     "quran": "Qur'on",
-    "search": "Qurʼondan qidirish",
+    "search": "Ilovadan qidirish",
     "recitation": "Tilovat",
     "radio": "Radio",
     "hadith": "Hadislar",
@@ -85,7 +85,10 @@
     "noResults": "Hech narsa topilmadi.",
     "withTashkeel": "Siz harakat yozdingiz, shuning uchun mos kelishi kerak edi.",
     "more": "Ko‘proq natijalar",
-    "openAyah": "Oyatni ochish"
+    "openAyah": "Oyatni ochish",
+    "anything": "Soʻz, ism yoki oyat raqami",
+    "where": "Qurʼon, hadislar, kitoblar va lugʻatdan hamda olimlar, sahobalar, mavzular va boʻlimlar nomlaridan qidiradi.",
+    "names": "Ismlar va mavzular"
   },
   "actions": {
     "title": "Oyat amallari",
@@ -371,7 +374,7 @@
     "f13": "Hadislar",
     "f14": "Kitoblar",
     "f15": "Ilova haqida",
-    "f16": "Qurʼondan qidirish",
+    "f16": "Ilovadan qidirish",
     "f17": "Manbalar",
     "f18": "Koʻrinish",
     "f19": "Nega bu dizayn?",
@@ -606,7 +609,7 @@
   "guide": {
     "intro": "Har bir boʻlim nima berishi va undan qanday foydalanish. Ochish uchun boʻlim nomini bosing.",
     "f2": "Qurʼon Madina mushafi sahifalarida yoki surama-sura.\nMundarijadan sura yoki porani tanlang yoxud sura nomini, 2:255 kabi oyatni yoki sahifa raqamini yozing.\nSahifalarni [reader.previousPage] va [reader.nextPage] bilan varaqlang; [reader.bySurah] surani uzluksiz matn qilib koʻrsatadi.\nSura koʻrinishida matnni kattalashtirish yoki kichraytirish, [actions.listen] bilan tinglash va [reader.translation]ni koʻrsatish mumkin.",
-    "f16": "Soʻz, sura yoki oyatni topadi.\nHarakatli yoki harakatsiz soʻzni, sura nomini yoki 2:255 kabi oyat raqamini yozing.\nOʻz joyida oʻqish uchun [search.openAyah] tugmasini bosing.",
+    "f16": "Qurʼon, hadislar, kitoblar va lugʻatdan hamda olimlar, sahobalar, mavzular va boʻlimlar nomlaridan qidiradi.\nHarakatli yoki harakatsiz soʻzni, sura nomini yoki 2:255 kabi oyat raqamini yozing.\nOʻz joyida oʻqish uchun [search.openAyah] tugmasini bosing.",
     "f5": "Oyat tafsirlari, har biri oʻz kitobi va muallifi nomi ostida.\nMushafda oyatni, soʻng [actions.allTafsirs] tugmasini bosing.",
     "f25": "Takrorlash, yodlash yoki tafakkur uchun qaytmoqchi boʻlgan oyatni ranglang.\nOyatni bosing, soʻng [markers.title] ostidan rang tanlang.\n[actions.removeMarker] uni avvalgi holiga qaytaradi.",
     "f26": "Oyat bilan qilish mumkin boʻlgan hamma ish bir joyda.\nMushafdagi istalgan oyatni bosing: ranglang, keyingilari bilan oʻzingiz tanlagan qoridan takrorlab tinglang, nusxa oling, tafsirlari va soʻzlarining maʼnolarini oʻqing yoki qayd yozing.\nTinglash uchun tanlang: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
@@ -649,7 +652,7 @@
     "f55": "Payg‘ambarimiz ﷺ siyrati, bekatma-bekat, Ibn Hishom tartibida.\n[topics.start] tugmasini bosing yoki bekat tanlang: avval oyatlari, keyin hadislari, keyin siyrat kitoblaridagi boblari chiqadi.\nOchilgan bekatlar faqat qurilmangizda belgilanadi.",
     "f22": "To‘rt Roshid xalifa va Sunani Abu Dovuddagi xalifalik yillari.\nHadislari, siyratdagi xabari va Suyutiyning «Tarix al-xulafo» kitobidan xalifaligi boblarini o‘qish uchun ismni bosing.",
     "f21": "Hadis va siyrat kitoblarida har bir sahoba haqida kelganlari.\nIsmni [lives.search] maydoniga yozing yoki guruhni tanlang.\nBoblarni o‘qish uchun ismni bosing.",
-    "f51": "Islom olimlari vafot etgan tartibida.\nOlimning ismini bosing: bu yerdagi tarjimai hol kitoblaridan hayotini o‘qing va kitoblarini ko‘ring, so‘ng o‘qish uchun kitobni bosing."
+    "f51": "Islom olimlari vafot etgan tartibida.\nOlimning ismini bosing: bu yerdagi tarjimai hol kitoblaridan hayotini o‘qing va kitoblarini ko‘ring, so‘ng o‘qish uchun kitobni bosing.\nTopish uchun qidiruv maydoniga olim ismining bir qismini yozing."
   },
   "study": {
     "noMeanings": "Ikkala kitobda ham bu oyatning biror soʻzi izohlanmagan."
@@ -753,7 +756,8 @@
       "patience": "Sabr va shukr",
       "character": "Goʻzal xulq",
       "tongue": "Tilni saqlash",
-      "greeting": "Salom va izn soʻrash"
+      "greeting": "Salom va izn soʻrash",
+      "recitation": "Qurʼon tilovati va tajvid"
     },
     "group": {
       "creation": "Yaratilish va koinot",
@@ -762,7 +766,8 @@
       "history": "Siyrat va tarix",
       "dealings": "Mol va huquqlar",
       "heart": "Qalb va uning poklanishi",
-      "manners": "Axloq va odob"
+      "manners": "Axloq va odob",
+      "quran": "Qur'on"
     }
   },
   "lives": {

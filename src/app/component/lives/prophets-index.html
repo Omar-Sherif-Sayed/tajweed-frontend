@@ -9,6 +9,7 @@
 } @else if (data.isError()) {
   <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
 } @else if (data.data(); as d) {
+  <tj-list-search [label]="'lives.search' | translate" [(query)]="query" />
   <div class="rows">
     <div class="head" aria-hidden="true"><span></span><span class="ends"><span>{{ surahOf(1) }}</span><span>{{ 'lives.whereNamed' | translate }}</span><span>{{ surahOf(114) }}</span></span><span></span></div>
     @for (p of prophets(); track p.life.code) {
@@ -17,6 +18,8 @@
         <tj-surah-strip [surahs]="p.life.surahs" />
         <span><span class="sr-only">{{ 'lives.nTimes' | translate: { n: num(p.times) } }}</span><span aria-hidden="true">{{ num(p.times) }}</span></span>
       </a>
+    } @empty {
+      <p class="mt-6 text-sm text-muted" role="status">{{ 'common.noMatch' | translate }}</p>
     }
   </div>
   <section>

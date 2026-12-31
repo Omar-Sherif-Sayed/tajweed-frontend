@@ -1,4 +1,4 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, Injector, input, linkedSignal, signal, viewChild } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { SelectComponent, SelectOption } from '@shared/component/general/select/select';
 import { injectQuery } from '@tanstack/angular-query-experimental';
@@ -57,8 +57,11 @@ export class RecitationComponent {
   /** The interface texts, for searching the styles by their names. */
   private readonly texts = inject(TranslateService);
 
+  /** The reciters' search the address asks for (`?q=`). */
+  readonly q = input<string>();
+
   /** What the visitor typed in the reciters' search. */
-  protected readonly query = signal('');
+  protected readonly query = linkedSignal(() => this.q() ?? '');
 
   /** The reciters in the alphabetical order of the interface language. */
   private readonly sorted = computed(() => sortReciters(this.list.data() ?? [], this.settings.preferences().lang));

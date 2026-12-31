@@ -1,6 +1,7 @@
 <h1 class="sr-only">{{ 'sections.title' | translate }}</h1>
+<tj-list-search class="mb-6" [label]="'common.search' | translate" [(query)]="query" />
 <div class="groups">
-  @for (g of groups; track g.id) {
+  @for (g of groups(); track g.id) {
     <section class="group">
       <h2 class="font-heading font-bold">{{ 'sections.group.' + g.id | translate }}</h2>
       <ul>
@@ -19,6 +20,8 @@
         }
       </ul>
     </section>
+  } @empty {
+    <p class="mt-6 text-sm text-muted" role="status">{{ 'common.noMatch' | translate }}</p>
   }
 </div>
 

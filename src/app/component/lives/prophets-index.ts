@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, linkedSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -6,10 +6,12 @@ import { injectQuery } from '@tanstack/angular-query-experimental';
 import { TopicPassageComponent } from '@component/topics/topic-passage';
 import { injectSurahNames } from '@component/topics/topic-texts';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
+import { ListSearchComponent } from '@shared/component/general/list-search/list-search';
 import { DtoLifeLink } from '@shared/schema/response/life';
 import { LifeService } from '@shared/service/integration/life/life.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
+import { matchesSearch } from '@shared/utils/search-key';
 import { LifeChaptersComponent } from './life-chapters';
 import { timesNamed } from './life-texts';
 import { SurahStripComponent } from './surah-strip';
@@ -36,7 +38,7 @@ interface Joined {
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-prophets-index',
-  imports: [NgTemplateOutlet, RouterLink, TranslatePipe, ChoiceComponent, LifeChaptersComponent, SurahStripComponent, TopicPassageComponent],
+  imports: [NgTemplateOutlet, RouterLink, TranslatePipe, ChoiceComponent, LifeChaptersComponent, ListSearchComponent, SurahStripComponent, TopicPassageComponent],
   templateUrl: './prophets-index.html',
   styleUrl: './prophets-index.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -61,8 +63,11 @@ export class ProphetsIndexComponent {
   /** The surahs' names. */
   protected readonly surahOf = injectSurahNames();
 
-  /** The prophets, each with the times his name stands in the Quran. */
-  protected readonly prophets = computed(() => (this.data.data()?.part.lives ?? []).map((life) => ({ life, times: timesNamed(life) })));
+  /** What is typed in the search box. */
+  protected readonly query = signal('');
+
+  /** The prophets whose name answers the search, each with the times it stands in the Quran. */
+  protected readonly prophets = computed(() => (this.data.data()?.part.lives ?? []).filter((l) => matchesSearch(l.nameAr, this.query())).map((life) => ({ life, times: timesNamed(life) })));
 
   /** The kinships, from those who are no one's son or brother in the list; the longest first. */
   protected readonly kin = computed<readonly Kin[]>(() => {

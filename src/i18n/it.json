@@ -31,7 +31,7 @@
   },
   "nav": {
     "quran": "Corano",
-    "search": "Ricerca nel Corano",
+    "search": "Cerca nell’app",
     "recitation": "Recitazione",
     "radio": "Radio",
     "hadith": "Hadith",
@@ -85,7 +85,10 @@
     "noResults": "Nessun risultato.",
     "withTashkeel": "Hai scritto i segni vocalici (tashkil), quindi dovevano coincidere.",
     "more": "Altri risultati",
-    "openAyah": "Apri il versetto"
+    "openAyah": "Apri il versetto",
+    "anything": "Una parola, un nome o un numero di versetto",
+    "where": "Cerca nel Corano, negli hadith, nei libri e nel dizionario, e tra i nomi di sapienti, Compagni, argomenti e sezioni.",
+    "names": "Nomi e argomenti"
   },
   "actions": {
     "title": "Azioni sul versetto",
@@ -371,7 +374,7 @@
     "f13": "Hadith",
     "f14": "Libri",
     "f15": "Informazioni",
-    "f16": "Ricerca nel Corano",
+    "f16": "Cerca nell’app",
     "f17": "Fonti",
     "f18": "Aspetto",
     "f19": "Perché questo design?",
@@ -606,7 +609,7 @@
   "guide": {
     "intro": "Che cosa offre ogni sezione e come si usa. Premi il nome di una sezione per aprirla.",
     "f2": "Il Corano nelle pagine del mushaf di Medina, o sura per sura.\nScegli una sura o un juz dall’indice, oppure scrivi il nome di una sura, un versetto come 2:255 o un numero di pagina.\nGira le pagine con [reader.previousPage] e [reader.nextPage]; [reader.bySurah] mostra la sura come testo continuo.\nNella sura puoi ingrandire o ridurre il testo, ascoltare con [actions.listen] e mostrare [reader.translation].",
-    "f16": "Trova una parola, una sura o un versetto.\nScrivi una parola con o senza tashkil, il nome di una sura o un numero di versetto come 2:255.\nPremi [search.openAyah] per leggerlo al suo posto.",
+    "f16": "Cerca nel Corano, negli hadith, nei libri e nel dizionario, e tra i nomi di sapienti, Compagni, argomenti e sezioni.\nScrivi una parola con o senza tashkil, il nome di una sura o un numero di versetto come 2:255.\nPremi [search.openAyah] per leggerlo al suo posto.",
     "f5": "I tafsir di un versetto, ognuno sotto il nome del suo libro e del suo autore.\nPremi il versetto nel mushaf, poi [actions.allTafsirs].",
     "f25": "Colora un versetto per ritrovarlo: da ripassare, memorizzare o meditare.\nPremi il versetto, poi scegli un colore in [markers.title].\n[actions.removeMarker] lo riporta com’era.",
     "f26": "Tutto quello che puoi fare con un versetto, in un solo posto.\nPremi un versetto del mushaf: coloralo, ascoltalo con i seguenti e con la ripetizione dal recitatore che scegli, copialo, leggi i suoi tafsir e il significato delle sue parole, o scrivi una nota.\nPer ascoltare, scegli: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
@@ -649,7 +652,7 @@
     "f55": "La biografia del Profeta ﷺ, tappa per tappa, nell’ordine di Ibn Hisham.\nPremi [topics.start] o scegli una tappa: compaiono i suoi versetti, poi i suoi hadith, poi i suoi capitoli nei libri della Sira.\nLe tappe aperte sono segnate solo sul tuo dispositivo.",
     "f22": "I quattro califfi ben guidati e gli anni del loro califfato secondo Sunan Abi Dawud.\nPremi un nome per leggere i suoi hadith, il suo racconto nella Sira e i capitoli sul suo califfato dalla Storia dei califfi di al-Suyuti.",
     "f21": "Ciò che i libri di hadith e della Sira dicono di ogni Compagno.\nScrivi un nome in [lives.search] o scegli un gruppo.\nPremi il nome per leggere i capitoli.",
-    "f51": "I sapienti dell’Islam in ordine di morte.\nPremi il nome di un sapiente per leggere la sua vita nei libri di biografie presenti qui e vedere i suoi libri, poi un libro per leggerlo."
+    "f51": "I sapienti dell’Islam in ordine di morte.\nPremi il nome di un sapiente per leggere la sua vita nei libri di biografie presenti qui e vedere i suoi libri, poi un libro per leggerlo.\nScrivi parte del nome di un sapiente nella casella di ricerca per trovarlo."
   },
   "study": {
     "noMeanings": "Nessuno dei due libri spiega una parola di questo versetto."
@@ -753,7 +756,8 @@
       "patience": "La pazienza e la gratitudine",
       "character": "Il buon carattere",
       "tongue": "Custodire la lingua",
-      "greeting": "Il saluto e il permesso di entrare"
+      "greeting": "Il saluto e il permesso di entrare",
+      "recitation": "Recitare il Corano e il tajwid"
     },
     "group": {
       "creation": "La creazione e l’universo",
@@ -762,7 +766,8 @@
       "history": "La biografia del Profeta e la storia",
       "dealings": "I beni e i diritti",
       "heart": "Il cuore e la sua purificazione",
-      "manners": "Il carattere e le buone maniere"
+      "manners": "Il carattere e le buone maniere",
+      "quran": "Corano"
     }
   },
   "lives": {

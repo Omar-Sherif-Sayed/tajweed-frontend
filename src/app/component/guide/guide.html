@@ -2,6 +2,7 @@
 <p class="design-sub">{{ 'guide.intro' | translate }}</p>
 <p><a routerLink="../how" class="design-chip">{{ 'how.title' | translate }}</a></p>
 
+<tj-list-search [label]="'common.search' | translate" [(query)]="query" />
 <nav class="mt-4 flex flex-wrap gap-2" [attr.aria-label]="'feature.f53' | translate">
   @for (g of groups(); track g.id) {
     <a [routerLink]="[]" [fragment]="g.id" class="design-chip">{{ 'sections.group.' + g.id | translate }}</a>
@@ -33,6 +34,8 @@
       </article>
     }
   </section>
+} @empty {
+  <p class="mt-6 text-sm text-muted" role="status">{{ 'common.noMatch' | translate }}</p>
 }
 
 <section id="waiting" class="scroll-mt-24">

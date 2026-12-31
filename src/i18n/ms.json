@@ -31,7 +31,7 @@
   },
   "nav": {
     "quran": "Al-Quran",
-    "search": "Carian al-Quran",
+    "search": "Cari dalam aplikasi",
     "recitation": "Bacaan",
     "radio": "Radio",
     "hadith": "Hadis",
@@ -85,7 +85,10 @@
     "noResults": "Tiada hasil.",
     "withTashkeel": "Anda menaip baris, jadi ia mesti sepadan.",
     "more": "Lebih banyak hasil",
-    "openAyah": "Buka ayat"
+    "openAyah": "Buka ayat",
+    "anything": "Perkataan, nama atau nombor ayat",
+    "where": "Mencari dalam al-Quran, hadis, kitab dan kamus, serta nama ulama, sahabat, topik dan bahagian.",
+    "names": "Nama dan topik"
   },
   "actions": {
     "title": "Pilihan ayat",
@@ -371,7 +374,7 @@
     "f13": "Hadis",
     "f14": "Buku",
     "f15": "Perihal",
-    "f16": "Carian al-Quran",
+    "f16": "Cari dalam aplikasi",
     "f17": "Sumber",
     "f18": "Paparan",
     "f19": "Mengapa reka bentuk ini?",
@@ -606,7 +609,7 @@
   "guide": {
     "intro": "Apa yang ada dalam setiap bahagian dan cara menggunakannya. Tekan nama bahagian untuk membukanya.",
     "f2": "Al-Quran dalam halaman mushaf Madinah, atau surah demi surah.\nPilih surah atau juzuk daripada indeks, atau tulis nama surah, ayat seperti 2:255, atau nombor halaman.\nSelak halaman dengan [reader.previousPage] dan [reader.nextPage]; [reader.bySurah] memaparkan surah sebagai teks bersambung.\nDalam paparan surah, teks boleh dibesarkan atau dikecilkan, didengar dengan [actions.listen], dan [reader.translation] boleh dipaparkan.",
-    "f16": "Mencari perkataan, surah atau ayat.\nTulis perkataan dengan atau tanpa baris, nama surah, atau nombor ayat seperti 2:255.\nTekan [search.openAyah] untuk membacanya di tempatnya.",
+    "f16": "Mencari dalam al-Quran, hadis, kitab dan kamus, serta nama ulama, sahabat, topik dan bahagian.\nTulis perkataan dengan atau tanpa baris, nama surah, atau nombor ayat seperti 2:255.\nTekan [search.openAyah] untuk membacanya di tempatnya.",
     "f5": "Tafsir sesuatu ayat, setiap satu di bawah nama kitab dan pengarangnya.\nTekan ayat dalam mushaf, kemudian [actions.allTafsirs].",
     "f25": "Warnakan ayat untuk kembali kepadanya: untuk ulang kaji, hafazan atau tadabur.\nTekan ayat, kemudian pilih warna di [markers.title].\n[actions.removeMarker] mengembalikannya seperti asal.",
     "f26": "Semua yang boleh dibuat dengan sesuatu ayat, di satu tempat.\nTekan mana-mana ayat dalam mushaf: warnakan, dengar bersama ayat selepasnya dengan ulangan daripada qari pilihan anda, salin, baca tafsir dan makna perkataannya, atau tulis nota.\nUntuk mendengar, pilih: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
@@ -649,7 +652,7 @@
     "f55": "Sirah Nabi ﷺ, perhentian demi perhentian, mengikut susunan Ibnu Hisyam.\nTekan [topics.start] atau pilih perhentian: ayatnya muncul, kemudian hadisnya, kemudian babnya dalam kitab Sirah.\nPerhentian yang dibuka ditanda pada peranti anda sahaja.",
     "f22": "Empat Khulafa al-Rasyidin, dan tahun pemerintahan mereka menurut Sunan Abi Dawud.\nTekan satu nama untuk membaca hadis dan kisahnya dalam Sirah, serta bab-bab pemerintahannya daripada Tarikh al-Khulafa karya al-Suyuti.",
     "f21": "Apa yang disebut oleh kitab hadis dan Sirah tentang setiap sahabat.\nTulis nama dalam [lives.search] atau pilih kumpulan.\nTekan namanya untuk membaca bab-babnya.",
-    "f51": "Para ulama Islam mengikut urutan wafat mereka.\nTekan nama seorang ulama untuk membaca riwayat hidupnya daripada kitab biografi yang ada di sini dan melihat kitabnya, kemudian tekan kitab untuk membacanya."
+    "f51": "Para ulama Islam mengikut urutan wafat mereka.\nTekan nama seorang ulama untuk membaca riwayat hidupnya daripada kitab biografi yang ada di sini dan melihat kitabnya, kemudian tekan kitab untuk membacanya.\nTulis sebahagian nama ulama dalam kotak carian untuk menemuinya."
   },
   "study": {
     "noMeanings": "Kedua-dua kitab tidak menerangkan perkataan daripada ayat ini."
@@ -753,7 +756,8 @@
       "patience": "Sabar dan syukur",
       "character": "Akhlak yang baik",
       "tongue": "Menjaga lidah",
-      "greeting": "Salam dan meminta izin"
+      "greeting": "Salam dan meminta izin",
+      "recitation": "Tilawah al-Quran dan tajwid"
     },
     "group": {
       "creation": "Penciptaan dan alam semesta",
@@ -762,7 +766,8 @@
       "history": "Sirah dan sejarah",
       "dealings": "Harta dan hak",
       "heart": "Hati dan penyuciannya",
-      "manners": "Akhlak dan adab"
+      "manners": "Akhlak dan adab",
+      "quran": "Al-Quran"
     }
   },
   "lives": {

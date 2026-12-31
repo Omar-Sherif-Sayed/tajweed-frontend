@@ -31,7 +31,7 @@
   },
   "nav": {
     "quran": "Qur'ani",
-    "search": "Tafuta ndani ya Qur'ani",
+    "search": "Tafuta ndani ya programu",
     "recitation": "Kisomo",
     "radio": "Redio",
     "hadith": "Hadithi",
@@ -85,7 +85,10 @@
     "noResults": "Hakuna kilichopatikana.",
     "withTashkeel": "Uliandika irabu, kwa hiyo zililazimika kulingana.",
     "more": "Matokeo zaidi",
-    "openAyah": "Fungua aya"
+    "openAyah": "Fungua aya",
+    "anything": "Neno, jina au namba ya aya",
+    "where": "Hutafuta katika Qur'ani, hadithi, vitabu na kamusi, na katika majina ya wanazuoni, Maswahaba, mada na sehemu.",
+    "names": "Majina na mada"
   },
   "actions": {
     "title": "Chaguo za aya",
@@ -371,7 +374,7 @@
     "f13": "Hadithi",
     "f14": "Vitabu",
     "f15": "Kuhusu",
-    "f16": "Tafuta ndani ya Qur'ani",
+    "f16": "Tafuta ndani ya programu",
     "f17": "Vyanzo",
     "f18": "Mwonekano",
     "f19": "Kwa nini muundo huu?",
@@ -606,7 +609,7 @@
   "guide": {
     "intro": "Kila sehemu ina nini na jinsi ya kuitumia. Bonyeza jina la sehemu kuifungua.",
     "f2": "Qur’ani katika kurasa za mus’haf wa Madina, au sura kwa sura.\nChagua sura au juzuu kwenye faharasa, au andika jina la sura, aya kama 2:255, au namba ya ukurasa.\nGeuza kurasa kwa [reader.previousPage] na [reader.nextPage]; [reader.bySurah] huonyesha sura kama maandishi yanayoendelea.\nKwenye sura unaweza kukuza au kupunguza maandishi, kusikiliza kwa [actions.listen], na kuonyesha [reader.translation].",
-    "f16": "Hutafuta neno, sura au aya.\nAndika neno lenye tashkili au lisilo nayo, jina la sura, au namba ya aya kama 2:255.\nBonyeza [search.openAyah] uisome mahali pake.",
+    "f16": "Hutafuta katika Qur'ani, hadithi, vitabu na kamusi, na katika majina ya wanazuoni, Maswahaba, mada na sehemu.\nAndika neno lenye tashkili au lisilo nayo, jina la sura, au namba ya aya kama 2:255.\nBonyeza [search.openAyah] uisome mahali pake.",
     "f5": "Tafsiri za kina za aya, kila moja chini ya jina la kitabu na mwandishi wake.\nBonyeza aya kwenye mus’haf, kisha [actions.allTafsirs].",
     "f25": "Weka rangi kwenye aya ili uirudie: kwa marejeo, kuhifadhi au kutafakari.\nBonyeza aya, kisha chagua rangi chini ya [markers.title].\n[actions.removeMarker] huirudisha ilivyokuwa.",
     "f26": "Yote unayoweza kufanya na aya, mahali pamoja.\nBonyeza aya yoyote kwenye mus’haf: iwekee rangi, isikilize pamoja na zinazofuata kwa kurudia kutoka kwa msomaji unayemchagua, inakili, soma tafsiri zake na maana za maneno yake, au andika dokezo.\nIli kusikiliza, chagua: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
@@ -649,7 +652,7 @@
     "f55": "Sira ya Mtume ﷺ, kituo kwa kituo, kwa mpangilio wa Ibn Hisham.\nBonyeza [topics.start] au chagua kituo: zinatokea aya zake, kisha hadithi zake, kisha milango yake katika vitabu vya Sira.\nVituo ulivyofungua vinawekwa alama kwenye kifaa chako tu.",
     "f22": "Makhalifa wanne waongofu, na miaka ya ukhalifa wao kama ilivyo katika Sunan Abi Dawud.\nBonyeza jina kusoma hadithi zake, habari zake katika Sira, na milango ya ukhalifa wake kutoka Tarikh al-Khulafa cha as-Suyuti.",
     "f21": "Yaliyokuja kuhusu kila Sahaba katika vitabu vya hadithi na Sira.\nAndika jina katika [lives.search] au chagua kundi.\nBonyeza jina kusoma milango.",
-    "f51": "Wanazuoni wa Uislamu kwa mpangilio wa kufariki kwao.\nBonyeza jina la mwanazuoni usome maisha yake katika vitabu vya wasifu vilivyopo hapa na uone vitabu vyake, kisha bonyeza kitabu ukisome."
+    "f51": "Wanazuoni wa Uislamu kwa mpangilio wa kufariki kwao.\nBonyeza jina la mwanazuoni usome maisha yake katika vitabu vya wasifu vilivyopo hapa na uone vitabu vyake, kisha bonyeza kitabu ukisome.\nAndika sehemu ya jina la mwanazuoni katika kisanduku cha kutafutia umpate."
   },
   "study": {
     "noMeanings": "Hakuna kati ya vitabu viwili kinachoeleza neno la aya hii."
@@ -753,7 +756,8 @@
       "patience": "Subira na shukrani",
       "character": "Tabia njema",
       "tongue": "Kuuhifadhi ulimi",
-      "greeting": "Salamu na kuomba idhini"
+      "greeting": "Salamu na kuomba idhini",
+      "recitation": "Kusoma Qur'ani na tajwidi"
     },
     "group": {
       "creation": "Uumbaji na ulimwengu",
@@ -762,7 +766,8 @@
       "history": "Sira na historia",
       "dealings": "Mali na haki",
       "heart": "Moyo na utakaso wake",
-      "manners": "Maadili na adabu"
+      "manners": "Maadili na adabu",
+      "quran": "Qur'ani"
     }
   },
   "lives": {

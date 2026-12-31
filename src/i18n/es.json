@@ -31,7 +31,7 @@
   },
   "nav": {
     "quran": "Corán",
-    "search": "Buscar en el Corán",
+    "search": "Buscar en la aplicación",
     "recitation": "Recitación",
     "radio": "Radio",
     "hadith": "Hadices",
@@ -85,7 +85,10 @@
     "noResults": "No se encontró nada.",
     "withTashkeel": "Escribiste signos vocálicos (tashkil), así que debían coincidir.",
     "more": "Más resultados",
-    "openAyah": "Abrir la aleya"
+    "openAyah": "Abrir la aleya",
+    "anything": "Una palabra, un nombre o un número de aleya",
+    "where": "Busca en el Corán, los hadices, los libros y el diccionario, y en los nombres de sabios, Compañeros, temas y secciones.",
+    "names": "Nombres y temas"
   },
   "actions": {
     "title": "Opciones de la aleya",
@@ -371,7 +374,7 @@
     "f13": "Hadices",
     "f14": "Libros",
     "f15": "Acerca de",
-    "f16": "Buscar en el Corán",
+    "f16": "Buscar en la aplicación",
     "f17": "Fuentes",
     "f18": "Apariencia",
     "f19": "¿Por qué este diseño?",
@@ -606,7 +609,7 @@
   "guide": {
     "intro": "Qué ofrece cada sección y cómo se usa. Pulsa el nombre de una sección para abrirla.",
     "f2": "El Corán en las páginas del mushaf de Medina, o sura por sura.\nElige una sura o un yuz en el índice, o escribe el nombre de una sura, una aleya como 2:255 o un número de página.\nPasa las páginas con [reader.previousPage] y [reader.nextPage]; [reader.bySurah] muestra la sura como texto seguido.\nEn la sura puedes agrandar o reducir el texto, escuchar con [actions.listen] y mostrar [reader.translation].",
-    "f16": "Encuentra una palabra, una sura o una aleya.\nEscribe una palabra con o sin tashkil, el nombre de una sura o un número de aleya como 2:255.\nPulsa [search.openAyah] para leerla en su lugar.",
+    "f16": "Busca en el Corán, los hadices, los libros y el diccionario, y en los nombres de sabios, Compañeros, temas y secciones.\nEscribe una palabra con o sin tashkil, el nombre de una sura o un número de aleya como 2:255.\nPulsa [search.openAyah] para leerla en su lugar.",
     "f5": "Los tafsires de una aleya, cada uno bajo el nombre de su libro y su autor.\nPulsa la aleya en el mushaf y luego [actions.allTafsirs].",
     "f25": "Colorea una aleya para volver a ella: para repasar, memorizar o reflexionar.\nPulsa la aleya y elige un color en [markers.title].\n[actions.removeMarker] la deja como estaba.",
     "f26": "Todo lo que puedes hacer con una aleya, en un solo lugar.\nPulsa cualquier aleya del mushaf: coloréala, escúchala con las siguientes y con repetición en la voz del recitador que elijas, cópiala, lee sus tafsires y el significado de sus palabras, o escribe una nota.\nPara escuchar, elige: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
@@ -649,7 +652,7 @@
     "f55": "La biografía del Profeta ﷺ, estación por estación, en el orden de Ibn Hisham.\nPulsa [topics.start] o elige una estación: aparecen sus aleyas, luego sus hadices y luego sus capítulos en los libros de la Sira.\nLas estaciones que abriste se marcan solo en tu dispositivo.",
     "f22": "Los cuatro califas bien guiados y los años de su califato según Sunan Abi Dawud.\nPulsa un nombre para leer sus hadices, su relato en la Sira y los capítulos de su califato en la Historia de los califas de al-Suyuti.",
     "f21": "Lo que dicen de cada Compañero los libros de hadiz y de la Sira.\nEscribe un nombre en [lives.search] o elige un grupo.\nPulsa el nombre para leer los capítulos.",
-    "f51": "Los sabios del islam por orden de su muerte.\nPulsa el nombre de un sabio para leer su vida en los libros de biografías que hay aquí y ver sus libros, y luego un libro para leerlo."
+    "f51": "Los sabios del islam por orden de su muerte.\nPulsa el nombre de un sabio para leer su vida en los libros de biografías que hay aquí y ver sus libros, y luego un libro para leerlo.\nEscribe parte del nombre de un sabio en el buscador para encontrarlo."
   },
   "study": {
     "noMeanings": "Ninguno de los dos libros explica una palabra de esta aleya."
@@ -753,7 +756,8 @@
       "patience": "La paciencia y la gratitud",
       "character": "El buen carácter",
       "tongue": "Cuidar la lengua",
-      "greeting": "El saludo y pedir permiso para entrar"
+      "greeting": "El saludo y pedir permiso para entrar",
+      "recitation": "Recitar el Corán y el tajwid"
     },
     "group": {
       "creation": "La creación y el universo",
@@ -762,7 +766,8 @@
       "history": "La biografía del Profeta y la historia",
       "dealings": "Los bienes y los derechos",
       "heart": "El corazón y su purificación",
-      "manners": "El carácter y los modales"
+      "manners": "El carácter y los modales",
+      "quran": "Corán"
     }
   },
   "lives": {

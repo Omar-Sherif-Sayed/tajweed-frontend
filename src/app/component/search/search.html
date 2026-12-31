@@ -2,26 +2,29 @@
 
 <form class="mt-5 flex flex-wrap gap-3" role="search" (submit)="submit()">
   <div class="design-search min-w-0 grow basis-64">
-    <span class="design-hint" aria-hidden="true">{{ 'search.placeholder' | translate }}</span>
+    <span class="design-hint" aria-hidden="true">{{ 'search.anything' | translate }}</span>
     <tj-text-field
       type="search"
       name="q"
       icon="search"
-      [label]="'search.placeholder' | translate"
-      [placeholder]="'search.placeholder' | translate"
+      [label]="'search.anything' | translate"
+      [placeholder]="'search.anything' | translate"
       [value]="query()"
       (valueChange)="typed.set($event)"
     />
   </div>
-  <tj-button variant="filled" type="submit" class="self-end mb-1">{{ 'nav.search' | translate }}</tj-button>
+  <tj-button variant="filled" type="submit" class="self-end mb-1">{{ 'common.search' | translate }}</tj-button>
 </form>
-<ul class="mt-3 flex flex-wrap gap-x-5 text-sm text-muted">
+<p class="design-sub mt-3">{{ 'search.where' | translate }}</p>
+<ul class="mt-1 flex flex-wrap gap-x-5 text-sm text-muted">
   <li>{{ 'search.kindWord' | translate }}</li>
   <li>{{ 'search.kindSurah' | translate }}</li>
   <li>{{ 'search.kindAyah' | translate }}</li>
 </ul>
 
 @if (query()) {
+  <tj-search-places [query]="query()" />
+  <h2 class="design-section">{{ 'nav.quran' | translate }}</h2>
   @if (results.isPending()) {
     <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
   } @else if (results.isError()) {
@@ -49,7 +52,7 @@
       </ul>
     }
     @if (f.total > 0) {
-      <h2 class="design-section">{{ 'search.results' | translate: { n: num(f.total) } }}</h2>
+      <p class="mt-2 font-bold text-ink" role="status">{{ 'search.results' | translate: { n: num(f.total) } }}</p>
       @if (f.withTashkeel) {
         <p class="text-xs text-muted">{{ 'search.withTashkeel' | translate }}</p>
       }

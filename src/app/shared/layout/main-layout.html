@@ -22,8 +22,9 @@
         <span>{{ date() }}</span>
         <b>{{ time() }}</b>
       </a>
-      <a class="tool" [routerLink]="['/', lang(), 'search']" [attr.aria-label]="'nav.search' | translate">
+      <a class="tool find" [routerLink]="['/', lang(), 'search']" [attr.aria-label]="'nav.search' | translate" [title]="'nav.search' | translate">
         <tj-icon name="search" />
+        <small aria-hidden="true">{{ 'common.search' | translate }}</small>
       </a>
       <tj-choice
         [framed]="false" look="grid size-11 shrink-0 place-items-center rounded-full text-primary hover:bg-surface2"

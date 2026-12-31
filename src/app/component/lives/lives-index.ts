@@ -1,13 +1,15 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { placeLink, SHELVES } from '@component/books/library';
+import { ListSearchComponent } from '@shared/component/general/list-search/list-search';
 import { DtoLifePart, LifePartName } from '@shared/schema/response/life';
 import { BookPlaceService } from '@shared/service/book-place.service';
 import { LifeService } from '@shared/service/integration/life/life.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
+import { matchesSearch } from '@shared/utils/search-key';
 import { CaliphBandComponent } from './caliph-band';
 import { injectGroupNames } from './life-texts';
 import { StageBarsComponent } from './stage-bars';
@@ -22,7 +24,7 @@ const BOOKS = ['SIRA_IBN_HISHAM', 'ZAD_MAAD', 'QISAS_ANBIYA', 'TARIKH_KHULAFA', 
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-lives-index',
-  imports: [RouterLink, TranslatePipe, CaliphBandComponent, StageBarsComponent],
+  imports: [RouterLink, TranslatePipe, CaliphBandComponent, ListSearchComponent, StageBarsComponent],
   templateUrl: './lives-index.html',
   styleUrl: './lives-index.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -49,6 +51,16 @@ export class LivesIndexComponent {
     queryFn: () => this.service.getLives(),
     staleTime: 60 * 60 * 1000,
   }));
+
+  /** What is typed in the search box. */
+  protected readonly query = signal('');
+
+  /** The names of every part that answer the search, or null without one. */
+  protected readonly found = computed(() => {
+    const q = this.query().trim();
+    const parts = this.data.data()?.parts ?? [];
+    return q ? parts.flatMap((p) => p.lives.filter((l) => l.code !== 'muhammad' && matchesSearch(l.nameAr, q)).map((l) => ({ part: p.part, code: l.code, name: l.nameAr }))) : null;
+  });
 
   /** The chapter the visitor stopped at, or null. */
   protected readonly last = computed(() => {

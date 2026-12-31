@@ -1,13 +1,15 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { listOf } from '@component/duas/dua-items';
+import { ListSearchComponent } from '@shared/component/general/list-search/list-search';
 import { DtoLifeSummary } from '@shared/schema/response/life';
 import { LifeService } from '@shared/service/integration/life/life.service';
 import { LifeProgressService } from '@shared/service/life-progress.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
+import { matchesSearch } from '@shared/utils/search-key';
 import { injectGroupNames } from './life-texts';
 import { StageBarsComponent } from './stage-bars';
 
@@ -15,7 +17,7 @@ import { StageBarsComponent } from './stage-bars';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-seerah-index',
-  imports: [RouterLink, TranslatePipe, StageBarsComponent],
+  imports: [RouterLink, TranslatePipe, ListSearchComponent, StageBarsComponent],
   templateUrl: './seerah-index.html',
   styleUrl: './seerah-index.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -43,14 +45,23 @@ export class SeerahIndexComponent {
   /** The groups' names. */
   protected readonly names = injectGroupNames();
 
-  /** The stages with their events and their chapters. */
+  /** What is typed in the search box. */
+  protected readonly query = signal('');
+
+  /** The stages with their events and their chapters; with a search, those whose title answers. */
   protected readonly stages = computed(() => {
     const d = this.data.data();
-    return (d?.part.groups ?? []).map((stage) => ({
+    const all = (d?.part.groups ?? []).map((stage) => ({
       stage,
       events: d!.part.lives.filter((l) => l.groups.includes(stage.code)).map((event) => ({ event, date: this.date(event), books: event.books.map((b) => b.titleAr).join('، ') })),
       chapters: d!.chapters.filter((c) => c.number >= (stage.chapterFrom ?? 0) && c.number <= (stage.chapterTo ?? 0)).map((c) => ({ ...c, list: listOf(c.book) })),
     }));
+    const q = this.query().trim();
+    return q
+      ? all
+          .map((s) => ({ ...s, events: s.events.filter((e) => matchesSearch(e.event.nameAr, q)), chapters: s.chapters.filter((c) => matchesSearch(c.title, q)) }))
+          .filter((s) => s.events.length || s.chapters.length)
+      : all;
   });
 
   /** The first event not opened yet, or the first of all when every one was. */

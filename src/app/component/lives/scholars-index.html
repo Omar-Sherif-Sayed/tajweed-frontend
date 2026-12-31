@@ -9,6 +9,7 @@
 } @else if (data.isError()) {
   <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
 } @else if (data.data(); as d) {
+  <tj-list-search [label]="'lives.search' | translate" [(query)]="query" />
   <div class="groups" role="group" [attr.aria-label]="'feature.f51' | translate">
     <tj-choice look="rounded-full px-4 py-2 text-sm" [selected]="!shown()" (pressed)="shown.set('')">{{ 'lives.everyone' | translate }}</tj-choice>
     @for (g of d.part.groups; track g.code) {
@@ -25,4 +26,7 @@
       </li>
     }
   </ol>
+  @if (!lives().length) {
+    <p class="mt-6 text-sm text-muted" role="status">{{ 'common.noMatch' | translate }}</p>
+  }
 }

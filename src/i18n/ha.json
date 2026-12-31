@@ -31,7 +31,7 @@
   },
   "nav": {
     "quran": "Alƙur'ani",
-    "search": "Bincike a cikin Alƙur'ani",
+    "search": "Bincike a cikin manhajar",
     "recitation": "Karatu",
     "radio": "Rediyo",
     "hadith": "Hadisai",
@@ -85,7 +85,10 @@
     "noResults": "Ba a sami komai ba.",
     "withTashkeel": "Kun rubuta wasali, don haka dole ne su dace.",
     "more": "Ƙarin sakamako",
-    "openAyah": "Buɗe aya"
+    "openAyah": "Buɗe aya",
+    "anything": "Kalma, suna ko lambar aya",
+    "where": "Yana bincike a Alƙur'ani, hadisai, littattafai da ƙamus, da kuma sunayen malamai, Sahabbai, batutuwa da sassa.",
+    "names": "Sunaye da batutuwa"
   },
   "actions": {
     "title": "Zaɓuɓɓukan aya",
@@ -371,7 +374,7 @@
     "f13": "Hadisai",
     "f14": "Littattafai",
     "f15": "Game da manhaja",
-    "f16": "Bincike a cikin Alƙur'ani",
+    "f16": "Bincike a cikin manhajar",
     "f17": "Majiyoyi",
     "f18": "Kamanni",
     "f19": "Me yasa wannan zane?",
@@ -606,7 +609,7 @@
   "guide": {
     "intro": "Abin da kowane sashe yake bayarwa da yadda ake amfani da shi. Danna sunan sashe don buɗe shi.",
     "f2": "Alƙur’ani a shafukan mushafin Madina, ko sura bayan sura.\nZaɓi sura ko juzu’i daga jeri, ko rubuta sunan sura, aya kamar 2:255, ko lambar shafi.\nJuya shafuka da [reader.previousPage] da [reader.nextPage]; [reader.bySurah] yana nuna sura a matsayin rubutu mai ci gaba.\nA cikin sura za ka iya ƙara girman rubutu ko rage shi, ka saurara da [actions.listen], ka kuma nuna [reader.translation].",
-    "f16": "Yana nemo kalma, sura ko aya.\nRubuta kalma mai wasali ko marar wasali, sunan sura, ko lambar aya kamar 2:255.\nDanna [search.openAyah] don karanta ta a wurinta.",
+    "f16": "Yana bincike a Alƙur'ani, hadisai, littattafai da ƙamus, da kuma sunayen malamai, Sahabbai, batutuwa da sassa.\nRubuta kalma mai wasali ko marar wasali, sunan sura, ko lambar aya kamar 2:255.\nDanna [search.openAyah] don karanta ta a wurinta.",
     "f5": "Tafsiran aya, kowanne a ƙarƙashin sunan littafinsa da marubucinsa.\nDanna aya a mushafi, sannan [actions.allTafsirs].",
     "f25": "Sa wa aya launi don ka koma gare ta: don bita, hadda ko tunani.\nDanna aya, sannan zaɓi launi a ƙarƙashin [markers.title].\n[actions.removeMarker] yana mayar da ita yadda take.",
     "f26": "Duk abin da za ka iya yi da aya, a wuri ɗaya.\nDanna kowace aya a mushafi: sa mata launi, saurare ta tare da masu bi da maimaitawa daga makarancin da ka zaɓa, kwafe ta, karanta tafsiranta da ma’anonin kalmominta, ko rubuta bayani.\nDon saurare, zaɓi: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
@@ -649,7 +652,7 @@
     "f55": "Sirar Annabi ﷺ, tasha bayan tasha, bisa tsarin Ibn Hisham.\nDanna [topics.start] ko ka zaɓi tasha: ayoyinta za su bayyana, sannan hadisanta, sannan babukanta a littattafan Sira.\nTashoshin da ka buɗe ana yi musu alama a na’urarka kawai.",
     "f22": "Halifofi huɗu shiryayyu, da shekarun halifancinsu kamar yadda yake a Sunan Abi Dawud.\nDanna suna don karanta hadisansa, labarinsa a Sira, da babukan halifancinsa daga Tarikh al-Khulafa na al-Suyuti.",
     "f21": "Abin da ya zo game da kowane Sahabi a littattafan hadisi da Sira.\nRubuta suna a [lives.search] ko ka zaɓi rukuni.\nDanna sunan don karanta babukan.",
-    "f51": "Malaman Musulunci bisa jerin rasuwarsu.\nDanna sunan malami ka karanta rayuwarsa daga littattafan tarihin malamai da ke nan, ka kuma ga littattafansa, sannan ka danna littafi don karanta shi."
+    "f51": "Malaman Musulunci bisa jerin rasuwarsu.\nDanna sunan malami ka karanta rayuwarsa daga littattafan tarihin malamai da ke nan, ka kuma ga littattafansa, sannan ka danna littafi don karanta shi.\nRubuta wani ɓangare na sunan malami a akwatin bincike don samunsa."
   },
   "study": {
     "noMeanings": "Babu ɗaya daga cikin littattafan biyu da ya bayyana wata kalma ta wannan aya."
@@ -753,7 +756,8 @@
       "patience": "Haƙuri da godiya",
       "character": "Kyakkyawan ɗabi’a",
       "tongue": "Kiyaye harshe",
-      "greeting": "Sallama da neman izini"
+      "greeting": "Sallama da neman izini",
+      "recitation": "Karatun Alƙur'ani da tajwidi"
     },
     "group": {
       "creation": "Halitta da sararin duniya",
@@ -762,7 +766,8 @@
       "history": "Sira da tarihi",
       "dealings": "Dukiya da haƙƙoƙi",
       "heart": "Zuciya da tsarkake ta",
-      "manners": "Ɗabi’u da ladubba"
+      "manners": "Ɗabi’u da ladubba",
+      "quran": "Alƙur'ani"
     }
   },
   "lives": {

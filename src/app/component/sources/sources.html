@@ -1,14 +1,16 @@
 <h1 class="design-title">{{ 'nav.sources' | translate }}</h1>
 <p class="design-sub">{{ 'sources.sub' | translate }}</p>
 
+<tj-list-search [label]="'common.search' | translate" [(query)]="query" />
+
 <h2 class="design-section">{{ 'sources.content' | translate }}</h2>
 @if (content.isPending()) {
   <p class="mt-2 text-sm text-muted">{{ 'common.loading' | translate }}</p>
 } @else if (content.isError()) {
   <p class="mt-2 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
-} @else if (content.data(); as c) {
+} @else {
   <ul class="design-grid" dir="ltr">
-    @for (s of c.sources; track s.code) {
+    @for (s of shown(); track s.code) {
       <li class="design-row flex-col">
         <a [href]="s.sourceUrl" class="font-semibold text-ink underline" rel="noopener">{{ s.name }}</a>
         <span class="design-meta">{{ s.licence }} · {{ s.obtainedOn | localDigits: settings.preferences().lang }}</span>
@@ -20,7 +22,7 @@
 
 <h2 class="design-section">{{ 'sources.sites' | translate }}</h2>
 <ul class="design-grid" dir="ltr">
-  @for (s of sites; track s.name) {
+  @for (s of sites(); track s.name) {
     <li class="design-row flex-col">
       <a [href]="s.url" class="font-semibold text-ink underline" rel="noopener">{{ s.name }}</a>
       <span class="design-meta">{{ s.use }} · {{ s.licence }}</span>
@@ -30,13 +32,13 @@
 
 <h2 class="design-section">{{ 'sources.web' | translate }}</h2>
 <ul class="design-grid" dir="ltr">
-  @for (f of fonts; track f.name) {
+  @for (f of fonts(); track f.name) {
     <li class="design-row flex-col">
       <a [href]="f.url" class="font-semibold text-ink underline" rel="noopener">{{ f.name }}</a>
       <span class="design-meta">{{ f.use }} · {{ f.licence }}</span>
     </li>
   }
-  @for (l of libraries; track l.name) {
+  @for (l of libraries(); track l.name) {
     <li class="design-row flex-col">
       <a [href]="l.url" class="font-semibold text-ink underline" rel="noopener">{{ l.name }}</a>
       <span class="design-meta">{{ l.use }} · {{ l.licence }}</span>

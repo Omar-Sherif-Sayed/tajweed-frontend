@@ -3,16 +3,18 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
+import { ListSearchComponent } from '@shared/component/general/list-search/list-search';
 import { LifeService } from '@shared/service/integration/life/life.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
+import { matchesSearch } from '@shared/utils/search-key';
 import { injectGroupNames } from './life-texts';
 
 /** The scholars of Islam (F51) on a line by the years they died in, with their groups; a full dot is a scholar one of whose books is read here. */
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-scholars-index',
-  imports: [RouterLink, TranslatePipe, ChoiceComponent],
+  imports: [RouterLink, TranslatePipe, ChoiceComponent, ListSearchComponent],
   templateUrl: './scholars-index.html',
   styleUrl: './scholars-index.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -40,8 +42,11 @@ export class ScholarsIndexComponent {
   /** The group shown, or an empty text for every scholar. */
   protected readonly shown = signal('');
 
-  /** The scholars of the group. */
-  protected readonly lives = computed(() => (this.data.data()?.part.lives ?? []).filter((l) => !this.shown() || l.groups.includes(this.shown())));
+  /** What is typed in the search box. */
+  protected readonly query = signal('');
+
+  /** The scholars of the group whose name answers the search. */
+  protected readonly lives = computed(() => (this.data.data()?.part.lives ?? []).filter((l) => (!this.shown() || l.groups.includes(this.shown())) && matchesSearch(l.nameAr, this.query())));
 
   /**
    * A number in the interface language.

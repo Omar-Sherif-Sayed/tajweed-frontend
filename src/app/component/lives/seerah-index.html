@@ -9,6 +9,7 @@
 } @else if (data.isError()) {
   <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
 } @else if (data.data(); as d) {
+  <tj-list-search [label]="'common.search' | translate" [(query)]="query" />
   @if (next(); as e) {
     <a class="main" [routerLink]="['/', lang(), 'lives', 'seerah', e.code]">
       @if (opened().size) {
@@ -45,7 +46,7 @@
             </li>
           }
         </ol>
-        <details>
+        <details [open]="query().trim() && s.chapters.length > 0">
           <summary>{{ 'lives.allChapters' | translate: { n: num(s.chapters.length) } }}</summary>
           <ul>
             @for (c of s.chapters; track c.number) {
@@ -55,5 +56,7 @@
         </details>
       </div>
     </section>
+  } @empty {
+    <p class="mt-6 text-sm text-muted" role="status">{{ 'common.noMatch' | translate }}</p>
   }
 }

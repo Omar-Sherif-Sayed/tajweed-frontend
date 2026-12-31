@@ -31,7 +31,7 @@
   },
   "nav": {
     "quran": "Quran",
-    "search": "Quran search",
+    "search": "Search the app",
     "recitation": "Recitation",
     "radio": "Radio",
     "hadith": "Hadith",
@@ -85,7 +85,10 @@
     "noResults": "Nothing found.",
     "withTashkeel": "You typed tashkeel, so it had to match.",
     "more": "More results",
-    "openAyah": "Open the ayah"
+    "openAyah": "Open the ayah",
+    "anything": "A word, a name or an ayah number",
+    "where": "Searches the Quran, the hadiths, the books and the dictionary, and the names of scholars, Companions, topics and sections.",
+    "names": "Names and topics"
   },
   "actions": {
     "title": "Ayah actions",
@@ -371,7 +374,7 @@
     "f13": "Hadith",
     "f14": "Books",
     "f15": "About",
-    "f16": "Quran search",
+    "f16": "Search the app",
     "f17": "Sources",
     "f18": "Appearance",
     "f19": "Why this design?",
@@ -606,7 +609,7 @@
   "guide": {
     "intro": "What each section offers and how to use it. Press a section's name to open it.",
     "f2": "The Quran in the pages of the Madinah mushaf, or surah by surah.\nChoose a surah or a juz from the index, or type a surah's name, an ayah such as 2:255, or a page number.\nTurn the pages with [reader.previousPage] and [reader.nextPage]; [reader.bySurah] shows the surah as running text.\nIn the surah view you can make the text larger or smaller, listen with [actions.listen], and show [reader.translation].",
-    "f16": "Finds a word, a surah or an ayah.\nType a word with or without tashkeel, a surah's name, or an ayah number such as 2:255.\nPress [search.openAyah] to read it in its place.",
+    "f16": "Searches the Quran, the hadiths, the books and the dictionary, and the names of scholars, Companions, topics and sections.\nType a word with or without tashkeel, a surah's name, or an ayah number such as 2:255.\nPress [search.openAyah] to read it in its place.",
     "f5": "The tafsirs of an ayah, each under the name of its book and author.\nPress the ayah in the mushaf, then [actions.allTafsirs].",
     "f25": "Colour an ayah to come back to it: for review, memorising or reflection.\nPress the ayah, then choose a colour under [markers.title].\n[actions.removeMarker] puts it back as it was.",
     "f26": "Everything you can do with an ayah, in one place.\nPress any ayah in the mushaf: colour it, listen to it and the ayahs after it with repetition in the reciter you choose, copy it, read its tafsirs and the meanings of its words, or write a note on it.\nTo listen, choose: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
@@ -649,7 +652,7 @@
     "f55": "The Prophet’s biography ﷺ, station by station, in the order of Ibn Hisham.\nPress [topics.start], or choose a station: its ayahs appear, then its hadiths, then its chapters in the books of Seerah.\nThe stations you opened are marked on your device only.",
     "f22": "The four Rightly Guided Caliphs, and the years of their caliphate as in Sunan Abi Dawud.\nPress a name to read his hadiths, his account in the Seerah, and the chapters of his caliphate from al-Suyuti’s History of the Caliphs.",
     "f21": "What the books of hadith and Seerah say of each Companion.\nType a name in [lives.search], or choose a group.\nPress the name to read the chapters.",
-    "f51": "The scholars of Islam in the order they died.\nPress a scholar’s name to read his life in the books of biographies that are here and to see his books, then a book to read it."
+    "f51": "The scholars of Islam in the order they died.\nPress a scholar’s name to read his life in the books of biographies that are here and to see his books, then a book to read it.\nType part of a scholar’s name in the search box to find it."
   },
   "study": {
     "noMeanings": "Neither book explains a word of this ayah."
@@ -753,7 +756,8 @@
       "patience": "Patience and gratitude",
       "character": "Good character",
       "tongue": "Guarding the tongue",
-      "greeting": "Greeting and asking permission to enter"
+      "greeting": "Greeting and asking permission to enter",
+      "recitation": "Reciting the Quran and tajweed"
     },
     "group": {
       "creation": "Creation and the universe",
@@ -762,7 +766,8 @@
       "history": "The Prophet’s biography and history",
       "dealings": "Wealth and rights",
       "heart": "The heart and its purification",
-      "manners": "Character and manners"
+      "manners": "Character and manners",
+      "quran": "Quran"
     }
   },
   "lives": {

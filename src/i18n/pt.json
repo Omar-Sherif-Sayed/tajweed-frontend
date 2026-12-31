@@ -31,7 +31,7 @@
   },
   "nav": {
     "quran": "Alcorão",
-    "search": "Pesquisa no Alcorão",
+    "search": "Pesquisar na aplicação",
     "recitation": "Recitação",
     "radio": "Rádio",
     "hadith": "Hadiths",
@@ -85,7 +85,10 @@
     "noResults": "Nada encontrado.",
     "withTashkeel": "Você digitou sinais vocálicos (tashkil), então tinham de coincidir.",
     "more": "Mais resultados",
-    "openAyah": "Abrir o versículo"
+    "openAyah": "Abrir o versículo",
+    "anything": "Uma palavra, um nome ou o número de um versículo",
+    "where": "Procura no Alcorão, nos hadiths, nos livros e no dicionário, e nos nomes de sábios, Companheiros, temas e secções.",
+    "names": "Nomes e temas"
   },
   "actions": {
     "title": "Opções do versículo",
@@ -371,7 +374,7 @@
     "f13": "Hadiths",
     "f14": "Livros",
     "f15": "Sobre",
-    "f16": "Pesquisa no Alcorão",
+    "f16": "Pesquisar na aplicação",
     "f17": "Fontes",
     "f18": "Aparência",
     "f19": "Porquê este design?",
@@ -606,7 +609,7 @@
   "guide": {
     "intro": "O que cada secção oferece e como usá-la. Toque no nome de uma secção para a abrir.",
     "f2": "O Alcorão nas páginas do mushaf de Medina, ou surata a surata.\nEscolha uma surata ou um juz no índice, ou escreva o nome de uma surata, um versículo como 2:255 ou o número de uma página.\nVire as páginas com [reader.previousPage] e [reader.nextPage]; [reader.bySurah] mostra a surata em texto corrido.\nNa surata pode aumentar ou diminuir o texto, ouvir com [actions.listen] e mostrar [reader.translation].",
-    "f16": "Encontra uma palavra, uma surata ou um versículo.\nEscreva uma palavra com ou sem tashkil, o nome de uma surata ou o número de um versículo como 2:255.\nToque em [search.openAyah] para o ler no seu lugar.",
+    "f16": "Procura no Alcorão, nos hadiths, nos livros e no dicionário, e nos nomes de sábios, Companheiros, temas e secções.\nEscreva uma palavra com ou sem tashkil, o nome de uma surata ou o número de um versículo como 2:255.\nToque em [search.openAyah] para o ler no seu lugar.",
     "f5": "Os tafsires de um versículo, cada um sob o nome do seu livro e autor.\nToque no versículo no mushaf e depois em [actions.allTafsirs].",
     "f25": "Pinte um versículo para voltar a ele: para rever, memorizar ou refletir.\nToque no versículo e escolha uma cor em [markers.title].\n[actions.removeMarker] deixa-o como estava.",
     "f26": "Tudo o que pode fazer com um versículo, num só lugar.\nToque em qualquer versículo do mushaf: pinte-o, ouça-o com os seguintes e com repetição pelo recitador que escolher, copie-o, leia os seus tafsires e o significado das suas palavras, ou escreva uma nota.\nPara ouvir, escolha: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
@@ -649,7 +652,7 @@
     "f55": "A biografia do Profeta ﷺ, estação a estação, na ordem de Ibn Hisham.\nToque em [topics.start] ou escolha uma estação: aparecem os seus versículos, depois os hadiths, depois os capítulos nos livros da Sira.\nAs estações abertas ficam marcadas apenas no seu dispositivo.",
     "f22": "Os quatro califas bem guiados, e os anos do seu califado segundo Sunan Abi Dawud.\nToque num nome para ler os seus hadiths, o seu relato na Sira e os capítulos do seu califado na História dos Califas de al-Suyuti.",
     "f21": "O que os livros de hadith e da Sira dizem de cada Companheiro.\nEscreva um nome em [lives.search] ou escolha um grupo.\nToque no nome para ler os capítulos.",
-    "f51": "Os sábios do Islão pela ordem em que morreram.\nToque no nome de um sábio para ler a sua vida nos livros de biografias que há aqui e ver os seus livros, depois num livro para o ler."
+    "f51": "Os sábios do Islão pela ordem em que morreram.\nToque no nome de um sábio para ler a sua vida nos livros de biografias que há aqui e ver os seus livros, depois num livro para o ler.\nEscreva parte do nome de um sábio na caixa de pesquisa para o encontrar."
   },
   "study": {
     "noMeanings": "Nenhum dos dois livros explica uma palavra deste versículo."
@@ -753,7 +756,8 @@
       "patience": "A paciência e a gratidão",
       "character": "O bom caráter",
       "tongue": "Guardar a língua",
-      "greeting": "A saudação e pedir permissão para entrar"
+      "greeting": "A saudação e pedir permissão para entrar",
+      "recitation": "Recitar o Alcorão e o tajwid"
     },
     "group": {
       "creation": "A criação e o universo",
@@ -762,7 +766,8 @@
       "history": "A biografia do Profeta e a história",
       "dealings": "Bens e direitos",
       "heart": "O coração e a sua purificação",
-      "manners": "O caráter e as boas maneiras"
+      "manners": "O caráter e as boas maneiras",
+      "quran": "Alcorão"
     }
   },
   "lives": {

@@ -9,16 +9,18 @@ import { hitWords, HitWord } from '@shared/utils/index-search';
 import { localNumber, mushafNumber, surahName } from '@shared/utils/quran-text';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
+import { SearchPlacesComponent } from './search-places';
 
 /**
- * Quran search (F16, AGENTS.md §8.1): one box for a word with or without tashkeel, a surah's name or number, or an ayah
+ * The search of the whole application (F16; the author, 2026-12-31). What answers in the other sections comes first
+ * (`SearchPlacesComponent`), then the Quran's own search (AGENTS.md §8.1): a word with or without tashkeel, a surah's name or number, or an ayah
  * number such as `2:255`. The backend searches a separate search text; the displayed text is never changed — the
  * matched words are tinted as a display layer (the whole ayah when the two spellings split words differently).
  */
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-search',
-  imports: [TranslatePipe, RouterLink, ButtonComponent, TextFieldComponent],
+  imports: [TranslatePipe, RouterLink, ButtonComponent, TextFieldComponent, SearchPlacesComponent],
   templateUrl: './search.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

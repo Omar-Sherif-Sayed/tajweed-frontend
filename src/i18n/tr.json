@@ -31,7 +31,7 @@
   },
   "nav": {
     "quran": "Kur'an",
-    "search": "Kur'an'da arama",
+    "search": "Uygulamada ara",
     "recitation": "Tilavet",
     "radio": "Radyo",
     "hadith": "Hadisler",
@@ -85,7 +85,10 @@
     "noResults": "Hiçbir şey bulunamadı.",
     "withTashkeel": "Hareke yazdınız; eşleşmesi gerekti.",
     "more": "Daha fazla sonuç",
-    "openAyah": "Ayeti aç"
+    "openAyah": "Ayeti aç",
+    "anything": "Bir kelime, isim veya ayet numarası",
+    "where": "Kur'an'da, hadislerde, kitaplarda ve sözlükte; âlimlerin, sahabenin, konuların ve bölümlerin adlarında arar.",
+    "names": "İsimler ve konular"
   },
   "actions": {
     "title": "Ayet seçenekleri",
@@ -371,7 +374,7 @@
     "f13": "Hadisler",
     "f14": "Kitaplar",
     "f15": "Hakkında",
-    "f16": "Kur'an'da arama",
+    "f16": "Uygulamada ara",
     "f17": "Kaynaklar",
     "f18": "Görünüm",
     "f19": "Neden bu tasarım?",
@@ -606,7 +609,7 @@
   "guide": {
     "intro": "Her bölümün ne sunduğu ve nasıl kullanıldığı. Açmak için bölümün adına basın.",
     "f2": "Medine mushafının sayfalarıyla veya sure sure Kur’an-ı Kerim.\nFihristten bir sure veya cüz seçin ya da sure adı, 2:255 gibi bir ayet veya sayfa numarası yazın.\nSayfaları [reader.previousPage] ve [reader.nextPage] ile çevirin; [reader.bySurah] sureyi kesintisiz metin olarak gösterir.\nSure görünümünde yazıyı büyütüp küçültebilir, [actions.listen] ile dinleyebilir ve [reader.translation] bölümünü açabilirsiniz.",
-    "f16": "Bir kelimeyi, sureyi veya ayeti bulur.\nHarekeli veya harekesiz bir kelime, sure adı ya da 2:255 gibi bir ayet numarası yazın.\nYerinde okumak için [search.openAyah] düğmesine basın.",
+    "f16": "Kur'an'da, hadislerde, kitaplarda ve sözlükte; âlimlerin, sahabenin, konuların ve bölümlerin adlarında arar.\nHarekeli veya harekesiz bir kelime, sure adı ya da 2:255 gibi bir ayet numarası yazın.\nYerinde okumak için [search.openAyah] düğmesine basın.",
     "f5": "Bir ayetin tefsirleri, her biri kitabının ve müellifinin adı altında.\nMushafta ayete, sonra [actions.allTafsirs] düğmesine basın.",
     "f25": "Tekrar, ezber veya tefekkür için dönmek istediğiniz ayeti renklendirin.\nAyete basın, sonra [markers.title] altından bir renk seçin.\n[actions.removeMarker] ayeti eski hâline getirir.",
     "f26": "Bir ayetle yapabileceğiniz her şey tek yerde.\nMushafta herhangi bir ayete basın: renklendirin, sonrakilerle birlikte seçtiğiniz kariden tekrarlı dinleyin, kopyalayın, tefsirlerini ve kelimelerinin anlamlarını okuyun veya not yazın.\nDinlemek için seçin: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
@@ -649,7 +652,7 @@
     "f55": "Peygamber’in ﷺ hayatı, durak durak, İbn Hişâm’ın sırasıyla.\n[topics.start] düğmesine dokun veya bir durak seç: ayetleri, sonra hadisleri, sonra siyer kitaplarındaki bölümleri gelir.\nAçtığın duraklar yalnız senin cihazında işaretlenir.",
     "f22": "Dört Râşid Halife ve Sünen-i Ebû Dâvûd’a göre hilafet yılları.\nHadislerini, siyerdeki haberini ve Süyûtî’nin Târîhu’l-Hulefâ’sından hilafetinin bölümlerini okumak için bir isme dokun.",
     "f21": "Hadis ve siyer kitaplarının her sahabi hakkında söyledikleri.\n[lives.search] alanına isim yaz veya bir grup seç.\nBölümleri okumak için isme dokun.",
-    "f51": "İslam âlimleri vefat sırasına göre.\nBir âlimin adına bas: burada bulunan biyografi kitaplarından hayatını oku ve kitaplarını gör, sonra okumak için kitaba bas."
+    "f51": "İslam âlimleri vefat sırasına göre.\nBir âlimin adına bas: burada bulunan biyografi kitaplarından hayatını oku ve kitaplarını gör, sonra okumak için kitaba bas.\nBulmak için arama kutusuna âlimin adının bir kısmını yaz."
   },
   "study": {
     "noMeanings": "İki kitapta da bu ayetin bir kelimesi açıklanmıyor."
@@ -753,7 +756,8 @@
       "patience": "Sabır ve şükür",
       "character": "Güzel ahlak",
       "tongue": "Dili korumak",
-      "greeting": "Selam ve izin istemek"
+      "greeting": "Selam ve izin istemek",
+      "recitation": "Kur'an tilaveti ve tecvid"
     },
     "group": {
       "creation": "Yaratılış ve evren",
@@ -762,7 +766,8 @@
       "history": "Siyer ve tarih",
       "dealings": "Mal ve haklar",
       "heart": "Kalp ve arınma",
-      "manners": "Ahlak ve adab"
+      "manners": "Ahlak ve adab",
+      "quran": "Kur'an"
     }
   },
   "lives": {

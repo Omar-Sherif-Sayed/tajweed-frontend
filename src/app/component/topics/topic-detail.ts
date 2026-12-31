@@ -1,13 +1,15 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { chosenTitle } from '@component/hadith/hadith-titles';
+import { ListSearchComponent } from '@shared/component/general/list-search/list-search';
 import { DtoTopicBook, DtoTopicSummary } from '@shared/schema/response/topic';
 import { TopicService } from '@shared/service/integration/topic/topic.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { TopicProgressService } from '@shared/service/topic-progress.service';
 import { localNumber } from '@shared/utils/quran-text';
+import { matchesSearch } from '@shared/utils/search-key';
 import { TopicMushafComponent } from './topic-mushaf';
 import { TopicPassageComponent } from './topic-passage';
 import { topicKey } from './topic-texts';
@@ -22,7 +24,7 @@ const ROW = 56;
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-topic-detail',
-  imports: [RouterLink, TranslatePipe, TopicMushafComponent, TopicPassageComponent],
+  imports: [RouterLink, TranslatePipe, ListSearchComponent, TopicMushafComponent, TopicPassageComponent],
   templateUrl: './topic-detail.html',
   styleUrl: './topic-detail.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -52,6 +54,12 @@ export class TopicDetailComponent {
     queryFn: () => this.service.getTopic(this.topic()),
     staleTime: 60 * 60 * 1000,
   }));
+
+  /** What is typed in the search box; empty again in another subject. */
+  protected readonly query = linkedSignal({ source: this.topic, computation: () => '' });
+
+  /** The stations whose title answers the search. */
+  protected readonly stations = computed(() => (this.data.data()?.stations ?? []).filter((s) => matchesSearch(s.title, this.query())));
 
   /** The places of the stations opened. */
   protected readonly opened = computed(() => new Set(this.progress.opened()[this.topic()] ?? []));

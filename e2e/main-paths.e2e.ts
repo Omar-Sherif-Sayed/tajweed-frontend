@@ -47,13 +47,13 @@ test('design 7 shows the painting, a place prompt and the destinations that are 
   await expect(page.locator('tj-sections h1')).toHaveClass('sr-only');
   await expect(page.locator('tj-sections h2')).toHaveCount(10);
   await expect(page.locator('tj-sections li')).toHaveCount(55);
-  await expect(page.locator('tj-sections tj-icon')).toHaveCount(0);
+  await expect(page.locator('tj-sections li tj-icon')).toHaveCount(0);
 });
 
 test('a subject leads from its path to a station, ayahs before hadiths, and remembers it @content', async ({ page }) => {
   await page.goto('/ar/topics');
   const index = page.locator('tj-topics-index');
-  await expect(index.locator('.group li')).toHaveCount(17);
+  await expect(index.locator('.group li')).toHaveCount(18);
   await index.getByRole('searchbox').fill('النار');
   await expect(index.locator('.group li')).toHaveCount(1);
   await index.getByRole('searchbox').fill('');
@@ -464,6 +464,25 @@ test('search finds a word written without tashkeel', async ({ page }) => {
   await page.getByRole('searchbox').fill('الرحمن الرحيم');
   await page.getByRole('searchbox').press('Enter');
   await expect(page.getByText(/نتيجة/)).toBeVisible();
+});
+
+test('the search of the header looks in the whole application: names open their pages, the texts of the books their own search', { tag: '@content' }, async ({ page }) => {
+  await page.goto('/ar');
+  await page.locator('a.find').click();
+  await expect(page).toHaveURL(/\/ar\/search$/);
+  await page.getByRole('searchbox').fill('الجوزي');
+  await page.getByRole('searchbox').press('Enter');
+  await page.locator('[data-names] a', { hasText: 'ابن الجوزي' }).click();
+  await expect(page).toHaveURL(/\/ar\/lives\/scholars\/ibnjawzi$/);
+  await page.goto('/ar/search?q=الصبر');
+  await expect(page.locator('[data-places] a')).toHaveCount(3);
+  await expect(page.locator('[data-names] a', { hasText: 'الصبر والشكر' })).toBeVisible();
+  await page.locator('[data-places] a[href*="/ar/books"]').click();
+  await expect(page.getByRole('searchbox').first()).toHaveValue('الصبر');
+  // The scholars have a search of their own, by a name.
+  await page.goto('/ar/lives/scholars');
+  await page.getByRole('searchbox').fill('الجوزي');
+  await expect(page.locator('[data-people] li')).toHaveCount(1);
 });
 
 test('the dictionary finds a root in every book, a sentence inside a text, and keeps the search on the way back', { tag: '@content' }, async ({ page }) => {
@@ -1044,9 +1063,9 @@ test('the virtues are read and searched in five sources, one or all', { tag: '@c
 
 test('the books of the scholars: chosen, read, searched, and reached from the station of a subject', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/books');
-  // Twelve shelves: the tafsirs, the collections of hadith, and the books read by chapters.
-  await expect(page.locator('[data-shelf]')).toHaveCount(12);
-  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(45);
+  // Thirteen shelves: the tafsirs, the collections of hadith, and the books read by chapters.
+  await expect(page.locator('[data-shelf]')).toHaveCount(13);
+  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(46);
   await expect(page.locator('[data-shelf] a[href*="tafsir="]')).toHaveCount(7);
   await expect(page.locator('[data-begun]')).toHaveCount(0);
   await page.locator('[data-shelf] a[href*="list=tadhkira"]').click();

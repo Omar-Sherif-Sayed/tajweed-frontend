@@ -25,8 +25,9 @@
   <div class="columns">
     <section>
       <h2 class="design-heading">{{ 'topics.stations' | translate }}</h2>
+      <tj-list-search class="mb-4" [label]="'common.search' | translate" [(query)]="query" />
       <ol class="path">
-        @for (s of d.stations; track s.position) {
+        @for (s of stations(); track s.position) {
           <li [class.done]="opened().has(s.position)" [class.next]="!opened().has(s.position) && next()?.position === s.position">
             <a [routerLink]="['/', lang(), 'topics', d.topic.code, s.position]">
               <h3 class="font-heading" lang="ar">{{ s.title }}</h3>
@@ -43,6 +44,8 @@
               }
             </a>
           </li>
+        } @empty {
+          <li class="text-sm text-muted" role="status">{{ 'common.noMatch' | translate }}</li>
         }
       </ol>
     </section>
