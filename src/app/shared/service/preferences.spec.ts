@@ -12,5 +12,8 @@ describe('preferences cookie', () => {
     expect(readPreferences('tajweed_prefs=xx.suhuf.0')).toBeNull();
     expect(readPreferences('tajweed_prefs=ar.unknown.0')).toBeNull();
     expect(readPreferences('tajweed_prefs=ar.suhuf.2')).toBeNull();
+    // Damaged: these once closed the site to their visitor.
+    expect(readPreferences('tajweed_prefs=%')).toBeNull();
+    expect(readPreferences('tajweed_prefs=%E0%A4%A.suhuf.0')).toBeNull();
   });
 });

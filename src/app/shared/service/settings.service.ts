@@ -1,6 +1,5 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { inject, Injectable, PLATFORM_ID, REQUEST, signal } from '@angular/core';
-import { Title } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 import { Language, languageOf, parseAcceptLanguage, suggestLanguage } from '@shared/constants/languages';
@@ -27,9 +26,6 @@ export class SettingsService {
 
   /** The translations. */
   private readonly translate = inject(TranslateService);
-
-  /** The page's title, in the page's language. */
-  private readonly title = inject(Title);
 
   /** What the cookie holds, or `null` on a first visit. */
   readonly saved = readPreferences(this.browser ? this.document.cookie : this.request?.headers.get('cookie'));
@@ -63,7 +59,6 @@ export class SettingsService {
     html.setAttribute('lang', lang.code);
     html.setAttribute('dir', lang.dir);
     html.style.setProperty('--app-font', lang.font);
-    this.title.setTitle(`${this.translate.instant('app.name')} - ${this.translate.instant('app.tagline')}`);
     this.useFontSheet(lang.code);
     this.preferences.update((p) => ({ ...p, lang: lang.code }));
   }

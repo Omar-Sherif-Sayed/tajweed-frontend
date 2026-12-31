@@ -9,6 +9,7 @@ import { PlayerService } from '@shared/service/audio/player.service';
 import { RecitationChoice } from '@shared/service/audio/recitation-choice';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
+import { describePage } from '@shared/service/page-head.service';
 import { ReadingService, TEXT_SIZES } from '@shared/service/reading.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { LocalStore } from '@shared/service/local-store';
@@ -251,6 +252,7 @@ export class ReaderComponent {
    * every scroll, and an effect that depended on it would pull the page back to the requested ayah.
    */
   constructor() {
+    describePage({ name: () => this.nameOf(this.number()), error: () => this.data.error() });
     effect(() => {
       const target = Number(this.ayah() ?? 0);
       const surah = this.number();

@@ -6,6 +6,7 @@ import { TextToolbarComponent } from '@shared/component/business/text-toolbar/te
 import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
 import { DtoHadithText } from '@shared/schema/response/hadith';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
+import { describePage } from '@shared/service/page-head.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService } from '@shared/service/text-display.service';
 import { reportLink } from '@shared/utils/quran-text';
@@ -58,6 +59,11 @@ export class HadithDetailComponent {
 
   /** How the visitor reads the texts: the tashkeel and the size. */
   protected readonly display = inject(TextDisplayService);
+
+  /** Gives the page its title and its answer to an address that does not exist. */
+  constructor() {
+    describePage({ name: () => (this.data.data()?.translation ?? this.data.data()?.arabic)?.title, error: () => this.data.error() });
+  }
 
   /**
    * Whether a text keeps its tashkeel: a translation always does (the switch is about the Arabic); the Arabic follows

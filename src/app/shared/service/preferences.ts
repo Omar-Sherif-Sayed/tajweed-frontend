@@ -35,11 +35,26 @@ export function readPreferences(cookies: string | null | undefined): Preferences
   if (!raw) {
     return null;
   }
-  const [lang, direction, night] = decodeURIComponent(raw.slice(PREFERENCES_COOKIE.length + 1)).split('.');
+  const [lang, direction, night] = decoded(raw.slice(PREFERENCES_COOKIE.length + 1)).split('.');
   if (!languageOf(lang) || !DIRECTIONS.some((d) => d.id === direction) || (night !== '0' && night !== '1')) {
     return null;
   }
   return { lang: languageOf(lang)!.code, direction, night: night === '1' };
+}
+
+/**
+ * A cookie's value as it was before it was written. A damaged one (`%`) gives nothing: the visitor chooses again, where an
+ * error would close the whole site to them until they delete the cookie.
+ *
+ * @param value the value in the cookie
+ * @returns the value, or an empty text when it cannot be read
+ */
+function decoded(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return '';
+  }
 }
 
 /**

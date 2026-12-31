@@ -5,6 +5,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { injectInfiniteQuery, injectQuery } from '@tanstack/angular-query-experimental';
 import { BookPlaceService } from '@shared/service/book-place.service';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
+import { describePage } from '@shared/service/page-head.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
 import { ButtonComponent } from '@shared/component/general/button/button';
@@ -84,6 +85,16 @@ export class HadithCollectionsComponent {
 
   /** Remembers the book opened as the place where the visitor stopped in its collection (F14). */
   constructor() {
+    describePage({
+      name: () => {
+        const collection = this.bookPage()?.collection ?? this.books.data()?.collection;
+        const book = this.bookPage()?.book;
+        return collection
+          ? [book && this.title(book.nameAr, book.nameEn), this.title(collection.titleAr, collection.titleEn)].filter(Boolean).join(' - ')
+          : null;
+      },
+      error: () => this.books.error() ?? this.hadiths.error(),
+    });
     effect(() => {
       const page = this.bookPage();
       if (this.browser && page) {

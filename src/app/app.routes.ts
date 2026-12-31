@@ -6,7 +6,9 @@ import { Router, Routes } from '@angular/router';
 import { FirstLaunchComponent } from '@component/onboarding/first-launch';
 import { NotFoundComponent } from '@component/not-found/not-found';
 import { MainLayoutComponent } from '@shared/layout/main-layout';
+import { findSection } from '@shared/constants/sections';
 import { firstLaunchResolver, languageMatch, languageResolver } from '@shared/routing/language';
+import { numberMatch } from '@shared/routing/number-match';
 
 /** Resolve both the short address and the old F19 link using the current preference. */
 const preferredDesign = (): string => 'why/' + inject(SettingsService).preferences().direction;
@@ -29,8 +31,8 @@ export const routes: Routes = [
       { path: 'how', loadComponent: () => import('@component/how/how').then((m) => m.HowComponent) },
       { path: 'about', loadComponent: () => import('@component/about/about').then((m) => m.AboutComponent) },
       { path: 'quran', loadComponent: () => import('@component/quran/quran-index').then((m) => m.QuranIndexComponent) },
-      { path: 'quran/page/:page', loadComponent: () => import('@component/quran/mushaf').then((m) => m.MushafComponent) },
-      { path: 'quran/:surah', loadComponent: () => import('@component/quran/reader').then((m) => m.ReaderComponent) },
+      { path: 'quran/page/:page', canMatch: [numberMatch(1, 604)], loadComponent: () => import('@component/quran/mushaf').then((m) => m.MushafComponent) },
+      { path: 'quran/:surah', canMatch: [numberMatch(1, 114)], loadComponent: () => import('@component/quran/reader').then((m) => m.ReaderComponent) },
       { path: 'search', loadComponent: () => import('@component/search/search').then((m) => m.SearchComponent) },
       {
         path: 'recitation',
@@ -154,7 +156,11 @@ export const routes: Routes = [
         canMatch: [(_route, segments) => DIRECTIONS.some((d) => d.id === segments[1]?.path)],
         loadComponent: () => import('@component/why/why').then((m) => m.WhyComponent),
       },
-      { path: 'sections/:id', loadComponent: () => import('@component/sections/section').then((m) => m.SectionComponent) },
+      {
+        path: 'sections/:id',
+        canMatch: [(_route, segments) => !!findSection(segments[1]?.path)],
+        loadComponent: () => import('@component/sections/section').then((m) => m.SectionComponent),
+      },
       { path: 'privacy', loadComponent: () => import('@component/privacy/privacy').then((m) => m.PrivacyComponent) },
       { path: '**', component: NotFoundComponent },
     ],

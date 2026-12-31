@@ -7,6 +7,7 @@ import { listOf } from '@component/duas/dua-items';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { DtoTopicScholarPlace, DtoTopicSummary } from '@shared/schema/response/topic';
 import { TopicService } from '@shared/service/integration/topic/topic.service';
+import { describePage } from '@shared/service/page-head.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { TopicProgressService } from '@shared/service/topic-progress.service';
 import { localNumber } from '@shared/utils/quran-text';
@@ -98,6 +99,7 @@ export class TopicStationComponent {
 
   /** Remembers the station once its texts are here. */
   constructor() {
+    describePage({ name: () => this.data.data()?.title, error: () => this.data.error() });
     effect(() => {
       const d = this.data.data();
       if (d) {

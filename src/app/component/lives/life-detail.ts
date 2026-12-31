@@ -9,6 +9,7 @@ import { ButtonComponent } from '@shared/component/general/button/button';
 import { LifePartName } from '@shared/schema/response/life';
 import { LifeService } from '@shared/service/integration/life/life.service';
 import { LifeProgressService } from '@shared/service/life-progress.service';
+import { describePage } from '@shared/service/page-head.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localDuration } from '@shared/utils/digits';
 import { localNumber, reportLink } from '@shared/utils/quran-text';
@@ -113,6 +114,7 @@ export class LifeDetailComponent {
 
   /** Remembers an event once its texts are here. */
   constructor() {
+    describePage({ name: () => (this.data.data() ? `${this.data.data()!.life.nameAr} ${this.honorific()}` : null), error: () => this.data.error() });
     effect(() => {
       const d = this.data.data();
       if (d?.part === 'seerah') {

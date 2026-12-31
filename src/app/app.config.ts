@@ -1,10 +1,11 @@
 import { provideHttpClient, withFetch } from '@angular/common/http';
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideClientHydration, withEventReplay, withNoHttpTransferCache } from '@angular/platform-browser';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { provideTanStackQuery } from '@tanstack/angular-query-experimental';
 import { DEFAULT_LANGUAGE } from '@shared/constants/languages';
+import { PageHead } from '@shared/service/page-head.service';
 import { QUERY_CLIENT } from '@shared/service/query-client';
 import { BundledTranslateLoader } from '@shared/service/translate-loader';
 import { routes } from './app.routes';
@@ -23,5 +24,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch()),
     provideTanStackQuery(QUERY_CLIENT),
     provideTranslateService({ loader: provideTranslateLoader(BundledTranslateLoader), fallbackLang: DEFAULT_LANGUAGE }),
+    // It writes the head of every page from the first one on.
+    provideAppInitializer(() => void inject(PageHead)),
   ],
 };

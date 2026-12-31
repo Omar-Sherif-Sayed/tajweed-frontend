@@ -9,6 +9,7 @@ import { DtoDictionaryLink } from '@shared/schema/response/dictionary';
 import { DtoSearchHit } from '@shared/schema/response/quran';
 import { DictionaryService } from '@shared/service/integration/dictionary/dictionary.service';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
+import { describePage } from '@shared/service/page-head.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService } from '@shared/service/text-display.service';
 import { hitWords, HitWord } from '@shared/utils/index-search';
@@ -134,6 +135,11 @@ export class DictionaryEntryComponent {
 
   /** The link that reports a mistake in this entry. */
   protected readonly report = computed(() => reportLink(`Dictionary ${this.book()}-${this.number()}`));
+
+  /** Gives the page its title and its answer to an address that does not exist. */
+  constructor() {
+    describePage({ name: () => this.entry.data()?.head, error: () => this.entry.error() });
+  }
 
   /**
    * A volume and a page in the interface language.

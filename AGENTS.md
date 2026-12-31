@@ -98,7 +98,7 @@ src/
       component/business/      language-picker (the searchable list of 22), player-bar (the one player, on every page),
                                place-form (the place for prayer times and the Qibla)
       layout/main-layout       brand, four links, Hijri clock, search, theme, settings and player bar
-      routing/language.ts      languageMatch (the URL's language), the resolvers, hreflang
+      routing/                 language.ts: languageMatch (the URL's language), the resolvers · number-match.ts: a surah, a page
       service/                 settings.service (language, appearance, cookie), preferences (the cookie),
                                translate-loader (the JSON files, bundled per language), integration/<area>/ (the API:
                                quran, reciter, tafsir, hadith, appinfo), local-store (the browser's storage),
@@ -122,14 +122,22 @@ public/paintings/              GENERATED watercolours, three widths per theme an
 - **Standalone components, `OnPush`, signals** (`input`, `output`, `signal`, `computed`, `viewChild`), built-in
   control flow, `inject()`; selector prefix `tj-`. Example: `shared/component/business/language-picker`.
 - **The language is in the URL** (the author, 2026-11-26). `languageMatch` accepts only the 22 codes; `languageResolver`
-  applies the language (translations, `lang`, `dir`, font, title, the script's font stylesheet) and the appearance
-  before the page renders — on the server too — and writes the 22 `hreflang` links.
+  applies the language (translations, `lang`, `dir`, font, the script's font stylesheet) and the appearance
+  before the page renders — on the server too.
+- **The head of a page** (`shared/service/page-head.service.ts`, 2026-12-31, [record](../tajweed-docs/docs/sessions/2026-12-31-review-fixes.md)):
+  its title, description, `canonical` and the 22 `hreflang` links, on the server as in the browser. A section's page needs
+  nothing (`constants/page-sections.ts`); **a new detail page calls `describePage({ name, error })` in its constructor**, which
+  also answers 404 when its content does not exist, and 503 when the backend does not answer.
+- **The server** (`server.ts`, `src/server/`): `robots.txt`, `sitemap.xml`, how long a browser keeps a file, and the
+  `Content-Security-Policy` of every page — of the built site only, not under `ng serve`. **A new outside address that the browser
+  itself calls must be added in `server/security-policy.ts`**, or the browser refuses it. An inline
+  script of ours belongs in `index.html`, from which the allowed ones are read.
 - **One functional cookie**, `tajweed_prefs` = `<lang>.<direction>.<0|1>` (`shared/service/preferences.ts`): written only
   in the browser, after the visitor chooses; read by the server to render in the visitor's language and colours.
   Nothing else is stored, nothing is sent anywhere but our own server; the privacy policy says so.
 - **Server and browser**: anything that exists only in the browser (storage, audio, geolocation, the compass) is used
   only there (`isPlatformBrowser`); `REQUEST` gives the server the request's cookie and `Accept-Language`;
-  `RESPONSE_INIT` sets a 404.
+  `RESPONSE_INIT` sets the status (`PageHead`).
 - **Data**: an `integration/<area>/<area>.service.ts` per backend area, through `ApiClient` (`Accept-Language`, the
   envelope's `data`); pages read it with `injectQuery` (TanStack Query). **The store of answers** is
   `shared/service/query-client.ts` (2026-12-27): on the server it holds the page until every answer is drawn in it (without

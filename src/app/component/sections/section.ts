@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { findSection } from '@shared/constants/sections';
+import { describePage } from '@shared/service/page-head.service';
 import { SettingsService } from '@shared/service/settings.service';
 
 /**
@@ -44,4 +45,10 @@ export class SectionComponent {
 
   /** The section, when the number is known. */
   protected readonly section = computed(() => findSection(this.id()));
+
+  /** Gives the page its title and its answer to an address that does not exist. */
+  constructor() {
+    const translate = inject(TranslateService);
+    describePage({ name: () => (this.section() ? translate.instant(`feature.${this.section()!.id}`) : null) });
+  }
 }

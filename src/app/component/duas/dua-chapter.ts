@@ -16,6 +16,7 @@ import { RecitationChoice } from '@shared/service/audio/recitation-choice';
 import { BookPlaceService } from '@shared/service/book-place.service';
 import { DuaService } from '@shared/service/integration/dua/dua.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
+import { describePage } from '@shared/service/page-head.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService, TextSection } from '@shared/service/text-display.service';
 import { adhkarPlainText, hasTashkeel } from '@shared/utils/adhkar-text';
@@ -180,6 +181,7 @@ export class DuaChapterComponent {
 
   /** Opens at the text the address asks for once the chapter is drawn and the router has scrolled, and remembers the chapter. */
   constructor() {
+    describePage({ name: () => this.data.data()?.title, error: () => this.data.error() });
     effect(() => {
       const chapter = this.data.data();
       const at = Number(this.at() ?? 0);

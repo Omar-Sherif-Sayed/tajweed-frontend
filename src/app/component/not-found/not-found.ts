@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RESPONSE_INIT } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { describePage } from '@shared/service/page-head.service';
 import { SettingsService } from '@shared/service/settings.service';
 
 /** A page that does not exist: answered with status 404 by the server, with a link home. */
@@ -19,11 +19,8 @@ export class NotFoundComponent {
   /** The visitor's language, for the link home. */
   protected readonly settings = inject(SettingsService);
 
-  /** Sets the server's answer to 404 (nothing in the browser). */
+  /** Names the page, and sets the server's answer to 404. */
   constructor() {
-    const response = inject(RESPONSE_INIT, { optional: true });
-    if (response) {
-      response.status = 404;
-    }
+    describePage({ missing: true });
   }
 }

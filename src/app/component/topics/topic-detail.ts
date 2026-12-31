@@ -6,6 +6,7 @@ import { chosenTitle } from '@component/hadith/hadith-titles';
 import { ListSearchComponent } from '@shared/component/general/list-search/list-search';
 import { DtoTopicBook, DtoTopicSummary } from '@shared/schema/response/topic';
 import { TopicService } from '@shared/service/integration/topic/topic.service';
+import { describePage } from '@shared/service/page-head.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { TopicProgressService } from '@shared/service/topic-progress.service';
 import { localNumber } from '@shared/utils/quran-text';
@@ -82,6 +83,11 @@ export class TopicDetailComponent {
       lines: links.map((_, i) => `M70 ${height / 2} C30 ${height / 2} 40 ${ROW * (i + 0.5)} 0 ${ROW * (i + 0.5)}`),
     };
   });
+
+  /** Gives the page its title and its answer to an address that does not exist. */
+  constructor() {
+    describePage({ name: () => (this.data.data() ? this.name(this.data.data()!.topic) : null), error: () => this.data.error() });
+  }
 
   /**
    * A subject's name in the interface language, or its Arabic name.

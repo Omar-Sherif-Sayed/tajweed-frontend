@@ -8,6 +8,7 @@ import { TextToolbarComponent } from '@shared/component/business/text-toolbar/te
 import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
 import { DtoAdhkarChapter, DtoDhikr } from '@shared/schema/response/adhkar';
 import { AdhkarService } from '@shared/service/integration/adhkar/adhkar.service';
+import { describePage } from '@shared/service/page-head.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService } from '@shared/service/text-display.service';
 import { adhkarPlainText } from '@shared/utils/adhkar-text';
@@ -81,6 +82,7 @@ export class AdhkarChapterComponent {
 
   /** Opens the dhikr asked for, or the first, whenever the chapter arrives. */
   constructor() {
+    describePage({ name: () => this.data.data()?.title, error: () => this.data.error() });
     effect(() => {
       const items = this.data.data()?.items;
       const wanted = Number(this.d());

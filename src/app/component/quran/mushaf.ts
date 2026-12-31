@@ -13,11 +13,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { DtoAyah, DtoPage, DtoSurah } from '@shared/schema/response/quran';
 import { AyahFocusService } from '@shared/service/ayah-focus.service';
 import { PlayerService } from '@shared/service/audio/player.service';
+import { describePage } from '@shared/service/page-head.service';
 import { QcfFontsService } from '@shared/service/qcf-fonts.service';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { ReadingService } from '@shared/service/reading.service';
@@ -195,6 +196,8 @@ export class MushafComponent {
 
   /** Remembers the position, and fits the lines after each render. */
   constructor() {
+    const translate = inject(TranslateService);
+    describePage({ name: () => translate.instant('quran.page', { n: localNumber(this.current(), this.lang()) }), error: () => this.rightQuery.error() });
     effect(() => {
       const first = this.pages().find((x) => x.page === this.current())?.data?.ayahs[0];
       if (this.browser && first) {
