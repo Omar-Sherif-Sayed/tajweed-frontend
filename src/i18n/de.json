@@ -757,7 +757,9 @@
       "character": "Der gute Charakter",
       "tongue": "Die Zunge hüten",
       "greeting": "Der Gruß und das Bitten um Einlass",
-      "recitation": "Koranrezitation und Tadschwid"
+      "recitation": "Koranrezitation und Tadschwid",
+      "learning": "Das Wissen und sein Vorzug",
+      "kinship": "Güte zu den Eltern und Verwandtschaftsbande"
     },
     "group": {
       "creation": "Schöpfung und Universum",
@@ -767,7 +769,9 @@
       "dealings": "Vermögen und Rechte",
       "heart": "Das Herz und seine Läuterung",
       "manners": "Charakter und Umgangsformen",
-      "quran": "Koran"
+      "quran": "Koran",
+      "family": "Familie und Mitmenschen",
+      "knowledge": "Wissen und Leben"
     }
   },
   "lives": {

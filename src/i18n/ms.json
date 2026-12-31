@@ -757,7 +757,9 @@
       "character": "Akhlak yang baik",
       "tongue": "Menjaga lidah",
       "greeting": "Salam dan meminta izin",
-      "recitation": "Tilawah al-Quran dan tajwid"
+      "recitation": "Tilawah al-Quran dan tajwid",
+      "learning": "Ilmu dan kelebihannya",
+      "kinship": "Berbakti kepada ibu bapa dan silaturahim"
     },
     "group": {
       "creation": "Penciptaan dan alam semesta",
@@ -767,7 +769,9 @@
       "dealings": "Harta dan hak",
       "heart": "Hati dan penyuciannya",
       "manners": "Akhlak dan adab",
-      "quran": "Al-Quran"
+      "quran": "Al-Quran",
+      "family": "Keluarga dan sesama manusia",
+      "knowledge": "Ilmu dan kehidupan"
     }
   },
   "lives": {

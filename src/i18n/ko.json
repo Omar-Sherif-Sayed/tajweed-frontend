@@ -757,7 +757,9 @@
       "character": "훌륭한 품성",
       "tongue": "말을 삼가기",
       "greeting": "인사와 들어가는 허락",
-      "recitation": "꾸란 낭송과 타즈위드"
+      "recitation": "꾸란 낭송과 타즈위드",
+      "learning": "지식과 그 미덕",
+      "kinship": "부모에 대한 효와 친족의 유대"
     },
     "group": {
       "creation": "창조와 우주",
@@ -767,7 +769,9 @@
       "dealings": "재산과 권리",
       "heart": "마음과 정화",
       "manners": "품성과 예절",
-      "quran": "꾸란"
+      "quran": "꾸란",
+      "family": "가족과 사람들",
+      "knowledge": "지식과 삶"
     }
   },
   "lives": {

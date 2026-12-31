@@ -757,7 +757,9 @@
       "character": "Le bon caractère",
       "tongue": "Préserver sa langue",
       "greeting": "Le salut et la permission d'entrer",
-      "recitation": "Réciter le Coran et le tajwid"
+      "recitation": "Réciter le Coran et le tajwid",
+      "learning": "Le savoir et son mérite",
+      "kinship": "La bonté envers les parents et les liens de parenté"
     },
     "group": {
       "creation": "La création et l’univers",
@@ -767,7 +769,9 @@
       "dealings": "Les biens et les droits",
       "heart": "Le cœur et sa purification",
       "manners": "Le caractère et les convenances",
-      "quran": "Coran"
+      "quran": "Coran",
+      "family": "La famille et les gens",
+      "knowledge": "Le savoir et la vie"
     }
   },
   "lives": {

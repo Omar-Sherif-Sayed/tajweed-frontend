@@ -757,7 +757,9 @@
       "character": "Good character",
       "tongue": "Guarding the tongue",
       "greeting": "Greeting and asking permission to enter",
-      "recitation": "Reciting the Quran and tajweed"
+      "recitation": "Reciting the Quran and tajweed",
+      "learning": "Knowledge and its virtue",
+      "kinship": "Kindness to parents and ties of kinship"
     },
     "group": {
       "creation": "Creation and the universe",
@@ -767,7 +769,9 @@
       "dealings": "Wealth and rights",
       "heart": "The heart and its purification",
       "manners": "Character and manners",
-      "quran": "Quran"
+      "quran": "Quran",
+      "family": "Family and people",
+      "knowledge": "Knowledge and life"
     }
   },
   "lives": {

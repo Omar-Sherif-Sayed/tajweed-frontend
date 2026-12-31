@@ -757,7 +757,9 @@
       "character": "良き品性",
       "tongue": "言葉を慎むこと",
       "greeting": "あいさつと入室の許し",
-      "recitation": "クルアーンの読誦とタジュウィード"
+      "recitation": "クルアーンの読誦とタジュウィード",
+      "learning": "知識とその徳",
+      "kinship": "両親への孝行と親族の絆"
     },
     "group": {
       "creation": "創造と宇宙",
@@ -767,7 +769,9 @@
       "dealings": "財産と権利",
       "heart": "心とその浄化",
       "manners": "品性と礼節",
-      "quran": "クルアーン"
+      "quran": "クルアーン",
+      "family": "家族と人々",
+      "knowledge": "知識と生活"
     }
   },
   "lives": {

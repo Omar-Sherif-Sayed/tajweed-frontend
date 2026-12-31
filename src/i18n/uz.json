@@ -757,7 +757,9 @@
       "character": "Goʻzal xulq",
       "tongue": "Tilni saqlash",
       "greeting": "Salom va izn soʻrash",
-      "recitation": "Qurʼon tilovati va tajvid"
+      "recitation": "Qurʼon tilovati va tajvid",
+      "learning": "Ilm va uning fazilati",
+      "kinship": "Ota-onaga yaxshilik va qarindoshlik rishtalari"
     },
     "group": {
       "creation": "Yaratilish va koinot",
@@ -767,7 +769,9 @@
       "dealings": "Mol va huquqlar",
       "heart": "Qalb va uning poklanishi",
       "manners": "Axloq va odob",
-      "quran": "Qur'on"
+      "quran": "Qur'on",
+      "family": "Oila va odamlar",
+      "knowledge": "Ilm va hayot"
     }
   },
   "lives": {

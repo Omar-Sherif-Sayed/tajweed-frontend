@@ -757,7 +757,9 @@
       "character": "美德",
       "tongue": "谨言慎语",
       "greeting": "祝安与请求准入",
-      "recitation": "诵读古兰经与泰吉威德"
+      "recitation": "诵读古兰经与泰吉威德",
+      "learning": "知识及其尊贵",
+      "kinship": "孝敬父母与维系亲情"
     },
     "group": {
       "creation": "创造与宇宙",
@@ -767,7 +769,9 @@
       "dealings": "财产与权利",
       "heart": "心灵与净化",
       "manners": "品德与礼仪",
-      "quran": "古兰经"
+      "quran": "古兰经",
+      "family": "家庭与他人",
+      "knowledge": "知识与生活"
     }
   },
   "lives": {

@@ -757,7 +757,9 @@
       "character": "Tabia njema",
       "tongue": "Kuuhifadhi ulimi",
       "greeting": "Salamu na kuomba idhini",
-      "recitation": "Kusoma Qur'ani na tajwidi"
+      "recitation": "Kusoma Qur'ani na tajwidi",
+      "learning": "Elimu na fadhila zake",
+      "kinship": "Kuwatendea wema wazazi na kuunga udugu"
     },
     "group": {
       "creation": "Uumbaji na ulimwengu",
@@ -767,7 +769,9 @@
       "dealings": "Mali na haki",
       "heart": "Moyo na utakaso wake",
       "manners": "Maadili na adabu",
-      "quran": "Qur'ani"
+      "quran": "Qur'ani",
+      "family": "Familia na watu",
+      "knowledge": "Elimu na maisha"
     }
   },
   "lives": {

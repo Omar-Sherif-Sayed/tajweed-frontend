@@ -757,7 +757,9 @@
       "character": "Güzel ahlak",
       "tongue": "Dili korumak",
       "greeting": "Selam ve izin istemek",
-      "recitation": "Kur'an tilaveti ve tecvid"
+      "recitation": "Kur'an tilaveti ve tecvid",
+      "learning": "İlim ve fazileti",
+      "kinship": "Ana babaya iyilik ve sıla-i rahim"
     },
     "group": {
       "creation": "Yaratılış ve evren",
@@ -767,7 +769,9 @@
       "dealings": "Mal ve haklar",
       "heart": "Kalp ve arınma",
       "manners": "Ahlak ve adab",
-      "quran": "Kur'an"
+      "quran": "Kur'an",
+      "family": "Aile ve insanlar",
+      "knowledge": "İlim ve hayat"
     }
   },
   "lives": {
