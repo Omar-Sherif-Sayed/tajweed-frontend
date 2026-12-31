@@ -743,7 +743,9 @@
       "heavens": "Gökler",
       "earth": "Yeryüzü, deniz ve dağlar",
       "trade": "Ticaret, zanaatlar ve madenler",
-      "lands": "Ülkeler ve şehirler"
+      "lands": "Ülkeler ve şehirler",
+      "human": "İnsanın yaratılışı",
+      "medicine": "Tıp ve hastalık"
     },
     "group": {
       "creation": "Yaratılış ve evren",

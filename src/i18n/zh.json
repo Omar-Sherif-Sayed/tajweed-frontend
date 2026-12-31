@@ -743,7 +743,9 @@
       "heavens": "诸天",
       "earth": "大地、海洋与山脉",
       "trade": "贸易、手工业与矿产",
-      "lands": "地域与城市"
+      "lands": "地域与城市",
+      "human": "人的创造",
+      "medicine": "医药与疾病"
     },
     "group": {
       "creation": "创造与宇宙",

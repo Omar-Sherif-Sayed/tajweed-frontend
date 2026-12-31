@@ -743,7 +743,9 @@
       "heavens": "Langit",
       "earth": "Bumi, laut dan gunung-ganang",
       "trade": "Perdagangan, pertukangan dan galian",
-      "lands": "Negeri dan kota"
+      "lands": "Negeri dan kota",
+      "human": "Penciptaan manusia",
+      "medicine": "Perubatan dan penyakit"
     },
     "group": {
       "creation": "Penciptaan dan alam semesta",

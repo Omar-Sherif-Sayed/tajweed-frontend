@@ -743,7 +743,9 @@
       "heavens": "Los cielos",
       "earth": "La tierra, el mar y las montañas",
       "trade": "Comercio, oficios y minerales",
-      "lands": "Países y ciudades"
+      "lands": "Países y ciudades",
+      "human": "La creación del ser humano",
+      "medicine": "La medicina y la enfermedad"
     },
     "group": {
       "creation": "La creación y el universo",

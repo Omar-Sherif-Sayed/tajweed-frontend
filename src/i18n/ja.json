@@ -743,7 +743,9 @@
       "heavens": "諸天",
       "earth": "大地と海と山々",
       "trade": "商いと手仕事と鉱物",
-      "lands": "国々と都市"
+      "lands": "国々と都市",
+      "human": "人間の創造",
+      "medicine": "医療と病"
     },
     "group": {
       "creation": "創造と宇宙",

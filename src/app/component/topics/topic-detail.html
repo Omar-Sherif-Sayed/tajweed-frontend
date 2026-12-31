@@ -33,11 +33,14 @@
               @if (opened().has(s.position)) {
                 <span class="sr-only">{{ 'topics.done' | translate }}</span>
               }
-              <small>
-                {{ 'topics.nHadiths' | translate: { n: num(s.hadiths) } }}
-                @if (s.passages) { · {{ 'topics.nAyahs' | translate: { n: num(s.passages) } }} }
-                · {{ titles(s.books) }}
-              </small>
+              @if (s.hadiths || s.passages) {
+                <small>
+                  @if (s.hadiths) { {{ 'topics.nHadiths' | translate: { n: num(s.hadiths) } }} }
+                  @if (s.hadiths && s.passages) { · }
+                  @if (s.passages) { {{ 'topics.nAyahs' | translate: { n: num(s.passages) } }} }
+                  @if (s.books.length) { · {{ titles(s.books) }} }
+                </small>
+              }
             </a>
           </li>
         }

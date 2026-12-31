@@ -44,7 +44,8 @@ export type DuaBookCode =
   | 'JABR_KHWARIZMI'
   | 'MANAZIR_HAYTHAM'
   | 'NUZHAT_IDRISI'
-  | 'BULDAN_YAQUT';
+  | 'BULDAN_YAQUT'
+  | 'TASHRIH_NAFIS';
 
 /** What a book holds: the section it is shown in. */
 export type DuaBookKind = 'DUA' | 'RUQYAH' | 'NAMES' | 'ADHKAR' | 'VIRTUES' | 'KNOWLEDGE';

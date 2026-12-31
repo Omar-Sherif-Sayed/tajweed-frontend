@@ -743,7 +743,9 @@
       "heavens": "하늘",
       "earth": "땅과 바다와 산",
       "trade": "상업과 수공업과 광물",
-      "lands": "나라와 도시"
+      "lands": "나라와 도시",
+      "human": "인간의 창조",
+      "medicine": "의술과 질병"
     },
     "group": {
       "creation": "창조와 우주",

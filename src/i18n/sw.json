@@ -743,7 +743,9 @@
       "heavens": "Mbingu",
       "earth": "Ardhi, bahari na milima",
       "trade": "Biashara, ufundi na madini",
-      "lands": "Nchi na miji"
+      "lands": "Nchi na miji",
+      "human": "Kuumbwa kwa mwanadamu",
+      "medicine": "Tiba na ugonjwa"
     },
     "group": {
       "creation": "Uumbaji na ulimwengu",

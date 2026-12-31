@@ -743,7 +743,9 @@
       "heavens": "Osmonlar",
       "earth": "Yer, dengiz va togʻlar",
       "trade": "Savdo, hunarmandchilik va maʼdanlar",
-      "lands": "Oʻlkalar va shaharlar"
+      "lands": "Oʻlkalar va shaharlar",
+      "human": "Insonning yaratilishi",
+      "medicine": "Tibbiyot va kasallik"
     },
     "group": {
       "creation": "Yaratilish va koinot",

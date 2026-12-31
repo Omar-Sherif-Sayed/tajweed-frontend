@@ -53,7 +53,7 @@ test('design 7 shows the painting, a place prompt and the destinations that are 
 test('a subject leads from its path to a station, ayahs before hadiths, and remembers it @content', async ({ page }) => {
   await page.goto('/ar/topics');
   const index = page.locator('tj-topics-index');
-  await expect(index.locator('.group li')).toHaveCount(8);
+  await expect(index.locator('.group li')).toHaveCount(10);
   await index.getByRole('searchbox').fill('النار');
   await expect(index.locator('.group li')).toHaveCount(1);
   await index.getByRole('searchbox').fill('');
@@ -195,6 +195,11 @@ test('the Companions are found by a group and by a name, and the caliphs have th
   // Yaqut's dictionary of the lands, its chosen entries without a map.
   await page.goto('/ar/books?list=buldan');
   await expect(page.locator('[data-book=buldan] li')).toHaveCount(84);
+  // Ibn al-Nafis's book on anatomy, from his page.
+  await page.goto('/ar/lives/scholars/ibnnafis');
+  await page.locator('[data-books] a').first().click();
+  await expect(page).toHaveURL(/\/ar\/books\?list=tashrih/);
+  await expect(page.locator('[data-book=tashrih] li')).toHaveCount(95);
   await expect(page.locator('[data-maps]')).toHaveCount(0);
   // A passage that is not shown says so, in the visitor's language.
   await page.goto('/ar/books/19?list=nuzhat');
@@ -1036,7 +1041,7 @@ test('the books of the scholars: chosen, read, searched, and reached from the st
   await page.goto('/ar/books');
   // Eleven shelves: the tafsirs, the collections of hadith, and the books read by chapters.
   await expect(page.locator('[data-shelf]')).toHaveCount(11);
-  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(43);
+  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(44);
   await expect(page.locator('[data-shelf] a[href*="tafsir="]')).toHaveCount(7);
   await expect(page.locator('[data-begun]')).toHaveCount(0);
   await page.locator('[data-shelf] a[href*="list=tadhkira"]').click();
