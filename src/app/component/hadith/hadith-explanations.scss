@@ -2,10 +2,10 @@
 .book { border-inline-start: 3px solid var(--t-dot); padding-inline-start: 16px; margin-block: 14px 20px; }
 h3 { margin: 0 0 6px; color: var(--t-ink); font-size: 1rem; font-weight: 700; }
 h3 small { display: block; color: var(--t-muted); font-size: .85rem; font-weight: 400; }
-.text { margin: 0; line-height: 2; white-space: pre-line; overflow-wrap: anywhere; }
+.text { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
 .place { margin: 2px 0 14px; color: var(--t-muted); font-size: .85rem; }
 // The first lines of a long book; paper shows the whole.
 @media not print {
-  .folded { max-height: 14em; overflow: hidden; mask-image: linear-gradient(#000 70%, transparent); }
+  .folded { max-height: 18em; overflow: hidden; mask-image: linear-gradient(#000 70%, transparent); }
 }
 @media (max-width: 720px) { .book { padding-inline-start: 12px; } }

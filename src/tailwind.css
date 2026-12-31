@@ -24,3 +24,13 @@
   --font-heading: 'Amiri', serif;
   --font-quran: 'Amiri Quran', serif;
 }
+
+/*
+ * Arabic words inside another interface: naskh, not a letter of the device. In the base layer, so that every class that names its own
+ * face wins, above all the Quran's.
+ */
+@layer base {
+  [lang='ar'] {
+    font-family: 'Noto Naskh Arabic', serif;
+  }
+}

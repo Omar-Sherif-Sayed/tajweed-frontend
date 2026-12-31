@@ -77,7 +77,7 @@
                   <span class="design-name" lang="ar" dir="rtl">{{ hit.head }}</span>
                   <span class="design-meta"><bdi lang="ar">{{ titleOf(hit.dictionary) }}</bdi> · {{ (hit.page === null ? 'dictionary.volume' : 'dictionary.place') | translate: { v: num(hit.volume), p: num(hit.page ?? 0) } }} · {{ hit.foundIn | translate }}</span>
                 </span>
-                <span class="w-full text-start text-lg leading-loose text-ink" lang="ar" dir="rtl"
+                <span class="reading w-full text-start text-ink" lang="ar" dir="rtl"
                   >{{ hit.cutBefore ? '… ' : '' }}@for (p of hit.pieces; track $index) {<span [class.bg-dotsoft]="p.found" [class.rounded]="p.found">{{ p.text }}</span>}{{ hit.cutAfter ? ' …' : '' }}</span
                 >
               </a>

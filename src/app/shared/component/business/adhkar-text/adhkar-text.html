@@ -1,4 +1,4 @@
-<p class="text-ink" [class.text-xl]="size() === 'lg'" [class.leading-[2.3]]="size() === 'lg'" [class.leading-8]="size() === 'base'" lang="ar" dir="rtl">
+<p class="reading text-ink" [class.reading-lg]="size() === 'lg'" lang="ar" dir="rtl">
   @for (s of segments(); track $index) {
     @switch (s.kind) {
       @case ('text') {
@@ -20,7 +20,7 @@
   <p class="mt-1 text-xs text-muted">{{ 'text.keptQuran' | translate }}</p>
 }
 @if (footnotes() && body().footnotes.length > 0) {
-  <ol class="mt-3 space-y-1 border-t border-border pt-2 text-sm leading-7 text-muted" lang="ar" dir="rtl">
+  <ol class="mt-3 space-y-1 border-t border-border pt-2 reading-note text-muted" lang="ar" dir="rtl">
     @for (f of body().footnotes; track f.mark) {
       <li><span class="font-semibold text-dot">({{ num($index + 1) }})</span> {{ f.text | tashkeel: vocalised() }}</li>
     }

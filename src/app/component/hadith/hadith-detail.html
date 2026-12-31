@@ -22,9 +22,9 @@
           <h1 class="font-heading text-2xl font-bold text-ink">{{ t.title | tashkeel: keep }}</h1>
           <h2 class="mt-3 text-sm font-bold text-muted">{{ 'hadith.text' | translate }}</h2>
           @if (t.hadeethIntro) {
-            <p class="mt-1">{{ t.hadeethIntro | tashkeel: keep }}</p>
+            <p class="reading mt-1">{{ t.hadeethIntro | tashkeel: keep }}</p>
           }
-          <p class="mt-1 text-lg leading-8 text-ink">{{ t.hadeeth | tashkeel: keep }}</p>
+          <p class="reading mt-1 text-lg leading-8 text-ink">{{ t.hadeeth | tashkeel: keep }}</p>
           @if (t.attribution || t.grade) {
             <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
               @if (t.grade) {
@@ -39,11 +39,11 @@
           }
           @if (t.explanation) {
             <h2 class="mt-4 text-sm font-bold text-muted">{{ 'hadith.explanation' | translate }}</h2>
-            <p class="mt-1 whitespace-pre-line leading-7">{{ t.explanation | tashkeel: keep }}</p>
+            <p class="reading mt-1 whitespace-pre-line leading-7">{{ t.explanation | tashkeel: keep }}</p>
           }
           @if (t.hints.length) {
             <h2 class="mt-4 text-sm font-bold text-muted">{{ 'hadith.benefits' | translate }}</h2>
-            <ol class="mt-1 list-decimal space-y-1 ps-6" [style.list-style-type]="lang() === 'ar' ? 'arabic-indic' : null">
+            <ol class="reading mt-1 list-decimal space-y-1 ps-6" [style.list-style-type]="lang() === 'ar' ? 'arabic-indic' : null">
               @for (h of t.hints; track $index) {
                 <li>{{ h | tashkeel: keep }}</li>
               }
@@ -51,14 +51,14 @@
           }
           @if (t.wordsMeanings.length) {
             <h2 class="mt-4 text-sm font-bold text-muted">{{ 'hadith.words' | translate }}</h2>
-            <dl class="mt-1 space-y-1 text-sm">
+            <dl class="reading mt-1 space-y-1 text-sm">
               @for (w of t.wordsMeanings; track $index) {
                 <div><dt class="inline font-semibold">{{ w.word | tashkeel: keep }}:</dt> <dd class="inline">{{ w.meaning | tashkeel: keep }}</dd></div>
               }
             </dl>
           }
           @if (t.reference) {
-            <p class="mt-4 text-sm text-muted">{{ t.reference | tashkeel: keep }}</p>
+            <p class="reading-note mt-4 text-sm text-muted">{{ t.reference | tashkeel: keep }}</p>
           }
         </div>
       </article>

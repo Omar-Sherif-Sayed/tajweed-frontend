@@ -46,7 +46,7 @@
     }
     <div [style.zoom]="display.scale()" class="mt-4 space-y-3" lang="ar" dir="rtl">
       @for (pieces of paragraphs(); track $index) {
-        <p class="text-justify text-xl leading-loose text-ink"
+        <p class="reading text-justify text-ink"
           >@for (p of pieces; track $index) {<span [class.bg-dotsoft]="p.found" [class.rounded]="p.found">{{ p.text }}</span>}</p
         >
       }

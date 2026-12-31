@@ -62,7 +62,7 @@ conventions). The plan this scaffold follows, with the author's answers: `docs/p
 | angular-eslint | 22.8.0 · eslint-plugin-jsdoc 65.5.5 |
 | Express (the SSR server) | 5.x |
 | Adhan (`adhan`, Batoul Apps, MIT) | 4.4.3 — prayer times and the Qibla, calculated in the browser (2026-11-26) |
-| Fonts (`@fontsource/*`, SIL OFL 1.1) | 5.3.x: IBM Plex Sans Arabic, Inter, Amiri, Amiri Quran, Noto Nastaliq Urdu, Noto Sans Devanagari / Bengali / KR / JP / SC, Vazirmatn, Noto Naskh Arabic |
+| Fonts (`@fontsource/*`, SIL OFL 1.1) | 5.3.x: Noto Naskh Arabic (the Arabic interface), Amiri (headings, books, hadiths), Amiri Quran (the ayahs only), Inter, Noto Nastaliq Urdu, Noto Sans Devanagari / Bengali / KR / JP / SC, Vazirmatn |
 | CI actions | checkout v7, setup-node v7 (7.1.0 read on its releases page 2026-11-26) |
 
 ## Structure
@@ -119,6 +119,9 @@ public/paintings/              GENERATED watercolours, three widths per theme an
 
 ## Conventions — with the real code as the example
 
+- **The letters** (the author, 2026-12-31, «نسخ المطابع»): the interface in Noto Naskh Arabic, drawn at 112 % (`styles/fonts.css`); headings, and every Arabic text of a book, a
+  hadith, a tafsir or a dictionary in Amiri: give its element the class `reading` (`reading-lg` for one dhikr alone, `reading-note` for first words and notes), which works on Arabic
+  only. **The ayahs stay in Amiri Quran** (`font-quran`, `.quran-text`): a rule on `[lang=ar]` belongs in the base layer of `tailwind.css`, or it takes the ayahs' font away; a page test guards it.
 - **Standalone components, `OnPush`, signals** (`input`, `output`, `signal`, `computed`, `viewChild`), built-in
   control flow, `inject()`; selector prefix `tj-`. Example: `shared/component/business/language-picker`.
 - **The language is in the URL** (the author, 2026-11-26). `languageMatch` accepts only the 22 codes; `languageResolver`

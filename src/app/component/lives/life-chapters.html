@@ -7,7 +7,7 @@
           <a [routerLink]="['/', lang(), 'books', c.number]" [queryParams]="{ list: b.list }">
             <span class="title" lang="ar" dir="rtl">{{ c.title }}</span>
             @if (c.opening) {
-              <span class="opening" lang="ar" dir="rtl">{{ c.opening }}</span>
+              <span class="reading-note opening" lang="ar" dir="rtl">{{ c.opening }}</span>
             }
             @if (c.time) {
               <small>{{ c.time }}</small>

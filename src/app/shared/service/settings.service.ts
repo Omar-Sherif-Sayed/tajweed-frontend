@@ -6,7 +6,7 @@ import { Language, languageOf, parseAcceptLanguage, suggestLanguage } from '@sha
 import { DEFAULT_PREFERENCES, Preferences, preferencesCookie, readPreferences } from './preferences';
 
 /** The languages whose script has its own font stylesheet (`angular.json`: `font-<code>.css`, not injected). */
-const FONT_SHEETS = ['ur', 'hi', 'bn', 'ko', 'ja', 'zh', 'fa', 'ps'];
+const FONT_SHEETS = ['ur', 'hi', 'bn', 'ko', 'ja', 'zh', 'fa'];
 
 /**
  * The visitor's language and appearance, on the server and in the browser alike: reads them from the cookie (or

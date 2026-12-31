@@ -17,7 +17,7 @@
         @if ($first) {
           <small [attr.lang]="lang()">{{ 'topics.opening' | translate }}</small>
         }
-        <div [style.zoom]="display.scale()" [innerHTML]="intro(t)"></div>
+        <div class="reading" [style.zoom]="display.scale()" [innerHTML]="intro(t)"></div>
       </div>
     }
     @for (h of c.hadiths; track $index) {

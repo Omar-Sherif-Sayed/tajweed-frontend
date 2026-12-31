@@ -17,12 +17,15 @@ export interface Language {
   readonly font: string;
 }
 
+/** The Arabic letters of every interface that has no face of its own for them. */
+const NASKH = "'Noto Naskh Arabic', serif";
+
 /** Inter covers Latin and Cyrillic. */
-const LATIN = "'Inter', system-ui, sans-serif";
+const LATIN = `'Inter', ${NASKH}`;
 
 /** The 22 languages, all available from the first release (the author, 2026-11-19), in the product's order. */
 export const LANGUAGES: readonly Language[] = [
-  { code: 'ar', nativeName: 'العربية', nameEn: 'Arabic', nameAr: 'العربية', dir: 'rtl', font: "'IBM Plex Sans Arabic', system-ui, sans-serif" },
+  { code: 'ar', nativeName: 'العربية', nameEn: 'Arabic', nameAr: 'العربية', dir: 'rtl', font: NASKH },
   { code: 'en', nativeName: 'English', nameEn: 'English', nameAr: 'الإنجليزية', dir: 'ltr', font: LATIN },
   { code: 'ru', nativeName: 'Русский', nameEn: 'Russian', nameAr: 'الروسية', dir: 'ltr', font: LATIN },
   { code: 'es', nativeName: 'Español', nameEn: 'Spanish', nameAr: 'الإسبانية', dir: 'ltr', font: LATIN },
@@ -30,19 +33,19 @@ export const LANGUAGES: readonly Language[] = [
   { code: 'it', nativeName: 'Italiano', nameEn: 'Italian', nameAr: 'الإيطالية', dir: 'ltr', font: LATIN },
   { code: 'fr', nativeName: 'Français', nameEn: 'French', nameAr: 'الفرنسية', dir: 'ltr', font: LATIN },
   { code: 'ur', nativeName: 'اردو', nameEn: 'Urdu', nameAr: 'الأردية', dir: 'rtl', font: "'Noto Nastaliq Urdu', serif" },
-  { code: 'hi', nativeName: 'हिन्दी', nameEn: 'Hindi', nameAr: 'الهندية', dir: 'ltr', font: "'Noto Sans Devanagari', 'Inter', sans-serif" },
-  { code: 'ko', nativeName: '한국어', nameEn: 'Korean', nameAr: 'الكورية', dir: 'ltr', font: "'Noto Sans KR', 'Inter', sans-serif" },
+  { code: 'hi', nativeName: 'हिन्दी', nameEn: 'Hindi', nameAr: 'الهندية', dir: 'ltr', font: `'Noto Sans Devanagari', ${LATIN}` },
+  { code: 'ko', nativeName: '한국어', nameEn: 'Korean', nameAr: 'الكورية', dir: 'ltr', font: `'Noto Sans KR', ${LATIN}` },
   { code: 'id', nativeName: 'Bahasa Indonesia', nameEn: 'Indonesian', nameAr: 'الإندونيسية', dir: 'ltr', font: LATIN },
-  { code: 'ja', nativeName: '日本語', nameEn: 'Japanese', nameAr: 'اليابانية', dir: 'ltr', font: "'Noto Sans JP', 'Inter', sans-serif" },
-  { code: 'zh', nativeName: '中文', nameEn: 'Chinese', nameAr: 'الصينية', dir: 'ltr', font: "'Noto Sans SC', 'Inter', sans-serif" },
+  { code: 'ja', nativeName: '日本語', nameEn: 'Japanese', nameAr: 'اليابانية', dir: 'ltr', font: `'Noto Sans JP', ${LATIN}` },
+  { code: 'zh', nativeName: '中文', nameEn: 'Chinese', nameAr: 'الصينية', dir: 'ltr', font: `'Noto Sans SC', ${LATIN}` },
   { code: 'tr', nativeName: 'Türkçe', nameEn: 'Turkish', nameAr: 'التركية', dir: 'ltr', font: LATIN },
-  { code: 'bn', nativeName: 'বাংলা', nameEn: 'Bengali', nameAr: 'البنغالية', dir: 'ltr', font: "'Noto Sans Bengali', 'Inter', sans-serif" },
+  { code: 'bn', nativeName: 'বাংলা', nameEn: 'Bengali', nameAr: 'البنغالية', dir: 'ltr', font: `'Noto Sans Bengali', ${LATIN}` },
   { code: 'fa', nativeName: 'فارسی', nameEn: 'Persian', nameAr: 'الفارسية', dir: 'rtl', font: "'Vazirmatn', sans-serif" },
   { code: 'ms', nativeName: 'Bahasa Melayu', nameEn: 'Malay', nameAr: 'الملايوية', dir: 'ltr', font: LATIN },
   { code: 'sw', nativeName: 'Kiswahili', nameEn: 'Swahili', nameAr: 'السواحلية', dir: 'ltr', font: LATIN },
   { code: 'ha', nativeName: 'Hausa', nameEn: 'Hausa', nameAr: 'الهوسا', dir: 'ltr', font: LATIN },
   { code: 'pt', nativeName: 'Português', nameEn: 'Portuguese', nameAr: 'البرتغالية', dir: 'ltr', font: LATIN },
-  { code: 'ps', nativeName: 'پښتو', nameEn: 'Pashto', nameAr: 'البشتو', dir: 'rtl', font: "'Noto Naskh Arabic', serif" },
+  { code: 'ps', nativeName: 'پښتو', nameEn: 'Pashto', nameAr: 'البشتو', dir: 'rtl', font: NASKH },
   { code: 'uz', nativeName: 'Oʻzbekcha', nameEn: 'Uzbek', nameAr: 'الأوزبكية', dir: 'ltr', font: LATIN },
 ];
 

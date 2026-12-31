@@ -138,7 +138,7 @@
             <bdi lang="ar">{{ b.book.title }}{{ b.book.author ? ' — ' + b.book.author : '' }}</bdi> ({{ num(b.book.meanings.length) }})
           </tj-button>
           @if (b.open) {
-            <ul class="mt-2 space-y-2 leading-8 text-ink" lang="ar" dir="rtl" [style.zoom]="display.scale()">
+            <ul class="reading mt-2 space-y-2 text-ink" lang="ar" dir="rtl" [style.zoom]="display.scale()">
               @for (m of b.book.meanings; track $index) {
                 <li class="whitespace-pre-line text-justify"
                   >@if (m.phrase) {@if (m.entry) {<a
@@ -180,7 +180,7 @@
           @if (item.from !== item.to) {
             <p class="text-xs text-muted" dir="ltr">{{ item.from }} – {{ item.to }}</p>
           }
-          <div class="mt-2 text-sm leading-7" [style.zoom]="display.scale()" [innerHTML]="item.text | tashkeelHtml: tafsirMarks()"></div>
+          <div class="reading mt-2" [style.zoom]="display.scale()" [innerHTML]="item.text | tashkeelHtml: tafsirMarks()"></div>
         </article>
       } @empty {
         <p class="mt-2 text-sm text-muted">{{ 'tafsir.none' | translate }}</p>

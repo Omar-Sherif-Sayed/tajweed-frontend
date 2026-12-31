@@ -5,5 +5,5 @@
 details { margin-top: -4px; }
 summary { display: list-item; min-height: 44px; padding-block: 9px; color: var(--t-muted); cursor: pointer; }
 summary:focus-visible { outline: 2px solid var(--t-dot); outline-offset: 2px; }
-.tafsir { padding-bottom: 10px; line-height: 2; white-space: pre-line; }
+.tafsir { padding-bottom: 10px; white-space: pre-line; }
 @media (max-width: 720px) { :host { padding-inline-start: 14px; } }

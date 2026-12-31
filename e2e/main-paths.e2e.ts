@@ -816,6 +816,22 @@ test('a hadith opens its explanation, each book apart, and the library leads to 
   await expect(books).toHaveCount(0);
 });
 
+test('the ayahs keep the Quran font, the books are read in Amiri, the interface in naskh', { tag: '@content' }, async ({ page }) => {
+  const face = (selector: string) => page.locator(selector).first().evaluate((el) => getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, ''));
+  for (const lang of ['ar', 'en', 'ur']) {
+    await page.goto(`/${lang}/quran/2`);
+    await expect(page.locator('p.text-justify.font-quran')).toBeVisible();
+    expect(await page.locator('.font-quran').evaluateAll((all) => [...new Set(all.map((el) => getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '')))])).toEqual(['Amiri Quran']);
+    await page.goto(`/${lang}/topics/tongue/13`);
+    await expect(page.locator('tj-topic-passage .quran-text').first()).toBeVisible();
+    expect(await face('tj-topic-passage .quran-text')).toBe('Amiri Quran');
+    expect(await face('tj-hadith-card article[lang=ar] .reading')).toBe('Amiri');
+    expect(await face('tj-topic-passage summary')).toBe('Noto Naskh Arabic');
+  }
+  await page.goto('/ar/settings');
+  expect(await face('body')).toBe('Noto Naskh Arabic');
+});
+
 test('an empty hadith chapter is not offered, and says so when opened by its address', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/hadith?category=415');
   await expect(page.locator('tj-hadith-categories .design-row').first()).toBeVisible();

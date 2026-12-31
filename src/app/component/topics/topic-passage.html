@@ -8,7 +8,7 @@
     <summary lang="ar">{{ tafsirName() }}</summary>
     <div lang="ar" dir="rtl" [style.zoom]="display.scale()">
       @for (t of p.tafsir; track $index) {
-        <div class="tafsir" [innerHTML]="t"></div>
+        <div class="reading tafsir" [innerHTML]="t"></div>
       }
     </div>
   </details>

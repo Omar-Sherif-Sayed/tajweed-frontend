@@ -71,11 +71,6 @@
                 "input": "src/styles/fonts/fa.css",
                 "bundleName": "font-fa",
                 "inject": false
-              },
-              {
-                "input": "src/styles/fonts/ps.css",
-                "bundleName": "font-ps",
-                "inject": false
               }
             ],
             "server": "src/main.server.ts",

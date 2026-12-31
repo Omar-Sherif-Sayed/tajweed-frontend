@@ -19,7 +19,7 @@
         }
         <div [class.folded]="cut" [attr.lang]="e.language" [attr.dir]="dir(e.language)" [style.zoom]="display.scale()">
           @for (p of e.passages; track $index) {
-            <p class="text">{{ p.text | tashkeel: marks(e.language) }}</p>
+            <p class="reading text">{{ p.text | tashkeel: marks(e.language) }}</p>
             @if (p.volume && p.page) {
               <p class="place" [attr.lang]="lang()"><bdi>{{ 'dictionary.place' | translate: { v: num(p.volume), p: num(p.page) } }}</bdi></p>
             }
