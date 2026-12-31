@@ -53,7 +53,7 @@ test('design 7 shows the painting, a place prompt and the destinations that are 
 test('a subject leads from its path to a station, ayahs before hadiths, and remembers it @content', async ({ page }) => {
   await page.goto('/ar/topics');
   const index = page.locator('tj-topics-index');
-  await expect(index.locator('.group li')).toHaveCount(16);
+  await expect(index.locator('.group li')).toHaveCount(17);
   await index.getByRole('searchbox').fill('النار');
   await expect(index.locator('.group li')).toHaveCount(1);
   await index.getByRole('searchbox').fill('');
