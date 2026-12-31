@@ -546,6 +546,7 @@
     "nFound": "箇所：{{n}}",
     "biographies": "学者たちの伝記",
     "sciences": "諸学の書",
+    "explanations": "ハディースの解説",
     "onWikisource": "ウィキソースでこの本を見る",
     "wikisource": "本文はウィキソース（CC BY-SA 4.0 ライセンス）によるもので、刊本のスキャン画像に照らして訂正しています。図も同じ画像からです。",
     "figure": "書中の図",
@@ -745,14 +746,20 @@
       "trade": "商いと手仕事と鉱物",
       "lands": "国々と都市",
       "human": "人間の創造",
-      "medicine": "医療と病"
+      "medicine": "医療と病",
+      "intention": "誠意と意図",
+      "repentance": "悔悟と赦しを乞うこと",
+      "zuhd": "禁欲と現世",
+      "character": "良き品性"
     },
     "group": {
       "creation": "創造と宇宙",
       "hereafter": "死と来世",
       "worship": "崇拝行為",
       "history": "預言者伝と歴史",
-      "dealings": "財産と権利"
+      "dealings": "財産と権利",
+      "heart": "心とその浄化",
+      "manners": "品性と礼節"
     }
   },
   "lives": {

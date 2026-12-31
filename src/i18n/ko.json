@@ -546,6 +546,7 @@
     "nFound": "구절: {{n}}",
     "biographies": "학자들의 전기",
     "sciences": "여러 학문의 책",
+    "explanations": "하디스 해설",
     "onWikisource": "위키문헌의 책",
     "wikisource": "본문은 CC BY-SA 4.0 라이선스의 위키문헌에서 가져와 판본의 스캔 쪽을 보고 바로잡았으며, 그림도 그 쪽에서 가져왔습니다.",
     "figure": "책의 그림",
@@ -745,14 +746,20 @@
       "trade": "상업과 수공업과 광물",
       "lands": "나라와 도시",
       "human": "인간의 창조",
-      "medicine": "의술과 질병"
+      "medicine": "의술과 질병",
+      "intention": "진심과 의도",
+      "repentance": "회개와 용서를 구함",
+      "zuhd": "절제와 현세",
+      "character": "훌륭한 품성"
     },
     "group": {
       "creation": "창조와 우주",
       "hereafter": "죽음과 내세",
       "worship": "경배 행위",
       "history": "예언자의 전기와 역사",
-      "dealings": "재산과 권리"
+      "dealings": "재산과 권리",
+      "heart": "마음과 정화",
+      "manners": "품성과 예절"
     }
   },
   "lives": {

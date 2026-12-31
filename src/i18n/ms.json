@@ -546,6 +546,7 @@
     "nFound": "Tempat: {{n}}",
     "biographies": "Biografi para ulama",
     "sciences": "Kitab-kitab sains",
+    "explanations": "Syarah hadis",
     "onWikisource": "Buku ini di Wikisource",
     "wikisource": "Teks daripada Wikisource, berlesen CC BY-SA 4.0, dibetulkan menurut halaman imbasan edisinya; rajah-rajahnya daripada halaman yang sama.",
     "figure": "Rajah daripada kitab",
@@ -745,14 +746,20 @@
       "trade": "Perdagangan, pertukangan dan galian",
       "lands": "Negeri dan kota",
       "human": "Penciptaan manusia",
-      "medicine": "Perubatan dan penyakit"
+      "medicine": "Perubatan dan penyakit",
+      "intention": "Keikhlasan dan niat",
+      "repentance": "Taubat dan istighfar",
+      "zuhd": "Zuhud dan dunia",
+      "character": "Akhlak yang baik"
     },
     "group": {
       "creation": "Penciptaan dan alam semesta",
       "hereafter": "Kematian dan akhirat",
       "worship": "Ibadah",
       "history": "Sirah dan sejarah",
-      "dealings": "Harta dan hak"
+      "dealings": "Harta dan hak",
+      "heart": "Hati dan penyuciannya",
+      "manners": "Akhlak dan adab"
     }
   },
   "lives": {

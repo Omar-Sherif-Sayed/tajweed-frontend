@@ -546,6 +546,7 @@
     "nFound": "Joylar: {{n}}",
     "biographies": "Olimlar tarjimai holi",
     "sciences": "Ilm-fan kitoblari",
+    "explanations": "Hadis sharhlari",
     "onWikisource": "Kitob Vikimanbada",
     "wikisource": "Matn Vikimanbadan, CC BY-SA 4.0 litsenziyasi bilan, nashrning skanerlangan sahifalariga qarab tuzatilgan; shakllar ham o‘sha sahifalardan.",
     "figure": "Kitobdagi shakl",
@@ -745,14 +746,20 @@
       "trade": "Savdo, hunarmandchilik va maʼdanlar",
       "lands": "Oʻlkalar va shaharlar",
       "human": "Insonning yaratilishi",
-      "medicine": "Tibbiyot va kasallik"
+      "medicine": "Tibbiyot va kasallik",
+      "intention": "Ixlos va niyat",
+      "repentance": "Tavba va istigʻfor",
+      "zuhd": "Zuhd va dunyo",
+      "character": "Goʻzal xulq"
     },
     "group": {
       "creation": "Yaratilish va koinot",
       "hereafter": "O‘lim va oxirat",
       "worship": "Ibodatlar",
       "history": "Siyrat va tarix",
-      "dealings": "Mol va huquqlar"
+      "dealings": "Mol va huquqlar",
+      "heart": "Qalb va uning poklanishi",
+      "manners": "Axloq va odob"
     }
   },
   "lives": {

@@ -546,6 +546,7 @@
     "nFound": "Mahali: {{n}}",
     "biographies": "Wasifu wa wanazuoni",
     "sciences": "Vitabu vya sayansi",
+    "explanations": "Sherehe za hadithi",
     "onWikisource": "Kitabu katika Wikisource",
     "wikisource": "Maandishi ni kutoka Wikisource, kwa leseni ya CC BY-SA 4.0, yamesahihishwa kwa kurasa zilizopigwa picha za chapa hiyo; michoro ni kutoka kurasa hizo.",
     "figure": "Mchoro kutoka kitabuni",
@@ -745,14 +746,20 @@
       "trade": "Biashara, ufundi na madini",
       "lands": "Nchi na miji",
       "human": "Kuumbwa kwa mwanadamu",
-      "medicine": "Tiba na ugonjwa"
+      "medicine": "Tiba na ugonjwa",
+      "intention": "Ikhlasi na nia",
+      "repentance": "Toba na kuomba msamaha",
+      "zuhd": "Zuhudi na dunia",
+      "character": "Tabia njema"
     },
     "group": {
       "creation": "Uumbaji na ulimwengu",
       "hereafter": "Kifo na Akhera",
       "worship": "Ibada",
       "history": "Sira na historia",
-      "dealings": "Mali na haki"
+      "dealings": "Mali na haki",
+      "heart": "Moyo na utakaso wake",
+      "manners": "Maadili na adabu"
     }
   },
   "lives": {

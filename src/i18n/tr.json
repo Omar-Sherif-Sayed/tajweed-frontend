@@ -546,6 +546,7 @@
     "nFound": "Yerler: {{n}}",
     "biographies": "Âlimlerin biyografileri",
     "sciences": "İlim kitapları",
+    "explanations": "Hadis şerhleri",
     "onWikisource": "Kitap Vikikaynak’ta",
     "wikisource": "Metin, CC BY-SA 4.0 lisansıyla Vikikaynak’tan alınmış, baskının taranmış sayfalarına göre düzeltilmiştir; şekiller de o sayfalardandır.",
     "figure": "Kitaptan bir şekil",
@@ -745,14 +746,20 @@
       "trade": "Ticaret, zanaatlar ve madenler",
       "lands": "Ülkeler ve şehirler",
       "human": "İnsanın yaratılışı",
-      "medicine": "Tıp ve hastalık"
+      "medicine": "Tıp ve hastalık",
+      "intention": "İhlas ve niyet",
+      "repentance": "Tövbe ve istiğfar",
+      "zuhd": "Zühd ve dünya",
+      "character": "Güzel ahlak"
     },
     "group": {
       "creation": "Yaratılış ve evren",
       "hereafter": "Ölüm ve ahiret",
       "worship": "İbadetler",
       "history": "Siyer ve tarih",
-      "dealings": "Mal ve haklar"
+      "dealings": "Mal ve haklar",
+      "heart": "Kalp ve arınma",
+      "manners": "Ahlak ve adab"
     }
   },
   "lives": {

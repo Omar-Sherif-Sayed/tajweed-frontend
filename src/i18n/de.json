@@ -546,6 +546,7 @@
     "nFound": "Stellen: {{n}}",
     "biographies": "Biographien der Gelehrten",
     "sciences": "Bücher der Wissenschaften",
+    "explanations": "Hadith-Erläuterungen",
     "onWikisource": "Das Buch auf Wikisource",
     "wikisource": "Der Text stammt von Wikisource, Lizenz CC BY-SA 4.0, berichtigt nach den Scans der Ausgabe; die Figuren stammen von diesen Seiten.",
     "figure": "Eine Figur aus dem Buch",
@@ -745,14 +746,20 @@
       "trade": "Handel, Handwerk und Bodenschätze",
       "lands": "Länder und Städte",
       "human": "Die Erschaffung des Menschen",
-      "medicine": "Medizin und Krankheit"
+      "medicine": "Medizin und Krankheit",
+      "intention": "Aufrichtigkeit und Absicht",
+      "repentance": "Reue und Bitte um Vergebung",
+      "zuhd": "Genügsamkeit und das diesseitige Leben",
+      "character": "Der gute Charakter"
     },
     "group": {
       "creation": "Schöpfung und Universum",
       "hereafter": "Tod und Jenseits",
       "worship": "Gottesdienst",
       "history": "Die Prophetenbiografie und Geschichte",
-      "dealings": "Vermögen und Rechte"
+      "dealings": "Vermögen und Rechte",
+      "heart": "Das Herz und seine Läuterung",
+      "manners": "Charakter und Umgangsformen"
     }
   },
   "lives": {

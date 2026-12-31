@@ -546,6 +546,7 @@
     "nFound": "Wurare: {{n}}",
     "biographies": "Tarihin malamai",
     "sciences": "Littattafan ilimomi",
+    "explanations": "Sharhin hadisai",
     "onWikisource": "Littafin a Wikisource",
     "wikisource": "Rubutun daga Wikisource ne, da lasisin CC BY-SA 4.0, an gyara shi bisa ga hotunan shafukan bugun; zane-zanen ma daga waɗannan shafukan ne.",
     "figure": "Zane daga littafin",
@@ -745,14 +746,20 @@
       "trade": "Kasuwanci, sana’o’i da ma’adinai",
       "lands": "Ƙasashe da birane",
       "human": "Halittar ɗan Adam",
-      "medicine": "Magani da rashin lafiya"
+      "medicine": "Magani da rashin lafiya",
+      "intention": "Ikhlasi da niyya",
+      "repentance": "Tuba da neman gafara",
+      "zuhd": "Zuhudu da duniya",
+      "character": "Kyakkyawan ɗabi’a"
     },
     "group": {
       "creation": "Halitta da sararin duniya",
       "hereafter": "Mutuwa da Lahira",
       "worship": "Ibadu",
       "history": "Sira da tarihi",
-      "dealings": "Dukiya da haƙƙoƙi"
+      "dealings": "Dukiya da haƙƙoƙi",
+      "heart": "Zuciya da tsarkake ta",
+      "manners": "Ɗabi’u da ladubba"
     }
   },
   "lives": {

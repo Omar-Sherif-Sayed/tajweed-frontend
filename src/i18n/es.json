@@ -546,6 +546,7 @@
     "nFound": "Pasajes: {{n}}",
     "biographies": "Biografías de los sabios",
     "sciences": "Libros de las ciencias",
+    "explanations": "Explicaciones de los hadices",
     "onWikisource": "El libro en Wikisource",
     "wikisource": "El texto es de Wikisource, con licencia CC BY-SA 4.0, corregido según las páginas escaneadas de la edición; las figuras son de esas páginas.",
     "figure": "Una figura del libro",
@@ -745,14 +746,20 @@
       "trade": "Comercio, oficios y minerales",
       "lands": "Países y ciudades",
       "human": "La creación del ser humano",
-      "medicine": "La medicina y la enfermedad"
+      "medicine": "La medicina y la enfermedad",
+      "intention": "La sinceridad y la intención",
+      "repentance": "El arrepentimiento y la petición de perdón",
+      "zuhd": "El desapego y la vida mundanal",
+      "character": "El buen carácter"
     },
     "group": {
       "creation": "La creación y el universo",
       "hereafter": "La muerte y la otra vida",
       "worship": "Los actos de adoración",
       "history": "La biografía del Profeta y la historia",
-      "dealings": "Los bienes y los derechos"
+      "dealings": "Los bienes y los derechos",
+      "heart": "El corazón y su purificación",
+      "manners": "El carácter y los modales"
     }
   },
   "lives": {
