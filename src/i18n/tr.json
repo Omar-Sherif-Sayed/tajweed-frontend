@@ -769,6 +769,9 @@
       "sleep": "Uyku",
       "travel": "Yolculuk",
       "revelation": "Nüzul sebepleri ve Kur’an ilimleri",
+      "purification": "Temizlik ve abdest",
+      "friday": "Cuma ve iki bayram",
+      "night-prayer": "Gece namazı ve vitir",
       "fasting": "Oruç ve Ramazan"
     },
     "group": {

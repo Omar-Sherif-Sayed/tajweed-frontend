@@ -769,6 +769,9 @@
       "sleep": "Tidur",
       "travel": "Musafir",
       "revelation": "Asbabun nuzul dan ulum al-Quran",
+      "purification": "Bersuci dan wuduk",
+      "friday": "Jumaat dan dua hari raya",
+      "night-prayer": "Solat malam dan witir",
       "fasting": "Puasa dan Ramadan"
     },
     "group": {
