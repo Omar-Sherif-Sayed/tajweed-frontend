@@ -1,4 +1,4 @@
-import { DUA_SECTIONS, listOf, matchesChapter } from '@component/duas/dua-items';
+import { BOOK_SECTIONS, listOf, matchesChapter } from './book-items';
 import { DtoBook, BookCode } from '@shared/schema/response/book';
 import { PlacedBook } from '@shared/service/book-place.service';
 import { matchesSearch } from '@shared/utils/search-key';
@@ -107,7 +107,7 @@ export interface PlaceLink {
  * @returns the address: of the book's chapter at its text, or of a book of a hadith collection
  */
 export function placeLink(place: PlacedBook): PlaceLink {
-  const section = Object.hasOwn(DUA_SECTIONS, place.book) ? DUA_SECTIONS[place.book as BookCode] : null;
+  const section = Object.hasOwn(BOOK_SECTIONS, place.book) ? BOOK_SECTIONS[place.book as BookCode] : null;
   return section
     ? { path: [section.path, place.chapter], query: { list: listOf(place.book), at: place.item } }
     : { path: ['hadith', 'collections', place.book, place.chapter], query: {} };

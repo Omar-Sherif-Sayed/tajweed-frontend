@@ -1,4 +1,4 @@
-import { DtoAdhkarText } from '@shared/schema/response/adhkar';
+import { DtoBookText } from '@shared/schema/response/text';
 
 /** The books of duas, ruqyah, the Names of Allah, the adhkar, the virtues and the books of knowledge by their code in the backend's addresses. */
 export type BookCode =
@@ -121,7 +121,7 @@ export interface DtoBookItem {
   /** Its page in the printed edition, or `null` when its text names none. */
   readonly page: number | null;
   /** Its text with its footnotes and Quran passages. */
-  readonly body: DtoAdhkarText;
+  readonly body: DtoBookText;
   /** How many times it is said, or `null` when the book gives no single count. */
   readonly repeatCount: number | null;
   /** The book's own words for that count. */
@@ -139,7 +139,7 @@ export interface DtoBookChapter {
   /** Its first page, or `null`. */
   readonly page: number | null;
   /** Its own text when it is prose, or the footnote of its title, or `null`. */
-  readonly intro: DtoAdhkarText | null;
+  readonly intro: DtoBookText | null;
   /** Its duas, points, paragraphs and headings, in order. */
   readonly items: readonly DtoBookItem[];
   /** The chapter before, or `null`. */
@@ -148,4 +148,46 @@ export interface DtoBookChapter {
   readonly next: number | null;
   /** The book. */
   readonly source: DtoBookSource;
+}
+
+/** How many texts of a book answer a search (`DtoBookSearchCount`). */
+export interface DtoBookSearchCount {
+  /** The book: `HISN_ALMUSLIM`, or its code among the books of duas. */
+  readonly book: string;
+  /** Its title. */
+  readonly title: string;
+  /** Its author. */
+  readonly author: string;
+  /** The texts found in it, whatever book was chosen. */
+  readonly count: number;
+}
+
+/** A dhikr, a hadith or a paragraph found, whole (`DtoBookSearchHit`). */
+export interface DtoBookSearchHit {
+  /** The book, as in {@link DtoBookSearchCount}. */
+  readonly book: string;
+  /** Its chapter's place in the book. */
+  readonly chapter: number;
+  /** Its chapter's title. */
+  readonly chapterTitle: string;
+  /** The book's own number, or `null`. */
+  readonly number: number | null;
+  /** Its page in the printed edition, or `null`. */
+  readonly page: number | null;
+  /** Its text with its footnotes and Quran passages. */
+  readonly body: DtoBookText;
+}
+
+/** A page of what a search found in the books of adhkar (`DtoBookSearch`). */
+export interface DtoBookSearch {
+  /** The texts. */
+  readonly hits: readonly DtoBookSearchHit[];
+  /** The page, from 0. */
+  readonly page: number;
+  /** The page's size. */
+  readonly size: number;
+  /** How many were found in the book chosen, or in all. */
+  readonly total: number;
+  /** The books that hold any. */
+  readonly counts: readonly DtoBookSearchCount[];
 }

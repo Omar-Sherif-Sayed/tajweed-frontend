@@ -1,9 +1,9 @@
 import { DtoBook, DtoBookChapterSummary, DtoBookItem, DtoNameOfAllah, BookCode } from '@shared/schema/response/book';
-import { adhkarPlainText } from '@shared/utils/adhkar-text';
+import { bookPlainText } from '@shared/utils/book-text';
 import { matchesSearch } from '@shared/utils/search-key';
 
 /** Where a book is shown. */
-export interface DuaSection {
+export interface BookSection {
   /** Its path under the language. */
   readonly path: string;
   /** The text key of its title. */
@@ -11,7 +11,7 @@ export interface DuaSection {
 }
 
 /** Each book's section. */
-export const DUA_SECTIONS: Readonly<Record<BookCode, DuaSection>> = {
+export const BOOK_SECTIONS: Readonly<Record<BookCode, BookSection>> = {
   DUA_KITAB_SUNNAH: { path: 'duas', title: 'feature.f23' },
   RUQYAH_KITAB_SUNNAH: { path: 'ruqyah', title: 'feature.f38' },
   ASMA_SHARH: { path: 'names', title: 'feature.f39' },
@@ -156,7 +156,7 @@ export function noticeOf(code: string): string {
   if (WIKISOURCE.includes(code)) {
     return 'books.wikisource';
   }
-  return listOf(code) ? 'names.openiti' : 'dua.notice';
+  return listOf(code) ? 'names.openiti' : 'book.notice';
 }
 
 /** A book beside a section's first one, with its name in the address. */
@@ -256,7 +256,7 @@ export function matchesChapter(chapter: DtoBookChapterSummary, query: string): b
 }
 
 /** Which duas are shown (the author, 2026-11-20): all, those from the Quran, or those from the Sunnah. */
-export type DuaOrigin = 'all' | 'quran' | 'sunnah';
+export type ItemOrigin = 'all' | 'quran' | 'sunnah';
 
 /**
  * Where a dua comes from: the book's duas from the Quran are the ones written between ﴿ ﴾.
@@ -264,7 +264,7 @@ export type DuaOrigin = 'all' | 'quran' | 'sunnah';
  * @param item the dua
  * @returns its origin
  */
-export function originOf(item: DtoBookItem): Exclude<DuaOrigin, 'all'> {
+export function originOf(item: DtoBookItem): Exclude<ItemOrigin, 'all'> {
   return item.body.quran.length > 0 ? 'quran' : 'sunnah';
 }
 
@@ -290,7 +290,7 @@ export function isSaid(item: DtoBookItem): boolean {
  * @param query what the visitor typed
  * @returns the items, in order
  */
-export function shownItems(items: readonly DtoBookItem[], origin: DuaOrigin, query: string): readonly DtoBookItem[] {
+export function shownItems(items: readonly DtoBookItem[], origin: ItemOrigin, query: string): readonly DtoBookItem[] {
   if (origin === 'all' && !query.trim()) {
     return items;
   }
@@ -298,7 +298,7 @@ export function shownItems(items: readonly DtoBookItem[], origin: DuaOrigin, que
     (i) =>
       i.number !== null &&
       (origin === 'all' || originOf(i) === origin) &&
-      matchesSearch(adhkarPlainText(i.body) + ' ' + i.number, query),
+      matchesSearch(bookPlainText(i.body) + ' ' + i.number, query),
   );
 }
 

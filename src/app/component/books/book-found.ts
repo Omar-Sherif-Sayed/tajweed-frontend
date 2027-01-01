@@ -1,17 +1,16 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AdhkarTextComponent } from '@shared/component/business/adhkar-text/adhkar-text';
+import { BookTextComponent } from '@shared/component/business/book-text/book-text';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { ButtonComponent } from '@shared/component/general/button/button';
-import { DtoAdhkarSearchHit } from '@shared/schema/response/adhkar';
-import { BookCode } from '@shared/schema/response/book';
+import { BookCode, DtoBookSearchHit } from '@shared/schema/response/book';
 import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService, TextSection } from '@shared/service/text-display.service';
-import { adhkarPlainText } from '@shared/utils/adhkar-text';
+import { bookPlainText } from '@shared/utils/book-text';
 import { localNumber, mushafNumber } from '@shared/utils/quran-text';
 import { BookSearch } from './book-search';
-import { DUA_SECTIONS, HISN, listOf } from './dua-items';
+import { BOOK_SECTIONS, HISN, listOf } from './book-items';
 
 /**
  * The texts a search found in the books of a section, whole, each with its book, its chapter, its page and its tools:
@@ -20,7 +19,7 @@ import { DUA_SECTIONS, HISN, listOf } from './dua-items';
 @Component({
   host: { class: 'block' },
   selector: 'tj-book-found',
-  imports: [TranslatePipe, RouterLink, ButtonComponent, AdhkarTextComponent, TextToolbarComponent],
+  imports: [TranslatePipe, RouterLink, ButtonComponent, BookTextComponent, TextToolbarComponent],
   templateUrl: './book-found.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -49,8 +48,8 @@ export class BookFoundComponent {
    * @param h the text
    * @returns the path
    */
-  protected path(h: DtoAdhkarSearchHit): string {
-    return h.book === HISN ? 'adhkar' : DUA_SECTIONS[h.book as BookCode].path;
+  protected path(h: DtoBookSearchHit): string {
+    return h.book === HISN ? 'adhkar' : BOOK_SECTIONS[h.book as BookCode].path;
   }
 
   /**
@@ -59,7 +58,7 @@ export class BookFoundComponent {
    * @param h the text
    * @returns the address's query
    */
-  protected place(h: DtoAdhkarSearchHit): Record<string, string | number | null> {
+  protected place(h: DtoBookSearchHit): Record<string, string | number | null> {
     return h.book === HISN ? { d: h.number } : { list: listOf(h.book) };
   }
 
@@ -69,8 +68,8 @@ export class BookFoundComponent {
    * @param h the text
    * @returns plain text
    */
-  protected copyText(h: DtoAdhkarSearchHit): string {
-    return adhkarPlainText(h.body);
+  protected copyText(h: DtoBookSearchHit): string {
+    return bookPlainText(h.body);
   }
 
   /**
@@ -79,7 +78,7 @@ export class BookFoundComponent {
    * @param h the text
    * @returns the source lines
    */
-  protected copySource(h: DtoAdhkarSearchHit): string {
+  protected copySource(h: DtoBookSearchHit): string {
     const book = this.search().first()?.counts.find((c) => c.book === h.book);
     const page = h.page === null ? '' : ` · ص ${mushafNumber(h.page)}`;
     return [`«${book?.title}» — ${book?.author}${page}`, ...h.body.footnotes.map((f, i) => `(${mushafNumber(i + 1)}) ${f.text}`)].join('\n');
@@ -91,7 +90,7 @@ export class BookFoundComponent {
    * @param h the text
    * @returns the title and the author
    */
-  protected bookTitle(h: DtoAdhkarSearchHit): string {
+  protected bookTitle(h: DtoBookSearchHit): string {
     const book = this.search().first()?.counts.find((c) => c.book === h.book);
     return book ? `${book.title} — ${book.author}` : '';
   }

@@ -654,7 +654,7 @@
     "f21": "Hadis va siyrat kitoblarida har bir sahoba haqida kelganlari.\nIsmni [lives.search] maydoniga yozing yoki guruhni tanlang.\nBoblarni o‘qish uchun ismni bosing.",
     "f51": "Islom olimlari vafot etgan tartibida.\nOlimning ismini bosing: bu yerdagi tarjimai hol kitoblaridan hayotini o‘qing va kitoblarini ko‘ring, so‘ng o‘qish uchun kitobni bosing.\nTopish uchun qidiruv maydoniga olim ismining bir qismini yozing."
   },
-  "study": {
+  "meaning": {
     "noMeanings": "Ikkala kitobda ham bu oyatning biror soʻzi izohlanmagan."
   },
   "how": {
@@ -696,7 +696,7 @@
     "chartHadith": "Ilovada mavjud har bir kitobdagi hadislar",
     "chartEntries": "Kitob turiga koʻra lugʻat maqolalari"
   },
-  "dua": {
+  "book": {
     "book": "Bosma kitob",
     "onShamela": "Kitob «al-Maktaba ash-Shomila»da",
     "search": "Shu bobdan qidirish",

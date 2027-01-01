@@ -8,8 +8,8 @@ import { DtoBook, BookCode } from '@shared/schema/response/book';
 import { BookService } from '@shared/service/integration/book/book.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
-import { BookSourceComponent } from './book-source';
-import { booksBeside, DUA_SECTIONS, listedBook, NAME_BOOKS, shownNames } from './dua-items';
+import { BookSourceComponent } from '@component/books/book-source';
+import { booksBeside, BOOK_SECTIONS, listedBook, NAME_BOOKS, shownNames } from '@component/books/book-items';
 import { NameListsComponent } from './name-lists';
 
 /** al-Qahtani's book, the section's first one. */
@@ -66,21 +66,21 @@ export class NamesBooksComponent {
   private readonly router = inject(Router);
 
   /** The books. */
-  private readonly duas = inject(BookService);
+  private readonly bookService = inject(BookService);
 
   /** The interface language. */
   private readonly settings = inject(SettingsService);
 
   /** The section: its path and its title. */
-  protected readonly section = DUA_SECTIONS[OWN];
+  protected readonly section = BOOK_SECTIONS[OWN];
 
   /** What the visitor typed. */
   protected readonly query = signal('');
 
   /** The books with their chapters. */
   protected readonly books = injectQuery(() => ({
-    queryKey: ['dua-books', 'NAMES'],
-    queryFn: () => this.duas.getBooks('NAMES'),
+    queryKey: ['books', 'NAMES'],
+    queryFn: () => this.bookService.getBooks('NAMES'),
     staleTime: 24 * 60 * 60 * 1000,
   }));
 

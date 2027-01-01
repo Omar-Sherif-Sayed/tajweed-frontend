@@ -20,8 +20,8 @@
         type="search"
         icon="search"
         class="block max-w-xl"
-        [label]="'dua.search' | translate"
-        [placeholder]="'dua.search' | translate"
+        [label]="'book.search' | translate"
+        [placeholder]="'book.search' | translate"
         [value]="query()"
         (valueChange)="query.set($event)"
       />
@@ -31,7 +31,7 @@
 
   @if (c.intro; as intro) {
     <section class="mt-4 border-t border-border pt-4">
-      <div [style.zoom]="display.scale()"><tj-adhkar-text [body]="intro" [tashkeel]="shown()" /></div>
+      <div [style.zoom]="display.scale()"><tj-book-text [body]="intro" [tashkeel]="shown()" /></div>
     </section>
   }
 
@@ -46,7 +46,7 @@
     @for (i of items(); track i.position) {
       @if (i.heading) {
         <li [attr.data-item]="i.position"><h2 class="design-section" lang="ar" dir="rtl">
-          <tj-adhkar-text [body]="i.body" [tashkeel]="shown()" size="base" />
+          <tj-book-text [body]="i.body" [tashkeel]="shown()" size="base" />
         </h2></li>
       } @else if (!said(i)) {
         <li class="flex gap-3" [class]="meant(i) ? 'border-s-2 border-dot ps-4' : ''" [attr.data-item]="i.position" [attr.data-meant]="meant(i) || null" dir="rtl">
@@ -54,7 +54,7 @@
             <span class="design-number shrink-0">{{ num(i.number) }}</span>
           }
           <div class="min-w-0 flex-1">
-            <div [style.zoom]="display.scale()"><tj-adhkar-text [body]="i.body" [tashkeel]="shown()" /></div>
+            <div [style.zoom]="display.scale()"><tj-book-text [body]="i.body" [tashkeel]="shown()" /></div>
             @if ((explains() || path() === 'adhkar') && i.body.quran.length > 0) {
               <div class="mt-3 flex flex-wrap gap-2 print:hidden">
                 @for (q of i.body.quran; track q.occurrence) {
@@ -74,11 +74,11 @@
               <span class="design-number">{{ num(i.number) }}</span>
             }
             @if (i.page !== null) {
-              <span class="text-sm text-muted">{{ 'dua.page' | translate: { n: num(i.page) } }}</span>
+              <span class="text-sm text-muted">{{ 'book.page' | translate: { n: num(i.page) } }}</span>
             }
             <tj-text-toolbar class="ms-auto" [section]="section()" tools="card" [text]="copyText(i)" [source]="copySource(c, i)" />
           </div>
-          <div [style.zoom]="display.scale()"><tj-adhkar-text [body]="i.body" [tashkeel]="shown()" /></div>
+          <div [style.zoom]="display.scale()"><tj-book-text [body]="i.body" [tashkeel]="shown()" /></div>
           @if (i.body.quran.length > 0 || i.repeatCount !== null) {
             <div class="mt-4 flex flex-wrap items-center gap-2 print:hidden">
               @for (q of i.body.quran; track q.occurrence) {

@@ -87,7 +87,7 @@ export class SearchPlacesComponent {
   private readonly hadith = inject(HadithService);
 
   /** The books. */
-  private readonly duas = inject(BookService);
+  private readonly bookService = inject(BookService);
 
   /** The dictionary. */
   private readonly dictionary = inject(DictionaryService);
@@ -120,7 +120,7 @@ export class SearchPlacesComponent {
   private readonly hadiths = this.total('hadith', () => this.hadith.searchCollections(this.query(), null, null));
 
   /** How many texts of the other books answer. */
-  private readonly texts = this.total('books', () => this.duas.search(null, this.query(), null));
+  private readonly texts = this.total('books', () => this.bookService.search(null, this.query(), null));
 
   /** How many entries of the dictionary answer. */
   private readonly entries = this.total('dictionary', () => this.dictionary.search(this.query(), [], 0));

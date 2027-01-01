@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input, li
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
-import { BookMapsComponent, MappedChapter } from '@component/duas/book-maps';
-import { listOf } from '@component/duas/dua-items';
+import { BookMapsComponent, MappedChapter } from '@component/books/book-maps';
+import { listOf } from '@component/books/book-items';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { DtoTopicScholarPlace, DtoTopicSummary } from '@shared/schema/response/topic';
 import { TopicService } from '@shared/service/integration/topic/topic.service';

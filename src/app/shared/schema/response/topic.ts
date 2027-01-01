@@ -1,4 +1,4 @@
-import { DtoAdhkarAyah } from './adhkar';
+import { DtoPassageAyah } from './text';
 import { DtoCredit } from './credit';
 import { BookCode } from './book';
 import { DtoCollectionHadith, DtoHadithPlace } from './hadith';
@@ -14,7 +14,7 @@ export interface DtoTopicPassage {
   /** The last ayah. */
   readonly ayahTo: number;
   /** The ayahs, without the basmala that opens a surah. */
-  readonly ayahs: readonly DtoAdhkarAyah[];
+  readonly ayahs: readonly DtoPassageAyah[];
   /** The texts of «التفسير الميسر» on them, as stored (HTML); empty when they were not asked for. */
   readonly tafsir: readonly string[];
 }

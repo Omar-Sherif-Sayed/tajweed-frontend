@@ -52,13 +52,13 @@ function card(hadith: DtoCollectionHadith): HTMLElement {
 describe('HadithCardComponent', () => {
   it('shows the text of a book of its own edition as printed, its Quran from the mushaf, and links to its book', () => {
     const el = card(OWN);
-    const text = el.querySelector('tj-adhkar-text')!.textContent!;
+    const text = el.querySelector('tj-book-text')!.textContent!;
     expect(text).toContain('TEST <b>one</b>');
     expect(text).toContain('tanzil words');
     expect(text).not.toContain('book letters');
-    expect(el.textContent).toContain('dua.page');
+    expect(el.textContent).toContain('book.page');
     expect(el.textContent).not.toContain('hadith.number');
-    expect(el.textContent).toContain('dua.onShamela');
+    expect(el.textContent).toContain('book.onShamela');
   });
 
   it('shows a hadith of sunnah.com as its HTML, with its grade and its page there', () => {
@@ -68,10 +68,10 @@ describe('HadithCardComponent', () => {
       sourceUrl: 'https://sunnah.com/test',
       texts: [{ language: 'ar', chapterNumber: null, chapterTitle: null, body: '<p>TEST</p>', grades: [{ gradedBy: 'X', grade: 'TEST GRADE' }], urn: 1 }],
     });
-    expect(el.querySelector('tj-adhkar-text')).toBeNull();
+    expect(el.querySelector('tj-book-text')).toBeNull();
     expect(el.querySelector('article p')!.textContent).toBe('TEST');
     expect(el.textContent).toContain('TEST GRADE');
     expect(el.textContent).toContain('hadith.onSunnahCom');
-    expect(el.textContent).not.toContain('dua.page');
+    expect(el.textContent).not.toContain('book.page');
   });
 });

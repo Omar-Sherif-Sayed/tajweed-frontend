@@ -10,7 +10,7 @@ import { PlayerService } from '@shared/service/audio/player.service';
 import { RecitationChoice } from '@shared/service/audio/recitation-choice';
 import { DictionaryService } from '@shared/service/integration/dictionary/dictionary.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
-import { StudyContentService } from '@shared/service/integration/study/study-content.service';
+import { MeaningService } from '@shared/service/integration/meaning/meaning.service';
 import { tafsirAuthor } from '@shared/constants/tafsir-authors';
 import { TafsirService } from '@shared/service/integration/tafsir/tafsir.service';
 import { MARKER_COLOURS, ReadingService } from '@shared/service/reading.service';
@@ -93,7 +93,7 @@ export class AyahActionsComponent {
   private readonly dictionary = inject(DictionaryService);
 
   /** The meanings of the words. */
-  private readonly studyContent = inject(StudyContentService);
+  private readonly meaningService = inject(MeaningService);
 
   /** The marker colours. */
   protected readonly colours = MARKER_COLOURS;
@@ -178,7 +178,7 @@ export class AyahActionsComponent {
   /** The meanings of its difficult words, loaded with them. */
   protected readonly meanings = injectQuery(() => ({
     queryKey: ['ayah-meanings', this.ayah().surahNumber, this.ayah().number],
-    queryFn: () => this.studyContent.getAyahMeanings(this.ayah().surahNumber, this.ayah().number),
+    queryFn: () => this.meaningService.getAyahMeanings(this.ayah().surahNumber, this.ayah().number),
     enabled: this.showWords(),
   }));
 

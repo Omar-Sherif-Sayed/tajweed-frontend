@@ -1,10 +1,10 @@
 import { inject, Injectable } from '@angular/core';
-import { DtoAyahMeanings } from '@shared/schema/response/study';
-import { ApiClient } from '../api';
+import { DtoAyahMeanings } from '@shared/schema/response/meaning';
+import { ApiClient } from '@shared/service/integration/api';
 
-/** The backend's `study` area (F34): what helps to understand an ayah, from named books. */
+/** The backend's `meaning` area (F34): the meanings of an ayah's words, from named books. */
 @Injectable({ providedIn: 'root' })
-export class StudyContentService {
+export class MeaningService {
   /** The backend. */
   private readonly api = inject(ApiClient);
 

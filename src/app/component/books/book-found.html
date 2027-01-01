@@ -16,7 +16,7 @@
                   <span class="design-number">{{ num(h.number) }}</span>
                 }
                 @if (h.page !== null) {
-                  <span class="text-sm text-muted">{{ 'dua.page' | translate: { n: num(h.page) } }}</span>
+                  <span class="text-sm text-muted">{{ 'book.page' | translate: { n: num(h.page) } }}</span>
                 }
                 <tj-text-toolbar class="ms-auto" [section]="section()" tools="card" [text]="copyText(h)" [source]="copySource(h)" />
               </div>
@@ -26,7 +26,7 @@
                   <span class="design-meta block">{{ bookTitle(h) }}</span>
                 }
               </p>
-              <div [style.zoom]="display.scale()"><tj-adhkar-text [body]="h.body" size="base" [tashkeel]="display.shown(section())" [query]="search().searched()" /></div>
+              <div [style.zoom]="display.scale()"><tj-book-text [body]="h.body" size="base" [tashkeel]="display.shown(section())" [query]="search().searched()" /></div>
             </li>
           }
         }

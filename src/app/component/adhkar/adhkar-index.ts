@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit } f
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
-import { BookChaptersComponent } from '@component/duas/book-chapters';
-import { BookFoundComponent } from '@component/duas/book-found';
-import { BookOption, BookOptionsComponent } from '@component/duas/book-options';
-import { injectBookSearch } from '@component/duas/book-search';
-import { BookSourceComponent } from '@component/duas/book-source';
-import { ADHKAR_BOOKS, booksBeside, HISN } from '@component/duas/dua-items';
+import { BookChaptersComponent } from '@component/books/book-chapters';
+import { BookFoundComponent } from '@component/books/book-found';
+import { BookOption, BookOptionsComponent } from '@component/books/book-options';
+import { injectBookSearch } from '@component/books/book-search';
+import { BookSourceComponent } from '@component/books/book-source';
+import { ADHKAR_BOOKS, booksBeside, HISN } from '@component/books/book-items';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 import { AdhkarService } from '@shared/service/integration/adhkar/adhkar.service';
 import { BookService } from '@shared/service/integration/book/book.service';
@@ -40,7 +40,7 @@ export class AdhkarIndexComponent implements OnInit {
   private readonly router = inject(Router);
 
   /** The other books. */
-  private readonly duas = inject(BookService);
+  private readonly bookService = inject(BookService);
 
   /** The adhkar. */
   private readonly adhkar = inject(AdhkarService);
@@ -65,8 +65,8 @@ export class AdhkarIndexComponent implements OnInit {
 
   /** The books of adhkar. */
   private readonly allBooks = injectQuery(() => ({
-    queryKey: ['dua-books', 'ADHKAR'],
-    queryFn: () => this.duas.getBooks('ADHKAR'),
+    queryKey: ['books', 'ADHKAR'],
+    queryFn: () => this.bookService.getBooks('ADHKAR'),
     staleTime: 24 * 60 * 60 * 1000,
   }));
 

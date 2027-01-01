@@ -654,7 +654,7 @@
     "f21": "Yaliyokuja kuhusu kila Sahaba katika vitabu vya hadithi na Sira.\nAndika jina katika [lives.search] au chagua kundi.\nBonyeza jina kusoma milango.",
     "f51": "Wanazuoni wa Uislamu kwa mpangilio wa kufariki kwao.\nBonyeza jina la mwanazuoni usome maisha yake katika vitabu vya wasifu vilivyopo hapa na uone vitabu vyake, kisha bonyeza kitabu ukisome.\nAndika sehemu ya jina la mwanazuoni katika kisanduku cha kutafutia umpate."
   },
-  "study": {
+  "meaning": {
     "noMeanings": "Hakuna kati ya vitabu viwili kinachoeleza neno la aya hii."
   },
   "how": {
@@ -696,7 +696,7 @@
     "chartHadith": "Hadithi za kila kitabu zilizomo kwenye programu",
     "chartEntries": "Maingizo ya kamusi kwa aina ya kitabu"
   },
-  "dua": {
+  "book": {
     "book": "Kitabu kilichochapishwa",
     "onShamela": "Kitabu katika al-Maktaba al-Shamela",
     "search": "Tafuta katika mlango huu",

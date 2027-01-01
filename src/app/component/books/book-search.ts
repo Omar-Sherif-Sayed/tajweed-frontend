@@ -1,8 +1,7 @@
 import { computed, effect, inject, Signal, signal, WritableSignal } from '@angular/core';
 import { Router } from '@angular/router';
 import { CreateInfiniteQueryResult, InfiniteData, injectInfiniteQuery } from '@tanstack/angular-query-experimental';
-import { DtoAdhkarSearch } from '@shared/schema/response/adhkar';
-import { BookKind } from '@shared/schema/response/book';
+import { BookKind, DtoBookSearch } from '@shared/schema/response/book';
 import { BookService } from '@shared/service/integration/book/book.service';
 
 /** How long typing must rest before the texts are searched, in milliseconds. */
@@ -15,9 +14,9 @@ export interface BookSearch {
   /** What is searched in the texts: what was typed when the typing rested. */
   readonly searched: Signal<string>;
   /** The texts found, page after page. */
-  readonly found: CreateInfiniteQueryResult<InfiniteData<DtoAdhkarSearch>>;
+  readonly found: CreateInfiniteQueryResult<InfiniteData<DtoBookSearch>>;
   /** The first page of the texts found, or `null`. */
-  readonly first: Signal<DtoAdhkarSearch | null>;
+  readonly first: Signal<DtoBookSearch | null>;
   /**
    * How many texts of a book answer the search.
    *
@@ -43,14 +42,14 @@ export interface BookSearch {
  */
 export function injectBookSearch(kind: () => BookKind | null, book: () => string | null): BookSearch {
   const router = inject(Router);
-  const duas = inject(BookService);
+  const bookService = inject(BookService);
   const query = signal('');
   const searched = signal('');
   const found = injectInfiniteQuery(() => ({
     queryKey: ['book-search', kind(), searched(), book()],
-    queryFn: ({ pageParam }) => duas.search(kind(), searched(), book(), pageParam),
+    queryFn: ({ pageParam }) => bookService.search(kind(), searched(), book(), pageParam),
     initialPageParam: 0,
-    getNextPageParam: (last: DtoAdhkarSearch) => ((last.page + 1) * last.size < last.total ? last.page + 1 : undefined),
+    getNextPageParam: (last: DtoBookSearch) => ((last.page + 1) * last.size < last.total ? last.page + 1 : undefined),
     staleTime: 60 * 60 * 1000,
     enabled: searched().length > 0,
   }));

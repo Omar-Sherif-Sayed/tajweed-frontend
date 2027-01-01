@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input, PL
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
-import { AdhkarTextComponent } from '@shared/component/business/adhkar-text/adhkar-text';
+import { BookTextComponent } from '@shared/component/business/book-text/book-text';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
 import { DtoAdhkarChapter, DtoDhikr } from '@shared/schema/response/adhkar';
@@ -11,7 +11,7 @@ import { AdhkarService } from '@shared/service/integration/adhkar/adhkar.service
 import { describePage } from '@shared/service/page-head.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService } from '@shared/service/text-display.service';
-import { adhkarPlainText } from '@shared/utils/adhkar-text';
+import { bookPlainText } from '@shared/utils/book-text';
 import { localNumber, mushafNumber } from '@shared/utils/quran-text';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
@@ -29,7 +29,7 @@ const NEXT_DELAY = 450;
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-adhkar-chapter',
-  imports: [TranslatePipe, RouterLink, AdhkarTextComponent, TextToolbarComponent, TashkeelPipe, ButtonComponent, ChoiceComponent],
+  imports: [TranslatePipe, RouterLink, BookTextComponent, TextToolbarComponent, TashkeelPipe, ButtonComponent, ChoiceComponent],
   templateUrl: './adhkar-chapter.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -141,7 +141,7 @@ export class AdhkarChapterComponent {
    * @returns plain text
    */
   protected copyText(x: DtoDhikr): string {
-    return adhkarPlainText(x.body) + (x.repeatText ? `\n«${x.repeatText}»` : '');
+    return bookPlainText(x.body) + (x.repeatText ? `\n«${x.repeatText}»` : '');
   }
 
   /**

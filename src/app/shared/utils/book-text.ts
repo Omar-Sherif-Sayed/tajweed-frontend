@@ -1,8 +1,8 @@
-import { DtoAdhkarQuran, DtoAdhkarText } from '@shared/schema/response/adhkar';
+import { DtoQuranPassage, DtoBookText } from '@shared/schema/response/text';
 import { displayText } from './tashkeel';
 
 /** Words of the book, as printed. */
-export interface AdhkarWords {
+export interface BookWords {
   /** The piece's kind. */
   readonly kind: 'text';
   /** The words. */
@@ -10,7 +10,7 @@ export interface AdhkarWords {
 }
 
 /** A footnote mark. */
-export interface AdhkarMark {
+export interface BookMark {
   /** The piece's kind. */
   readonly kind: 'mark';
   /** The footnote's place in the text's list, from 1. */
@@ -18,21 +18,21 @@ export interface AdhkarMark {
 }
 
 /** A Quran passage, shown from the Tanzil text in place of the book's letters (AGENTS.md §6.1). */
-export interface AdhkarPassage {
+export interface BookPassage {
   /** The piece's kind. */
   readonly kind: 'quran';
   /** The passage. */
-  readonly passage: DtoAdhkarQuran;
+  readonly passage: DtoQuranPassage;
 }
 
 /** A passage of a book of science or geography that is not shown: the visitor reads why, in their language. */
-export interface AdhkarHidden {
+export interface BookHidden {
   /** The piece's kind. */
   readonly kind: 'hidden';
 }
 
 /** A piece of a text of «حصن المسلم», in reading order. */
-export type AdhkarSegment = AdhkarWords | AdhkarMark | AdhkarPassage | AdhkarHidden;
+export type BookSegment = BookWords | BookMark | BookPassage | BookHidden;
 
 /** What stands in a text in place of a passage that is not shown (the author's words, 2026-12-30). */
 export const HIDDEN_PASSAGE = '[غير ظاهر لتعارضه مع سياسات الموقع]';
@@ -48,8 +48,8 @@ const TOKEN = /⟦(\d+:\d+)⟧|﴿[^﴾]*﴾|\[غير ظاهر لتعارضه م
  * @param body - the text with its footnotes and passages
  * @returns the pieces, in order
  */
-export function adhkarSegments(body: DtoAdhkarText): AdhkarSegment[] {
-  const out: AdhkarSegment[] = [];
+export function bookSegments(body: DtoBookText): BookSegment[] {
+  const out: BookSegment[] = [];
   let last = 0;
   let occurrence = 0;
   for (const m of body.text.matchAll(TOKEN)) {
@@ -84,7 +84,7 @@ export function adhkarSegments(body: DtoAdhkarText): AdhkarSegment[] {
  * @param body - the text
  * @returns whether hiding the tashkeel changes anything
  */
-export function hasTashkeel(body: DtoAdhkarText): boolean {
+export function hasTashkeel(body: DtoBookText): boolean {
   return [body.text, ...body.footnotes.map((f) => f.text)].some((t) => displayText(t, false) !== t);
 }
 
@@ -94,8 +94,8 @@ export function hasTashkeel(body: DtoAdhkarText): boolean {
  * @param body - the text
  * @returns plain text
  */
-export function adhkarPlainText(body: DtoAdhkarText): string {
-  return adhkarSegments(body)
+export function bookPlainText(body: DtoBookText): string {
+  return bookSegments(body)
     .map((s) =>
       s.kind === 'text'
         ? s.text

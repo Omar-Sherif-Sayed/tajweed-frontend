@@ -11,11 +11,11 @@
 
 ## Read first
 
-This repository is one of five. The product's scope, the binding rules (correct data only, no advertisements, no
+This repository is one of six. The product's scope, the binding rules (correct data only, no advertisements, no
 login, 22 languages), the decisions and the task list live in the **parent `AGENTS.md`** of the documentation
 repository:
 
-- in the working folder: `../tajweed-docs/AGENTS.md` (the five repositories sit side by side in the working folder);
+- in the working folder: `../tajweed-docs/AGENTS.md` (the six repositories sit side by side in the working folder);
 - on GitHub: <https://github.com/tajweedforall/tajweed-docs/blob/main/AGENTS.md>.
 
 Read its §0 (state and next task), §1 (working agreement), §6 (data integrity), §8.9 (languages) and §10 (web
@@ -95,13 +95,13 @@ src/
                                ripple), toggle-group (button toggles), switch (slide toggle), text-field (form field and
                                input / textarea), file-button — Material; select (searchable list, opening upwards where the room is short); sheet (a window over the page); icon and logo-mark
                                (design 3's SVGs, GENERATED icons.ts, logo.ts); wrappers.spec.ts
-      component/business/      language-picker (the searchable list of 22), player-bar (the one player, on every page),
+      component/business/      book-text (a text of any book, as printed), load-error, language-picker (the searchable list of 22), player-bar (the one player, on every page),
                                place-form (the place for prayer times and the Qibla)
       layout/main-layout       brand, four links, Hijri clock, search, theme, settings and player bar
       routing/                 language.ts: languageMatch (the URL's language), the resolvers · number-match.ts: a surah, a page
       service/                 settings.service (language, appearance, cookie), preferences (the cookie),
                                translate-loader (the JSON files, bundled per language), integration/<area>/ (the API:
-                               quran, reciter, tafsir, hadith, appinfo), local-store (the browser's storage),
+                               one per module of the backend, of the same name), local-store (the browser's storage),
                                reading.service (position, text size, markers), hijri.service (Umm al-Qura + adjustment),
                                audio/ (player.service — resilient playback; playback-plan — its pure rules; the chosen
                                recitation), prayer/ (prayer-calc — the Adhan library on the shared method data;
@@ -142,7 +142,7 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   page with a question in its address (`?q=`) is drawn for each, except `?list=`. One with a failed answer, or one the backend marks
   `no-store`, is not kept (`PageReport`). The header `Age` says how old a page is; add `?now` to an address to see it drawn anew.
 - **A page asks for what it shows, no more** (2027-01-01): what it asks is carried inside it. A section asks for its own books (`BookService.getBooks('DUA')`); only the library asks for
-  all of them. ⚠ A book added to a section's list in `dua-items.ts` must have that section's `kind` in the backend, or the section will not show it.
+  all of them. ⚠ A book added to a section's list in `book-items.ts` must have that section's `kind` in the backend, or the section will not show it.
 - **A page says when an answer did not come** (2027-01-01): one that is empty without it shows `about.unreachable` in its place; one that stays useful without it puts
   `<tj-load-error [requests]="[surahs, juzs]" />` where the part is missing: the message with «try again», only while an answer is missing.
 - **A number format is made once**: `numberFormat` of `digits.ts`, never `toLocaleString` or `new Intl.NumberFormat` for the numbers of a list.
@@ -228,12 +228,12 @@ public/paintings/              GENERATED watercolours, three widths per theme an
 - **An explanation under every hadith** (F13, 2026-12-31): a hadith whose `explained` is not null has `tj-hadith-explanations` in its card, wherever the card is drawn: a closed button «الشرح», which asks the
   backend only when opened; each book apart, HadeethEnc's short one first, a long one with its first lines and `topics.readAll`. The two commentaries stand in the library too (`COMMENTARY_SHELF`), each opening its collection.
 - **The books of hadith of their own editions** (F13, 2026-12-27): Malik's Muwatta and al-Darimi are collections like the others, whose `edition` is not null. `tj-hadith-card` draws their plain
-  text with `tj-adhkar-text` (`texts[].quran` given), sunnah.com's HTML as before; `tj-hadith-source` closes a book's pages with its edition and the licence line `names.openiti`, which the list and the
+  text with `tj-book-text` (`texts[].quran` given), sunnah.com's HTML as before; `tj-hadith-source` closes a book's pages with its edition and the licence line `names.openiti`, which the list and the
   search results also show when such a book is there. The introduction's address is `0`; a hadith may have no number; no grade is given, and the page says nothing in its place.
 - **The reciter of the memorisation** (F30, 2026-12-26): `RecitationChoice.hifzId`, apart from the one chosen for listening and following it until chosen; only
   whole recitations in Hafs that can play from an ayah to an ayah.
-- **The Names in several books** (F39, `/names?list=tirmidhi|ibnmajah|all`; 2026-12-26): `component/duas/name-lists`, from the hadith itself, not numbered, with the hadith and its grades below.
-  Since 2026-12-27 also `?list=zajjaj|khattabi` (`NAME_BOOKS` in `dua-items.ts`): books that explain the Names, each in its own order and numbers; `/names/:chapter` and its links keep `list`. Only the
+- **The Names in several books** (F39, `/names?list=tirmidhi|ibnmajah|all`; 2026-12-26): `component/names/name-lists`, from the hadith itself, not numbered, with the hadith and its grades below.
+  Since 2026-12-27 also `?list=zajjaj|khattabi` (`NAME_BOOKS` in `book-items.ts`): books that explain the Names, each in its own order and numbers; `/names/:chapter` and its links keep `list`. Only the
   books the backend has are offered. Their pages show the licence line `names.openiti` (required by CC BY-NC-SA), and a page number only where the text has one.
 - **The index's search** writes `?q=` 300 ms after the typing rests: never while a page is being opened, and Enter writes it first — otherwise it cancelled the page (2026-12-27).
 - **One search of the whole application** (F16, `/search?q=`, 2026-12-31): the header's link opens it. `search/search-places.ts` finds names (sections, subjects, Lives, reciters) and how many texts answer in the hadiths, the books and the dictionary, each
@@ -254,26 +254,26 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   its takhrij (the footnotes), the book's words for its count, its page on the author's site, its link on sunnah.com and,
   in an interface other than Arabic, sunnah.com's English when synced. The counter is a round button at the bottom
   start: it counts down the dhikr's count with a short vibration and opens the next dhikr by itself. A text from the API
-  is drawn only by `tj-adhkar-text` (`shared/component/business/adhkar-text`), through `adhkarSegments`
-  (`shared/utils/adhkar-text.ts`): a mark `⟦page:marker⟧` becomes its footnote's number, the n-th ﴿ ﴾ the n-th Quran
+  is drawn only by `tj-book-text` (`shared/component/business/book-text`), through `bookSegments`
+  (`shared/utils/book-text.ts`): a mark `⟦page:marker⟧` becomes its footnote's number, the n-th ﴿ ﴾ the n-th Quran
   passage — **the ayahs from Tanzil in the Quran font, never the book's letters**. The virtues page (F29) adds a section
   «من «حصن المسلم»» — the book's 52 virtues, each linked to its dhikr. Both sources (the Sheikh's site and sunnah.com)
   are named on every adhkar page and on the Sources page.
-- **The adhkar in more books** (F12, `/adhkar?list=nawawi|kalim|yawm|sunni|all`, `/adhkar/:chapter?list=nawawi|kalim|yawm|sunni`; 2026-12-28): al-Nawawi's «الأذكار», Ibn Taymiyyah's «الكلم الطيب» and al-Nasa'i's «عمل اليوم والليلة» (`yawm`: `nasai` is his book of virtues, and a name in the address stands for one book) and Ibn al-Sunni's of the same title (`sunni`: the author stands beside the title everywhere) and «الوابل الصيب» (`wabil`, Ibn al-Qayyim, unnumbered prose including the opening treatise), `ADHKAR_BOOKS` in `duas/dua-items.ts`. Its chapters
+- **The adhkar in more books** (F12, `/adhkar?list=nawawi|kalim|yawm|sunni|all`, `/adhkar/:chapter?list=nawawi|kalim|yawm|sunni`; 2026-12-28): al-Nawawi's «الأذكار», Ibn Taymiyyah's «الكلم الطيب» and al-Nasa'i's «عمل اليوم والليلة» (`yawm`: `nasai` is his book of virtues, and a name in the address stands for one book) and Ibn al-Sunni's of the same title (`sunni`: the author stands beside the title everywhere) and «الوابل الصيب» (`wabil`, Ibn al-Qayyim, unnumbered prose including the opening treatise), `ADHKAR_BOOKS` in `books/book-items.ts`. Its chapters
   stand under their parts (`chapterParts`, a `<details>` each, open while something is typed), with their page and no number: ours would not be the print's. Its pages are
-  `dua-chapter`'s: the route is chosen by `canMatch` on `list`; without it the chapter is of «حصن المسلم». What is typed filters the chapters, and 300 ms later searches the texts (`?q=`)
+  `book-chapter`'s: the route is chosen by `canMatch` on `list`; without it the chapter is of «حصن المسلم». What is typed filters the chapters, and 300 ms later searches the texts (`?q=`)
   in the book chosen or in all, with each book's number of results on its button. A book the backend does not have is not offered.
 - **A book without tashkeel** has no tashkeel switch (`hasTashkeel`, the toolbar's `vocalised`): every book from OpenITI so far.
 - **The ruqyah and the virtues in more books** (F38 `/ruqyah?list=tibb|all`, F29 `/virtues?list=hadeethenc|ibnkathir|nasai|tibyan|hisn`; 2026-12-27, al-Nawawi's «التبيان في آداب حملة القرآن» 2026-12-29): «الطب النبوي» of Ibn al-Qayyim (`RUQYAH_BOOKS`) stands
   on the ruqyah's page; Ibn Kathir's «فضائل القرآن» and al-Nasa'i's book of the same title and al-Nawawi's «التبيان» (`VIRTUE_BOOKS`) stand on the virtues page, whole, and open at `/virtues/:chapter`: name the author wherever the title is shown. «Only authentic» is said of HadeethEnc's part alone. Shared
-  with the adhkar, in `component/duas/`: `injectBookSearch` (`/v1/books/search`, `?q=`), `tj-book-options`, `tj-book-chapters`, `tj-book-found`, `tj-book-source`. A new book beside a section's first one
-  is one line in `dua-items.ts`, its section there and its code in `BookCode`. No line of ours beside a book's words. A search field stays **outside** the `@if` that waits for data: inside it, what is typed before the application starts is lost.
+  with the adhkar, in `component/books/`: `injectBookSearch` (`/v1/books/search`, `?q=`), `tj-book-options`, `tj-book-chapters`, `tj-book-found`, `tj-book-source`. A new book beside a section's first one
+  is one line in `book-items.ts`, its section there and its code in `BookCode`. No line of ours beside a book's words. A search field stays **outside** the `@if` that waits for data: inside it, what is typed before the application starts is lost.
 - **The duas and the ruqyah** (F23 `/duas?list=bayhaqi|tabarani|all`, F38 `/ruqyah`, each with `/:chapter`; 2026-12-26, al-Bayhaqi's «الدعوات الكبير» 2026-12-27, al-Tabarani's «الدعاء» 2026-12-29): one pair of pages, `component/duas/dua-books`
-  and `dua-chapter`, for both; the route's `data.book` says al-Qahtani's book, the section's first. Every text of «الدعوات الكبير», al-Tabarani's «الدعاء», «الكلم الطيب» and al-Nasa'i's two books and Ibn al-Sunni's has its card. Words that are said (`isSaid` in `dua-items.ts`: they open with « or ﴿, or have a count) get a card with copy, share, print and,
+  and `book-chapter`, for both; the route's `data.book` says al-Qahtani's book, the section's first. Every text of «الدعوات الكبير», al-Tabarani's «الدعاء», «الكلم الطيب» and al-Nasa'i's two books and Ibn al-Sunni's has its card. Words that are said (`isSaid` in `book-items.ts`: they open with « or ﴿, or have a count) get a card with copy, share, print and,
   for an ayah, a button that plays it in the visitor's recitation and a link to the reader; points and paragraphs are plain text. The chapter of the duas has the filter
-  «من القرآن / من السنة» (`?from=quran`) and a search. The texts are drawn by `tj-adhkar-text`, and only as printed.
-- **The Names of Allah** (F39 `/names`, `/names/:chapter`; 2026-12-26): `component/duas/names-books` and `dua-chapter`, with «شرح أسماء الله الحسنى في ضوء الكتاب والسنة» (`DUA_SECTIONS` in
-  `dua-items.ts` gives each book its path and title). The 99 Names in the book's numbers with a search; a Name opens its entry; under them the rest of the book. An
+  «من القرآن / من السنة» (`?from=quran`) and a search. The texts are drawn by `tj-book-text`, and only as printed.
+- **The Names of Allah** (F39 `/names`, `/names/:chapter`; 2026-12-26): `component/names/names-books` and `book-chapter`, with «شرح أسماء الله الحسنى في ضوء الكتاب والسنة» (`BOOK_SECTIONS` in
+  `book-items.ts` gives each book its path and title). The 99 Names in the book's numbers with a search; a Name opens its entry; under them the rest of the book. An
   entry is an explanation, so it has no cards: under each paragraph are links to its ayahs in the reader. No drawing and no words of ours beside a Name.
 - **The translation of the meanings** (2026-12-01): in the surah reader, a «translation of the meanings» button (kept on
   the device) shows each ayah's translation in the interface language under the Arabic text — never in its place —
@@ -342,24 +342,24 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   that has a root to its entry (`shared/utils/ayah-words.ts`, tested alone: the text is cut at its spaces and never changed); an entry shows «في القرآن». Both
   name the Quranic Arabic Corpus with its link and say that a root may be wrong: its terms and our rule, never left out.
 - **The meanings of an ayah's words** (F34, 2026-12-26, [plan](../tajweed-docs/docs/plan/ayah-short-meaning-plan.md)): under those words in the same sheet, a book after
-  a book as the backend orders them (`service/integration/study`), text as received; all open (the author, 2026-12-26), a book's name folds it; each with its source's link and version.
+  a book as the backend orders them (`service/integration/meaning`), text as received; all open (the author, 2026-12-26), a book's name folds it; each with its source's link and version.
 - **«أبواب العلم»** (F54, `/topics`, `/topics/:topic`, `/topics/:topic/:station`, 2026-12-29, [plan](../tajweed-docs/docs/plan/topics-plan.md)): `component/topics`. In a station the
   ayahs come first, in two lists never joined (quoted in the chapters; named by «التفسير الميسر»), then the chapters. The first hadith of a chapter is the book's own first; one graded weak by its source
   (`gradedWeak`) is behind a button. The stations opened are kept on the device (`TopicProgressService`). A new subject of the backend needs its name in `topics.name.<code>` (22 languages), and the first of its group needs `topics.group.<code>`. A path may be long (prayer has 48 stations): the strip above a station takes several rows. A linked subject's name must not break inside a word on a phone, in any of the 22 languages (`.branch` in `topic-detail.scss`).
-  A scholar's row may mean some texts of a long chapter ([session](../tajweed-docs/docs/sessions/2026-12-30-topic-texts.md)): their first words stand under its title, and it opens the chapter with `?at=` and `?to=`; `dua-chapter` goes to the first and marks them all with a line (`data-meant`). The same chapter may come several times, its map once.
+  A scholar's row may mean some texts of a long chapter ([session](../tajweed-docs/docs/sessions/2026-12-30-topic-texts.md)): their first words stand under its title, and it opens the chapter with `?at=` and `?to=`; `book-chapter` goes to the first and marks them all with a line (`data-meant`). The same chapter may come several times, its map once.
 - **«السير»** (F20, F55, F22, F21, F51, `/lives`, 2026-12-30, [plan](../tajweed-docs/docs/plan/lives-plan.md)): `component/lives`. The parts are `prophets`, `seerah`, `companions`, `scholars`; the caliphs
   (`/lives/caliphs`) are a group of the Companions. `life-detail` is the page of every life, its part from the route data: the ayahs, then the chapters of hadith, then the books. It shares `hadith-chapters`
   and `mushaf-bars` (`component/topics`) with the subjects: a change there changes both. The words after a name are in `honorific` (`life-texts.ts`): a new woman, or a Companion whose father was one, is added to its
   lists. A new group of the backend needs `lives.group.<code>` (21 languages; the Arabic name comes with it). The dates stand in the words of their books, two beside each other where they differ. The events opened are kept on the device (`LifeProgressService`).
   The scholars of the other sciences (2026-12-30, [session](../tajweed-docs/docs/sessions/2026-12-30-sciences-scholars.md)) are the same page; their chapters stand under «سيرته في كتب التراجم», and the fourteen books on the shelf `books.biographies`.
-  Their own books stand on the shelf `books.sciences` ([session](../tajweed-docs/docs/sessions/2026-12-30-khwarizmi-idrisi.md)), `BULDAN_YAQUT` ([session](../tajweed-docs/docs/sessions/2026-12-30-buldan-yaqut.md)) and `TASHRIH_NAFIS` ([session](../tajweed-docs/docs/sessions/2026-12-31-tashrih-human-medicine.md)) among them. `JAMI_ULUM` stands on `books.explanations`, after the collections of hadith ([session](../tajweed-docs/docs/sessions/2026-12-31-jami-ulum-heart.md)). **Pictures of a book**: `duas/book-figures.ts` — `figureOf` (a figure after a text, black ink, turned light at night) and `mapOf` (a map at the
-  head of a chapter, in its colours, with the manuscript named under it; 31 maps); the files are in `public/figures/<book>/`. `tj-book-maps` ([session](../tajweed-docs/docs/sessions/2026-12-30-manazir-lands.md)) shows the maps of some chapters side by side: all on the book's page, and those of a station's parts in «أبواب العلم». ⚠ A text of the interface is written in `tools/extra-texts.json` and made with `sync-design.mjs`; one written in `src/i18n` alone is lost at the next run. **A hidden passage** ([session](../tajweed-docs/docs/sessions/2026-12-30-nuzhat-whole.md)): `adhkarSegments` sets «[غير ظاهر لتعارضه مع سياسات الموقع]» apart (`HIDDEN_PASSAGE`), and `tj-adhkar-text` shows `text.hidden` in the visitor's language; a copied text keeps the Arabic line. A book from Wikisource is named in `WIKISOURCE` of `dua-items.ts`.
+  Their own books stand on the shelf `books.sciences` ([session](../tajweed-docs/docs/sessions/2026-12-30-khwarizmi-idrisi.md)), `BULDAN_YAQUT` ([session](../tajweed-docs/docs/sessions/2026-12-30-buldan-yaqut.md)) and `TASHRIH_NAFIS` ([session](../tajweed-docs/docs/sessions/2026-12-31-tashrih-human-medicine.md)) among them. `JAMI_ULUM` stands on `books.explanations`, after the collections of hadith ([session](../tajweed-docs/docs/sessions/2026-12-31-jami-ulum-heart.md)). **Pictures of a book**: `books/book-figures.ts` — `figureOf` (a figure after a text, black ink, turned light at night) and `mapOf` (a map at the
+  head of a chapter, in its colours, with the manuscript named under it; 31 maps); the files are in `public/figures/<book>/`. `tj-book-maps` ([session](../tajweed-docs/docs/sessions/2026-12-30-manazir-lands.md)) shows the maps of some chapters side by side: all on the book's page, and those of a station's parts in «أبواب العلم». ⚠ A text of the interface is written in `tools/extra-texts.json` and made with `sync-design.mjs`; one written in `src/i18n` alone is lost at the next run. **A hidden passage** ([session](../tajweed-docs/docs/sessions/2026-12-30-nuzhat-whole.md)): `bookSegments` sets «[غير ظاهر لتعارضه مع سياسات الموقع]» apart (`HIDDEN_PASSAGE`), and `tj-book-text` shows `text.hidden` in the visitor's language; a copied text keeps the Arabic line. A book from Wikisource is named in `WIKISOURCE` of `book-items.ts`.
 - **The library** (F14, `/books`, `/books?list=…`, 2026-12-29, [session](../tajweed-docs/docs/sessions/2026-12-29-library.md)): `component/books`. Shelves by subject: the tafsirs (each opens in the reader at the ayah the visitor
   stopped at, `?tafsir=<id>`), the collections of hadith (`/hadith/collections`), and `SHELVES` in `books/library.ts`: every book of `BookCode`, by the years their authors died in. `/books?list=` shows a
-  book's contents; its chapters keep the address of their own section (`DUA_SECTIONS`). **A new book needs a line in `BookCode`, in `DUA_SECTIONS`, in its section's list of `duas/dua-items.ts` and on a shelf**:
+  book's contents; its chapters keep the address of their own section (`BOOK_SECTIONS`). **A new book needs a line in `BookCode`, in `BOOK_SECTIONS`, in its section's list of `books/book-items.ts` and on a shelf**:
   `library.spec.ts` fails without the last. A search without a kind searches all these books; the shelves then keep those that answer. The books of `KNOWLEDGE_BOOKS` have no section but this one
   (`/books/:chapter?list=`), and a station of a subject ends with their chapters («من كتب العلماء»). Those on the Prophet ﷺ and the prophets (2026-12-30) stand on the shelf «السِّيَر» until F20 and F55 have their pages.
-- **Where the visitor stopped in a book** (`BookPlaceService`, on the device only): `dua-chapter` keeps the chapter and the text at the top of the screen (`data-item`), and opens at it with `?at=`; a collection of hadith keeps its book.
+- **Where the visitor stopped in a book** (`BookPlaceService`, on the device only): `book-chapter` keeps the chapter and the text at the top of the screen (`data-item`), and opens at it with `?at=`; a collection of hadith keeps its book.
   The library offers the last three, a book's contents its own.
 - **The home shows only what is ready** (the author, 2026-12-29): a tile whose section is `waiting` in `sections.ts` is not drawn, and returns by itself when the section is `ready`.
 - **The user guide** (F53, `/guide`, 2026-12-26): every `ready` or `inside` section of `sections.ts` has a text `guide.f<n>` in the 22 languages: its first line says what
@@ -395,7 +395,7 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   المسلم», the duas, the ruqyah and the Names of Allah (`SWITCHABLE` in `TextDisplayService`), and even there **a dhikr said in the Quran's own words keeps its
   tashkeel** (the author, 2026-12-09: «لو في شيء مش متأكد فيه تشكل أو لا سيبه بالتشكيل»): the backend's
   `quranWording` flag (four Quran words in a row outside ﴿ ﴾ — 62 of the 267 adhkar, e.g. «لا إله إلا أنت سبحانك إني
-  كنت من الظالمين») makes `tj-adhkar-text` keep every mark and say why (`text.keptQuran`); a missing flag (an older
+  كنت من الظالمين») makes `tj-book-text` keep every mark and say why (`text.keptQuran`); a missing flag (an older
   backend) counts as yes. The hadith (HadeethEnc, sunnah.com) and the tafsirs have the toolbar
   without the switch: checked on 2026-12-09, both hadith sources quote ayahs inside a hadith with no bracket (about 23
   HadeethEnc texts and 491 of sunnah.com with six or more words of the Quran in a row) and al-Tabari writes ayahs fully
@@ -404,7 +404,7 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   clears the sections' own. `shared/utils/tashkeel.ts` is **a display layer only** (`TashkeelPipe`,
   `TashkeelHtmlPipe`): it hides U+064B – U+0652 and U+0670 (the shadda too — the author), never the hamza seats or a
   letter; it never touches the Quran — passages in ( ), { } or ﴿ ﴾, the Quran Foundation's `qpc-hafs` spans,
-  `data-quran` elements and `tj-adhkar-text`'s Tanzil passages keep every mark. It also removes sunnah.com's
+  `data-quran` elements and `tj-book-text`'s Tanzil passages keep every mark. It also removes sunnah.com's
   `[quran …]` markup tags, which were shown raw before. Each text has `tj-text-toolbar`
   (`shared/component/business/text-toolbar`): the switch, the size (`zoom`, 0.75 – 1.5, kept on the device), copy and
   share (**the text as received, with its source** — never the shown text without marks) and print (only that card:

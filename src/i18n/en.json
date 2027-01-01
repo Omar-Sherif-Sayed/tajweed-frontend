@@ -654,7 +654,7 @@
     "f21": "What the books of hadith and Seerah say of each Companion.\nType a name in [lives.search], or choose a group.\nPress the name to read the chapters.",
     "f51": "The scholars of Islam in the order they died.\nPress a scholar’s name to read his life in the books of biographies that are here and to see his books, then a book to read it.\nType part of a scholar’s name in the search box to find it."
   },
-  "study": {
+  "meaning": {
     "noMeanings": "Neither book explains a word of this ayah."
   },
   "how": {
@@ -696,7 +696,7 @@
     "chartHadith": "Hadiths in the application from each book",
     "chartEntries": "Dictionary entries by kind of book"
   },
-  "dua": {
+  "book": {
     "book": "The printed book",
     "onShamela": "The book in al-Maktaba al-Shamela",
     "search": "Search in this chapter",

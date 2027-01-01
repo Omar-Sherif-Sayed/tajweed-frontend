@@ -654,7 +654,7 @@
     "f21": "Apa yang disebut kitab hadis dan Sirah tentang setiap sahabat.\nTulis nama di [lives.search] atau pilih kelompok.\nTekan namanya untuk membaca bab-babnya.",
     "f51": "Para ulama Islam menurut urutan wafatnya.\nTekan nama seorang ulama untuk membaca riwayat hidupnya dari kitab biografi yang ada di sini dan melihat kitabnya, lalu tekan kitab untuk membacanya.\nTulis sebagian nama ulama di kotak pencarian untuk menemukannya."
   },
-  "study": {
+  "meaning": {
     "noMeanings": "Kedua kitab tidak menjelaskan kata dari ayat ini."
   },
   "how": {
@@ -696,7 +696,7 @@
     "chartHadith": "Hadis dari setiap kitab yang ada di aplikasi",
     "chartEntries": "Entri kamus menurut jenis buku"
   },
-  "dua": {
+  "book": {
     "book": "Buku cetaknya",
     "onShamela": "Bukunya di al-Maktabah asy-Syamilah",
     "search": "Cari dalam bab ini",

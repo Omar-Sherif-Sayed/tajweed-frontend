@@ -1,8 +1,8 @@
-import { DtoAdhkarQuran } from './adhkar';
+import { DtoQuranPassage } from './text';
 import { DtoCredit } from './credit';
 
-/** A word and its meaning, as HadeethEnc gives it (`DtoWordMeaning`). */
-export interface DtoWordMeaning {
+/** A word and its meaning, as HadeethEnc gives it (`DtoHadithWordMeaning`). */
+export interface DtoHadithWordMeaning {
   /** The word. */
   readonly word: string;
   /** Its meaning. */
@@ -28,7 +28,7 @@ export interface DtoHadithText {
   /** Its benefits. */
   readonly hints: readonly string[];
   /** Word meanings. */
-  readonly wordsMeanings: readonly DtoWordMeaning[];
+  readonly wordsMeanings: readonly DtoHadithWordMeaning[];
   /** Its reference. */
   readonly reference: string | null;
 }
@@ -208,7 +208,7 @@ export interface DtoCollectionHadithText {
   /** sunnah.com's id of this text, or null. */
   readonly urn: number | null;
   /** The Quran passages of a plain text; null, or missing from an older backend, for sunnah.com's HTML. */
-  readonly quran?: readonly DtoAdhkarQuran[] | null;
+  readonly quran?: readonly DtoQuranPassage[] | null;
 }
 
 /** A hadith of a collection (`DtoCollectionHadith`). */

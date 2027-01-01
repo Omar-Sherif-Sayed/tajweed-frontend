@@ -654,7 +654,7 @@
     "f21": "Was die Bücher des Hadith und der Sira über jeden Gefährten sagen.\nSchreibe einen Namen in [lives.search] oder wähle eine Gruppe.\nTippe auf den Namen, um die Kapitel zu lesen.",
     "f51": "Die Gelehrten des Islam in der Reihenfolge ihres Todes.\nTippe auf den Namen eines Gelehrten, um sein Leben in den hier vorhandenen biographischen Werken zu lesen und seine Bücher zu sehen, dann auf ein Buch, um es zu lesen.\nSchreibe einen Teil des Namens eines Gelehrten in das Suchfeld, um ihn zu finden."
   },
-  "study": {
+  "meaning": {
     "noMeanings": "Keines der beiden Bücher erklärt ein Wort dieses Verses."
   },
   "how": {
@@ -696,7 +696,7 @@
     "chartHadith": "Hadithe aus jedem Buch in der App",
     "chartEntries": "Wörterbucheinträge nach Art des Buches"
   },
-  "dua": {
+  "book": {
     "book": "Das gedruckte Buch",
     "onShamela": "Das Buch in al-Maktaba asch-Schamila",
     "search": "In diesem Kapitel suchen",

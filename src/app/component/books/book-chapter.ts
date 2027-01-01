@@ -3,13 +3,13 @@ import { ChangeDetectionStrategy, Component, computed, DestroyRef, DOCUMENT, eff
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
-import { AdhkarTextComponent } from '@shared/component/business/adhkar-text/adhkar-text';
+import { BookTextComponent } from '@shared/component/business/book-text/book-text';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 import { ToggleGroupComponent, ToggleOption } from '@shared/component/general/toggle-group/toggle-group';
 import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
-import { DtoAdhkarQuran } from '@shared/schema/response/adhkar';
+import { DtoQuranPassage } from '@shared/schema/response/text';
 import { DtoBookChapter, DtoBookItem, BookCode } from '@shared/schema/response/book';
 import { PlayerService } from '@shared/service/audio/player.service';
 import { RecitationChoice } from '@shared/service/audio/recitation-choice';
@@ -19,10 +19,10 @@ import { ReciterService } from '@shared/service/integration/reciter/reciter.serv
 import { describePage } from '@shared/service/page-head.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService, TextSection } from '@shared/service/text-display.service';
-import { adhkarPlainText, hasTashkeel } from '@shared/utils/adhkar-text';
+import { bookPlainText, hasTashkeel } from '@shared/utils/book-text';
 import { localNumber, mushafNumber, reportLink } from '@shared/utils/quran-text';
 import { BookFigure, figureOf, mapOf } from './book-figures';
-import { DUA_SECTIONS, DuaOrigin, isSaid, listedBook, listOf, noticeOf, originOf, shownItems } from './dua-items';
+import { BOOK_SECTIONS, ItemOrigin, isSaid, listedBook, listOf, noticeOf, originOf, shownItems } from './book-items';
 
 /** How long the router may still put a page just opened at its top, in milliseconds. */
 const SETTLE = 60;
@@ -39,21 +39,21 @@ const HEADER = 120;
  */
 @Component({
   host: { class: 'design-page', '(window:scroll)': 'onScroll()' },
-  selector: 'tj-dua-chapter',
+  selector: 'tj-book-chapter',
   imports: [
     TranslatePipe,
     RouterLink,
-    AdhkarTextComponent,
+    BookTextComponent,
     TextToolbarComponent,
     TextFieldComponent,
     ToggleGroupComponent,
     ChoiceComponent,
     TashkeelPipe,
   ],
-  templateUrl: './dua-chapter.html',
+  templateUrl: './book-chapter.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DuaChapterComponent {
+export class BookChapterComponent {
   /** The book, from the route. */
   readonly book = input.required<BookCode>();
 
@@ -73,7 +73,7 @@ export class DuaChapterComponent {
   readonly to = input<string | undefined>();
 
   /** The books. */
-  private readonly duas = inject(BookService);
+  private readonly bookService = inject(BookService);
 
   /** The interface language. */
   private readonly settings = inject(SettingsService);
@@ -115,7 +115,7 @@ export class DuaChapterComponent {
   });
 
   /** The section's path. */
-  protected readonly path = computed(() => DUA_SECTIONS[this.book()].path);
+  protected readonly path = computed(() => BOOK_SECTIONS[this.book()].path);
 
   /** Whether the book explains — the Names, «الطب النبوي», the virtues, the books of knowledge — and is not a list of words to be said. */
   protected readonly explains = computed(() => ['names', 'books'].includes(this.path()) || ['TIBB_NABAWI', 'FADAIL_QURAN', 'FADAIL_NASAI', 'TIBYAN_NAWAWI'].includes(this.code()));
@@ -134,13 +134,13 @@ export class DuaChapterComponent {
 
   /** The chapter. */
   protected readonly data = injectQuery(() => ({
-    queryKey: ['dua-chapter', this.code(), this.number()],
-    queryFn: () => this.duas.getChapter(this.code(), this.number()),
+    queryKey: ['book-chapter', this.code(), this.number()],
+    queryFn: () => this.bookService.getChapter(this.code(), this.number()),
     staleTime: 24 * 60 * 60 * 1000,
   }));
 
   /** The filter: what the address asks for, until the visitor chooses. */
-  protected readonly origin = linkedSignal<DuaOrigin>(() => {
+  protected readonly origin = linkedSignal<ItemOrigin>(() => {
     const from = this.from();
     return from === 'quran' || from === 'sunnah' ? from : 'all';
   });
@@ -162,7 +162,7 @@ export class DuaChapterComponent {
 
   /** The filter's choices. */
   protected readonly origins: readonly ToggleOption[] = [
-    { value: 'all', label: '', key: 'dua.all' },
+    { value: 'all', label: '', key: 'book.all' },
     { value: 'quran', label: '', key: 'd6_from_quran' },
     { value: 'sunnah', label: '', key: 'd6_from_sunnah' },
   ];
@@ -269,7 +269,7 @@ export class DuaChapterComponent {
    * @param value the choice
    */
   protected choose(value: string | number): void {
-    this.origin.set(value as DuaOrigin);
+    this.origin.set(value as ItemOrigin);
   }
 
   /**
@@ -300,7 +300,7 @@ export class DuaChapterComponent {
    *
    * @param q the passage
    */
-  protected async listen(q: DtoAdhkarQuran): Promise<void> {
+  protected async listen(q: DtoQuranPassage): Promise<void> {
     const recitation = await this.reciters.getRecitation(this.choice.id());
     await this.player.playRecitation({ recitation, surah: q.surah, mode: 'range', from: q.ayahFrom, to: q.ayahTo });
   }
@@ -311,7 +311,7 @@ export class DuaChapterComponent {
    * @param q the passage
    * @returns e.g. «البقرة ١٢٧»
    */
-  protected reference(q: DtoAdhkarQuran): string {
+  protected reference(q: DtoQuranPassage): string {
     return `${q.surahName} ${mushafNumber(q.ayahFrom)}${q.ayahTo === q.ayahFrom ? '' : '–' + mushafNumber(q.ayahTo)}`;
   }
 
@@ -322,7 +322,7 @@ export class DuaChapterComponent {
    * @returns plain text
    */
   protected copyText(i: DtoBookItem): string {
-    return adhkarPlainText(i.body);
+    return bookPlainText(i.body);
   }
 
   /**

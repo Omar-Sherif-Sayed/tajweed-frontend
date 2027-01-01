@@ -654,7 +654,7 @@
     "f21": "Lo que dicen de cada Compañero los libros de hadiz y de la Sira.\nEscribe un nombre en [lives.search] o elige un grupo.\nPulsa el nombre para leer los capítulos.",
     "f51": "Los sabios del islam por orden de su muerte.\nPulsa el nombre de un sabio para leer su vida en los libros de biografías que hay aquí y ver sus libros, y luego un libro para leerlo.\nEscribe parte del nombre de un sabio en el buscador para encontrarlo."
   },
-  "study": {
+  "meaning": {
     "noMeanings": "Ninguno de los dos libros explica una palabra de esta aleya."
   },
   "how": {
@@ -696,7 +696,7 @@
     "chartHadith": "Hadices de cada libro que hay en la aplicación",
     "chartEntries": "Entradas del diccionario por tipo de libro"
   },
-  "dua": {
+  "book": {
     "book": "El libro impreso",
     "onShamela": "El libro en al-Maktaba al-Shamela",
     "search": "Buscar en este capítulo",

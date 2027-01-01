@@ -1,5 +1,5 @@
 import { DtoBook, DtoBookItem } from '@shared/schema/response/book';
-import { booksBeside, chapterParts, HISN, isSaid, listedBook, listOf, NAME_BOOKS, noticeOf, originOf, shownItems, shownNames } from './dua-items';
+import { booksBeside, chapterParts, HISN, isSaid, listedBook, listOf, NAME_BOOKS, noticeOf, originOf, shownItems, shownNames } from './book-items';
 
 /**
  * An item (placeholder words, not the book's).
@@ -61,7 +61,7 @@ describe('dua items', () => {
     const book = { source: { code: 'ASMA_KHATTABI' } } as DtoBook;
     expect(booksBeside(NAME_BOOKS, [book])).toEqual([{ list: 'khattabi', book }]);
     expect(booksBeside(NAME_BOOKS, undefined)).toEqual([]);
-    expect(['JABR_KHWARIZMI', 'TIBB_NABAWI', 'RUQYAH_KITAB_SUNNAH'].map(noticeOf)).toEqual(['books.wikisource', 'names.openiti', 'dua.notice']);
+    expect(['JABR_KHWARIZMI', 'TIBB_NABAWI', 'RUQYAH_KITAB_SUNNAH'].map(noticeOf)).toEqual(['books.wikisource', 'names.openiti', 'book.notice']);
   });
 
   it('puts the chapters under their parts, and finds them by their title or their part’s', () => {

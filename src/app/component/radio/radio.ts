@@ -4,7 +4,7 @@ import { injectQuery } from '@tanstack/angular-query-experimental';
 import { IconComponent } from '@shared/component/general/icon/icon';
 import { DtoRadioStation } from '@shared/schema/response/radio';
 import { PlayerService } from '@shared/service/audio/player.service';
-import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
+import { RadioService } from '@shared/service/integration/radio/radio.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
@@ -23,7 +23,7 @@ import { TextFieldComponent } from '@shared/component/general/text-field/text-fi
 })
 export class RadioComponent {
   /** The catalogue. */
-  private readonly reciters = inject(ReciterService);
+  private readonly radioService = inject(RadioService);
 
   /** The player. */
   protected readonly player = inject(PlayerService);
@@ -34,7 +34,7 @@ export class RadioComponent {
   /** The stations. */
   protected readonly radios = injectQuery(() => ({
     queryKey: ['radios', this.settings.preferences().lang],
-    queryFn: () => this.reciters.getRadios(),
+    queryFn: () => this.radioService.getRadios(),
     staleTime: 60 * 60 * 1000,
   }));
 

@@ -12,7 +12,7 @@
         <span class="font-bold">{{ 'hadith.number' | translate: { n: h.number | localDigits: lang() } }}</span>
       }
       @if (h.page) {
-        <span [class.ms-3]="h.number">{{ 'dua.page' | translate: { n: h.page + '' | localDigits: lang() } }}</span>
+        <span [class.ms-3]="h.number">{{ 'book.page' | translate: { n: h.page + '' | localDigits: lang() } }}</span>
       }
     </p>
   }
@@ -23,7 +23,7 @@
           <h2 class="text-sm font-bold text-ink">{{ t.chapterTitle | tashkeel: marks(t.language) }}</h2>
         }
         @if (printed(); as text) {
-          <tj-adhkar-text class="mt-1 block" [class.folded]="folded()" [body]="text" size="base" [query]="query()" />
+          <tj-book-text class="mt-1 block" [class.folded]="folded()" [body]="text" size="base" [query]="query()" />
         } @else {
           <div class="reading mt-1 leading-8 text-ink" [class.folded]="folded()" [innerHTML]="body(t)"></div>
         }
@@ -60,5 +60,5 @@
   @if (h.explained) {
     <tj-hadith-explanations class="mt-2" [key]="h.explained" />
   }
-  <p class="mt-3 text-sm"><a [href]="h.sourceUrl" rel="noopener" target="_blank" class="text-muted underline">{{ (printed() ? 'dua.onShamela' : 'hadith.onSunnahCom') | translate }}</a></p>
+  <p class="mt-3 text-sm"><a [href]="h.sourceUrl" rel="noopener" target="_blank" class="text-muted underline">{{ (printed() ? 'book.onShamela' : 'hadith.onSunnahCom') | translate }}</a></p>
 </div>

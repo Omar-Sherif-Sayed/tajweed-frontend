@@ -2,13 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit, si
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectInfiniteQuery, injectQuery } from '@tanstack/angular-query-experimental';
-import { BookChaptersComponent } from '@component/duas/book-chapters';
-import { BookFoundComponent } from '@component/duas/book-found';
-import { BookOption, BookOptionsComponent } from '@component/duas/book-options';
-import { injectBookSearch } from '@component/duas/book-search';
-import { BookSourceComponent } from '@component/duas/book-source';
-import { booksBeside, VIRTUE_BOOKS } from '@component/duas/dua-items';
-import { AdhkarTextComponent } from '@shared/component/business/adhkar-text/adhkar-text';
+import { BookChaptersComponent } from '@component/books/book-chapters';
+import { BookFoundComponent } from '@component/books/book-found';
+import { BookOption, BookOptionsComponent } from '@component/books/book-options';
+import { injectBookSearch } from '@component/books/book-search';
+import { BookSourceComponent } from '@component/books/book-source';
+import { booksBeside, VIRTUE_BOOKS } from '@component/books/book-items';
+import { BookTextComponent } from '@shared/component/business/book-text/book-text';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
@@ -20,7 +20,7 @@ import { BookService } from '@shared/service/integration/book/book.service';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService } from '@shared/service/text-display.service';
-import { adhkarPlainText } from '@shared/utils/adhkar-text';
+import { bookPlainText } from '@shared/utils/book-text';
 import { localNumber, mushafNumber } from '@shared/utils/quran-text';
 import { matchesSearch } from '@shared/utils/search-key';
 import { isAuthentic, VIRTUE_CATEGORIES } from '@shared/utils/virtues';
@@ -50,7 +50,7 @@ const HISN_LIST = 'hisn';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-virtues',
-  imports: [TranslatePipe, RouterLink, AdhkarTextComponent, TextToolbarComponent, TashkeelPipe, ChoiceComponent, ButtonComponent, TextFieldComponent, BookOptionsComponent, BookChaptersComponent, BookFoundComponent, BookSourceComponent],
+  imports: [TranslatePipe, RouterLink, BookTextComponent, TextToolbarComponent, TashkeelPipe, ChoiceComponent, ButtonComponent, TextFieldComponent, BookOptionsComponent, BookChaptersComponent, BookFoundComponent, BookSourceComponent],
   templateUrl: './virtues.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -65,7 +65,7 @@ export class VirtuesComponent implements OnInit {
   private readonly router = inject(Router);
 
   /** The books of virtues. */
-  private readonly duas = inject(BookService);
+  private readonly bookService = inject(BookService);
 
   /** The hadiths. */
   private readonly hadith = inject(HadithService);
@@ -101,8 +101,8 @@ export class VirtuesComponent implements OnInit {
 
   /** The books of virtues. */
   private readonly allBooks = injectQuery(() => ({
-    queryKey: ['dua-books', 'VIRTUES'],
-    queryFn: () => this.duas.getBooks('VIRTUES'),
+    queryKey: ['books', 'VIRTUES'],
+    queryFn: () => this.bookService.getBooks('VIRTUES'),
     staleTime: 24 * 60 * 60 * 1000,
   }));
 
@@ -224,7 +224,7 @@ export class VirtuesComponent implements OnInit {
    * @returns plain text
    */
   protected copyText(v: DtoAdhkarVirtue): string {
-    return adhkarPlainText(v.body);
+    return bookPlainText(v.body);
   }
 
   /**

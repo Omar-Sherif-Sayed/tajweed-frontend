@@ -5,7 +5,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { DtoBook } from '@shared/schema/response/book';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
-import { chapterParts } from './dua-items';
+import { chapterParts } from './book-items';
 
 /**
  * The chapters of a book that stands beside a section's first one, under the book's own parts, each with its page: those

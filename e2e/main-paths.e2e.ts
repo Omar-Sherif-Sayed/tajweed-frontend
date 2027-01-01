@@ -591,7 +591,7 @@ test('the duas are filtered by where they come from and searched, and an ayah of
   await expect(page).toHaveURL(/\/ar\/duas$/);
   await expect(page.locator('tj-dua-books [data-book="qahtani"] li')).toHaveCount(6);
   await page.locator('tj-dua-books').getByRole('link', { name: 'من القرآن' }).click();
-  const items = page.locator('tj-dua-chapter ol[aria-label] > li');
+  const items = page.locator('tj-book-chapter ol[aria-label] > li');
   await expect(items).toHaveCount(48);
   await page.getByRole('radio', { name: 'من السنة' }).click();
   await expect(items).toHaveCount(101);
@@ -611,7 +611,7 @@ test('the ruqyah keeps its book’s order, plays an ayah in the chosen recitatio
   await page.getByRole('searchbox').fill('السحر');
   await page.locator('tj-dua-books [data-book="qahtani"]').getByRole('link').first().click();
   await expect(page).toHaveURL(/\/ar\/ruqyah\/2$/);
-  const chapter = page.locator('tj-dua-chapter');
+  const chapter = page.locator('tj-book-chapter');
   await expect(chapter.locator('li h2').first()).toBeVisible();
   const counted = chapter.locator('li', { hasText: 'العدد في الكتاب' }).first();
   await expect(counted.locator('[aria-live]')).toHaveText('٧');
@@ -638,7 +638,7 @@ test('the 99 Names are found by a word or a number, and a Name opens its entry w
   await expect(names).toHaveCount(1);
   await page.getByRole('searchbox').fill('الرحمن');
   await names.first().click();
-  const chapter = page.locator('tj-dua-chapter');
+  const chapter = page.locator('tj-book-chapter');
   await expect(chapter.locator('h1')).toContainText(/الر/);
   await chapter.locator('ol[aria-label]').getByRole('link').first().click();
   await expect(page).toHaveURL(/\/ar\/quran\/\d+\?ayah=\d+$/);
@@ -864,7 +864,7 @@ test('the books of hadith of their own editions stand beside the others: read, s
   // The introduction has no number of its own: its address is 0.
   await page.goto('/ar/hadith/collections/sunan-darimi/0');
   const card = page.locator('tj-hadith-card').first();
-  await expect(card.locator('tj-adhkar-text')).toBeVisible();
+  await expect(card.locator('tj-book-text')).toBeVisible();
   await expect(card.locator('a[href^="https://shamela.ws/"]')).toBeVisible();
   // Searched alone, by a hadith's number.
   await page.goto('/ar/hadith/collections/muwatta-yahya?q=%D9%A1');
@@ -894,7 +894,7 @@ test('the Names of Allah are explained by three books, each in its own order, on
   await expect(page.locator('tj-names-books')).toContainText('CC BY-NC-SA 4.0');
   // A Name opens in the book chosen, and so do the pages after it and the way back.
   await names.nth(4).click();
-  const chapter = page.locator('tj-dua-chapter');
+  const chapter = page.locator('tj-book-chapter');
   await expect(chapter.locator('h1')).toHaveText('القدوس');
   await expect(chapter).toContainText('الخطابي');
   await chapter.getByRole('link', { name: 'الباب التالي' }).click();
@@ -929,7 +929,7 @@ test('the adhkar are read from two books, one or both, the second under its part
   // A part opens; its chapter is of the book chosen, and so are the pages after it and the way back.
   await book.locator('summary', { hasText: 'كتاب أذكار الصيام' }).click();
   await book.locator('details[open] a').first().click();
-  const chapter = page.locator('tj-dua-chapter');
+  const chapter = page.locator('tj-book-chapter');
   await expect(chapter).toContainText('كتاب أذكار الصيام');
   await expect(chapter).toContainText('النووي');
   await chapter.getByRole('link', { name: 'الباب التالي' }).click();
@@ -958,7 +958,7 @@ test('the ruqyah is read from two books, one or both, and searched in their text
   // Its chapter keeps the book chosen, and so does the way back.
   await book.locator('summary').first().click();
   await book.locator('details[open] a').first().click();
-  const chapter = page.locator('tj-dua-chapter');
+  const chapter = page.locator('tj-book-chapter');
   await expect(chapter).toContainText('ابن قيم الجوزية');
   await chapter.getByRole('link', { name: 'كل الأبواب' }).click();
   await expect(page).toHaveURL(/list=tibb/);
@@ -977,7 +977,7 @@ test('the adhkar are read in Ibn Taymiyyah’s book too, each text in its card',
   const book = page.locator('[data-book="kalim"]');
   await expect(book.locator('li')).toHaveCount(63);
   await book.getByRole('link').nth(1).click();
-  const chapter = page.locator('tj-dua-chapter');
+  const chapter = page.locator('tj-book-chapter');
   await expect(chapter).toContainText('ابن تيمية');
   await expect(chapter.locator('li[data-print-card]').first()).toBeVisible();
   await chapter.getByRole('link', { name: 'الباب التالي' }).click();
@@ -992,9 +992,9 @@ test('the unnumbered opening of Wabil is readable and its next chapter keeps the
   const book = page.locator('[data-book="wabil"]');
   await expect(book.locator('li')).toHaveCount(160);
   await book.getByRole('link').first().click();
-  const chapter = page.locator('tj-dua-chapter');
+  const chapter = page.locator('tj-book-chapter');
   await expect(chapter).toContainText('ابن قيم الجوزية');
-  await expect(chapter.locator('tj-adhkar-text').first()).toBeVisible();
+  await expect(chapter.locator('tj-book-text').first()).toBeVisible();
   await chapter.getByRole('link', { name: 'الباب التالي' }).click();
   await expect(page).toHaveURL(/adhkar\/2\?list=wabil/);
 });
@@ -1012,7 +1012,7 @@ for (const { list, author, chapters } of [
     await expect(page.getByText(`«عمل اليوم والليلة» — ${author}`, { exact: true })).toBeVisible();
     await expect(book.locator('li')).toHaveCount(chapters);
     await book.getByRole('link').first().click();
-    const chapter = page.locator('tj-dua-chapter');
+    const chapter = page.locator('tj-book-chapter');
     await expect(chapter).toContainText(author);
     await expect(chapter.locator('li[data-print-card]').first()).toBeVisible();
     await chapter.getByRole('link', { name: 'الباب التالي' }).click();
@@ -1029,7 +1029,7 @@ test('the duas are read from their books, one or all, and searched in their text
   await expect(page.locator('tj-dua-books')).toContainText('CC BY-NC-SA 4.0');
   await book.locator('summary').first().click();
   await book.locator('details[open] a').nth(1).click();
-  const chapter = page.locator('tj-dua-chapter');
+  const chapter = page.locator('tj-book-chapter');
   await expect(chapter).toContainText('البيهقي');
   await expect(chapter.locator('li[data-print-card]').first()).toBeVisible();
   await chapter.getByRole('link', { name: 'كل الأبواب' }).click();
@@ -1049,9 +1049,9 @@ test('al-Tabarani’s book of duas opens with his preface, and its hadiths keep 
   const book = page.locator('[data-book="tabarani"]');
   await expect(book.locator('li')).toHaveCount(346);
   await book.getByRole('link').first().click();
-  const chapter = page.locator('tj-dua-chapter');
+  const chapter = page.locator('tj-book-chapter');
   await expect(chapter).toContainText('الطبراني');
-  await expect(chapter.locator('tj-adhkar-text').first()).toBeVisible();
+  await expect(chapter.locator('tj-book-text').first()).toBeVisible();
   await chapter.getByRole('link', { name: 'الباب التالي' }).click();
   await expect(page).toHaveURL(/duas\/2\?list=tabarani/);
   await expect(chapter.locator('li[data-print-card]').first()).toContainText('١');
@@ -1077,21 +1077,21 @@ test('the virtues are read and searched in five sources, one or all', { tag: '@c
   await expect(page.locator('[data-found-hadiths]')).toHaveCount(0);
   await page.locator('[data-found] a[href*="list=ibnkathir"]').first().click();
   await expect(page).toHaveURL(/\/ar\/virtues\/\d+/);
-  await expect(page.locator('tj-dua-chapter')).toContainText('ابن كثير');
-  await page.locator('tj-dua-chapter').getByRole('link', { name: 'كل الأبواب' }).click();
+  await expect(page.locator('tj-book-chapter')).toContainText('ابن كثير');
+  await page.locator('tj-book-chapter').getByRole('link', { name: 'كل الأبواب' }).click();
   await expect(book.locator('li')).toHaveCount(31);
   // The other book of the same title: each hadith in its card, with the book's number.
   await page.goto('/ar/virtues/1?list=nasai');
-  await expect(page.locator('tj-dua-chapter')).toContainText('النسائي');
-  await expect(page.locator('tj-dua-chapter li[data-print-card]')).toHaveCount(8);
+  await expect(page.locator('tj-book-chapter')).toContainText('النسائي');
+  await expect(page.locator('tj-book-chapter li[data-print-card]')).toHaveCount(8);
   // Al-Nawawi's book: its chapters under their parts, and prose without cards.
   await page.goto('/ar/virtues?list=tibyan');
   await expect(page.locator('[data-book="tibyan"]')).toContainText('الباب العاشر');
   await page.locator('[data-book="tibyan"] summary').first().click();
   await page.locator('[data-book="tibyan"] li a').nth(1).click();
   await expect(page).toHaveURL(/virtues\/2\?list=tibyan/);
-  await expect(page.locator('tj-dua-chapter')).toContainText('النووي');
-  await expect(page.locator('tj-dua-chapter li[data-print-card]')).toHaveCount(0);
+  await expect(page.locator('tj-book-chapter')).toContainText('النووي');
+  await expect(page.locator('tj-book-chapter li[data-print-card]')).toHaveCount(0);
 });
 
 test('the books of the scholars: chosen, read, searched, and reached from the station of a subject', { tag: '@content' }, async ({ page }) => {
@@ -1117,8 +1117,8 @@ test('the books of the scholars: chosen, read, searched, and reached from the st
   await expect(scholars.locator('h3')).toHaveText([/البيهقي/, /القرطبي/, /ابن رجب/]);
   await scholars.locator('a').last().click();
   await expect(page).toHaveURL(/\/ar\/books\/17\?list=takhwif/);
-  await expect(page.locator('tj-dua-chapter')).toContainText('ابن رجب');
-  await expect(page.locator('tj-dua-chapter li[data-print-card]')).toHaveCount(0);
+  await expect(page.locator('tj-book-chapter')).toContainText('ابن رجب');
+  await expect(page.locator('tj-book-chapter li[data-print-card]')).toHaveCount(0);
 });
 
 test('a book is continued where the visitor stopped, also one of another section', { tag: '@content' }, async ({ page }) => {

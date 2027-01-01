@@ -8,12 +8,12 @@ import { BookService } from '@shared/service/integration/book/book.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
 import { matchesSearch } from '@shared/utils/search-key';
-import { BookChaptersComponent } from './book-chapters';
-import { BookFoundComponent } from './book-found';
-import { BookOption, BookOptionsComponent } from './book-options';
-import { injectBookSearch } from './book-search';
-import { BookSourceComponent } from './book-source';
-import { booksBeside, booksOf, DUA_SECTIONS, listedBook } from './dua-items';
+import { BookChaptersComponent } from '@component/books/book-chapters';
+import { BookFoundComponent } from '@component/books/book-found';
+import { BookOption, BookOptionsComponent } from '@component/books/book-options';
+import { injectBookSearch } from '@component/books/book-search';
+import { BookSourceComponent } from '@component/books/book-source';
+import { booksBeside, booksOf, BOOK_SECTIONS, listedBook } from '@component/books/book-items';
 
 /** The chapter of the duas themselves in «الدعاء من الكتاب والسنة». */
 const DUAS_CHAPTER = 6;
@@ -46,13 +46,13 @@ export class DuaBooksComponent implements OnInit {
   private readonly router = inject(Router);
 
   /** The books. */
-  private readonly duas = inject(BookService);
+  private readonly bookService = inject(BookService);
 
   /** The interface language. */
   private readonly settings = inject(SettingsService);
 
   /** The section: its path and its title. */
-  protected readonly section = computed(() => DUA_SECTIONS[this.book()]);
+  protected readonly section = computed(() => BOOK_SECTIONS[this.book()]);
 
   /** What the section's books hold. */
   private readonly kind = computed<BookKind>(() => (this.book() === 'DUA_KITAB_SUNNAH' ? 'DUA' : 'RUQYAH'));
@@ -62,8 +62,8 @@ export class DuaBooksComponent implements OnInit {
 
   /** The books with their chapters. */
   protected readonly books = injectQuery(() => ({
-    queryKey: ['dua-books', this.kind()],
-    queryFn: () => this.duas.getBooks(this.kind()),
+    queryKey: ['books', this.kind()],
+    queryFn: () => this.bookService.getBooks(this.kind()),
     staleTime: 24 * 60 * 60 * 1000,
   }));
 

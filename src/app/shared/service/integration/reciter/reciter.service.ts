@@ -1,9 +1,8 @@
 import { inject, Injectable } from '@angular/core';
-import { DtoRadios } from '@shared/schema/response/radio';
 import { DtoRecitation, DtoReciter, DtoSurahTimings, DtoSurahWaveform } from '@shared/schema/response/reciter';
 import { ApiClient } from '../api';
 
-/** The backend's `reciter` and `radio` areas (F3, F4, F7, F11). */
+/** The backend's `reciter` area (F3, F4, F11). */
 @Injectable({ providedIn: 'root' })
 export class ReciterService {
   /** The backend. */
@@ -48,14 +47,5 @@ export class ReciterService {
    */
   getWaveform(id: number, surah: number): Promise<DtoSurahWaveform> {
     return this.api.get<DtoSurahWaveform>(`/v1/recitations/${id}/surahs/${surah}/waveform`);
-  }
-
-  /**
-   * The Quran radio stations.
-   *
-   * @returns the stations and their credits
-   */
-  getRadios(): Promise<DtoRadios> {
-    return this.api.get<DtoRadios>('/v1/radios');
   }
 }

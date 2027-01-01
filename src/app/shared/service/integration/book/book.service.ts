@@ -1,6 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { DtoAdhkarSearch } from '@shared/schema/response/adhkar';
-import { DtoBooks, DtoBookChapter, BookCode, BookKind } from '@shared/schema/response/book';
+import { BookCode, BookKind, DtoBookChapter, DtoBookSearch, DtoBooks } from '@shared/schema/response/book';
 import { ApiClient } from '../api';
 
 /**
@@ -32,7 +31,7 @@ export class BookService {
    * @param page the page, from 0
    * @returns the page
    */
-  search(kind: BookKind | null, q: string, book: string | null, page = 0): Promise<DtoAdhkarSearch> {
+  search(kind: BookKind | null, q: string, book: string | null, page = 0): Promise<DtoBookSearch> {
     const params = new URLSearchParams({ q, page: String(page), size: '10' });
     if (kind) {
       params.set('kind', kind);
@@ -40,7 +39,7 @@ export class BookService {
     if (book) {
       params.set('book', book);
     }
-    return this.api.get<DtoAdhkarSearch>(`/v1/books/search?${params}`);
+    return this.api.get<DtoBookSearch>(`/v1/books/search?${params}`);
   }
 
   /**

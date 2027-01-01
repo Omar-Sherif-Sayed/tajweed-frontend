@@ -67,7 +67,7 @@ describe('HadithExplanationsComponent', () => {
     expect(books[0].querySelector('.place')).toBeNull();
     expect(books[1].textContent).toContain('TEST AUTHOR');
     expect(books[1].querySelectorAll('.place').length).toBe(2);
-    expect(books[1].textContent).toContain('dua.onShamela');
+    expect(books[1].textContent).toContain('book.onShamela');
     await press('hadith.explanation');
     expect(el.querySelector('section')).toBeNull();
   });

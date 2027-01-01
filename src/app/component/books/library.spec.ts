@@ -1,5 +1,5 @@
 import { DtoBook } from '@shared/schema/response/book';
-import { DUA_SECTIONS } from '@component/duas/dua-items';
+import { BOOK_SECTIONS } from './book-items';
 import { bookAnswer, libraryBook, placeLink, SHELVES } from './library';
 
 /** A book with two chapters (placeholder words). */
@@ -15,7 +15,7 @@ const BOOK: DtoBook = {
 describe('library', () => {
   it('holds every book read by chapters once, each with its own name in the address', () => {
     const codes = SHELVES.flatMap((s) => Object.values(s.books));
-    expect([...codes].sort()).toEqual(Object.keys(DUA_SECTIONS).sort());
+    expect([...codes].sort()).toEqual(Object.keys(BOOK_SECTIONS).sort());
     const names = SHELVES.flatMap((s) => Object.keys(s.books));
     expect(new Set(names).size).toBe(names.length);
   });

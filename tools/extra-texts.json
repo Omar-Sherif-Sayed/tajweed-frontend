@@ -6455,7 +6455,7 @@
     "ps": "دا مخ: د ټولو برخو تشریح.",
     "uz": "Bu sahifa: barcha boʻlimlar izohi."
   },
-  "study.noMeanings": {
+  "meaning.noMeanings": {
     "ar": "ليس في الكتابين شرح لكلمة من هذه الآية.",
     "en": "Neither book explains a word of this ayah.",
     "ru": "Ни одна из двух книг не объясняет слов этого аята.",
@@ -7679,7 +7679,7 @@
     "ps": "د کتاب د ډول له مخې د قاموس مدخلونه",
     "uz": "Kitob turiga koʻra lugʻat maqolalari"
   },
-  "dua.book": {
+  "book.book": {
     "ar": "الكتاب المطبوع",
     "en": "The printed book",
     "ru": "Печатная книга",
@@ -7703,7 +7703,7 @@
     "ps": "چاپ شوی کتاب",
     "uz": "Bosma kitob"
   },
-  "dua.onShamela": {
+  "book.onShamela": {
     "ar": "الكتاب في المكتبة الشاملة",
     "en": "The book in al-Maktaba al-Shamela",
     "ru": "Книга в библиотеке «аш-Шамиля»",
@@ -7727,7 +7727,7 @@
     "ps": "کتاب په المکتبة الشاملة کې",
     "uz": "Kitob «al-Maktaba ash-Shomila»da"
   },
-  "dua.search": {
+  "book.search": {
     "ar": "ابحث في هذا الباب",
     "en": "Search in this chapter",
     "ru": "Поиск в этой главе",
@@ -7751,7 +7751,7 @@
     "ps": "په دې باب کې لټون",
     "uz": "Shu bobdan qidirish"
   },
-  "dua.all": {
+  "book.all": {
     "ar": "الكل",
     "en": "All",
     "ru": "Все",
@@ -7775,7 +7775,7 @@
     "ps": "ټول",
     "uz": "Barchasi"
   },
-  "dua.page": {
+  "book.page": {
     "ar": "صفحة {n}",
     "en": "Page {n}",
     "ru": "Стр. {n}",
@@ -7799,7 +7799,7 @@
     "ps": "{n} مخ",
     "uz": "{n}-sahifa"
   },
-  "dua.notice": {
+  "book.notice": {
     "ar": "وقفٌ لله تعالى: أذن المؤلف رحمه الله بطبع الكتاب ونشره مجانًا دون حذف أو إضافة أو تغيير. النص هنا كما في الطبعة المذكورة، والآيات من نص المصحف (تنزيل).",
     "en": "An endowment for Allah: the author, may Allah have mercy on him, allowed the book to be printed and distributed free of charge without deletion, addition or change. The text here is as in the edition named above; the ayahs are from the mushaf text (Tanzil).",
     "ru": "Вакф ради Аллаха: автор, да помилует его Аллах, разрешил печатать и распространять книгу бесплатно, без сокращений, добавлений и изменений. Текст — как в указанном выше издании; аяты — из текста мусхафа (Tanzil).",

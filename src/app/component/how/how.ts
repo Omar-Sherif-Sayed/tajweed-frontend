@@ -8,6 +8,7 @@ import { IconComponent } from '@shared/component/general/icon/icon';
 import { LANGUAGES } from '@shared/constants/languages';
 import { DictionaryService } from '@shared/service/integration/dictionary/dictionary.service';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
+import { RadioService } from '@shared/service/integration/radio/radio.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
 import { TafsirService } from '@shared/service/integration/tafsir/tafsir.service';
 import { SettingsService } from '@shared/service/settings.service';
@@ -38,6 +39,9 @@ interface Count {
 export class HowComponent {
   /** The reciters and the radio stations. */
   private readonly reciterService = inject(ReciterService);
+
+  /** The radio stations' catalogue. */
+  private readonly radioService = inject(RadioService);
 
   /** The tafsirs. */
   private readonly tafsirService = inject(TafsirService);
@@ -98,7 +102,7 @@ export class HowComponent {
   /** The radio stations. */
   private readonly radios = injectQuery(() => ({
     queryKey: ['radios', this.lang()],
-    queryFn: () => this.reciterService.getRadios(),
+    queryFn: () => this.radioService.getRadios(),
   }));
 
   /** The tafsirs. */

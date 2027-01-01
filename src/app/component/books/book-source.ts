@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { DtoBookSource } from '@shared/schema/response/book';
-import { noticeOf } from './dua-items';
+import { noticeOf } from './book-items';
 
 /** The printed book under its chapters: its title, author and edition, where it can be read, and what allows its text to be used. */
 @Component({
@@ -9,7 +9,7 @@ import { noticeOf } from './dua-items';
   selector: 'tj-book-source',
   imports: [TranslatePipe],
   template: `<section>
-    <h2 class="design-section">{{ 'dua.book' | translate }}</h2>
+    <h2 class="design-section">{{ 'book.book' | translate }}</h2>
     <p lang="ar" dir="rtl">«{{ source().title }}» — {{ source().author }}، {{ source().edition }}</p>
     <p class="mt-3"><a [href]="source().sourceUrl" rel="noopener" target="_blank" class="design-chip">{{ onSite() | translate }}</a></p>
     <p class="mt-4 text-sm text-muted">{{ notice() | translate }}</p>
@@ -24,5 +24,5 @@ export class BookSourceComponent {
   protected readonly notice = computed(() => noticeOf(this.source().code));
 
   /** The text key of where it can be read. */
-  protected readonly onSite = computed(() => (this.notice() === 'books.wikisource' ? 'books.onWikisource' : 'dua.onShamela'));
+  protected readonly onSite = computed(() => (this.notice() === 'books.wikisource' ? 'books.onWikisource' : 'book.onShamela'));
 }

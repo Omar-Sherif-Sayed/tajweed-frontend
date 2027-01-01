@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { listOf } from '@component/duas/dua-items';
+import { listOf } from '@component/books/book-items';
 import { DtoLifeChapter } from '@shared/schema/response/life';
 import { DtoTopicScholarChapter } from '@shared/schema/response/topic';
 import { SettingsService } from '@shared/service/settings.service';

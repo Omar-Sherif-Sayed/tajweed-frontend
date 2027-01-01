@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { ADHKAR_BOOKS } from '@component/duas/dua-items';
+import { ADHKAR_BOOKS } from '@component/books/book-items';
 import { DIRECTIONS } from '@shared/constants/directions';
 import { SettingsService } from '@shared/service/settings.service';
 import { Router, Routes } from '@angular/router';
@@ -89,13 +89,13 @@ export const routes: Routes = [
       { path: 'virtues', loadComponent: () => import('@component/virtues/virtues').then((m) => m.VirtuesComponent) },
       {
         path: 'virtues/:chapter',
-        loadComponent: () => import('@component/duas/dua-chapter').then((m) => m.DuaChapterComponent),
+        loadComponent: () => import('@component/books/book-chapter').then((m) => m.BookChapterComponent),
         data: { book: 'FADAIL_QURAN' },
       },
       { path: 'books', loadComponent: () => import('@component/books/books').then((m) => m.BooksComponent) },
       {
         path: 'books/:chapter',
-        loadComponent: () => import('@component/duas/dua-chapter').then((m) => m.DuaChapterComponent),
+        loadComponent: () => import('@component/books/book-chapter').then((m) => m.BookChapterComponent),
         data: { book: 'BATH_NUSHUR' },
       },
       { path: 'islamic-days', loadComponent: () => import('@component/islamic-days/islamic-days').then((m) => m.IslamicDaysComponent) },
@@ -104,7 +104,7 @@ export const routes: Routes = [
         // A chapter of another book of adhkar, by its name in the address (`?list=nawawi`, `kalim`, `yawm`, `sunni`, `wabil`); without it, of «حصن المسلم».
         path: 'adhkar/:chapter',
         canMatch: [() => Object.hasOwn(ADHKAR_BOOKS, String(inject(Router).currentNavigation()?.extractedUrl.queryParams['list']))],
-        loadComponent: () => import('@component/duas/dua-chapter').then((m) => m.DuaChapterComponent),
+        loadComponent: () => import('@component/books/book-chapter').then((m) => m.BookChapterComponent),
         data: { book: 'ADHKAR_NAWAWI' },
       },
       {
@@ -118,7 +118,7 @@ export const routes: Routes = [
       },
       {
         path: 'duas/:chapter',
-        loadComponent: () => import('@component/duas/dua-chapter').then((m) => m.DuaChapterComponent),
+        loadComponent: () => import('@component/books/book-chapter').then((m) => m.BookChapterComponent),
         data: { book: 'DUA_KITAB_SUNNAH' },
       },
       {
@@ -128,16 +128,16 @@ export const routes: Routes = [
       },
       {
         path: 'ruqyah/:chapter',
-        loadComponent: () => import('@component/duas/dua-chapter').then((m) => m.DuaChapterComponent),
+        loadComponent: () => import('@component/books/book-chapter').then((m) => m.BookChapterComponent),
         data: { book: 'RUQYAH_KITAB_SUNNAH' },
       },
       {
         path: 'names',
-        loadComponent: () => import('@component/duas/names-books').then((m) => m.NamesBooksComponent),
+        loadComponent: () => import('@component/names/names-books').then((m) => m.NamesBooksComponent),
       },
       {
         path: 'names/:chapter',
-        loadComponent: () => import('@component/duas/dua-chapter').then((m) => m.DuaChapterComponent),
+        loadComponent: () => import('@component/books/book-chapter').then((m) => m.BookChapterComponent),
         data: { book: 'ASMA_SHARH' },
       },
       { path: 'dictionary', loadComponent: () => import('@component/dictionary/dictionary').then((m) => m.DictionaryComponent) },

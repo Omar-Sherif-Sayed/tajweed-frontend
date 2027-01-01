@@ -654,7 +654,7 @@
     "f21": "Ce que les livres de hadith et de la Sira disent de chaque Compagnon.\nÉcrivez un nom dans [lives.search] ou choisissez un groupe.\nTouchez le nom pour lire les chapitres.",
     "f51": "Les savants de l’islam dans l’ordre de leur mort.\nAppuyez sur le nom d’un savant pour lire sa vie dans les livres de biographies présents ici et voir ses livres, puis sur un livre pour le lire.\nÉcrivez une partie du nom d’un savant dans le champ de recherche pour le trouver."
   },
-  "study": {
+  "meaning": {
     "noMeanings": "Aucun des deux livres n’explique un mot de ce verset."
   },
   "how": {
@@ -696,7 +696,7 @@
     "chartHadith": "Hadiths de chaque livre présents dans l’application",
     "chartEntries": "Entrées du dictionnaire par type de livre"
   },
-  "dua": {
+  "book": {
     "book": "Le livre imprimé",
     "onShamela": "Le livre dans al-Maktaba al-Shamela",
     "search": "Chercher dans ce chapitre",

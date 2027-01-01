@@ -654,7 +654,7 @@
     "f21": "Hadis ve siyer kitaplarının her sahabi hakkında söyledikleri.\n[lives.search] alanına isim yaz veya bir grup seç.\nBölümleri okumak için isme dokun.",
     "f51": "İslam âlimleri vefat sırasına göre.\nBir âlimin adına bas: burada bulunan biyografi kitaplarından hayatını oku ve kitaplarını gör, sonra okumak için kitaba bas.\nBulmak için arama kutusuna âlimin adının bir kısmını yaz."
   },
-  "study": {
+  "meaning": {
     "noMeanings": "İki kitapta da bu ayetin bir kelimesi açıklanmıyor."
   },
   "how": {
@@ -696,7 +696,7 @@
     "chartHadith": "Her kitaptan uygulamada bulunan hadisler",
     "chartEntries": "Kitap türüne göre sözlük maddeleri"
   },
-  "dua": {
+  "book": {
     "book": "Basılı kitap",
     "onShamela": "Kitap el-Mektebetü’ş-Şâmile’de",
     "search": "Bu bölümde ara",

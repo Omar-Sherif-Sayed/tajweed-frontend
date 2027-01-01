@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
-import { DtoAdhkarQuran, DtoAdhkarText } from '@shared/schema/response/adhkar';
+import { DtoQuranPassage, DtoBookText } from '@shared/schema/response/text';
 import { SettingsService } from '@shared/service/settings.service';
-import { adhkarSegments, hasTashkeel } from '@shared/utils/adhkar-text';
+import { bookSegments, hasTashkeel } from '@shared/utils/book-text';
 import { FoundPiece, foundPieces } from '@shared/utils/highlight';
 import { mushafNumber } from '@shared/utils/quran-text';
 
@@ -14,17 +14,17 @@ import { mushafNumber } from '@shared/utils/quran-text';
  * text the backend flags as holding the Quran's words outside ﴿ ﴾ (the author, 2026-12-09: when unsure, keep it).
  */
 @Component({
-  selector: 'tj-adhkar-text',
+  selector: 'tj-book-text',
   imports: [TashkeelPipe, TranslatePipe],
-  templateUrl: './adhkar-text.html',
+  templateUrl: './book-text.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AdhkarTextComponent {
+export class BookTextComponent {
   /** The visitor's language, in which a passage that is not shown says so. */
   private readonly settings = inject(SettingsService);
 
   /** The text with its footnotes and passages. */
-  readonly body = input.required<DtoAdhkarText>();
+  readonly body = input.required<DtoBookText>();
 
   /** Whether the footnotes are listed under the text. */
   readonly footnotes = input(true);
@@ -51,7 +51,7 @@ export class AdhkarTextComponent {
   protected readonly kept = computed(() => !this.tashkeel() && this.quranWording() && hasTashkeel(this.body()));
 
   /** The pieces, in reading order. */
-  protected readonly segments = computed(() => adhkarSegments(this.body()));
+  protected readonly segments = computed(() => bookSegments(this.body()));
 
   /**
    * The book's words cut at the words searched.
@@ -89,7 +89,7 @@ export class AdhkarTextComponent {
    * @param q the passage
    * @returns the surah's name and the ayahs
    */
-  protected reference(q: DtoAdhkarQuran): string {
+  protected reference(q: DtoQuranPassage): string {
     const to = q.ayahTo !== q.ayahFrom ? '–' + mushafNumber(q.ayahTo) : '';
     return q.surahName + ' ' + mushafNumber(q.ayahFrom) + to;
   }

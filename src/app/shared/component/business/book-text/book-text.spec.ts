@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { DtoAdhkarText } from '@shared/schema/response/adhkar';
-import { AdhkarTextComponent } from './adhkar-text';
+import { DtoBookText } from '@shared/schema/response/text';
+import { BookTextComponent } from './book-text';
 
 /** A dhikr's words with their tashkeel (placeholder letters, not the book's). */
 const WORDS = 'بِسْمِ';
@@ -12,19 +12,19 @@ const WORDS = 'بِسْمِ';
  * @param quranWording the flag, or `undefined` for a backend older than it
  * @returns the body
  */
-function body(quranWording?: boolean): DtoAdhkarText {
+function body(quranWording?: boolean): DtoBookText {
   return { text: WORDS, footnotes: [{ mark: '1:1', text: WORDS }], quran: [], quranWording };
 }
 
-describe('AdhkarTextComponent', () => {
-  let fixture: ComponentFixture<AdhkarTextComponent>;
+describe('BookTextComponent', () => {
+  let fixture: ComponentFixture<BookTextComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AdhkarTextComponent],
+      imports: [BookTextComponent],
       providers: [provideTranslateService({ fallbackLang: 'en' })],
     }).compileComponents();
-    fixture = TestBed.createComponent(AdhkarTextComponent);
+    fixture = TestBed.createComponent(BookTextComponent);
   });
 
   /**
@@ -33,7 +33,7 @@ describe('AdhkarTextComponent', () => {
    * @param b the body
    * @returns the text and the footnote as drawn, and whether the «kept» note shows
    */
-  async function hidden(b: DtoAdhkarText): Promise<{ text: string; note: string; kept: boolean }> {
+  async function hidden(b: DtoBookText): Promise<{ text: string; note: string; kept: boolean }> {
     fixture.componentRef.setInput('body', b);
     fixture.componentRef.setInput('tashkeel', false);
     await fixture.whenStable();

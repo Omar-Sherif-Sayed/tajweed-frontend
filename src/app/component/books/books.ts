@@ -2,13 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit } f
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
-import { BookChaptersComponent } from '@component/duas/book-chapters';
-import { mapOf } from '@component/duas/book-figures';
-import { BookFoundComponent } from '@component/duas/book-found';
-import { BookMapsComponent } from '@component/duas/book-maps';
-import { injectBookSearch } from '@component/duas/book-search';
-import { BookSourceComponent } from '@component/duas/book-source';
-import { DUA_SECTIONS, HISN, listOf } from '@component/duas/dua-items';
+import { BookChaptersComponent } from './book-chapters';
+import { mapOf } from './book-figures';
+import { BookFoundComponent } from './book-found';
+import { BookMapsComponent } from './book-maps';
+import { injectBookSearch } from './book-search';
+import { BookSourceComponent } from './book-source';
+import { BOOK_SECTIONS, HISN, listOf } from './book-items';
 import { chosenTitle } from '@component/hadith/hadith-titles';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 import { BookPlaceService, PlacedBook } from '@shared/service/book-place.service';
@@ -78,7 +78,7 @@ export class BooksComponent implements OnInit {
   readonly q = input<string>();
 
   /** The books read chapter by chapter. */
-  private readonly duas = inject(BookService);
+  private readonly bookService = inject(BookService);
 
   /** «حصن المسلم». */
   private readonly adhkar = inject(AdhkarService);
@@ -103,8 +103,8 @@ export class BooksComponent implements OnInit {
 
   /** The books with their chapters. */
   protected readonly data = injectQuery(() => ({
-    queryKey: ['dua-books', null],
-    queryFn: () => this.duas.getBooks(null),
+    queryKey: ['books', null],
+    queryFn: () => this.bookService.getBooks(null),
     staleTime: 24 * HOUR,
   }));
 
@@ -138,7 +138,7 @@ export class BooksComponent implements OnInit {
   /** The path of the section the opened book's chapters are read in. */
   protected readonly path = computed(() => {
     const book = this.chosen();
-    return book ? DUA_SECTIONS[book.source.code].path : '';
+    return book ? BOOK_SECTIONS[book.source.code].path : '';
   });
 
   /** What that section calls the opened book in its addresses (`?list=`). */

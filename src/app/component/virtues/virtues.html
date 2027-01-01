@@ -114,7 +114,7 @@
           <li data-print-card class="rounded-2xl border border-border bg-surface p-4 sm:p-6">
             <tj-text-toolbar class="mb-2 border-b border-border pb-1" section="virtues" [text]="copyText(v)" [source]="copySource(v, h.source)" />
             <p class="text-sm text-muted" lang="ar" dir="rtl">{{ v.chapterTitle | tashkeel: shown() }}</p>
-            <div class="mt-1" [style.zoom]="display.scale()"><tj-adhkar-text [body]="v.body" size="base" [tashkeel]="shown()" [query]="search.searched()" /></div>
+            <div class="mt-1" [style.zoom]="display.scale()"><tj-book-text [body]="v.body" size="base" [tashkeel]="shown()" [query]="search.searched()" /></div>
             @if (v.item !== null) {
               <a [routerLink]="['/', lang(), 'adhkar', v.chapter]" [queryParams]="{ d: v.item }" class="design-chip mt-3">{{ 'virtues.openDhikr' | translate }}</a>
             } @else {

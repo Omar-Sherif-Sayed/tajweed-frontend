@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
-import { listOf } from '@component/duas/dua-items';
+import { listOf } from '@component/books/book-items';
 import { ListSearchComponent } from '@shared/component/general/list-search/list-search';
 import { DtoLifeSummary } from '@shared/schema/response/life';
 import { LifeService } from '@shared/service/integration/life/life.service';

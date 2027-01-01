@@ -1,16 +1,16 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AdhkarTextComponent } from '@shared/component/business/adhkar-text/adhkar-text';
+import { BookTextComponent } from '@shared/component/business/book-text/book-text';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { LocalDigitsPipe } from '@shared/pipes/local-digits.pipe';
 import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
-import { DtoAdhkarText } from '@shared/schema/response/adhkar';
+import { DtoBookText } from '@shared/schema/response/text';
 import { DtoCollectionHadith, DtoCollectionHadithText, DtoHadithPlace } from '@shared/schema/response/hadith';
 import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService } from '@shared/service/text-display.service';
-import { adhkarPlainText } from '@shared/utils/adhkar-text';
+import { bookPlainText } from '@shared/utils/book-text';
 import { markFound } from '@shared/utils/highlight';
 import { displayHtml } from '@shared/utils/tashkeel';
 import { HadithExplanationsComponent } from './hadith-explanations';
@@ -26,7 +26,7 @@ import { chosenTitle } from './hadith-titles';
  */
 @Component({
   selector: 'tj-hadith-card',
-  imports: [AdhkarTextComponent, ButtonComponent, HadithExplanationsComponent, LocalDigitsPipe, TranslatePipe, RouterLink, TextToolbarComponent, TashkeelPipe],
+  imports: [BookTextComponent, ButtonComponent, HadithExplanationsComponent, LocalDigitsPipe, TranslatePipe, RouterLink, TextToolbarComponent, TashkeelPipe],
   templateUrl: './hadith-card.html',
   styleUrl: './hadith-card.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -71,7 +71,7 @@ export class HadithCardComponent {
   );
 
   /** The text of a book of its own edition, with its Quran passages; null for sunnah.com's hadiths. */
-  protected readonly printed = computed<DtoAdhkarText | null>(() => {
+  protected readonly printed = computed<DtoBookText | null>(() => {
     const t = this.hadith().texts.find((x) => x.quran);
     return t ? { text: t.body, footnotes: [], quran: t.quran!, quranWording: false } : null;
   });
@@ -93,7 +93,7 @@ export class HadithCardComponent {
   /** The hadith as copied or shared: its texts, the Arabic first. */
   protected readonly copyText = computed(() => {
     const own = this.printed();
-    return own ? adhkarPlainText(own) : this.texts().map((t) => t.body).join('<p></p>');
+    return own ? bookPlainText(own) : this.texts().map((t) => t.body).join('<p></p>');
   });
 
   /** The source under a copied hadith: the collection, the book, the number, its grades and its address. */

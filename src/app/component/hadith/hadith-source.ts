@@ -9,9 +9,9 @@ import { DtoHadithCollection } from '@shared/schema/response/hadith';
   imports: [TranslatePipe],
   template: `
     @if (collection().edition; as e) {
-      <h2 class="design-section">{{ 'dua.book' | translate }}</h2>
+      <h2 class="design-section">{{ 'book.book' | translate }}</h2>
       <p lang="ar" dir="rtl">«{{ collection().titleAr }}» — {{ e.author }}@if (e.narrator) {، رواية {{ e.narrator }}}، {{ e.edition }}</p>
-      <p class="mt-3"><a [href]="e.sourceUrl" rel="noopener" target="_blank" class="design-chip">{{ 'dua.onShamela' | translate }}</a></p>
+      <p class="mt-3"><a [href]="e.sourceUrl" rel="noopener" target="_blank" class="design-chip">{{ 'book.onShamela' | translate }}</a></p>
       <p class="mt-4 text-sm text-muted">{{ 'names.openiti' | translate }}</p>
     } @else {
       <p class="design-meta"><a [href]="credit().url" rel="noopener" class="underline">{{ credit().name }}</a></p>
