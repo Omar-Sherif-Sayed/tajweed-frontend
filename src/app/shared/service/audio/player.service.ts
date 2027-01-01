@@ -336,7 +336,7 @@ export class PlayerService {
    * @param reason what the browser says
    */
   private refused(reason: unknown): void {
-    if ((reason as { name?: string } | null)?.name === 'NotAllowedError' && this.now()) {
+    if ((reason as Error | null)?.name === 'NotAllowedError' && this.now()) {
       this.pause();
     }
   }
