@@ -95,4 +95,13 @@
 }
 .design-name { font-size: 1.25rem; line-height: 1.45; }
 .found { border-radius: 4px; background: var(--t-dotsoft); color: inherit; }
+
+// «Mountains» is for weak sight and colour blindness: its tints are the page's own colour, so what is found or recited is
+// marked by a line. Only drawn over the text; the text itself is never touched.
+[data-direction='mountains'] {
+  .found { border-radius: 0; box-shadow: inset 0 -3px var(--t-dot); }
+  [data-playing] { border-radius: 4px; box-shadow: inset 0 0 0 2px var(--t-dot); }
+  // The lines of a printed page stand so close that a frame would cross the letters of the next one: a line under the words.
+  .mpage [data-playing] { box-shadow: none; text-decoration: underline 2px var(--t-dot); text-underline-offset: 0.36em; text-decoration-skip-ink: none; }
+}
 .design-meta { display: block; font-size: .82rem; color: var(--t-muted); }

@@ -27,8 +27,8 @@
   <h2 class="design-section">{{ 'nav.quran' | translate }}</h2>
   @if (results.isPending()) {
     <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-  } @else if (results.isError()) {
-    <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+  } @else if (results.isLoadingError()) {
+    <tj-load-error [requests]="[results]" />
   } @else if (first(); as f) {
     @if (f.ayah; as a) {
       <a
@@ -71,7 +71,7 @@
             class="design-row"
           >
             <span class="w-full text-start font-quran text-xl leading-loose text-ink" lang="ar" dir="rtl"
-              >@for (w of words(hit); track $index; let last = $last) {<span [class.bg-dotsoft]="w.matched" [class.rounded]="w.matched">{{ w.text }}</span>{{ last ? '' : ' ' }}}<span class="ayah-number">{{ mushaf(hit.ayah.number) }}</span></span
+              >@for (w of words(hit); track $index; let last = $last) {<span [class.found]="w.matched">{{ w.text }}</span>{{ last ? '' : ' ' }}}<span class="ayah-number">{{ mushaf(hit.ayah.number) }}</span></span
             >
           </a>
         </li>

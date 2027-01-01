@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
 import { DtoHadithText } from '@shared/schema/response/hadith';
@@ -21,7 +22,7 @@ import { reportLink } from '@shared/utils/quran-text';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-hadith-detail',
-  imports: [TranslatePipe, RouterLink, TextToolbarComponent, TashkeelPipe],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, TextToolbarComponent, TashkeelPipe],
   templateUrl: './hadith-detail.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

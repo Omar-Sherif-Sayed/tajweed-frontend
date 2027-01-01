@@ -6,8 +6,8 @@
 <h2 class="design-section">{{ 'sources.content' | translate }}</h2>
 @if (content.isPending()) {
   <p class="mt-2 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-} @else if (content.isError()) {
-  <p class="mt-2 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (content.isLoadingError()) {
+  <tj-load-error [requests]="[content]" />
 } @else {
   <ul class="design-grid" dir="ltr">
     @for (s of shown(); track s.code) {

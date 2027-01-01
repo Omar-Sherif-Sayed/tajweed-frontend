@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input, PL
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { DtoAyah } from '@shared/schema/response/quran';
 import { AyahFocusService } from '@shared/service/ayah-focus.service';
 import { PlayerService } from '@shared/service/audio/player.service';
@@ -49,7 +50,7 @@ interface ReaderAyah {
  */
 @Component({
   selector: 'tj-reader',
-  imports: [TranslatePipe, RouterLink, AyahActionsComponent, ButtonComponent, IconButtonComponent, ToggleGroupComponent],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, AyahActionsComponent, ButtonComponent, IconButtonComponent, ToggleGroupComponent],
   templateUrl: './reader.html',
   host: { class: 'design-page', '(window:scroll)': 'onScroll()' },
   changeDetection: ChangeDetectionStrategy.OnPush,

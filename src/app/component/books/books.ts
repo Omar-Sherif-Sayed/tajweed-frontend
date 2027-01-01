@@ -10,6 +10,7 @@ import { injectBookSearch } from './book-search';
 import { BookSourceComponent } from './book-source';
 import { BOOK_SECTIONS, HISN, listOf } from './book-items';
 import { chosenTitle } from '@component/hadith/hadith-titles';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 import { BookPlaceService, PlacedBook } from '@shared/service/book-place.service';
 import { AdhkarService } from '@shared/service/integration/adhkar/adhkar.service';
@@ -66,7 +67,7 @@ interface ShownShelf {
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-books',
-  imports: [TranslatePipe, RouterLink, TextFieldComponent, BookChaptersComponent, BookFoundComponent, BookMapsComponent, BookSourceComponent],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, TextFieldComponent, BookChaptersComponent, BookFoundComponent, BookMapsComponent, BookSourceComponent],
   templateUrl: './books.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

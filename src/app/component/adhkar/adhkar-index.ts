@@ -8,6 +8,7 @@ import { BookOption, BookOptionsComponent } from '@component/books/book-options'
 import { injectBookSearch } from '@component/books/book-search';
 import { BookSourceComponent } from '@component/books/book-source';
 import { ADHKAR_BOOKS, booksBeside, HISN } from '@component/books/book-items';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 import { AdhkarService } from '@shared/service/integration/adhkar/adhkar.service';
 import { BookService } from '@shared/service/integration/book/book.service';
@@ -25,7 +26,7 @@ import { matchesSearch } from '@shared/utils/search-key';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-adhkar-index',
-  imports: [TranslatePipe, RouterLink, TextFieldComponent, BookOptionsComponent, BookChaptersComponent, BookFoundComponent, BookSourceComponent],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, TextFieldComponent, BookOptionsComponent, BookChaptersComponent, BookFoundComponent, BookSourceComponent],
   templateUrl: './adhkar-index.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

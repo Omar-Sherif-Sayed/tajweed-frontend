@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { IconComponent } from '@shared/component/general/icon/icon';
 import { DtoRadioStation } from '@shared/schema/response/radio';
 import { PlayerService } from '@shared/service/audio/player.service';
@@ -17,7 +18,7 @@ import { TextFieldComponent } from '@shared/component/general/text-field/text-fi
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-radio',
-  imports: [TranslatePipe, IconComponent, ChoiceComponent, TextFieldComponent],
+  imports: [LoadErrorComponent, TranslatePipe, IconComponent, ChoiceComponent, TextFieldComponent],
   templateUrl: './radio.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

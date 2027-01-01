@@ -6,8 +6,8 @@
 }
 @if (data.isPending()) {
   <p class="mt-6 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-} @else if (data.isError()) {
-  <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (data.isLoadingError()) {
+  <tj-load-error [requests]="[data]" />
 } @else if (data.data(); as d) {
   <tj-list-search [label]="'lives.search' | translate" [(query)]="query" />
   <div class="groups" role="group" [attr.aria-label]="'feature.f51' | translate">

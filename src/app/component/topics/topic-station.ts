@@ -4,6 +4,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { BookMapsComponent, MappedChapter } from '@component/books/book-maps';
 import { listOf } from '@component/books/book-items';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { DtoTopicScholarPlace, DtoTopicSummary } from '@shared/schema/response/topic';
 import { TopicService } from '@shared/service/integration/topic/topic.service';
@@ -40,7 +41,7 @@ interface ScholarBook {
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-topic-station',
-  imports: [RouterLink, TranslatePipe, ButtonComponent, BookMapsComponent, HadithChaptersComponent, TopicPassageComponent],
+  imports: [LoadErrorComponent, RouterLink, TranslatePipe, ButtonComponent, BookMapsComponent, HadithChaptersComponent, TopicPassageComponent],
   templateUrl: './topic-station.html',
   styleUrl: './topic-station.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

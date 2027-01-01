@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { HadithCardComponent } from '@component/hadith/hadith-card';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
 import { ListSearchComponent } from '@shared/component/general/list-search/list-search';
 import { LifeService } from '@shared/service/integration/life/life.service';
@@ -19,7 +20,7 @@ const MOTHERS = 260;
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-companions-index',
-  imports: [RouterLink, TranslatePipe, ChoiceComponent, HadithCardComponent, LifeChaptersComponent, ListSearchComponent],
+  imports: [LoadErrorComponent, RouterLink, TranslatePipe, ChoiceComponent, HadithCardComponent, LifeChaptersComponent, ListSearchComponent],
   templateUrl: './companions-index.html',
   styleUrl: './companions-index.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

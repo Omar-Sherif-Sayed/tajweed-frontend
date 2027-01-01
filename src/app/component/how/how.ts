@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { startWith } from 'rxjs';
 import { IconComponent } from '@shared/component/general/icon/icon';
 import { LANGUAGES } from '@shared/constants/languages';
@@ -32,7 +33,7 @@ interface Count {
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-how',
-  imports: [TranslatePipe, RouterLink, IconComponent, HowFlowComponent, HowBarsComponent],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, IconComponent, HowFlowComponent, HowBarsComponent],
   templateUrl: './how.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -123,10 +124,8 @@ export class HowComponent {
     queryFn: () => this.dictionaryService.getDictionaries(),
   }));
 
-  /** Whether some of the numbers could not be read. */
-  protected readonly unreachable = computed(() =>
-    [this.reciters, this.radios, this.tafsirs, this.collections, this.dictionaries].some((q) => q.error() !== null),
-  );
+  /** The requests the numbers are counted from, to say when one did not come and to ask for it again. */
+  protected readonly numbers = [this.reciters, this.radios, this.tafsirs, this.collections, this.dictionaries];
 
   /** The numbers that are here; a list that is empty or not read yet has none. */
   protected readonly counts = computed<Count[]>(() => {

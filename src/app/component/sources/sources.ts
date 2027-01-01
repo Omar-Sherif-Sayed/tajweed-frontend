@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ListSearchComponent } from '@shared/component/general/list-search/list-search';
 import { CONTENT_SITES, WEB_FONTS, WEB_LIBRARIES } from '@shared/constants/web-credits';
 import { LocalDigitsPipe } from '@shared/pipes/local-digits.pipe';
@@ -17,7 +18,7 @@ import { matchesSearch } from '@shared/utils/search-key';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-sources',
-  imports: [ListSearchComponent, LocalDigitsPipe, TranslatePipe],
+  imports: [LoadErrorComponent, ListSearchComponent, LocalDigitsPipe, TranslatePipe],
   templateUrl: './sources.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

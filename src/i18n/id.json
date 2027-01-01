@@ -201,7 +201,7 @@
     "lastThirdStarts": "Sepertiga terakhir dimulai pukul",
     "lastThirdFrom": "Dari magrib ({{a}}) sampai subuh ({{b}})",
     "useLocation": "Gunakan lokasi saya",
-    "noLocation": "Lokasi tidak tersedia. Izinkan di peramban, atau isi di bawah.",
+    "noLocation": "Lokasi tidak tersedia. Izinkan di peramban, atau isi sendiri.",
     "latitude": "Lintang",
     "longitude": "Bujur",
     "methodDefault": "Metode resmi negara Anda belum dibaca: dipakai metode Liga Muslim Dunia.",

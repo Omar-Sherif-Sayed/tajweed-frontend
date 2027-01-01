@@ -1,7 +1,7 @@
 @if (collections.isPending()) {
   <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-} @else if (collections.isError()) {
-  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (collections.isLoadingError()) {
+  <tj-load-error [requests]="[collections]" />
 } @else if (collections.data(); as d) {
   @if (d.collections.length === 0) {
     <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'hadith.collectionsNotLoaded' | translate }}</p>

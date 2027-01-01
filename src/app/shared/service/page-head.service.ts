@@ -1,5 +1,4 @@
 import { DOCUMENT } from '@angular/common';
-import { HttpErrorResponse } from '@angular/common/http';
 import { computed, DestroyRef, effect, inject, Injectable, REQUEST, RESPONSE_INIT, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Meta, Title } from '@angular/platform-browser';
@@ -10,6 +9,7 @@ import { LANGUAGES } from '@shared/constants/languages';
 import { sectionOf } from '@shared/constants/page-sections';
 import { SECTION_GROUPS } from '@shared/constants/sections';
 import { guideLines } from '@shared/utils/guide-text';
+import { isMissing } from '@shared/utils/missing';
 import { SettingsService } from './settings.service';
 
 /** What a page says of itself. */
@@ -81,7 +81,7 @@ export class PageHead {
       return 404;
     }
     const error = page?.error?.();
-    return error ? (error instanceof HttpErrorResponse && [400, 404].includes(error.status) ? 404 : 503) : null;
+    return error ? (isMissing(error) ? 404 : 503) : null;
   });
 
   /** Writes the head again whenever one of these changes. */

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input, linkedSignal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectInfiniteQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { DtoTopicPassagePage, DtoTopicSurah } from '@shared/schema/response/topic';
 import { TopicService } from '@shared/service/integration/topic/topic.service';
@@ -14,7 +15,7 @@ import { injectSurahNames } from './topic-texts';
  */
 @Component({
   selector: 'tj-topic-mushaf',
-  imports: [TranslatePipe, ButtonComponent, MushafBarsComponent, TopicPassageComponent],
+  imports: [LoadErrorComponent, TranslatePipe, ButtonComponent, MushafBarsComponent, TopicPassageComponent],
   templateUrl: './topic-mushaf.html',
   styleUrl: './topic-mushaf.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

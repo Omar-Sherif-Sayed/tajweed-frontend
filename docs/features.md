@@ -51,6 +51,7 @@ general rules only; **a change to a section updates its entry here**.
   (the text itself never changes). A hadith of a book is `hadith-card`: the text as received, its body as HTML (sunnah.com's markup, never edited), every
   grade with who gave it, its page on sunnah.com. An Arabic interface shows the Arabic text, any other every language received. **sunnah.com writes most
   grades beside the English text only** (al-Tirmidhi, al-Nasa'i, Ibn Majah, Ahmad): `hadith-grades.ts` shows them under the Arabic too — a hadith is never shown without its source's grade.
+  A chapter's title of sunnah.com is HTML like its text (a link on the ayah it names): `hadith-card` draws it with `[innerHTML]` (2027-01-01), a book of its own edition as plain text.
 - **An explanation under every hadith** (F13, 2026-12-31): a hadith whose `explained` is not null has `tj-hadith-explanations` in its card, wherever the card is drawn: a closed button «الشرح», which asks the
   backend only when opened; each book apart, HadeethEnc's short one first, a long one with its first lines and `topics.readAll`. The two commentaries stand in the library too (`COMMENTARY_SHELF`), each opening its collection.
 - **The books of hadith of their own editions** (F13, 2026-12-27): Malik's Muwatta and al-Darimi are collections like the others, whose `edition` is not null. `tj-hadith-card` draws their plain
@@ -128,6 +129,8 @@ general rules only; **a change to a section updates its entry here**.
   Its tafsir link opens the reader with `?ayah=<n>&tafsir=1`, which shows the ayah's tafsirs at once.
 - **The surah reader's position (2026-12-25)** — save it with `untracked` inside an effect: an effect that reads the position it
   saves runs again at every scroll and pulls the page back to `?ayah=`.
+- **The sheet of an ayah is a `tj-sheet`** (F26, 2027-01-01, [session](../../tajweed-docs/docs/sessions/2027-01-01-design-first-five.md)): on a computer it stands in the middle, as the reciters' window. «Play» closes it
+  through the sheet, so that the focus goes back to the ayah. In «Mountains» the recited ayah has a frame in the surah view and a line under it on the printed pages, where a frame would cross the next line's letters.
 - **The reciters' list** (F3, the author 2026-12-28): the name and the number of recitations only, in the alphabetical order of the interface language (`sortReciters` in `shared/utils/reciter-list.ts`: a
   space counts for nothing); a press opens the recitations in a window (`tj-sheet`, `shared/component/general/sheet`: the browser's `<dialog>`), and the one chosen closes it and goes up to where it is played.
 - **The reciter of an ayah** (F26, the author 2026-12-28): the ayah's sheet has the list of `ayahRecitations` — whole recitations in Hafs that play from an ayah to an ayah, as the memorisation's — and the one
@@ -189,7 +192,7 @@ general rules only; **a change to a section updates its entry here**.
   So a failure is an error, a stream that ends, a surah file cut short, and 10 s without sound or data (`StallWatch`). What the visitor or the device paused is never started again.
 - **Prayer times** (`shared/service/prayer`): every method built from `prayer-methods.json` (not the library's presets);
   the default from the device's time zone, the Muslim World League otherwise — and the screen says so; the place is
-  typed or read from the browser, kept on the device.
+  typed or read from the browser, kept on the device. «The location is not available» is said only after it was asked for (2027-01-01).
 - **Tashkeel and the text tools** (2026-12-09, the author — like HadeethEnc's hadith card): a religious text can be read
   without its tashkeel **only where every Quran passage in it is marked** — today the adhkar and the virtues of «حصن
   المسلم», the duas, the ruqyah and the Names of Allah (`SWITCHABLE` in `TextDisplayService`), and even there **a dhikr said in the Quran's own words keeps its

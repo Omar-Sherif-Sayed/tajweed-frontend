@@ -58,8 +58,8 @@
   @if (matches().words) {
     @if (waiting()) {
       <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-    } @else if (found.isError()) {
-      <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+    } @else if (found.isLoadingError()) {
+      <tj-load-error [requests]="[found]" />
     } @else if (found.data(); as f) {
       @if (f.ayah; as a) {
         <a [routerLink]="['/', lang(), 'quran', 'page', a.page]" class="design-row mt-4 flex-col" (click)="show(a)">
@@ -75,7 +75,7 @@
               <a [routerLink]="['/', lang(), 'quran', 'page', hit.ayah.page]" class="design-row flex-col" (click)="show(hit.ayah)">
                 <span class="design-meta">{{ nameOf(hit.ayah.surahNumber) }} · {{ 'quran.page' | translate: { n: num(hit.ayah.page) } }}</span>
                 <span class="w-full text-start font-quran text-xl leading-loose text-ink" lang="ar" dir="rtl"
-                  >@for (w of words(hit); track $index; let last = $last) {<span [class.bg-dotsoft]="w.matched" [class.rounded]="w.matched">{{ w.text }}</span>{{ last ? '' : ' ' }}}<span class="ayah-number">{{ mushaf(hit.ayah.number) }}</span></span
+                  >@for (w of words(hit); track $index; let last = $last) {<span [class.found]="w.matched">{{ w.text }}</span>{{ last ? '' : ' ' }}}<span class="ayah-number">{{ mushaf(hit.ayah.number) }}</span></span
                 >
               </a>
             </li>

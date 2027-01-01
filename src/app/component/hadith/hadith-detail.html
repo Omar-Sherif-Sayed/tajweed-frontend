@@ -2,8 +2,8 @@
 
 @if (data.isPending()) {
   <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-} @else if (data.isError()) {
-  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (data.isLoadingError()) {
+  <tj-load-error [requests]="[data]" />
 } @else if (data.data(); as d) {
   @if (arabicOnly()) {
     <p class="mt-3 rounded-xl bg-dotsoft p-3 text-sm">{{ 'hadith.arabicOnly' | translate }}</p>

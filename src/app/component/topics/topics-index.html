@@ -11,8 +11,8 @@
 />
 @if (topics.isPending()) {
   <p class="mt-6 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-} @else if (topics.isError()) {
-  <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (topics.isLoadingError()) {
+  <tj-load-error [requests]="[topics]" />
 } @else {
   @if (today(); as t) {
     <a class="today" [routerLink]="['/', lang(), 'topics', t.code]">

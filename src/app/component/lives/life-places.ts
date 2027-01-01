@@ -3,6 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { TopicPassageComponent } from '@component/topics/topic-passage';
 import { injectSurahNames } from '@component/topics/topic-texts';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
 import { DtoLifePlace } from '@shared/schema/response/life';
@@ -19,7 +20,7 @@ const LONGEST = 8;
 /** The places of the Quran a scholar quotes in his chapters: the longest first shown, then all; a place opens with its ayahs and their explanation. */
 @Component({
   selector: 'tj-life-places',
-  imports: [TranslatePipe, ButtonComponent, ChoiceComponent, TopicPassageComponent],
+  imports: [LoadErrorComponent, TranslatePipe, ButtonComponent, ChoiceComponent, TopicPassageComponent],
   templateUrl: './life-places.html',
   styleUrl: './life-places.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

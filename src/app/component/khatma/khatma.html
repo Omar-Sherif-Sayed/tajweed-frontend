@@ -16,7 +16,7 @@
       <p class="mt-1 text-xl font-bold">{{ 'khatma.finished' | translate }}</p>
     }
   </section>
-  <div class="mt-4 h-2.5 overflow-hidden rounded-full bg-dotsoft" role="progressbar" [attr.aria-valuenow]="percent()" aria-valuemin="0" aria-valuemax="100">
+  <div class="mt-4 h-2.5 overflow-hidden rounded-full bg-dotsoft" role="progressbar" [attr.aria-label]="'nav.khatma' | translate" [attr.aria-valuenow]="percent()" aria-valuemin="0" aria-valuemax="100">
     <div class="h-full bg-dot" [style.width.%]="percent()"></div>
   </div>
   <p class="mt-1 text-sm text-muted">

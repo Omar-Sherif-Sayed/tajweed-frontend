@@ -145,8 +145,9 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   `no-store`, is not kept (`PageReport`). The header `Age` says how old a page is; add `?now` to an address to see it drawn anew.
 - **A page asks for what it shows, no more** (2027-01-01): what it asks is carried inside it. A section asks for its own books (`BookService.getBooks('DUA')`); only the library asks for
   all of them. ⚠ A book added to a section's list in `book-items.ts` must have that section's `kind` in the backend, or the section will not show it.
-- **A page says when an answer did not come** (2027-01-01): one that is empty without it shows `about.unreachable` in its place; one that stays useful without it puts
-  `<tj-load-error [requests]="[surahs, juzs]" />` where the part is missing: the message with «try again», only while an answer is missing.
+- **A page says when an answer did not come** (2027-01-01): every page puts `<tj-load-error [requests]="[surahs, juzs]" />` in the place of what is missing: the message with «try again», only while an
+  answer is missing; for what the backend does not have (`isMissing`: 404, 400) «nothing was found», without the button. In a chain of `@if` its condition is `isLoadingError()`, never `isError()`: an
+  answer kept from before stays on the page when asking for it again fails.
 - **A number format is made once**: `numberFormat` of `digits.ts`, never `toLocaleString` or `new Intl.NumberFormat` for the numbers of a list.
 - **One functional cookie**, `tajweed_prefs` = `<lang>.<direction>.<0|1>` (`shared/service/preferences.ts`): written only
   in the browser, after the visitor chooses; read by the server to render in the visitor's language and colours.
@@ -206,8 +207,11 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   tokens `--t-*`, so a wrapper follows the 29 directions, day and night, with nothing else to change. Pages use only the
   wrappers (rule 6).
 - **Icons**: `<tj-icon name="globe" />` — design 3's SVGs, drawn in `currentColor`, decorative (`aria-hidden`).
-- **Accessibility**: the templates pass angular-eslint's accessibility rules; dialogs have `role="dialog"`,
-  `aria-modal`, a label and close on Escape; switches use `role="switch"` and `aria-checked`.
+- **Accessibility**: the templates pass angular-eslint's accessibility rules; a window over the page is always `tj-sheet` (the browser's `<dialog>`: the keyboard stays inside, Escape closes it, the
+  focus goes back), never a box of our own; switches use `role="switch"` and `aria-checked`. **axe** (`@axe-core/playwright`, the author, 2027-01-01) looks at 58 pages and the ayah's sheet with the
+  end-to-end tests (`e2e/accessibility.e2e.ts`): **a new page is added to its list**. It finds about a third of what hinders: the keyboard and the look are still tried by hand.
+- **A found word has the class `found`, the recited ayah `data-playing`** (2027-01-01): «Mountains» marks both by a line (`_design-page.scss`), because its tints are the page's own colour. Never a tint alone for
+  something the visitor must see.
 
 ## Build, test, run
 

@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input, PL
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectInfiniteQuery, injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { BookPlaceService } from '@shared/service/book-place.service';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
 import { describePage } from '@shared/service/page-head.service';
@@ -24,7 +25,7 @@ import { chosenTitle } from './hadith-titles';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-hadith-collections',
-  imports: [TranslatePipe, RouterLink, ButtonComponent, HadithBooksComponent, HadithCardComponent, HadithResultsComponent, HadithSearchBoxComponent, HadithSourceComponent],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, ButtonComponent, HadithBooksComponent, HadithCardComponent, HadithResultsComponent, HadithSearchBoxComponent, HadithSourceComponent],
   templateUrl: './hadith-collections.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input, On
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 import { DtoAyah, DtoJuz, DtoSearchHit, DtoSurah } from '@shared/schema/response/quran';
@@ -25,7 +26,7 @@ const REST = 300;
  */
 @Component({
   selector: 'tj-index-search',
-  imports: [TranslatePipe, RouterLink, ButtonComponent, TextFieldComponent],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, ButtonComponent, TextFieldComponent],
   templateUrl: './index-search.html',
   host: { class: 'block' },
   changeDetection: ChangeDetectionStrategy.OnPush,

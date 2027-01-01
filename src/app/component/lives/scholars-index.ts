@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
 import { ListSearchComponent } from '@shared/component/general/list-search/list-search';
 import { LifeService } from '@shared/service/integration/life/life.service';
@@ -14,7 +15,7 @@ import { injectGroupNames } from './life-texts';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-scholars-index',
-  imports: [RouterLink, TranslatePipe, ChoiceComponent, ListSearchComponent],
+  imports: [LoadErrorComponent, RouterLink, TranslatePipe, ChoiceComponent, ListSearchComponent],
   templateUrl: './scholars-index.html',
   styleUrl: './scholars-index.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

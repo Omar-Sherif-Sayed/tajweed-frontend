@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 import { DtoTopicSummary } from '@shared/schema/response/topic';
 import { TopicService } from '@shared/service/integration/topic/topic.service';
@@ -14,7 +15,7 @@ import { injectSurahNames, topicKey, topicOfDay } from './topic-texts';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-topics-index',
-  imports: [RouterLink, TranslatePipe, TextFieldComponent],
+  imports: [LoadErrorComponent, RouterLink, TranslatePipe, TextFieldComponent],
   templateUrl: './topics-index.html',
   styleUrl: './topics-index.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

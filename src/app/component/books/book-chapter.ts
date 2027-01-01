@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { BookTextComponent } from '@shared/component/business/book-text/book-text';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
@@ -41,7 +42,7 @@ const HEADER = 120;
   host: { class: 'design-page', '(window:scroll)': 'onScroll()' },
   selector: 'tj-book-chapter',
   imports: [
-    TranslatePipe,
+    LoadErrorComponent, TranslatePipe,
     RouterLink,
     BookTextComponent,
     TextToolbarComponent,

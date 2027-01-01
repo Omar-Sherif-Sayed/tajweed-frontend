@@ -13,8 +13,8 @@
 
 @if (radios.isPending()) {
   <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-} @else if (radios.isError()) {
-  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (radios.isLoadingError()) {
+  <tj-load-error [requests]="[radios]" />
 }
 
 <ul class="design-grid mt-3">

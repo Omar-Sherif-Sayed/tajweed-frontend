@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { LocalDigitsPipe } from '@shared/pipes/local-digits.pipe';
 import { AppInfoService } from '@shared/service/integration/appinfo/appinfo.service';
 import { SettingsService } from '@shared/service/settings.service';
@@ -13,7 +14,7 @@ import { SettingsService } from '@shared/service/settings.service';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-about',
-  imports: [LocalDigitsPipe, TranslatePipe, RouterLink],
+  imports: [LoadErrorComponent, LocalDigitsPipe, TranslatePipe, RouterLink],
   templateUrl: './about.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

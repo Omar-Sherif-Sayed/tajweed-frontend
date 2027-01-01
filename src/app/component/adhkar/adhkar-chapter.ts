@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { BookTextComponent } from '@shared/component/business/book-text/book-text';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
 import { DtoAdhkarChapter, DtoDhikr } from '@shared/schema/response/adhkar';
@@ -29,7 +30,7 @@ const NEXT_DELAY = 450;
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-adhkar-chapter',
-  imports: [TranslatePipe, RouterLink, BookTextComponent, TextToolbarComponent, TashkeelPipe, ButtonComponent, ChoiceComponent],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, BookTextComponent, TextToolbarComponent, TashkeelPipe, ButtonComponent, ChoiceComponent],
   templateUrl: './adhkar-chapter.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -20,7 +20,11 @@
     @for (t of texts(); track t.language) {
       <article [attr.lang]="t.language" [attr.dir]="t.language === 'ar' ? 'rtl' : 'ltr'">
         @if (t.chapterTitle && titled()) {
-          <h2 class="text-sm font-bold text-ink">{{ t.chapterTitle | tashkeel: marks(t.language) }}</h2>
+          @if (printed()) {
+            <h2 class="text-sm font-bold text-ink">{{ t.chapterTitle | tashkeel: marks(t.language) }}</h2>
+          } @else {
+            <h2 class="text-sm font-bold text-ink [&_a]:underline" [innerHTML]="title(t.chapterTitle, t.language)"></h2>
+          }
         }
         @if (printed(); as text) {
           <tj-book-text class="mt-1 block" [class.folded]="folded()" [body]="text" size="base" [query]="query()" />

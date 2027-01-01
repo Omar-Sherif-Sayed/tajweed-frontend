@@ -2,8 +2,8 @@
 @if (open()) {
   @if (data.isPending()) {
     <p class="text-sm text-muted" role="status">{{ 'common.loading' | translate }}</p>
-  } @else if (data.isError()) {
-    <p class="rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+  } @else if (data.isLoadingError()) {
+    <tj-load-error [requests]="[data]" />
   } @else {
     @for (e of data.data()!.explanations; track $index) {
       @let cut = folded(e, $index);

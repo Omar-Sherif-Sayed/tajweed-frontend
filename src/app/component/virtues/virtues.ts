@@ -9,6 +9,7 @@ import { injectBookSearch } from '@component/books/book-search';
 import { BookSourceComponent } from '@component/books/book-source';
 import { booksBeside, VIRTUE_BOOKS } from '@component/books/book-items';
 import { BookTextComponent } from '@shared/component/business/book-text/book-text';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
@@ -50,7 +51,7 @@ const HISN_LIST = 'hisn';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-virtues',
-  imports: [TranslatePipe, RouterLink, BookTextComponent, TextToolbarComponent, TashkeelPipe, ChoiceComponent, ButtonComponent, TextFieldComponent, BookOptionsComponent, BookChaptersComponent, BookFoundComponent, BookSourceComponent],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, BookTextComponent, TextToolbarComponent, TashkeelPipe, ChoiceComponent, ButtonComponent, TextFieldComponent, BookOptionsComponent, BookChaptersComponent, BookFoundComponent, BookSourceComponent],
   templateUrl: './virtues.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

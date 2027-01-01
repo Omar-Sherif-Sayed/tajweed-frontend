@@ -44,8 +44,8 @@ export class SheetComponent {
     afterNextRender(() => this.dialog().nativeElement.showModal());
   }
 
-  /** Closes it. */
-  protected close(): void {
+  /** Closes it; the focus goes back to where it was. */
+  close(): void {
     this.dialog().nativeElement.close();
   }
 

@@ -201,7 +201,7 @@
     "lastThirdStarts": "Das letzte Drittel beginnt um",
     "lastThirdFrom": "Von Maghrib ({{a}}) bis Fadschr ({{b}})",
     "useLocation": "Meinen Standort verwenden",
-    "noLocation": "Der Standort ist nicht verfügbar. Erlauben Sie ihn im Browser oder geben Sie ihn unten ein.",
+    "noLocation": "Der Standort ist nicht verfügbar. Erlauben Sie ihn im Browser oder geben Sie ihn selbst ein.",
     "latitude": "Breitengrad",
     "longitude": "Längengrad",
     "methodDefault": "Für Ihr Land wurde noch keine offizielle Methode gelesen – die der Islamischen Weltliga wird verwendet.",

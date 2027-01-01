@@ -15,6 +15,7 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { DtoAyah, DtoPage, DtoSurah } from '@shared/schema/response/quran';
 import { AyahFocusService } from '@shared/service/ayah-focus.service';
 import { PlayerService } from '@shared/service/audio/player.service';
@@ -38,6 +39,8 @@ interface DrawnPage {
   readonly lines: PageLine[] | null;
   /** The backend's answer. */
   readonly data: DtoPage | undefined;
+  /** Whether its answer is still on its way. */
+  readonly asked: boolean;
 }
 
 /** The ayah whose actions are open, with its surah. */
@@ -61,7 +64,7 @@ interface OpenAyah {
  */
 @Component({
   selector: 'tj-mushaf',
-  imports: [TranslatePipe, RouterLink, AyahActionsComponent, NgTemplateOutlet, MushafJuzListComponent, ButtonComponent, OpeningPageComponent],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, AyahActionsComponent, NgTemplateOutlet, MushafJuzListComponent, ButtonComponent, OpeningPageComponent],
   templateUrl: './mushaf.html',
   styleUrl: './mushaf.scss',
   host: { '(document:keydown)': 'onKey($event)' },
@@ -111,14 +114,14 @@ export class MushafComponent {
   protected readonly right = computed(() => spreadStart(this.current()));
 
   /** The spread's right-hand page. */
-  private readonly rightQuery = injectQuery(() => ({
+  protected readonly rightQuery = injectQuery(() => ({
     queryKey: ['page', this.right()],
     queryFn: () => this.quran.getPage(this.right()),
     staleTime: Infinity,
   }));
 
   /** The spread's left-hand page (none after 604). */
-  private readonly leftQuery = injectQuery(() => ({
+  protected readonly leftQuery = injectQuery(() => ({
     queryKey: ['page', this.right() + 1],
     queryFn: () => this.quran.getPage(this.right() + 1),
     staleTime: Infinity,
@@ -143,21 +146,16 @@ export class MushafComponent {
   protected readonly pages = computed<DrawnPage[]>(() => {
     const out: DrawnPage[] = [];
     const right = this.rightQuery.data();
-    out.push({ page: this.right(), lines: right ? layoutPage(right) : null, data: right });
+    out.push({ page: this.right(), lines: right ? layoutPage(right) : null, data: right, asked: this.rightQuery.isLoading() });
     if (this.right() + 1 <= 604) {
       const left = this.leftQuery.data();
-      out.push({ page: this.right() + 1, lines: left ? layoutPage(left) : null, data: left });
+      out.push({ page: this.right() + 1, lines: left ? layoutPage(left) : null, data: left, asked: this.leftQuery.isLoading() });
     }
     return out;
   });
 
-  /** Whether a page failed to load, or came without its printed lines (a backend older than 1.7.0). */
-  protected readonly failed = computed(
-    () =>
-      this.rightQuery.isError() ||
-      this.leftQuery.isError() ||
-      this.pages().some((p) => p.data !== undefined && (p.lines?.length ?? 0) === 0),
-  );
+  /** Whether a page came without its printed lines (a backend older than 1.7.0): asking again would not help. */
+  protected readonly unprinted = computed(() => this.pages().some((p) => p.data !== undefined && (p.lines?.length ?? 0) === 0));
 
   /** The juz of the page asked for. */
   protected readonly juz = computed(() => {
@@ -237,6 +235,19 @@ export class MushafComponent {
       this.pages().forEach((p) => this.fonts.ready(p.page));
       this.fitLines();
     });
+  }
+
+  /**
+   * Closes the actions of an ayah. The browser gives the focus back to it, unless the page was drawn anew meanwhile (its font
+   * came): then its words are others, and are given the focus here, so that a reader on the keyboard keeps the place.
+   *
+   * @param ayah the ayah
+   */
+  protected closeActions(ayah: DtoAyah): void {
+    this.selected.set(null);
+    if (this.document.activeElement === this.document.body) {
+      this.spread()?.nativeElement.querySelector<HTMLElement>(`[data-ayah="${this.key(ayah)}"]`)?.focus({ preventScroll: true });
+    }
   }
 
   /**

@@ -3,6 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { HadithCardComponent } from '@component/hadith/hadith-card';
 import { chosenTitle } from '@component/hadith/hadith-titles';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { matchesSearch } from '@shared/utils/search-key';
@@ -14,7 +15,7 @@ import { matchesSearch } from '@shared/utils/search-key';
  */
 @Component({
   selector: 'tj-name-lists',
-  imports: [TranslatePipe, HadithCardComponent],
+  imports: [LoadErrorComponent, TranslatePipe, HadithCardComponent],
   templateUrl: './name-lists.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -48,7 +48,7 @@ import { PrayerSettings } from '@shared/service/prayer/prayer-settings.service';
         </label>
         <tj-button type="submit">{{ 'quran.go' | translate }}</tj-button>
       </form>
-      @if (prayer.problem() || !prayer.place()) {
+      @if (prayer.problem()) {
         <p class="w-full text-muted" role="status">{{ 'prayer.noLocation' | translate }}</p>
       }
     </div>

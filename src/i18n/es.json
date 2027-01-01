@@ -201,7 +201,7 @@
     "lastThirdStarts": "El último tercio empieza a las",
     "lastThirdFrom": "Desde el magrib ({{a}}) hasta el fayr ({{b}})",
     "useLocation": "Usar mi ubicación",
-    "noLocation": "La ubicación no está disponible. Permítela en el navegador o escríbela abajo.",
+    "noLocation": "La ubicación no está disponible. Permítela en el navegador o escríbela a mano.",
     "latitude": "Latitud",
     "longitude": "Longitud",
     "methodDefault": "Aún no se ha leído un método oficial de tu país: se usa el de la Liga del Mundo Islámico.",

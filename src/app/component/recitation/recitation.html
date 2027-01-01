@@ -55,8 +55,8 @@
 <h2 class="design-section">{{ 'player.choose' | translate }}</h2>
 @if (list.isPending()) {
   <p class="mt-2 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-} @else if (list.isError()) {
-  <p class="mt-2 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (list.isLoadingError()) {
+  <tj-load-error [requests]="[list]" />
 }
 @if (list.data()) {
   <div class="design-search mt-2">

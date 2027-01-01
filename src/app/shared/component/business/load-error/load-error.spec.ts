@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { signal, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -76,6 +77,27 @@ describe('LoadErrorComponent', () => {
     answer();
     await settle(fixture);
     expect(el.textContent).toBe('');
+  });
+
+  it('offers nothing to try again for what does not exist, and does for what may come', () => {
+    TestBed.configureTestingModule({ imports: [LoadErrorComponent], providers: [provideTranslateService()] });
+    const fixture = TestBed.createComponent(LoadErrorComponent);
+    const el = fixture.nativeElement as HTMLElement;
+    const failed = (status: number): AskedRequest => ({
+      isLoadingError: () => true,
+      refetch: () => Promise.resolve(),
+      error: () => new HttpErrorResponse({ status }),
+    });
+    fixture.componentRef.setInput('requests', [failed(404)]);
+    fixture.detectChanges();
+    expect(el.textContent).toBe('search.noResults');
+    expect(el.querySelector('button')).toBeNull();
+    for (const requests of [[failed(0)], [failed(503)], [failed(404), failed(500)]]) {
+      fixture.componentRef.setInput('requests', requests);
+      fixture.detectChanges();
+      expect(el.querySelector('[role="status"]')!.textContent).toBe('about.unreachable');
+      expect(el.querySelector('button')).not.toBeNull();
+    }
   });
 
   const pages: readonly [string, Type<unknown>][] = [

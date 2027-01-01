@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { chosenTitle } from '@component/hadith/hadith-titles';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ListSearchComponent } from '@shared/component/general/list-search/list-search';
 import { DtoTopicBook, DtoTopicSummary } from '@shared/schema/response/topic';
 import { TopicService } from '@shared/service/integration/topic/topic.service';
@@ -25,7 +26,7 @@ const ROW = 56;
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-topic-detail',
-  imports: [RouterLink, TranslatePipe, ListSearchComponent, TopicMushafComponent, TopicPassageComponent],
+  imports: [LoadErrorComponent, RouterLink, TranslatePipe, ListSearchComponent, TopicMushafComponent, TopicPassageComponent],
   templateUrl: './topic-detail.html',
   styleUrl: './topic-detail.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

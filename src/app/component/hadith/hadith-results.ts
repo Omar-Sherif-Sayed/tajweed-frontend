@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSign
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectInfiniteQuery, injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { DtoHadithSearch } from '@shared/schema/response/hadith';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
@@ -37,7 +38,7 @@ interface CountedBook {
  */
 @Component({
   selector: 'tj-hadith-results',
-  imports: [TranslatePipe, RouterLink, ButtonComponent, HadithCardComponent],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, ButtonComponent, HadithCardComponent],
   templateUrl: './hadith-results.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

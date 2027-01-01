@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { listOf } from '@component/books/book-items';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ListSearchComponent } from '@shared/component/general/list-search/list-search';
 import { DtoLifeSummary } from '@shared/schema/response/life';
 import { LifeService } from '@shared/service/integration/life/life.service';
@@ -17,7 +18,7 @@ import { StageBarsComponent } from './stage-bars';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-seerah-index',
-  imports: [RouterLink, TranslatePipe, ListSearchComponent, StageBarsComponent],
+  imports: [LoadErrorComponent, RouterLink, TranslatePipe, ListSearchComponent, StageBarsComponent],
   templateUrl: './seerah-index.html',
   styleUrl: './seerah-index.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

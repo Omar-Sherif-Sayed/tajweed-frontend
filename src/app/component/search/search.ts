@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectInfiniteQuery, injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { DtoSearchHit } from '@shared/schema/response/quran';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { SettingsService } from '@shared/service/settings.service';
@@ -20,7 +21,7 @@ import { SearchPlacesComponent } from './search-places';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-search',
-  imports: [TranslatePipe, RouterLink, ButtonComponent, TextFieldComponent, SearchPlacesComponent],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, ButtonComponent, TextFieldComponent, SearchPlacesComponent],
   templateUrl: './search.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

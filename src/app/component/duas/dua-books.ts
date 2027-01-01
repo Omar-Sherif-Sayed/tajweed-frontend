@@ -14,6 +14,7 @@ import { BookOption, BookOptionsComponent } from '@component/books/book-options'
 import { injectBookSearch } from '@component/books/book-search';
 import { BookSourceComponent } from '@component/books/book-source';
 import { booksBeside, booksOf, BOOK_SECTIONS, listedBook } from '@component/books/book-items';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 
 /** The chapter of the duas themselves in «الدعاء من الكتاب والسنة». */
 const DUAS_CHAPTER = 6;
@@ -28,7 +29,7 @@ const DUAS_CHAPTER = 6;
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-dua-books',
-  imports: [TranslatePipe, RouterLink, TextFieldComponent, BookOptionsComponent, BookChaptersComponent, BookFoundComponent, BookSourceComponent],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, TextFieldComponent, BookOptionsComponent, BookChaptersComponent, BookFoundComponent, BookSourceComponent],
   templateUrl: './dua-books.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

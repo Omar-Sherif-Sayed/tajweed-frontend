@@ -114,6 +114,17 @@ export class HadithCardComponent {
   }
 
   /**
+   * A chapter's title of sunnah.com as shown: HTML like its texts, with a link on an ayah it names (Angular still sanitises it).
+   *
+   * @param html the title as received
+   * @param language its language
+   * @returns its HTML, with or without its tashkeel
+   */
+  protected title(html: string, language: string): string {
+    return displayHtml(html, this.marks(language));
+  }
+
+  /**
    * A text as shown: with or without its tashkeel, the words found tinted (Angular still sanitises it).
    *
    * @param t the text

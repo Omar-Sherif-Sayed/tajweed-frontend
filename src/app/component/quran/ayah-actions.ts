@@ -3,8 +3,10 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { SelectComponent, SelectOption } from '@shared/component/general/select/select';
+import { SheetComponent } from '@shared/component/general/sheet/sheet';
 import { TashkeelHtmlPipe } from '@shared/pipes/tashkeel.pipe';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { DtoAyah, DtoSurah } from '@shared/schema/response/quran';
 import { PlayerService } from '@shared/service/audio/player.service';
 import { RecitationChoice } from '@shared/service/audio/recitation-choice';
@@ -50,9 +52,9 @@ interface ExtentOption {
  */
 @Component({
   selector: 'tj-ayah-actions',
-  imports: [TranslatePipe, RouterLink, SelectComponent, TextToolbarComponent, TashkeelHtmlPipe, ButtonComponent, ChoiceComponent, TextFieldComponent],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, SelectComponent, SheetComponent, TextToolbarComponent, TashkeelHtmlPipe, ButtonComponent, ChoiceComponent, TextFieldComponent],
   templateUrl: './ayah-actions.html',
-  host: { '(document:keydown.escape)': 'closed.emit()' },
+  host: { class: '[overflow-wrap:anywhere]' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AyahActionsComponent {
@@ -155,6 +157,9 @@ export class AyahActionsComponent {
     queryFn: () => this.tafsirService.getAyahTafsirs(this.ayah().surahNumber, this.ayah().number),
     enabled: this.showTafsirs(),
   }));
+
+  /** The window it stands in, closed when the recitation starts. */
+  private readonly sheet = viewChild.required(SheetComponent);
 
   /** The heading of the tafsirs, once they are shown. */
   private readonly tafsirsTitle = viewChild<ElementRef<HTMLElement>>('tafsirsTitle');
@@ -329,7 +334,7 @@ export class AyahActionsComponent {
     } else {
       await this.player.playRecitation({ recitation, surah: a.surahNumber, mode: 'surah', repeat: this.repeat() });
     }
-    this.closed.emit();
+    this.sheet().close();
   }
 
   /** How the visitor reads the texts: the tashkeel and the size. */

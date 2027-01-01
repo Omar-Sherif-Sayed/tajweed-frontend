@@ -5,7 +5,7 @@
 <div class="juz">{{ juz() }}</div>
 <div class="title">
   @if (namesReady()) {
-    <span class="qname" [attr.aria-label]="'سورة ' + name()">
+    <span class="qname" role="img" [attr.aria-label]="'سورة ' + name()">
       <span aria-hidden="true">surah</span><span aria-hidden="true">{{ order().toString().padStart(3, '0') }}</span>
     </span>
   } @else {

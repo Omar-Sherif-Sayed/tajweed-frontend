@@ -4,8 +4,8 @@
 
 @if (entry.isPending()) {
   <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-} @else if (entry.isError()) {
-  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'search.noResults' | translate }}</p>
+} @else if (entry.isLoadingError()) {
+  <tj-load-error [requests]="[entry]" />
 } @else if (entry.data(); as e) {
   @if (tabs().length > 1) {
     <nav class="mt-5" [attr.aria-label]="('dictionary.root' | translate) + ' ' + e.roots.join('، ')">
@@ -47,7 +47,7 @@
     <div [style.zoom]="display.scale()" class="mt-4 space-y-3" lang="ar" dir="rtl">
       @for (pieces of paragraphs(); track $index) {
         <p class="reading text-justify text-ink"
-          >@for (p of pieces; track $index) {<span [class.bg-dotsoft]="p.found" [class.rounded]="p.found">{{ p.text }}</span>}</p
+          >@for (p of pieces; track $index) {<span [class.found]="p.found">{{ p.text }}</span>}</p
         >
       }
     </div>
@@ -85,7 +85,7 @@
               <a [routerLink]="['/', lang(), 'quran', hit.ayah.surahNumber]" [queryParams]="{ ayah: hit.ayah.number }" class="design-row flex-col">
                 <span class="w-full text-start text-sm text-muted">{{ nameOf(hit.ayah.surahNumber) }} {{ num(hit.ayah.number) }}</span>
                 <span class="w-full text-start font-quran text-xl leading-loose text-ink" lang="ar" dir="rtl"
-                  >@for (w of ayahText(hit); track $index; let last = $last) {<span [class.bg-dotsoft]="w.matched" [class.rounded]="w.matched">{{ w.text }}</span>{{ last ? '' : ' ' }}}</span
+                  >@for (w of ayahText(hit); track $index; let last = $last) {<span [class.found]="w.matched">{{ w.text }}</span>{{ last ? '' : ' ' }}}</span
                 >
               </a>
             </li>

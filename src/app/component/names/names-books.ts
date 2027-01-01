@@ -10,6 +10,7 @@ import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
 import { BookSourceComponent } from '@component/books/book-source';
 import { booksBeside, BOOK_SECTIONS, listedBook, NAME_BOOKS, shownNames } from '@component/books/book-items';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { NameListsComponent } from './name-lists';
 
 /** al-Qahtani's book, the section's first one. */
@@ -54,7 +55,7 @@ interface NameBook {
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-names-books',
-  imports: [TranslatePipe, RouterLink, ButtonComponent, TextFieldComponent, NameListsComponent, BookSourceComponent],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, ButtonComponent, TextFieldComponent, NameListsComponent, BookSourceComponent],
   templateUrl: './names-books.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -201,7 +201,7 @@
     "lastThirdStarts": "Son üçte birin başlangıcı",
     "lastThirdFrom": "Akşam ({{a}}) ile sabah ({{b}}) arası",
     "useLocation": "Konumumu kullan",
-    "noLocation": "Konum kullanılamıyor. Tarayıcıda izin verin veya aşağıya girin.",
+    "noLocation": "Konum kullanılamıyor. Tarayıcıda izin verin veya kendiniz girin.",
     "latitude": "Enlem",
     "longitude": "Boylam",
     "methodDefault": "Ülkeniz için resmî yöntem henüz okunmadı: Dünya İslam Birliği’ninki kullanılıyor.",

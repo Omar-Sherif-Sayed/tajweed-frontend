@@ -31,8 +31,8 @@
   }
   @if (encyclopedia.isPending()) {
     <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-  } @else if (encyclopedia.isError()) {
-    <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+  } @else if (encyclopedia.isLoadingError()) {
+    <tj-load-error [requests]="[encyclopedia]" />
   } @else if (firstTopic(); as f) {
     <h2 class="design-section" role="status">{{ (f.total ? 'search.results' : 'search.noResults') | translate: { n: num(f.total) } }}</h2>
     <ul>
@@ -72,8 +72,8 @@
   }
   @if (books.isPending()) {
     <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-  } @else if (books.isError()) {
-    <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+  } @else if (books.isLoadingError()) {
+    <tj-load-error [requests]="[books]" />
   } @else if (first(); as f) {
     @if (f.books.length) {
       <h2 class="design-section">{{ 'hadith.books' | translate }}</h2>

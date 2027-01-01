@@ -55,21 +55,19 @@ let nextId = 0;
   selector: 'tj-select',
   imports: [TranslatePipe, IconComponent],
   template: `
+    @let c = current();
+    @let chosen = c ? (translated() ? (c.label | translate: c.params) : c.label) + (c.suffix ?? '') : '';
     <button
       #trigger
       type="button"
       class="flex w-full items-center justify-between gap-2 rounded-lg border border-border bg-surface px-2 py-1 text-start text-ink"
-      [attr.aria-label]="label() || null"
+      [attr.aria-label]="label() ? label() + (chosen && ': ' + chosen) : null"
       aria-haspopup="listbox"
       [attr.aria-expanded]="open()"
       [disabled]="disabled()"
       (click)="toggle()"
     >
-      <span class="truncate">
-        @if (current(); as c) {
-          {{ translated() ? (c.label | translate: c.params) : c.label }}{{ c.suffix ?? '' }}
-        }
-      </span>
+      <span class="truncate">{{ chosen }}</span>
       <tj-icon name="down" class="size-4 shrink-0 text-muted" />
     </button>
     @if (open()) {

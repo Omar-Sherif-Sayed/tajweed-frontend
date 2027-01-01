@@ -5,8 +5,8 @@
 }
 @if (data.isPending()) {
   <p class="mt-6 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-} @else if (data.isError()) {
-  <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (data.isLoadingError()) {
+  <tj-load-error [requests]="[data]" />
 } @else if (data.data()) {
   @for (h of hadiths(); track h.hadith.number) {
     @if (h !== years()?.hit) {

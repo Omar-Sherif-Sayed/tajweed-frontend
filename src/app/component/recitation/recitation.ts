@@ -2,6 +2,7 @@ import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementR
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { SelectComponent, SelectOption } from '@shared/component/general/select/select';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { DtoReciter, DtoRecitationSummary } from '@shared/schema/response/reciter';
 import { PlayerService, RecitationMode } from '@shared/service/audio/player.service';
 import { RecitationChoice } from '@shared/service/audio/recitation-choice';
@@ -27,7 +28,7 @@ import { TextFieldComponent } from '@shared/component/general/text-field/text-fi
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-recitation',
-  imports: [LocalDigitsPipe, TranslatePipe, SelectComponent, ButtonComponent, ChoiceComponent, SheetComponent, ToggleGroupComponent, TextFieldComponent],
+  imports: [LoadErrorComponent, LocalDigitsPipe, TranslatePipe, SelectComponent, ButtonComponent, ChoiceComponent, SheetComponent, ToggleGroupComponent, TextFieldComponent],
   templateUrl: './recitation.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

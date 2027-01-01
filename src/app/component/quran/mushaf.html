@@ -20,7 +20,8 @@
   </div>
 </div>
 
-@if (failed()) {
+<tj-load-error [requests]="[rightQuery, leftQuery]" />
+@if (unprinted()) {
   <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
 }
 
@@ -43,6 +44,9 @@
         [attr.aria-label]="'quran.page' | translate: { n: num(p.page) }"
         lang="ar"
       >
+        @if (p.asked) {
+          <p class="mwait" role="status" [attr.lang]="lang()">{{ 'common.loading' | translate }}</p>
+        }
         @if (p.page <= 2) {
           @let n = p.data?.ayahs?.[0]?.surahNumber ?? p.page;
           <tj-opening-page
@@ -89,7 +93,7 @@
   <div class="band">
     <span class="medal"><small>ترتيبها</small>{{ mushaf(n) }}</span>
     @if (fonts.names()) {
-      <span class="name qname" dir="rtl" [attr.aria-label]="'سورة ' + (surah(n)?.nameAr ?? '')"><span class="qpair" aria-hidden="true"><span>surah</span><span>{{ nameCode(n) }}</span></span></span>
+      <span class="name qname" dir="rtl" role="img" [attr.aria-label]="'سورة ' + (surah(n)?.nameAr ?? '')"><span class="qpair" aria-hidden="true"><span>surah</span><span>{{ nameCode(n) }}</span></span></span>
     } @else {
       <span class="name">سورة {{ surah(n)?.nameAr }}</span>
     }
@@ -119,6 +123,7 @@
                   role="button"
                   tabindex="0"
                   [attr.data-ayah]="key(r.ayah)"
+                  [attr.data-playing]="playing() === key(r.ayah) ? '' : null"
                   [style.background-color]="background(r.ayah)"
                   (mouseenter)="hover(r.ayah)"
                   (mouseleave)="hover(null)"
@@ -128,6 +133,7 @@
                 >{{ ' ' }}}@if (r.end) {<span
                   class="qend"
                   [style.color]="numberColour(r.ayah)"
+                  [attr.data-playing]="playing() === key(r.ayah) ? '' : null"
                   [style.background-color]="background(r.ayah)"
                   (mouseenter)="hover(r.ayah)"
                   (mouseleave)="hover(null)"
@@ -148,6 +154,7 @@
                 tabindex="0"
                 [attr.data-ayah]="key(s.ayah)"
                 [attr.aria-label]="page <= 2 ? s.text : null"
+                [attr.data-playing]="playing() === key(s.ayah) ? '' : null"
                 [style.background-color]="background(s.ayah)"
                 (mouseenter)="hover(s.ayah)"
                 (mouseleave)="hover(null)"
@@ -158,6 +165,7 @@
                 class="ayah-end"
                 [style.color]="numberColour(s.ayah)"
                 [style.border-color]="numberColour(s.ayah)"
+                [attr.data-playing]="playing() === key(s.ayah) ? '' : null"
                 [style.background-color]="background(s.ayah)"
                 (mouseenter)="hover(s.ayah)"
                 (mouseleave)="hover(null)"
@@ -187,7 +195,7 @@
 }
 
 @if (selected(); as sel) {
-  <tj-ayah-actions [surah]="sel.surah" [ayah]="sel.ayah" (closed)="selected.set(null)" />
+  <tj-ayah-actions [surah]="sel.surah" [ayah]="sel.ayah" (closed)="closeActions(sel.ayah)" />
 }
 
 <!-- Shared opening artwork from build_opening_pages.py, design ج only. Outside both hideable leaves. -->

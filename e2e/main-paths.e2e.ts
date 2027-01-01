@@ -322,6 +322,49 @@ test('a note from the ayah sheet wraps on a phone and links back to the same aya
   await expect(row).toHaveCount(0);
 });
 
+test('the sheet of an ayah keeps the keyboard inside it and gives the focus back to the ayah', async ({ page }) => {
+  for (const [address, ayah] of [['/ar/quran/page/604', '[data-ayah="112:1"]'], ['/ar/quran/112', '#ayah-2']]) {
+    await page.goto(address);
+    const pressed = page.locator(ayah).first();
+    await pressed.press('Enter');
+    const sheet = page.getByRole('dialog', { name: /خيارات الآية/ });
+    await expect(sheet.locator(':focus')).toHaveCount(1);
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press('Tab');
+      // Past the last control the browser may hand the key to its own bar, never to the page behind.
+      expect(await page.evaluate(() => document.activeElement === document.body || !!document.activeElement?.closest('dialog'))).toBe(true);
+    }
+    await page.keyboard.press('Escape');
+    await expect(sheet).toHaveCount(0);
+    await expect(pressed).toBeFocused();
+  }
+});
+
+test('«Mountains», made for weak sight, marks a found word by a line and not by a tint alone', async ({ page }) => {
+  await page.goto('/ar/search?q=الصمد');
+  const word = page.locator('tj-search .found').first();
+  await expect(word).toBeVisible();
+  const line = (): Promise<string> => word.evaluate((e) => getComputedStyle(e).boxShadow);
+  expect(await line()).toBe('none');
+  await page.evaluate(() => (document.documentElement.dataset['direction'] = 'mountains'));
+  expect(await line()).toContain('inset');
+});
+
+test('a page whose answer did not come asks for it again at a press', async ({ page }) => {
+  await page.goto('/ar/privacy');
+  await page.route('**/v1/radios*', (route) => route.abort());
+  await page.evaluate(() => {
+    history.pushState({ navigationId: 99 }, '', '/ar/radio');
+    dispatchEvent(new PopStateEvent('popstate', { state: { navigationId: 99 } }));
+  });
+  const again = page.locator('tj-radio').getByRole('button', { name: 'حاول مرة أخرى' });
+  await expect(again).toBeVisible();
+  await page.unroute('**/v1/radios*');
+  await again.click();
+  await expect(page.locator('tj-radio [name="radio"], tj-radio li').first()).toBeVisible();
+  await expect(again).toHaveCount(0);
+});
+
 test('both short design links honour the saved direction and previewing another leaves it alone', async ({ page }) => {
   await page.goto('/ar/settings');
   await page.locator('.direction-card').filter({ has: page.locator('img[src*="/sinwan-"]') }).click();
@@ -496,7 +539,7 @@ test('the dictionary finds a root in every book, a sentence inside a text, and k
   await expect(rows.first()).toContainText('الجزء');
   await box.fill('طلب العلم');
   await box.press('Enter');
-  await expect(rows.first().locator('.bg-dotsoft').first()).toHaveText(/^ط\S+ \S+$/);
+  await expect(rows.first().locator('.found').first()).toHaveText(/^ط\S+ \S+$/);
   // One kind of books, then one book from the list.
   await page.getByRole('button', { name: /^غريب القرآن والحديث/ }).click();
   await expect(rows.first()).toHaveAttribute('href', /\/dictionary\/(?!lisan|qamus)/);
@@ -505,7 +548,7 @@ test('the dictionary finds a root in every book, a sentence inside a text, and k
   await expect(rows.first()).toHaveAttribute('href', /\/dictionary\/qamus\//);
   await rows.first().click();
   await expect(page.locator('tj-dictionary-entry h1')).toBeVisible();
-  await expect(page.locator('tj-dictionary-entry article .bg-dotsoft').first()).toBeVisible();
+  await expect(page.locator('tj-dictionary-entry article .found').first()).toBeVisible();
   // The same root in the other books, one press away.
   await page.locator('tj-dictionary-entry nav').first().getByRole('link', { name: 'لسان العرب' }).click();
   await expect(page).toHaveURL(/\/dictionary\/lisan\/\d+/);
@@ -548,7 +591,7 @@ test('a word of an ayah opens its root in the dictionary, and the entry leads ba
   await expect(page.locator('tj-dictionary-entry h1')).toHaveText('نور');
   const quran = page.locator('[data-in-quran]');
   await expect(quran.locator('li')).toHaveCount(10);
-  await expect(quran.locator('li .bg-dotsoft').first()).toBeVisible();
+  await expect(quran.locator('li .found').first()).toBeVisible();
   await quran.getByRole('button', { name: 'نتائج أخرى' }).click();
   await expect(quran.locator('li')).toHaveCount(20);
   await quran.getByRole('link').first().click();

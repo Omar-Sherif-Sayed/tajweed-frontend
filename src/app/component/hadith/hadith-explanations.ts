@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
 import { DtoHadithExplanation } from '@shared/schema/response/hadith';
@@ -22,7 +23,7 @@ const RIGHT_TO_LEFT = new Set(['ar', 'ur', 'fa', 'ps']);
  */
 @Component({
   selector: 'tj-hadith-explanations',
-  imports: [TranslatePipe, ButtonComponent, TashkeelPipe],
+  imports: [LoadErrorComponent, TranslatePipe, ButtonComponent, TashkeelPipe],
   templateUrl: './hadith-explanations.html',
   styleUrl: './hadith-explanations.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

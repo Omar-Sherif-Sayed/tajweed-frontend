@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSign
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectInfiniteQuery, injectQuery, keepPreviousData } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 import { LocalDigitsPipe } from '@shared/pipes/local-digits.pipe';
@@ -55,7 +56,7 @@ const KINDS: readonly BookKind[] = [
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-dictionary',
-  imports: [TranslatePipe, RouterLink, ButtonComponent, TextFieldComponent, LocalDigitsPipe],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, ButtonComponent, TextFieldComponent, LocalDigitsPipe],
   templateUrl: './dictionary.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

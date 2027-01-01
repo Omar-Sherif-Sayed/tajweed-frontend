@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { DtoSurah } from '@shared/schema/response/quran';
@@ -16,7 +17,7 @@ import { IndexSearchComponent } from './index-search';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-quran-index',
-  imports: [TranslatePipe, RouterLink, ToggleGroupComponent, IndexSearchComponent],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, ToggleGroupComponent, IndexSearchComponent],
   templateUrl: './quran-index.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

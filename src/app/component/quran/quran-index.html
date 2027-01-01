@@ -3,8 +3,8 @@
 
 <tj-index-search [q]="q()" [surahs]="surahs.data() ?? []" [juzs]="juzs.data() ?? []" (searching)="searching.set($event)" />
 
-@if (surahs.isError()) {
-  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+@if (surahs.isLoadingError() || juzs.isLoadingError()) {
+  <tj-load-error [requests]="[surahs, juzs]" />
 } @else if (surahs.isPending()) {
   <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
 }

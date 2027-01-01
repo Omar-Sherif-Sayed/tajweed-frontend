@@ -10,8 +10,8 @@
   @if (opened()) {
     @if (passage.data(); as d) {
       <tj-topic-passage [passage]="d.passage" [tafsirName]="d.tafsirName" />
-    } @else if (passage.isError()) {
-      <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm">{{ 'about.unreachable' | translate }}</p>
+    } @else if (passage.isLoadingError()) {
+      <tj-load-error [requests]="[passage]" />
     } @else {
       <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
     }

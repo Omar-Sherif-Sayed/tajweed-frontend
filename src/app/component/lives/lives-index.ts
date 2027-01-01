@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { placeLink, SHELVES } from '@component/books/library';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ListSearchComponent } from '@shared/component/general/list-search/list-search';
 import { DtoLifePart, LifePartName } from '@shared/schema/response/life';
 import { BookPlaceService } from '@shared/service/book-place.service';
@@ -24,7 +25,7 @@ const BOOKS = ['SIRA_IBN_HISHAM', 'ZAD_MAAD', 'QISAS_ANBIYA', 'TARIKH_KHULAFA', 
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-lives-index',
-  imports: [RouterLink, TranslatePipe, CaliphBandComponent, ListSearchComponent, StageBarsComponent],
+  imports: [LoadErrorComponent, RouterLink, TranslatePipe, CaliphBandComponent, ListSearchComponent, StageBarsComponent],
   templateUrl: './lives-index.html',
   styleUrl: './lives-index.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

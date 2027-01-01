@@ -1,15 +1,4 @@
-<div class="fixed inset-0 z-50 bg-black/40" (click)="closed.emit()" aria-hidden="true"></div>
-<section
-  class="fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[85vh] max-w-2xl overflow-y-auto rounded-t-2xl border border-border bg-surface p-5 [overflow-wrap:anywhere] sm:p-7"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="ayah-actions-title"
->
-  <header class="flex items-center gap-2">
-    <h2 id="ayah-actions-title" class="flex-1 font-heading text-2xl font-bold text-ink">{{ 'actions.title' | translate }} · {{ reference() }}</h2>
-    <tj-button variant="text" (pressed)="closed.emit()">{{ 'common.close' | translate }}</tj-button>
-  </header>
-
+<tj-sheet [heading]="('actions.title' | translate) + ' · ' + reference()" [closeLabel]="'common.close' | translate" (closed)="closed.emit()">
   <h3 class="design-section">{{ 'markers.title' | translate }}</h3>
   <div class="mt-2 flex flex-wrap items-center gap-2">
     @for (c of colours; track c.id) {
@@ -107,8 +96,8 @@
     <h3 class="design-section">{{ 'dictionary.words' | translate }}</h3>
     @if (roots.isPending()) {
       <p class="mt-2 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-    } @else if (roots.isError()) {
-      <p class="mt-2 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+    } @else if (roots.isLoadingError()) {
+      <tj-load-error [requests]="[roots]" />
     } @else if (roots.data(); as r) {
       @if (r.words.length) {
         <p class="mt-1 text-xs text-muted">{{ 'dictionary.wordsHint' | translate }}</p>
@@ -129,8 +118,8 @@
     }
     @if (meanings.isPending()) {
       <p class="mt-3 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-    } @else if (meanings.isError()) {
-      <p class="mt-3 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+    } @else if (meanings.isLoadingError()) {
+      <tj-load-error [requests]="[meanings]" />
     } @else {
       @for (b of meaningBooks(); track b.book.code) {
         <article [attr.data-meanings]="b.book.code" class="mt-3 rounded-xl border border-border bg-page p-3">
@@ -170,8 +159,8 @@
     <h3 #tafsirsTitle class="design-section">{{ 'actions.tafsirs' | translate }}</h3>
     @if (tafsirs.isPending()) {
       <p class="mt-2 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-    } @else if (tafsirs.isError()) {
-      <p class="mt-2 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+    } @else if (tafsirs.isLoadingError()) {
+      <tj-load-error [requests]="[tafsirs]" />
     } @else if (tafsirs.data(); as t) {
       @for (item of t.tafsirs; track item.tafsir.id) {
         <article data-print-card [attr.data-tafsir]="item.tafsir.id" class="mt-3 scroll-mt-4 rounded-xl border border-border bg-page p-3" lang="ar" dir="rtl">
@@ -190,4 +179,4 @@
   }
 
   <p class="mt-4 text-xs"><a [href]="report()" rel="noopener" class="text-muted underline">{{ 'common.report' | translate }}</a></p>
-</section>
+</tj-sheet>

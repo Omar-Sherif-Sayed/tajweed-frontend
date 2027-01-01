@@ -201,7 +201,7 @@
     "lastThirdStarts": "The last third begins at",
     "lastThirdFrom": "From Maghrib ({{a}}) to Fajr ({{b}})",
     "useLocation": "Use my location",
-    "noLocation": "The location is not available. Allow it in the browser, or enter it below.",
+    "noLocation": "The location is not available. Allow it in the browser, or enter it yourself.",
     "latitude": "Latitude",
     "longitude": "Longitude",
     "methodDefault": "No official method has been read for your country yet: the Muslim World League’s is used.",

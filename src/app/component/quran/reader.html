@@ -1,5 +1,5 @@
-@if (data.isError()) {
-  <p class="rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+@if (data.isLoadingError()) {
+  <tj-load-error [requests]="[data]" />
 } @else if (data.isPending()) {
   <p class="text-sm text-muted">{{ 'common.loading' | translate }}</p>
 }
@@ -55,6 +55,7 @@
           role="button"
           tabindex="0"
           class="cursor-pointer rounded-md transition-colors hover:bg-dotsoft focus-visible:outline-2 focus-visible:outline-dot"
+          [attr.data-playing]="playingAyah() === r.ayah.number ? '' : null"
           [class.bg-secondsoft]="playingAyah() === r.ayah.number"
           [style.background-color]="playingAyah() === r.ayah.number ? null : tint(r.ayah)"
           (click)="selected.set(r.ayah)"
@@ -71,8 +72,8 @@
       <p class="text-xs text-muted">{{ 'reader.translationNote' | translate }}</p>
       @if (translation.isPending()) {
         <p class="mt-3 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-      } @else if (translation.isError()) {
-        <p class="mt-3 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+      } @else if (translation.isLoadingError()) {
+        <tj-load-error [requests]="[translation]" />
       } @else if (shownTranslation(); as t) {
         @if (translationTabs().length > 1) {
           <div class="mt-3">

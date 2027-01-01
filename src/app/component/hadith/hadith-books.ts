@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
@@ -13,7 +14,7 @@ const SIX_BOOKS = ['bukhari', 'muslim', 'abudawud', 'tirmidhi', 'nasai', 'ibnmaj
 /** The books of hadith as a list: the six books, then the others, each with the number of its hadiths. */
 @Component({
   selector: 'tj-hadith-books',
-  imports: [TranslatePipe, RouterLink],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink],
   templateUrl: './hadith-books.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

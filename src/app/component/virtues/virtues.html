@@ -16,8 +16,8 @@
     <p class="mt-1 text-sm text-muted">{{ 'virtues.only' | translate }}</p>
     @if (categories.isPending()) {
       <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-    } @else if (categories.isError()) {
-      <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+    } @else if (categories.isLoadingError()) {
+      <tj-load-error [requests]="[categories]" />
     } @else if (categories.data(); as d) {
       @if (virtues().length === 0) {
         <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'hadith.notLoaded' | translate }}</p>
@@ -58,8 +58,8 @@
         <div class="mt-4" data-found-hadiths>
           @if (foundHadiths.isPending()) {
             <p class="text-sm text-muted">{{ 'common.loading' | translate }}</p>
-          } @else if (foundHadiths.isError()) {
-            <p class="rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+          } @else if (foundHadiths.isLoadingError()) {
+            <tj-load-error [requests]="[foundHadiths]" />
           } @else {
             <ul>
               @for (h of authenticFound(); track h.id) {
@@ -106,8 +106,8 @@
     <p class="mt-1 text-sm text-muted">{{ 'virtues.hisnNote' | translate }}</p>
     @if (hisn.isPending()) {
       <p class="mt-3 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-    } @else if (hisn.isError()) {
-      <p class="mt-3 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+    } @else if (hisn.isLoadingError()) {
+      <tj-load-error [requests]="[hisn]" />
     } @else if (hisn.data(); as h) {
       <ul class="mt-4 space-y-4">
         @for (v of hisnVirtues(); track v.position) {

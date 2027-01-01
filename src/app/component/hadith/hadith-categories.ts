@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { injectInfiniteQuery, injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
@@ -20,7 +21,7 @@ import { HadithSearchBoxComponent } from './hadith-search-box';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-hadith-categories',
-  imports: [TranslatePipe, RouterLink, ButtonComponent, HadithBooksComponent, HadithResultsComponent, HadithSearchBoxComponent],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, ButtonComponent, HadithBooksComponent, HadithResultsComponent, HadithSearchBoxComponent],
   templateUrl: './hadith-categories.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

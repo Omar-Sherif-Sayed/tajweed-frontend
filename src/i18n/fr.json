@@ -201,7 +201,7 @@
     "lastThirdStarts": "Le dernier tiers commence à",
     "lastThirdFrom": "Du maghrib ({{a}}) au fajr ({{b}})",
     "useLocation": "Utiliser ma position",
-    "noLocation": "La position n’est pas disponible. Autorisez-la dans le navigateur ou saisissez-la ci-dessous.",
+    "noLocation": "La position n’est pas disponible. Autorisez-la dans le navigateur ou saisissez-la vous-même.",
     "latitude": "Latitude",
     "longitude": "Longitude",
     "methodDefault": "Aucune méthode officielle n’a encore été lue pour votre pays : celle de la Ligue islamique mondiale est utilisée.",

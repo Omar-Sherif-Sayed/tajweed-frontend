@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BookTextComponent } from '@shared/component/business/book-text/book-text';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { BookCode, DtoBookSearchHit } from '@shared/schema/response/book';
@@ -19,7 +20,7 @@ import { BOOK_SECTIONS, HISN, listOf } from './book-items';
 @Component({
   host: { class: 'block' },
   selector: 'tj-book-found',
-  imports: [TranslatePipe, RouterLink, ButtonComponent, BookTextComponent, TextToolbarComponent],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, ButtonComponent, BookTextComponent, TextToolbarComponent],
   templateUrl: './book-found.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

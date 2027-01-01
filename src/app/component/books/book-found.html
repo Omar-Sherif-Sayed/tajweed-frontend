@@ -3,8 +3,8 @@
   <section [attr.aria-label]="'common.search' | translate">
     @if (found.isPending()) {
       <p class="mt-6 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-    } @else if (found.isError()) {
-      <p class="mt-6 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+    } @else if (found.isLoadingError()) {
+      <tj-load-error [requests]="[found]" />
     } @else if (search().first(); as f) {
       <h2 class="design-section" role="status">{{ (f.total ? 'search.results' : 'search.noResults') | translate: { n: num(f.total) } }}</h2>
       <ol class="space-y-4" data-found>

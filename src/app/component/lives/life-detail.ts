@@ -5,6 +5,7 @@ import { injectQuery } from '@tanstack/angular-query-experimental';
 import { HadithChaptersComponent } from '@component/topics/hadith-chapters';
 import { MushafBarsComponent } from '@component/topics/mushaf-bars';
 import { TopicPassageComponent } from '@component/topics/topic-passage';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { LifePartName } from '@shared/schema/response/life';
 import { LifeService } from '@shared/service/integration/life/life.service';
@@ -30,7 +31,7 @@ const STORIES: Readonly<Record<LifePartName, string>> = { prophets: 'lives.story
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-life-detail',
-  imports: [RouterLink, TranslatePipe, ButtonComponent, HadithChaptersComponent, LifeChaptersComponent, LifePlacesComponent, MushafBarsComponent, TopicPassageComponent],
+  imports: [LoadErrorComponent, RouterLink, TranslatePipe, ButtonComponent, HadithChaptersComponent, LifeChaptersComponent, LifePlacesComponent, MushafBarsComponent, TopicPassageComponent],
   templateUrl: './life-detail.html',
   styleUrl: './life-detail.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

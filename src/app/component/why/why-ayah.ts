@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber, surahName } from '@shared/utils/quran-text';
@@ -17,12 +18,14 @@ export interface AyahReference {
 /** One independent Quran reference. A failed request leaves the reference and the reader link in place. */
 @Component({
   selector: 'tj-why-ayah',
-  imports: [TranslatePipe, RouterLink],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink],
   host: { class: 'block border-t border-border py-4' },
   template: `
     @if (ayah.isPending()) {
       <p role="status">{{ 'common.loading' | translate }}</p>
-    } @else if (ayah.isError() || !matches()) {
+    } @else if (ayah.isLoadingError()) {
+      <tj-load-error [requests]="[ayah]" />
+    } @else if (!matches()) {
       <p role="status">{{ 'about.unreachable' | translate }}</p>
     } @else {
       <div class="font-quran text-center text-[1.6rem] leading-[2.3] text-ink" lang="ar" dir="rtl">{{ ayah.data()?.text }}</div>

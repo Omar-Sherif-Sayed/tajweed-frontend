@@ -201,7 +201,7 @@
     "lastThirdStarts": "最后三分之一开始于",
     "lastThirdFrom": "从昏礼（{{a}}）到晨礼（{{b}}）",
     "useLocation": "使用我的位置",
-    "noLocation": "无法获取位置。请在浏览器中允许，或在下方输入。",
+    "noLocation": "无法获取位置。请在浏览器中允许，或手动输入。",
     "latitude": "纬度",
     "longitude": "经度",
     "methodDefault": "尚未查明您所在国家的官方方法：使用世界穆斯林联盟的方法。",

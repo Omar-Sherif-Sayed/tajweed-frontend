@@ -50,6 +50,14 @@ function card(hadith: DtoCollectionHadith): HTMLElement {
 }
 
 describe('HadithCardComponent', () => {
+  it('draws the title of a chapter of sunnah.com as it draws its text: the words, and a link, never the code of a link', () => {
+    const title = 'TEST <a href="https://example.test/1/7">{TEST AYAH}</a>';
+    const el = card({ ...OWN, number: '1', texts: [{ ...OWN.texts[0], chapterTitle: title, body: '<p>TEST</p>', quran: null }] });
+    const h2 = el.querySelector('h2')!;
+    expect(h2.textContent).toBe('TEST {TEST AYAH}');
+    expect(h2.querySelector('a')!.getAttribute('href')).toBe('https://example.test/1/7');
+  });
+
   it('shows the text of a book of its own edition as printed, its Quran from the mushaf, and links to its book', () => {
     const el = card(OWN);
     const text = el.querySelector('tj-book-text')!.textContent!;

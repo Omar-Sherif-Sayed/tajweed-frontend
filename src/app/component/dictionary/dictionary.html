@@ -5,8 +5,8 @@
 
 @if (list.isPending()) {
   <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-} @else if (list.isError()) {
-  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (list.isLoadingError()) {
+  <tj-load-error [requests]="[list]" />
 } @else if (list.data(); as d) {
   @if (!d.dictionaries.length) {
     <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'dictionary.notLoaded' | translate }}</p>
@@ -78,7 +78,7 @@
                   <span class="design-meta"><bdi lang="ar">{{ titleOf(hit.dictionary) }}</bdi> · {{ (hit.page === null ? 'dictionary.volume' : 'dictionary.place') | translate: { v: num(hit.volume), p: num(hit.page ?? 0) } }} · {{ hit.foundIn | translate }}</span>
                 </span>
                 <span class="reading w-full text-start text-ink" lang="ar" dir="rtl"
-                  >{{ hit.cutBefore ? '… ' : '' }}@for (p of hit.pieces; track $index) {<span [class.bg-dotsoft]="p.found" [class.rounded]="p.found">{{ p.text }}</span>}{{ hit.cutAfter ? ' …' : '' }}</span
+                  >{{ hit.cutBefore ? '… ' : '' }}@for (p of hit.pieces; track $index) {<span [class.found]="p.found">{{ p.text }}</span>}{{ hit.cutAfter ? ' …' : '' }}</span
                 >
               </a>
             </li>
@@ -116,8 +116,8 @@
                 </li>
               }
             </ul>
-          } @else if (roots.isError()) {
-            <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+          } @else if (roots.isLoadingError()) {
+            <tj-load-error [requests]="[roots]" />
           } @else {
             <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
           }

@@ -11,8 +11,8 @@
 } @else if (!book()) {
   @if (books.isPending()) {
     <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-  } @else if (books.isError()) {
-    <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+  } @else if (books.isLoadingError()) {
+    <tj-load-error [requests]="[books]" />
   } @else if (books.data(); as d) {
     <h1 class="design-title">
       <a [routerLink]="['/', lang(), 'hadith', 'collections']" class="text-muted">{{ 'hadith.tabCollections' | translate }}</a>
@@ -43,8 +43,8 @@
 } @else {
   @if (hadiths.isPending()) {
     <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-  } @else if (hadiths.isError()) {
-    <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+  } @else if (hadiths.isLoadingError()) {
+    <tj-load-error [requests]="[hadiths]" />
   } @else if (bookPage(); as first) {
     <h1 class="design-title">
       <a [routerLink]="['/', lang(), 'hadith', 'collections', first.collection.name]" class="text-muted" [attr.lang]="titleLang(first.collection.titleAr, first.collection.titleEn)">{{

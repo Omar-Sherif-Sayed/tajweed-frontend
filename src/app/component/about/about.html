@@ -1,8 +1,6 @@
 <h1 class="design-title">{{ 'about.title' | translate }}</h1>
 
-@if (info.isError() || sources.isError()) {
-  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
-}
+<tj-load-error [requests]="[info, sources]" />
 
 @if (info.data(); as app) {
   <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-8 gap-y-3">

@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { HadithCardComponent } from '@component/hadith/hadith-card';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { LifeService } from '@shared/service/integration/life/life.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
@@ -14,7 +15,7 @@ import { honorific, wordsBetween } from './life-texts';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-caliphs',
-  imports: [RouterLink, TranslatePipe, CaliphBandComponent, HadithCardComponent],
+  imports: [LoadErrorComponent, RouterLink, TranslatePipe, CaliphBandComponent, HadithCardComponent],
   templateUrl: './caliphs.html',
   styleUrl: './caliphs.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -201,7 +201,7 @@
     "lastThirdStarts": "마지막 3분의 1 시작",
     "lastThirdFrom": "마그립({{a}})부터 파즈르({{b}})까지",
     "useLocation": "내 위치 사용",
-    "noLocation": "위치를 사용할 수 없습니다. 브라우저에서 허용하거나 아래에 입력하세요.",
+    "noLocation": "위치를 사용할 수 없습니다. 브라우저에서 허용하거나 직접 입력하세요.",
     "latitude": "위도",
     "longitude": "경도",
     "methodDefault": "귀하 국가의 공식 방법은 아직 확인되지 않아 이슬람세계연맹 방식을 사용합니다.",

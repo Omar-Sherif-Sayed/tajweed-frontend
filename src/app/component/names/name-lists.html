@@ -1,7 +1,7 @@
 @if (lists.isPending()) {
   <p class="mt-4 text-sm text-muted">{{ 'common.loading' | translate }}</p>
-} @else if (lists.isError()) {
-  <p class="mt-4 rounded-xl bg-dotsoft p-3 text-sm" role="status">{{ 'about.unreachable' | translate }}</p>
+} @else if (lists.isLoadingError()) {
+  <tj-load-error [requests]="[lists]" />
 } @else {
   @for (l of shown(); track l.collection) {
     <section [attr.aria-label]="l.title.text">

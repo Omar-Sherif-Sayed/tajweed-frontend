@@ -5,6 +5,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { TopicPassageComponent } from '@component/topics/topic-passage';
 import { injectSurahNames } from '@component/topics/topic-texts';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
 import { ListSearchComponent } from '@shared/component/general/list-search/list-search';
 import { DtoLifeLink } from '@shared/schema/response/life';
@@ -38,7 +39,7 @@ interface Joined {
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-prophets-index',
-  imports: [NgTemplateOutlet, RouterLink, TranslatePipe, ChoiceComponent, LifeChaptersComponent, ListSearchComponent, SurahStripComponent, TopicPassageComponent],
+  imports: [LoadErrorComponent, NgTemplateOutlet, RouterLink, TranslatePipe, ChoiceComponent, LifeChaptersComponent, ListSearchComponent, SurahStripComponent, TopicPassageComponent],
   templateUrl: './prophets-index.html',
   styleUrl: './prophets-index.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

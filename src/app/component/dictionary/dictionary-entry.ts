@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { injectInfiniteQuery, injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { LocalDigitsPipe } from '@shared/pipes/local-digits.pipe';
@@ -26,7 +27,7 @@ const FIRST_TABS = 8;
 @Component({
   host: { class: 'design-page mx-auto max-w-5xl' },
   selector: 'tj-dictionary-entry',
-  imports: [TranslatePipe, RouterLink, ButtonComponent, TextToolbarComponent, LocalDigitsPipe],
+  imports: [LoadErrorComponent, TranslatePipe, RouterLink, ButtonComponent, TextToolbarComponent, LocalDigitsPipe],
   templateUrl: './dictionary-entry.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
