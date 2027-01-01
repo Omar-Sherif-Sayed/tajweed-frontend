@@ -776,6 +776,9 @@
       "marriage": "結婚と家庭",
       "divorce": "離婚と待婚期間",
       "emancipation": "奴隷の解放とその権利",
+      "children": "子どもとその養育",
+      "sales": "売買",
+      "debts": "リバーと借金",
       "fasting": "断食とラマダーン"
     },
     "group": {
