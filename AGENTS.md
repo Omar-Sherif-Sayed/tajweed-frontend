@@ -16,7 +16,7 @@ login, 22 languages), the decisions and the task list live in the **parent `AGEN
 repository:
 
 - in the working folder: `../tajweed-docs/AGENTS.md` (the five repositories sit side by side in the working folder);
-- on GitHub: <https://github.com/Omar-Sherif-Sayed/tajweed-docs/blob/main/AGENTS.md>.
+- on GitHub: <https://github.com/tajweedforall/tajweed-docs/blob/main/AGENTS.md>.
 
 Read its §0 (state and next task), §1 (working agreement), §6 (data integrity), §8.9 (languages) and §10 (web
 conventions). The plan this scaffold follows, with the author's answers: `docs/plan/web-plan.md` there. The API it calls:

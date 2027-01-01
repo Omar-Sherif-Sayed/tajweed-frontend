@@ -54,22 +54,22 @@ others; Arabic, Urdu, Persian and Pashto are shown right to left.
 | `npx ng lint` | checks the code (0 errors; a comment on everything) |
 | `npx ng test --watch=false` | runs the unit tests |
 | `npx ng build` | builds the production version with its server (`dist/`) |
-| `docker build --build-arg API_URL=https://api.example.org -t tajweed-frontend .` | builds the production image; the whole server is in [`docs/deployment`](https://github.com/Omar-Sherif-Sayed/tajweed-docs/tree/main/docs/deployment) of `tajweed-docs` |
+| `docker build --build-arg API_URL=https://api.example.org -t tajweed-frontend .` | builds the production image; the whole server is in [`docs/deployment`](https://github.com/tajweedforall/tajweed-docs/tree/main/docs/deployment) of `tajweed-docs` |
 | `node tools/sync-design.mjs` | copies the design's texts, colours, icons, design references and responsive paintings from `../tajweed-docs` |
 
 ## The plan and the rules
 
 The whole product — scope, rules, decisions, content sources, and the task list with its status — is documented in
-the documentation repository: <https://github.com/Omar-Sherif-Sayed/tajweed-docs>. Start with its `AGENTS.md`. For
+the documentation repository: <https://github.com/tajweedforall/tajweed-docs>. Start with its `AGENTS.md`. For
 this codebase: [`AGENTS.md`](AGENTS.md).
 
 | Repository | Content |
 | --- | --- |
-| [`tajweed-docs`](https://github.com/Omar-Sherif-Sayed/tajweed-docs) | Plan, rules, sources, designs, records |
-| [`tajweed-backend`](https://github.com/Omar-Sherif-Sayed/tajweed-backend) | REST API |
-| [`tajweed-frontend`](https://github.com/Omar-Sherif-Sayed/tajweed-frontend) | Web application |
-| [`tajweed-android`](https://github.com/Omar-Sherif-Sayed/tajweed-android) | Android application |
-| [`tajweed-ios`](https://github.com/Omar-Sherif-Sayed/tajweed-ios) | iPhone application |
+| [`tajweed-docs`](https://github.com/tajweedforall/tajweed-docs) | Plan, rules, sources, designs, records |
+| [`tajweed-backend`](https://github.com/tajweedforall/tajweed-backend) | REST API |
+| [`tajweed-frontend`](https://github.com/tajweedforall/tajweed-frontend) | Web application |
+| [`tajweed-android`](https://github.com/tajweedforall/tajweed-android) | Android application |
+| [`tajweed-ios`](https://github.com/tajweedforall/tajweed-ios) | iPhone application |
 
 ## Licence
 

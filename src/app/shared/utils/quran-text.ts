@@ -77,7 +77,7 @@ export function splitBasmala(text: string, basmalaWordCount: number): BasmalaSpl
 }
 
 /** Where mistakes are reported: the documentation repository's issues (AGENTS.md §1, §6.9). */
-const ISSUES = 'https://github.com/Omar-Sherif-Sayed/tajweed-docs/issues/new';
+const ISSUES = 'https://github.com/tajweedforall/tajweed-docs/issues/new';
 
 /**
  * The link that opens a new GitHub issue about a mistake, its title naming the place (no personal data).

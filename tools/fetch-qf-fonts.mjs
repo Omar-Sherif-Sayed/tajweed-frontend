@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'qf-fonts');
 const BASE = 'https://verses.quran.foundation/fonts/quran';
 /** Identifies us to their server, as polite clients do. */
-const HEADERS = { 'User-Agent': 'Tajweed-web/0.1 (+https://github.com/Omar-Sherif-Sayed/tajweed-frontend)' };
+const HEADERS = { 'User-Agent': 'Tajweed-web/0.1 (+https://github.com/tajweedforall/tajweed-frontend)' };
 
 /** Every file: where it comes from and where it goes. */
 const files = [

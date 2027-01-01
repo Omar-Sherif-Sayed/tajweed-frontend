@@ -47,7 +47,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
-          repository: Omar-Sherif-Sayed/tajweed-backend
+          repository: tajweedforall/tajweed-backend
           path: backend
       - uses: actions/setup-java@v6
         with:
