@@ -51,7 +51,9 @@ export type BookCode =
   | 'ITIQAD_BAYHAQI'
   | 'ISABA_IBN_HAJAR'
   | 'LUBAB_SUYUTI'
-  | 'ASBAB_WAHIDI';
+  | 'ASBAB_WAHIDI'
+  | 'MADARIJ_SALIKIN'
+  | 'SHUAB_IMAN';
 
 /** What a book holds: the section it is shown in. */
 export type BookKind = 'DUA' | 'RUQYAH' | 'NAMES' | 'ADHKAR' | 'VIRTUES' | 'KNOWLEDGE';

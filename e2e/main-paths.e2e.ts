@@ -147,6 +147,8 @@ test('the Companions are found by a group and by a name, and the caliphs have th
   await expect(people).toHaveCount(10);
   await expect(page.locator('tj-companions-index tj-hadith-card').first()).toBeVisible();
   await page.locator('tj-companions-index').getByRole('button', { name: 'كل الأسماء' }).click();
+  // The lives of the other Companions stand in Ibn Hajar's book: the page leads there.
+  await expect(page.locator('[data-isaba]')).toHaveAttribute('href', /\/ar\/books\?list=isaba$/);
   await expect(people).toHaveCount(73);
   await page.getByRole('searchbox').fill('بلال');
   await expect(people).toHaveCount(1);
@@ -1165,7 +1167,7 @@ test('the books of the scholars: chosen, read, searched, and reached from the st
   await page.goto('/ar/books');
   // Fifteen shelves: the tafsirs, the collections of hadith, and the books read by chapters.
   await expect(page.locator('[data-shelf]')).toHaveCount(15);
-  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(50);
+  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(52);
   await expect(page.locator('[data-shelf] a[href*="tafsir="]')).toHaveCount(7);
   await expect(page.locator('[data-begun]')).toHaveCount(0);
   await page.locator('[data-shelf] a[href*="list=tadhkira"]').click();

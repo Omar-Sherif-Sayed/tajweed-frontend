@@ -62,6 +62,8 @@ export const BOOK_SECTIONS: Readonly<Record<BookCode, BookSection>> = {
   ISABA_IBN_HAJAR: { path: 'books', title: 'feature.f14' },
   LUBAB_SUYUTI: { path: 'books', title: 'feature.f14' },
   ASBAB_WAHIDI: { path: 'books', title: 'feature.f14' },
+  MADARIJ_SALIKIN: { path: 'books', title: 'feature.f14' },
+  SHUAB_IMAN: { path: 'books', title: 'feature.f14' },
 };
 
 /** The books that explain the Names beside the first one, by their name in the address (`?list=`), in the order they are shown. */
@@ -133,6 +135,8 @@ export const KNOWLEDGE_BOOKS: Readonly<Record<string, BookCode>> = {
   isaba: 'ISABA_IBN_HAJAR',
   wahidi: 'ASBAB_WAHIDI',
   lubab: 'LUBAB_SUYUTI',
+  madarij: 'MADARIJ_SALIKIN',
+  shuab: 'SHUAB_IMAN',
 };
 
 /** «حصن المسلم» in the backend's search. */

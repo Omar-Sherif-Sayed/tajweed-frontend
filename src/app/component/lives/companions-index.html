@@ -34,6 +34,9 @@
   @if (!lives().length) {
     <p class="mt-6 text-sm text-muted" role="status">{{ 'common.noMatch' | translate }}</p>
   }
+  @if (!shown()) {
+    <p class="mt-6"><a class="design-chip" lang="ar" dir="rtl" data-isaba [routerLink]="['/', lang(), 'books']" [queryParams]="{ list: 'isaba' }">الإصابة في تمييز الصحابة — ابن حجر العسقلاني</a></p>
+  }
   @if (chapters().length) {
     <section>
       @if (!shown()) {
