@@ -15,13 +15,14 @@ export interface Shelf {
 export const SHELVES: readonly Shelf[] = [
   { title: 'nav.virtues', books: { nasai: 'FADAIL_NASAI', tibyan: 'TIBYAN_NAWAWI', ibnkathir: 'FADAIL_QURAN' } },
   { title: 'books.explanations', books: { jami: 'JAMI_ULUM' } },
+  { title: 'topics.group.faith', books: { itiqad: 'ITIQAD_BAYHAQI' } },
   { title: 'topics.group.heart', books: { kabair: 'KABAIR_DHAHABI' } },
   { title: 'feature.f39', books: { zajjaj: 'ASMA_ZAJJAJ', khattabi: 'ASMA_KHATTABI', asma: 'ASMA_SHARH' } },
   { title: 'feature.f12', books: { yawm: 'YAWM_NASAI', sunni: 'YAWM_SUNNI', nawawi: 'ADHKAR_NAWAWI', kalim: 'KALIM_TAYYIB', wabil: 'WABIL_SAYYIB' } },
   { title: 'feature.f23', books: { tabarani: 'DUA_TABARANI', bayhaqi: 'DAWAT_KABIR', dua: 'DUA_KITAB_SUNNAH' } },
   { title: 'feature.f38', books: { tibb: 'TIBB_NABAWI', ruqyah: 'RUQYAH_KITAB_SUNNAH' } },
   { title: 'topics.group.hereafter', books: { bath: 'BATH_NUSHUR', tadhkira: 'TADHKIRA', hadi: 'HADI_ARWAH', takhwif: 'TAKHWIF_NAR', ahwal: 'AHWAL_QUBUR' } },
-  { title: 'sections.group.lives', books: { hisham: 'SIRA_IBN_HISHAM', zad: 'ZAD_MAAD', qisas: 'QISAS_ANBIYA', khulafa: 'TARIKH_KHULAFA' } },
+  { title: 'sections.group.lives', books: { hisham: 'SIRA_IBN_HISHAM', zad: 'ZAD_MAAD', qisas: 'QISAS_ANBIYA', isaba: 'ISABA_IBN_HAJAR', khulafa: 'TARIKH_KHULAFA' } },
   {
     title: 'books.biographies',
     books: {

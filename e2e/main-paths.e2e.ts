@@ -53,7 +53,7 @@ test('design 7 shows the painting, a place prompt and the destinations that are 
 test('a subject leads from its path to a station, ayahs before hadiths, and remembers it @content', async ({ page }) => {
   await page.goto('/ar/topics');
   const index = page.locator('tj-topics-index');
-  await expect(index.locator('.group li')).toHaveCount(40);
+  await expect(index.locator('.group li')).toHaveCount(49);
   await index.getByRole('searchbox').fill('النار');
   await expect(index.locator('.group li')).toHaveCount(1);
   await index.getByRole('searchbox').fill('');
@@ -1139,9 +1139,9 @@ test('the virtues are read and searched in five sources, one or all', { tag: '@c
 
 test('the books of the scholars: chosen, read, searched, and reached from the station of a subject', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/books');
-  // Thirteen shelves: the tafsirs, the collections of hadith, and the books read by chapters.
-  await expect(page.locator('[data-shelf]')).toHaveCount(13);
-  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(46);
+  // Fourteen shelves: the tafsirs, the collections of hadith, and the books read by chapters.
+  await expect(page.locator('[data-shelf]')).toHaveCount(14);
+  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(48);
   await expect(page.locator('[data-shelf] a[href*="tafsir="]')).toHaveCount(7);
   await expect(page.locator('[data-begun]')).toHaveCount(0);
   await page.locator('[data-shelf] a[href*="list=tadhkira"]').click();
