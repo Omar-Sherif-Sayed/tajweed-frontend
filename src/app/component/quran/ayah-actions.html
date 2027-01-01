@@ -65,6 +65,9 @@
     <tj-button [expanded]="showWords()" (pressed)="showWords.set(!showWords())">
       {{ 'dictionary.words' | translate }}
     </tj-button>
+    <tj-button [expanded]="showCauses()" (pressed)="showCauses.set(!showCauses())">
+      {{ 'actions.causes' | translate }}
+    </tj-button>
     <tj-button (pressed)="share()">
       {{ (shared() ? 'actions.copied' : 'actions.share') | translate }}
     </tj-button>
@@ -151,6 +154,39 @@
         </article>
       } @empty {
         <p class="mt-3 text-sm text-muted">{{ 'meaning.noMeanings' | translate }}</p>
+      }
+    }
+  }
+
+  @if (showCauses()) {
+    <h3 class="design-section">{{ 'actions.causes' | translate }}</h3>
+    @if (causes.isPending()) {
+      <p class="mt-2 text-sm text-muted">{{ 'common.loading' | translate }}</p>
+    } @else if (causes.isLoadingError()) {
+      <tj-load-error [requests]="[causes]" />
+    } @else {
+      @for (b of causeBooks(); track b.book.source.code) {
+        <article [attr.data-causes]="b.book.source.code" class="mt-3 rounded-xl border border-border bg-page p-3">
+          <tj-button variant="text" [expanded]="b.open" (pressed)="foldBook(b.book.source.code, !b.open)">
+            <bdi lang="ar">{{ b.book.source.title }} — {{ b.book.source.author }}</bdi> ({{ num(b.book.texts.length) }})
+          </tj-button>
+          @if (b.open) {
+            <ol class="mt-2 divide-y divide-border" lang="ar" dir="rtl" [style.zoom]="display.scale()">
+              @for (t of b.book.texts; track $index) {
+                <li class="py-3"><tj-book-text [body]="t" size="base" /></li>
+              }
+            </ol>
+            <p class="mt-2 text-xs text-muted">
+              {{ 'hadith.reference' | translate }}: <bdi lang="ar">{{ b.book.source.title }}، {{ b.book.chapterTitle }} ({{ b.book.source.edition }})</bdi> ·
+              <a [routerLink]="['/', lang(), 'books', b.book.chapter]" [queryParams]="{ list: b.list }" class="underline">{{ 'topics.readAll' | translate }}</a>
+              @if (lang() !== 'ar') {
+                · {{ 'dictionary.arabicOnly' | translate }}
+              }
+            </p>
+          }
+        </article>
+      } @empty {
+        <p class="mt-2 text-sm text-muted">{{ 'actions.noCauses' | translate }}</p>
       }
     }
   }

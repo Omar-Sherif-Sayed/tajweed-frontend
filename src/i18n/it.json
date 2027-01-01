@@ -104,7 +104,9 @@
     "removeMarker": "Rimuovi il segnalibro",
     "share": "Condividi come testo",
     "only": "Solo questo versetto",
-    "toSurahEnd": "Fino alla fine della sura"
+    "toSurahEnd": "Fino alla fine della sura",
+    "causes": "Cause della rivelazione",
+    "noCauses": "Per questo versetto non è mostrata qui alcuna causa della rivelazione da questi due libri."
   },
   "markers": {
     "title": "Segnalibri dei versetti",
@@ -614,7 +616,7 @@
     "f25": "Colora un versetto per ritrovarlo: da ripassare, memorizzare o meditare.\nPremi il versetto, poi scegli un colore in [markers.title].\n[actions.removeMarker] lo riporta com’era.",
     "f26": "Tutto quello che puoi fare con un versetto, in un solo posto.\nPremi un versetto del mushaf: coloralo, ascoltalo con i seguenti e con la ripetizione dal recitatore che scegli, copialo, leggi i suoi tafsir e il significato delle sue parole, o scrivi una nota.\nPer ascoltare, scegli: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
     "f33": "Invia il testo di un versetto con la sua sura e il suo numero.\nPremi il versetto, poi [actions.share]. Se il tuo dispositivo non può condividere, il testo viene copiato perché tu lo incolli.",
-    "f34": "Spiega le parole difficili di un versetto secondo due libri indicati per nome, in arabo.\nPremi il versetto, poi [dictionary.words]: i significati dei due libri compaiono sotto le parole, e il nome di un libro lo richiude.\nPremi una parola per aprire la sua radice nel dizionario.",
+    "f34": "Spiega le parole difficili di un versetto secondo due libri indicati per nome, in arabo.\nPremi il versetto, poi [dictionary.words]: i significati dei due libri compaiono sotto le parole, e il nome di un libro lo richiude.\nPremi una parola per aprire la sua radice nel dizionario.\n[actions.causes] mostra ciò che i sapienti hanno riportato nei loro libri sul perché il versetto fu rivelato.",
     "f3": "Ascolta il Corano da molti recitatori.\nPremi il nome di un recitatore: si aprono le sue recitazioni e ne scegli una. Poi scegli la sura e premi [common.play].\nScegli una sura, un gruppo di versetti o di proseguire fino alla fine del mushaf, e quante volte ripetere.\nNella barra in basso spostati lungo l’onda; [player.toAyah] ti porta al versetto recitato.",
     "f4": "Recitazioni per imparare: ascolta, poi ripeti.\nSono nella sezione dei bambini, oppure scegli una recitazione indicata come [player.MUALLIM].",
     "f7": "Le radio del Corano in diretta.\nPremi una radio per ascoltarla e fermala dalla barra in basso.",

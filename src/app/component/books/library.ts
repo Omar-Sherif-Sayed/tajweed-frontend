@@ -14,6 +14,7 @@ export interface Shelf {
 /** The shelves of the books read chapter by chapter, in the order they are shown, after those of the tafsirs and of the hadith. */
 export const SHELVES: readonly Shelf[] = [
   { title: 'nav.virtues', books: { nasai: 'FADAIL_NASAI', tibyan: 'TIBYAN_NAWAWI', ibnkathir: 'FADAIL_QURAN' } },
+  { title: 'topics.name.revelation', books: { wahidi: 'ASBAB_WAHIDI', lubab: 'LUBAB_SUYUTI' } },
   { title: 'books.explanations', books: { jami: 'JAMI_ULUM' } },
   { title: 'topics.group.faith', books: { itiqad: 'ITIQAD_BAYHAQI' } },
   { title: 'topics.group.heart', books: { kabair: 'KABAIR_DHAHABI' } },

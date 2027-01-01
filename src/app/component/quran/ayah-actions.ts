@@ -1,6 +1,8 @@
 import { afterRenderEffect, ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, linkedSignal, output, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { listOf } from '@component/books/book-items';
+import { BookTextComponent } from '@shared/component/business/book-text/book-text';
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { SelectComponent, SelectOption } from '@shared/component/general/select/select';
 import { SheetComponent } from '@shared/component/general/sheet/sheet';
@@ -10,6 +12,7 @@ import { LoadErrorComponent } from '@shared/component/business/load-error/load-e
 import { DtoAyah, DtoSurah } from '@shared/schema/response/quran';
 import { PlayerService } from '@shared/service/audio/player.service';
 import { RecitationChoice } from '@shared/service/audio/recitation-choice';
+import { CauseService } from '@shared/service/integration/cause/cause.service';
 import { DictionaryService } from '@shared/service/integration/dictionary/dictionary.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
 import { MeaningService } from '@shared/service/integration/meaning/meaning.service';
@@ -48,11 +51,12 @@ interface ExtentOption {
  * ayahs it quotes to be marked (al-Tabari writes some with no mark around them). «Word meanings» shows the ayah with
  * each word that has a root as a link to the dictionary (F52): the root is the Quranic Arabic Corpus's, a way into the
  * dictionary and not a statement about the ayah. Under them, the meanings of its difficult words (F34) from two books that name
- * the ayah themselves, each as its book writes it, with its name and source: both open, and a book's name folds it.
+ * the ayah themselves, each as its book writes it, with its name and source: both open, and a book's name folds it. «Causes of
+ * revelation» shows why it was revealed (F34) as the scholars' books report it, each text whole, with the way to its chapter.
  */
 @Component({
   selector: 'tj-ayah-actions',
-  imports: [LoadErrorComponent, TranslatePipe, RouterLink, SelectComponent, SheetComponent, TextToolbarComponent, TashkeelHtmlPipe, ButtonComponent, ChoiceComponent, TextFieldComponent],
+  imports: [BookTextComponent, LoadErrorComponent, TranslatePipe, RouterLink, SelectComponent, SheetComponent, TextToolbarComponent, TashkeelHtmlPipe, ButtonComponent, ChoiceComponent, TextFieldComponent],
   templateUrl: './ayah-actions.html',
   host: { class: '[overflow-wrap:anywhere]' },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -97,6 +101,9 @@ export class AyahActionsComponent {
   /** The meanings of the words. */
   private readonly meaningService = inject(MeaningService);
 
+  /** The causes of revelation. */
+  private readonly causeService = inject(CauseService);
+
   /** The marker colours. */
   protected readonly colours = MARKER_COLOURS;
 
@@ -126,7 +133,10 @@ export class AyahActionsComponent {
   /** Whether the words are shown with their way to the dictionary. */
   protected readonly showWords = signal(false);
 
-  /** The books of meanings the visitor closed or opened again; before that, all are open. Forgotten with the ayah. */
+  /** Whether the causes of its revelation are shown. */
+  protected readonly showCauses = signal(false);
+
+  /** The books of meanings and of causes the visitor closed or opened again; before that, all are open. Forgotten with the ayah. */
   private readonly foldedBook = linkedSignal<Record<string, boolean>>(() => (this.ayah(), {}));
 
   /** Whether the ayah was just copied. */
@@ -190,6 +200,18 @@ export class AyahActionsComponent {
   /** The books of meanings, each with whether it is open. */
   protected readonly meaningBooks = computed(() =>
     (this.meanings.data()?.books ?? []).map((book) => ({ book, open: this.foldedBook()[book.code] ?? true })),
+  );
+
+  /** Why it was revealed, loaded when asked for. */
+  protected readonly causes = injectQuery(() => ({
+    queryKey: ['ayah-causes', this.ayah().surahNumber, this.ayah().number],
+    queryFn: () => this.causeService.getAyahCauses(this.ayah().surahNumber, this.ayah().number),
+    enabled: this.showCauses(),
+  }));
+
+  /** The books that report it, each with its name in the library's address and whether it is open. */
+  protected readonly causeBooks = computed(() =>
+    (this.causes.data()?.books ?? []).map((book) => ({ book, list: listOf(book.source.code), open: this.foldedBook()[book.source.code] ?? true })),
   );
 
   /** The ayah's words, each with the entry it opens. */
@@ -300,7 +322,7 @@ export class AyahActionsComponent {
   }
 
   /**
-   * Opens or closes a book of meanings.
+   * Opens or closes a book of meanings or of causes.
    *
    * @param code the book
    * @param open whether it becomes open

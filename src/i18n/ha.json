@@ -104,7 +104,9 @@
     "removeMarker": "Cire alama",
     "share": "Raba a matsayin rubutu",
     "only": "Wannan aya kaɗai",
-    "toSurahEnd": "Har ƙarshen sura"
+    "toSurahEnd": "Har ƙarshen sura",
+    "causes": "Dalilan sauka",
+    "noCauses": "Ba a nuna wani dalilin sauka daga waɗannan littattafai biyu ga wannan aya a nan ba."
   },
   "markers": {
     "title": "Alamomin aya",
@@ -614,7 +616,7 @@
     "f25": "Sa wa aya launi don ka koma gare ta: don bita, hadda ko tunani.\nDanna aya, sannan zaɓi launi a ƙarƙashin [markers.title].\n[actions.removeMarker] yana mayar da ita yadda take.",
     "f26": "Duk abin da za ka iya yi da aya, a wuri ɗaya.\nDanna kowace aya a mushafi: sa mata launi, saurare ta tare da masu bi da maimaitawa daga makarancin da ka zaɓa, kwafe ta, karanta tafsiranta da ma’anonin kalmominta, ko rubuta bayani.\nDon saurare, zaɓi: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
     "f33": "Yana aika rubutun aya tare da surarta da lambarta.\nDanna aya, sannan [actions.share]. Idan na’urarka ba ta iya rabawa, ana kwafe rubutun don ka liƙa shi.",
-    "f34": "Yana bayyana kalmomin aya masu wuya daga littattafai biyu da aka ambata, da Larabci.\nDanna aya, sannan [dictionary.words]: ma’anonin littattafan biyu suna fitowa a ƙarƙashin kalmomin, kuma sunan littafi yana naɗe shi.\nDanna kowace kalma don buɗe tushenta a ƙamus.",
+    "f34": "Yana bayyana kalmomin aya masu wuya daga littattafai biyu da aka ambata, da Larabci.\nDanna aya, sannan [dictionary.words]: ma’anonin littattafan biyu suna fitowa a ƙarƙashin kalmomin, kuma sunan littafi yana naɗe shi.\nDanna kowace kalma don buɗe tushenta a ƙamus.\n[actions.causes] yana nuna abin da malamai suka ruwaito a littattafansu game da dalilin saukar aya.",
     "f3": "Saurari Alƙur’ani daga makaranta masu yawa.\nDanna sunan makaranci: karatunsa za su buɗe, zaɓi ɗaya. Sannan zaɓi sura ka danna [common.play].\nZaɓi sura ɗaya, wasu ayoyi, ko ci gaba har ƙarshen mushafi, da yawan maimaitawa.\nA sandar ƙasa, matsa a kan igiyar sauti; [player.toAyah] yana kai ka ga ayar da ake karantawa.",
     "f4": "Karatun koyarwa: saurara, sannan maimaita.\nSuna cikin sashen yara, ko zaɓi karatun da aka rubuta [player.MUALLIM].",
     "f7": "Rediyoyin Alƙur’ani kai tsaye.\nDanna rediyo don sauraro, ka dakatar da shi daga sandar ƙasa.",

@@ -104,7 +104,9 @@
     "removeMarker": "Buang penanda",
     "share": "Kongsi sebagai teks",
     "only": "Ayat ini sahaja",
-    "toSurahEnd": "Hingga akhir surah"
+    "toSurahEnd": "Hingga akhir surah",
+    "causes": "Asbabun nuzul",
+    "noCauses": "Tiada sebab turun daripada dua kitab ini dipaparkan di sini untuk ayat ini."
   },
   "markers": {
     "title": "Penanda ayat",
@@ -614,7 +616,7 @@
     "f25": "Warnakan ayat untuk kembali kepadanya: untuk ulang kaji, hafazan atau tadabur.\nTekan ayat, kemudian pilih warna di [markers.title].\n[actions.removeMarker] mengembalikannya seperti asal.",
     "f26": "Semua yang boleh dibuat dengan sesuatu ayat, di satu tempat.\nTekan mana-mana ayat dalam mushaf: warnakan, dengar bersama ayat selepasnya dengan ulangan daripada qari pilihan anda, salin, baca tafsir dan makna perkataannya, atau tulis nota.\nUntuk mendengar, pilih: [actions.only], [player.modeRange], [actions.toSurahEnd], [player.modeEndless].",
     "f33": "Menghantar teks ayat dengan surah dan nombornya.\nTekan ayat, kemudian [actions.share]. Jika peranti anda tidak boleh berkongsi, teks disalin untuk ditampal.",
-    "f34": "Menerangkan perkataan sukar dalam ayat daripada dua kitab yang dinamakan, dalam bahasa Arab.\nTekan ayat, kemudian [dictionary.words]: makna daripada kedua-dua kitab muncul di bawah perkataan, dan nama kitab melipatnya.\nTekan perkataan untuk membuka akar katanya dalam kamus.",
+    "f34": "Menerangkan perkataan sukar dalam ayat daripada dua kitab yang dinamakan, dalam bahasa Arab.\nTekan ayat, kemudian [dictionary.words]: makna daripada kedua-dua kitab muncul di bawah perkataan, dan nama kitab melipatnya.\nTekan perkataan untuk membuka akar katanya dalam kamus.\n[actions.causes] memaparkan riwayat para ulama dalam kitab mereka tentang sebab turunnya ayat.",
     "f3": "Dengar al-Quran daripada ramai qari.\nTekan nama qari: bacaannya terbuka, pilih satu. Kemudian pilih surah dan tekan [common.play].\nPilih satu surah, beberapa ayat, atau terus hingga akhir mushaf, dan bilangan ulangan.\nPada bar di bawah, gerakkan kedudukan pada gelombang; [player.toAyah] membawa anda ke ayat yang sedang dibaca.",
     "f4": "Bacaan untuk belajar: dengar, kemudian ulang.\nTerdapat dalam bahagian kanak-kanak, atau pilih bacaan bertanda [player.MUALLIM].",
     "f7": "Radio al-Quran secara langsung.\nTekan radio untuk mendengar, dan hentikan dari bar di bawah.",

@@ -628,6 +628,30 @@ test('the meanings of an ayah’s difficult words are under its words, as their 
   await expect(page).toHaveURL(new RegExp(`/ar/dictionary/qutayba/${books[1].meanings[0].entry}$`));
 });
 
+test('why an ayah was revealed is under it, each book apart, with the way to the whole chapter', { tag: '@content' }, async ({ page, request }) => {
+  const books = (await (await request.get('http://localhost:8080/v1/surahs/2/ayahs/158/causes')).json()).data.books;
+  expect(books.map((b: { /**
+   *
+   */
+  source: { /**
+   *
+   */
+  code: string } }) => b.source.code)).toEqual(['LUBAB_SUYUTI', 'ASBAB_WAHIDI']);
+  await page.goto('/ar/quran/2?ayah=158');
+  await page.locator('#ayah-158').press('Enter');
+  await page.getByRole('button', { name: 'أسباب النزول' }).click();
+  const first = page.locator('[data-causes="LUBAB_SUYUTI"]');
+  await expect(first.locator('li')).toHaveCount(books[0].texts.length);
+  await expect(first).toContainText('السيوطي');
+  await first.getByRole('button').click();
+  await expect(first.locator('li')).toHaveCount(0);
+  const second = page.locator('[data-causes="ASBAB_WAHIDI"]');
+  await expect(second.locator('li')).toHaveCount(books[1].texts.length);
+  await second.getByRole('link', { name: 'اقرأه كاملًا' }).click();
+  await expect(page).toHaveURL(new RegExp(`/ar/books/${books[1].chapter}\\?list=wahidi`));
+  await expect(page.locator('tj-book-chapter h1')).toContainText('سورة البقرة');
+});
+
 test('the duas are filtered by where they come from and searched, and an ayah of theirs opens in the reader', async ({ page }) => {
   await page.goto('/ar');
   await page.locator('tj-home .directory').getByRole('link', { name: 'الأدعية' }).click();
@@ -1139,9 +1163,9 @@ test('the virtues are read and searched in five sources, one or all', { tag: '@c
 
 test('the books of the scholars: chosen, read, searched, and reached from the station of a subject', { tag: '@content' }, async ({ page }) => {
   await page.goto('/ar/books');
-  // Fourteen shelves: the tafsirs, the collections of hadith, and the books read by chapters.
-  await expect(page.locator('[data-shelf]')).toHaveCount(14);
-  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(48);
+  // Fifteen shelves: the tafsirs, the collections of hadith, and the books read by chapters.
+  await expect(page.locator('[data-shelf]')).toHaveCount(15);
+  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(50);
   await expect(page.locator('[data-shelf] a[href*="tafsir="]')).toHaveCount(7);
   await expect(page.locator('[data-begun]')).toHaveCount(0);
   await page.locator('[data-shelf] a[href*="list=tadhkira"]').click();
