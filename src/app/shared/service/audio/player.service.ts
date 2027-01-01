@@ -9,15 +9,26 @@ import { mediaMetadata, setupMediaSession } from './media-session';
 import { ayahAt, fillTemplate, nextSurah, orderSources, stretchOf } from './playback-plan';
 import { NowChange, NowPlaying, PlayerStatus, RecitationRequest, Source } from './player-types';
 import { SourceFailover } from './source-failover';
+import { OPENING_MS, StallWatch } from './stall-watch';
 
 export type { NowPlaying, PlayerStatus, RecitationMode, RecitationRequest } from './player-types';
+
+/** How long without sound or data, when the network comes back, before the player asks anew: a shorter silence ends by itself. */
+const QUIET_MS = 1500;
+
+/** How much may be missing at the end of a surah file that is still taken as whole. */
+const END_MS = 1500;
+
+/** How long the timings of a surah are waited for: without an answer it is heard without them. */
+const TIMINGS_MS = 8000;
 
 /**
  * The one audio player of the application, implementing resilient playback (F11, AGENTS.md §8.3, client guide §5):
  * every recitation and station has its sources in order; on an error the same source is tried again with a growing
  * delay (capped at 30 s), then the next, round and round, **without limit**, until the visitor stops it; when the
  * network comes back it retries at once; a file resumes where it stopped, a radio at the live point; the screen shows
- * «جارٍ إعادة الاتصال…». Recitations play one surah, a range (with repeat), or to the end of the Quran and again from
+ * «جارٍ إعادة الاتصال…». A failure is an error of the browser, a stream that ends, a surah file cut short, and a silence the
+ * browser says nothing of ({@link StallWatch}): whatever was playing comes back by itself (the author, 2027-01-01). Recitations play one surah, a range (with repeat), or to the end of the Quran and again from
  * Al-Fatihah, forever (F3). Audio streams straight from its source, never through our server. In the browser only.
  *
  * Since 2026-12-01 (the review) the rule of retrying lives in {@link SourceFailover}, the lock screen in
@@ -76,6 +87,15 @@ export class PlayerService {
 
   /** The sources of the item playing and the rule of retrying them (F11). */
   private readonly failover = new SourceFailover<Source>((from, to) => this.switched(from, to));
+
+  /** Notices a sound that stopped without an error. */
+  private readonly watch = new StallWatch(() => this.fail());
+
+  /** Where the surah file last ended too early, or `null`. */
+  private cutMs: number | null = null;
+
+  /** Whether the surah playing has timings that could not be fetched. */
+  private timingsMissing = false;
 
   /** Where to resume a surah file after a failure, in milliseconds. */
   private resumeMs: number | null = null;
@@ -138,6 +158,7 @@ export class PlayerService {
   /** Pauses. */
   pause(): void {
     this.failover.clear();
+    this.watch.stop();
     this.audio?.pause();
     if (this.now()) {
       this.status.set('paused');
@@ -157,8 +178,14 @@ export class PlayerService {
       // The surah or range had ended: play it again from its start.
       this.repeatsLeft = request.repeat - 1;
       void this.loadSurah(now.surah, request.from);
+    } else if (this.audio?.error || this.failover.failures > 0) {
+      // It failed before or during the pause: the file is asked for again, from where it stopped.
+      this.resumeMs ??= this.lastMs || null;
+      this.load();
     } else {
-      void this.audio?.play().catch(() => this.fail());
+      this.status.set('loading');
+      this.watch.start(OPENING_MS);
+      void this.audio?.play().catch((e: unknown) => this.refused(e));
     }
   }
 
@@ -166,6 +193,7 @@ export class PlayerService {
   stop(): void {
     this.generation++;
     this.failover.clear();
+    this.watch.stop();
     if (this.audio) {
       this.audio.pause();
       this.audio.removeAttribute('src');
@@ -240,24 +268,43 @@ export class PlayerService {
   private async loadSurah(surah: number, ayah: number): Promise<void> {
     const gen = this.generation;
     this.timings.set([]);
-    const req = this.request()!;
-    if (req.recitation.recitation.hasTimings && this.failover.sources.some((s) => s.kind === 'SURAH_FILE')) {
-      try {
-        const answer = await this.reciters.getTimings(req.recitation.recitation.id, surah);
-        if (gen !== this.generation) {
-          return;
-        }
-        this.timings.set(answer.timings);
-      } catch {
-        this.timings.set([]);
-      }
+    await this.readTimings(surah);
+    if (gen !== this.generation) {
+      return;
     }
     this.setNow({ surah, ayah });
     this.resumeMs = this.startMsOf(ayah);
     this.lastMs = 0;
+    this.cutMs = null;
     this.durationMs.set(null);
     this.positionMs.set(this.resumeMs ?? 0);
     this.load();
+  }
+
+  /**
+   * Fetches the timings of a surah, when the recitation has them and a surah file may be played. Without them the surah is
+   * still heard; they are asked for again when the player tries again.
+   *
+   * @param surah the surah
+   */
+  private async readTimings(surah: number): Promise<void> {
+    const gen = this.generation;
+    const recitation = this.request()?.recitation.recitation;
+    this.timingsMissing = false;
+    if (!recitation?.hasTimings || !this.failover.sources.some((s) => s.kind === 'SURAH_FILE')) {
+      return;
+    }
+    try {
+      const { timings } = await Promise.race([
+        this.reciters.getTimings(recitation.id, surah),
+        new Promise<never>((_, late) => setTimeout(() => late(new Error('no answer')), TIMINGS_MS)),
+      ]);
+      if (gen === this.generation) {
+        this.timings.set(timings);
+      }
+    } catch {
+      this.timingsMissing = gen === this.generation;
+    }
   }
 
   /** Plays the current item on the current source. */
@@ -275,15 +322,23 @@ export class PlayerService {
     this.fileKind.set(source.kind);
     this.status.set(this.failover.failures > 0 ? 'reconnecting' : 'loading');
     this.ending = false;
+    this.watch.start(OPENING_MS);
     audio.src = url;
     audio.load();
-    void audio.play().catch(() => {
-      // An error event follows when the address fails; a refusal to autoplay leaves it paused.
-      if (audio.error === null && this.status() === 'loading') {
-        this.status.set('paused');
-      }
-    });
+    void audio.play().catch((e: unknown) => this.refused(e));
     mediaMetadata(this.document.defaultView, this.now());
+  }
+
+  /**
+   * The browser did not play. A refusal to play without a press of the visitor leaves it paused; for the rest an error event
+   * follows, or the silence is noticed.
+   *
+   * @param reason what the browser says
+   */
+  private refused(reason: unknown): void {
+    if ((reason as { name?: string } | null)?.name === 'NotAllowedError' && this.now()) {
+      this.pause();
+    }
   }
 
   /** Makes the audio element and listens to it, once. */
@@ -300,7 +355,10 @@ export class PlayerService {
     audio.addEventListener('durationchange', () => this.onDuration());
     audio.addEventListener('playing', () => this.onPlaying());
     audio.addEventListener('timeupdate', () => this.onTime());
-    audio.addEventListener('ended', () => void this.onEnded());
+    audio.addEventListener('progress', () => this.watch.alive());
+    audio.addEventListener('waiting', () => this.onWaiting());
+    audio.addEventListener('pause', () => this.onPaused());
+    audio.addEventListener('ended', () => this.onFileEnded());
     audio.addEventListener('error', () => this.fail());
     this.document.defaultView?.addEventListener('online', () => this.onOnline());
     this.audio = audio;
@@ -332,13 +390,65 @@ export class PlayerService {
   /** Playing: the failures are over. */
   private onPlaying(): void {
     this.failover.playing();
+    this.watch.start();
     this.status.set('playing');
+  }
+
+  /** The sound waits for data. Without a network none will come: the visitor is told at once. */
+  private onWaiting(): void {
+    if (this.offline() && this.status() === 'playing') {
+      this.fail();
+    }
+  }
+
+  /** The device paused the sound itself (a call, the earphones taken out): it is not a failure, and not started again. */
+  private onPaused(): void {
+    if (this.audio?.paused && !this.audio.ended && !this.ending && this.status() === 'playing') {
+      this.pause();
+    }
+  }
+
+  /** What was playing ended: a stream never ends by itself, and a surah file cut short did not end. */
+  private onFileEnded(): void {
+    if (this.now()?.kind === 'radio' || this.cutShort()) {
+      this.fail();
+    } else {
+      void this.onEnded();
+    }
+  }
+
+  /**
+   * Whether a surah file ended too early: a connection that is cut can look like the end of the file. A file that ends twice at
+   * the same place is as long as that.
+   *
+   * @returns `true` when its timings say so; without timings, when there is no network
+   */
+  private cutShort(): boolean {
+    if (this.failover.source?.kind !== 'SURAH_FILE' || this.ending) {
+      return false;
+    }
+    const last = this.timings().at(-1);
+    const offline = this.offline();
+    const short = last ? this.lastMs + END_MS < (offline ? last.endMs : last.startMs) : offline;
+    const again = this.cutMs !== null && Math.abs(this.cutMs - this.lastMs) < END_MS;
+    this.cutMs = short ? this.lastMs : null;
+    return short && (offline || !again);
+  }
+
+  /**
+   * Whether the device says that it has no network.
+   *
+   * @returns `true` when it surely has none
+   */
+  private offline(): boolean {
+    return this.document.defaultView?.navigator.onLine === false;
   }
 
   /** Follows the ayah in a surah file, and ends a range at its last ayah. */
   private onTime(): void {
     const now = this.now();
     const source = this.failover.source;
+    this.watch.alive();
     // A failing address resets the element to 0 before its error: that 0 is not a position reached.
     if (this.audio && source?.kind === 'SURAH_FILE' && this.status() === 'playing' && this.audio.currentTime > 0) {
       this.lastMs = this.audio.currentTime * 1000;
@@ -375,6 +485,7 @@ export class PlayerService {
       return;
     }
     this.ending = true;
+    this.watch.stop();
     const source = this.failover.source;
     const lastAyah = await this.lastAyah(now.surah);
     if (source?.kind === 'AYAH_FILE' && (now.ayah ?? 1) < lastAyah) {
@@ -414,11 +525,15 @@ export class PlayerService {
       }
     }
     this.status.set('reconnecting');
+    this.watch.stop();
     this.failover.fail();
   }
 
-  /** The network is back: try at once (AGENTS.md §8.3). */
+  /** The network is back: try at once (AGENTS.md §8.3), also when the sound fell silent and the browser has not said so. */
   private onOnline(): void {
+    if (this.status() !== 'reconnecting' && this.watch.quietMs() > QUIET_MS) {
+      this.fail();
+    }
     if (this.status() === 'reconnecting') {
       this.failover.retryNow();
     }
@@ -436,7 +551,26 @@ export class PlayerService {
       const now = this.now();
       this.resumeMs = now?.kind === 'recitation' ? this.startMsOf(now.ayah ?? 1) : null;
     }
-    this.load();
+    if (this.timingsMissing) {
+      void this.loadWithTimings();
+    } else {
+      this.load();
+    }
+  }
+
+  /** Tries again for a surah whose timings could not be fetched: with them it starts at its ayah and is followed. */
+  private async loadWithTimings(): Promise<void> {
+    const now = this.now();
+    const gen = this.generation;
+    if (now?.kind !== 'recitation') {
+      return;
+    }
+    await this.readTimings(now.surah);
+    // Paused, stopped or changed meanwhile: nothing more to do.
+    if (gen === this.generation && this.status() === 'reconnecting') {
+      this.resumeMs ??= this.startMsOf(now.ayah ?? 1);
+      this.load();
+    }
   }
 
   // -------------------------------------------------------------------------------------------------------------
