@@ -4,7 +4,7 @@ import { ApiClient } from '../api';
 
 /**
  * The backend's `adhkar` area (F12, F29): «حصن المسلم» by Sa'id ibn Ali ibn Wahf al-Qahtani, as printed in its official
- * PDF, with sunnah.com beside it (the author's decision of 2026-12-07). Its texts are searched with those of the other books (`DuaService.search`).
+ * PDF, with sunnah.com beside it (the author's decision of 2026-12-07). Its texts are searched with those of the other books (`BookService.search`).
  */
 @Injectable({ providedIn: 'root' })
 export class AdhkarService {

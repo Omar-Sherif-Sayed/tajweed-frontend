@@ -1,4 +1,4 @@
-import { DuaBookCode } from '@shared/schema/response/dua';
+import { BookCode } from '@shared/schema/response/book';
 
 /** A figure cut from the scanned pages of a book's edition: black ink on a clear ground, turned light at night. */
 export interface BookFigure {
@@ -11,7 +11,7 @@ export interface BookFigure {
 }
 
 /** The figures of the books that have them, by the chapter and the text each one follows (`chapter/text`). */
-const FIGURES: Readonly<Partial<Record<DuaBookCode, Readonly<Record<string, BookFigure>>>>> = {
+const FIGURES: Readonly<Partial<Record<BookCode, Readonly<Record<string, BookFigure>>>>> = {
   // The printing of London, 1830 - 1831 (out of copyright); a file is named after its page.
   JABR_KHWARIZMI: {
     '2/19': { src: 'figures/jabr/p10.png', width: 316, height: 291 },
@@ -43,7 +43,7 @@ const FIGURES: Readonly<Partial<Record<DuaBookCode, Readonly<Record<string, Book
  * @param item the text's place in the chapter
  * @returns the figure, or `null` when the text has none
  */
-export function figureOf(book: DuaBookCode, chapter: number, item: number): BookFigure | null {
+export function figureOf(book: BookCode, chapter: number, item: number): BookFigure | null {
   return FIGURES[book]?.[`${chapter}/${item}`] ?? null;
 }
 
@@ -60,7 +60,7 @@ const OXFORD = 'Bodleian Library, Oxford, MS. Greaves 42';
 const PARIS = 'gallica.bnf.fr / BnF, Arabe 2221';
 
 /** The parts of «نزهة المشتاق» whose map is here, by the chapter. Each stands by what its margin says («الجزء الثامن من الإقليم الأول»), and the file is named after it. */
-const MAPS: Readonly<Partial<Record<DuaBookCode, Readonly<Record<number, BookMap>>>>> = {
+const MAPS: Readonly<Partial<Record<BookCode, Readonly<Record<number, BookMap>>>>> = {
   NUZHAT_IDRISI: {
     1: { src: 'figures/nuzhat/world.webp', width: 871, height: 899, manuscript: PARIS },
     2: { src: 'figures/nuzhat/1-1.webp', width: 879, height: 601, manuscript: OXFORD },
@@ -103,6 +103,6 @@ const MAPS: Readonly<Partial<Record<DuaBookCode, Readonly<Record<number, BookMap
  * @param chapter the chapter's place in the book
  * @returns the map, its size as it is shown, or `null` when none is known
  */
-export function mapOf(book: DuaBookCode, chapter: number): BookMap | null {
+export function mapOf(book: BookCode, chapter: number): BookMap | null {
   return MAPS[book]?.[chapter] ?? null;
 }

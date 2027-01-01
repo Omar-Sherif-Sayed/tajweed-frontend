@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { DtoDuaSource } from '@shared/schema/response/dua';
+import { DtoBookSource } from '@shared/schema/response/book';
 import { noticeOf } from './dua-items';
 
 /** The printed book under its chapters: its title, author and edition, where it can be read, and what allows its text to be used. */
@@ -18,7 +18,7 @@ import { noticeOf } from './dua-items';
 })
 export class BookSourceComponent {
   /** The book. */
-  readonly source = input.required<DtoDuaSource>();
+  readonly source = input.required<DtoBookSource>();
 
   /** The text key of what allows it: a licence, or al-Qahtani's own notice. */
   protected readonly notice = computed(() => noticeOf(this.source().code));

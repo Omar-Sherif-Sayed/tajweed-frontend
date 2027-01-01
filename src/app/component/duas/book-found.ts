@@ -5,7 +5,7 @@ import { AdhkarTextComponent } from '@shared/component/business/adhkar-text/adhk
 import { TextToolbarComponent } from '@shared/component/business/text-toolbar/text-toolbar';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { DtoAdhkarSearchHit } from '@shared/schema/response/adhkar';
-import { DuaBookCode } from '@shared/schema/response/dua';
+import { BookCode } from '@shared/schema/response/book';
 import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService, TextSection } from '@shared/service/text-display.service';
 import { adhkarPlainText } from '@shared/utils/adhkar-text';
@@ -50,7 +50,7 @@ export class BookFoundComponent {
    * @returns the path
    */
   protected path(h: DtoAdhkarSearchHit): string {
-    return h.book === HISN ? 'adhkar' : DUA_SECTIONS[h.book as DuaBookCode].path;
+    return h.book === HISN ? 'adhkar' : DUA_SECTIONS[h.book as BookCode].path;
   }
 
   /**

@@ -1,5 +1,5 @@
 import { DtoCredit } from './credit';
-import { DuaBookCode } from './dua';
+import { BookCode } from './book';
 import { DtoHadithSearchHit } from './hadith';
 import { DtoHadithChapter, DtoTopicPassage, DtoTopicScholarChapter, DtoTopicSurah } from './topic';
 
@@ -21,7 +21,7 @@ export interface DtoLifeGroup {
 /** The date of an event in the words of a book (`DtoLifeDate`). */
 export interface DtoLifeDate {
   /** The book's code. */
-  readonly book: DuaBookCode;
+  readonly book: BookCode;
   /** Its author. */
   readonly author: string;
   /** The words, as the book has them. */

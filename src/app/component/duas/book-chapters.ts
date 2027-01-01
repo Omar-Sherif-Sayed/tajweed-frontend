@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { DtoDuaBook } from '@shared/schema/response/dua';
+import { DtoBook } from '@shared/schema/response/book';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
 import { chapterParts } from './dua-items';
@@ -20,7 +20,7 @@ import { chapterParts } from './dua-items';
 })
 export class BookChaptersComponent {
   /** The book. */
-  readonly book = input.required<DtoDuaBook>();
+  readonly book = input.required<DtoBook>();
 
   /** Its name in the address (`?list=`), or `null` for a section's first book. */
   readonly list = input.required<string | null>();

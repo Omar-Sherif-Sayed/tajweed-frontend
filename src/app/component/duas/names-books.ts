@@ -4,8 +4,8 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
-import { DtoDuaBook, DuaBookCode } from '@shared/schema/response/dua';
-import { DuaService } from '@shared/service/integration/dua/dua.service';
+import { DtoBook, BookCode } from '@shared/schema/response/book';
+import { BookService } from '@shared/service/integration/book/book.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
 import { BookSourceComponent } from './book-source';
@@ -13,7 +13,7 @@ import { booksBeside, DUA_SECTIONS, listedBook, NAME_BOOKS, shownNames } from '.
 import { NameListsComponent } from './name-lists';
 
 /** al-Qahtani's book, the section's first one. */
-const OWN: DuaBookCode = 'ASMA_SHARH';
+const OWN: BookCode = 'ASMA_SHARH';
 
 /** The study of «شرح أسماء الله الحسنى» that is only a heading: what it holds are the entries of the Names themselves. */
 const NAMES_HEADING = 17;
@@ -41,9 +41,9 @@ interface NameBook {
   /** Its name in the address, or `null` for al-Qahtani's book. */
   readonly list: string | null;
   /** The book. */
-  readonly book: DtoDuaBook;
+  readonly book: DtoBook;
   /** Its Names shown. */
-  readonly names: DtoDuaBook['names'];
+  readonly names: DtoBook['names'];
 }
 
 /**
@@ -66,7 +66,7 @@ export class NamesBooksComponent {
   private readonly router = inject(Router);
 
   /** The books. */
-  private readonly duas = inject(DuaService);
+  private readonly duas = inject(BookService);
 
   /** The interface language. */
   private readonly settings = inject(SettingsService);
@@ -90,7 +90,7 @@ export class NamesBooksComponent {
    * @param code its code
    * @returns the book, or `undefined`
    */
-  private find(code: DuaBookCode): DtoDuaBook | undefined {
+  private find(code: BookCode): DtoBook | undefined {
     return this.books.data()?.books.find((b) => b.source.code === code);
   }
 

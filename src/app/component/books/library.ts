@@ -1,5 +1,5 @@
 import { DUA_SECTIONS, listOf, matchesChapter } from '@component/duas/dua-items';
-import { DtoDuaBook, DuaBookCode } from '@shared/schema/response/dua';
+import { DtoBook, BookCode } from '@shared/schema/response/book';
 import { PlacedBook } from '@shared/service/book-place.service';
 import { matchesSearch } from '@shared/utils/search-key';
 
@@ -8,7 +8,7 @@ export interface Shelf {
   /** The text key of its subject. */
   readonly title: string;
   /** Its books by their name in the library's address (`?list=`). */
-  readonly books: Readonly<Record<string, DuaBookCode>>;
+  readonly books: Readonly<Record<string, BookCode>>;
 }
 
 /** The shelves of the books read chapter by chapter, in the order they are shown, after those of the tafsirs and of the hadith. */
@@ -65,7 +65,7 @@ export const HISN_SHELF = 'feature.f12';
  * @param list its name in the address (`?list=`)
  * @returns its code, or `null` when the library has none of that name
  */
-export function libraryBook(list: string | undefined): DuaBookCode | null {
+export function libraryBook(list: string | undefined): BookCode | null {
   const shelf = SHELVES.find((s) => list !== undefined && Object.hasOwn(s.books, list));
   return shelf ? shelf.books[list!] : null;
 }
@@ -86,7 +86,7 @@ export interface BookAnswer {
  * @param texts the texts found in it, or `null` before they are known
  * @returns the numbers, or `null` when neither the book, nor a chapter, nor a text answers
  */
-export function bookAnswer(book: DtoDuaBook, query: string, texts: number | null): BookAnswer | null {
+export function bookAnswer(book: DtoBook, query: string, texts: number | null): BookAnswer | null {
   const chapters = book.chapters.filter((c) => matchesChapter(c, query)).length;
   const named = matchesSearch(`${book.source.title} ${book.source.author}`, query);
   return named || chapters || texts ? { chapters, texts: texts ?? 0 } : null;
@@ -107,7 +107,7 @@ export interface PlaceLink {
  * @returns the address: of the book's chapter at its text, or of a book of a hadith collection
  */
 export function placeLink(place: PlacedBook): PlaceLink {
-  const section = Object.hasOwn(DUA_SECTIONS, place.book) ? DUA_SECTIONS[place.book as DuaBookCode] : null;
+  const section = Object.hasOwn(DUA_SECTIONS, place.book) ? DUA_SECTIONS[place.book as BookCode] : null;
   return section
     ? { path: [section.path, place.chapter], query: { list: listOf(place.book), at: place.item } }
     : { path: ['hadith', 'collections', place.book, place.chapter], query: {} };

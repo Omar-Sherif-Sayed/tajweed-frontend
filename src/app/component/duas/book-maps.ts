@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { DuaBookCode } from '@shared/schema/response/dua';
+import { BookCode } from '@shared/schema/response/book';
 import { SettingsService } from '@shared/service/settings.service';
 import { BookMap, mapOf } from './book-figures';
 
@@ -37,7 +37,7 @@ interface ChapterMap {
 })
 export class BookMapsComponent {
   /** The book's code. */
-  readonly book = input.required<DuaBookCode>();
+  readonly book = input.required<BookCode>();
 
   /** The book's name in the address of its chapters (`?list=`). */
   readonly list = input.required<string>();

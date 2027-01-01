@@ -4,7 +4,7 @@ import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
 import { DictionaryService } from '@shared/service/integration/dictionary/dictionary.service';
-import { DuaService } from '@shared/service/integration/dua/dua.service';
+import { BookService } from '@shared/service/integration/book/book.service';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
 import { LifeService } from '@shared/service/integration/life/life.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
@@ -34,7 +34,7 @@ async function draw(query: string): Promise<ComponentFixture<SearchPlacesCompone
       provideTranslateService(),
       provideTanStackQuery(new QueryClient()),
       { provide: HadithService, useValue: { searchCollections: total(5) } },
-      { provide: DuaService, useValue: { search: total(0) } },
+      { provide: BookService, useValue: { search: total(0) } },
       { provide: DictionaryService, useValue: { search: total(2) } },
       { provide: LifeService, useValue: { getLives: () => Promise.resolve({ parts: [{ part: 'scholars', lives: [{ code: 'one', nameAr: 'فلان الأوّل' }, { code: 'two', nameAr: 'فلان الثاني' }] }] }) } },
       { provide: TopicService, useValue: { getTopics: () => Promise.resolve({ groups: [{ topics: [{ code: 'test', nameAr: 'الاول في الاختبار' }] }] }) } },

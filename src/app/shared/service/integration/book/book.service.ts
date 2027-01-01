@@ -1,14 +1,14 @@
 import { inject, Injectable } from '@angular/core';
 import { DtoAdhkarSearch } from '@shared/schema/response/adhkar';
-import { DtoDuaBooks, DtoDuaChapter, DuaBookCode, DuaBookKind } from '@shared/schema/response/dua';
+import { DtoBooks, DtoBookChapter, BookCode, BookKind } from '@shared/schema/response/book';
 import { ApiClient } from '../api';
 
 /**
- * The backend's `duas` area (F23, F38, F39): «الدعاء من الكتاب والسنة», «العلاج بالرقى من الكتاب والسنة» and «شرح أسماء الله
+ * The backend's `books` area (F23, F38, F39): «الدعاء من الكتاب والسنة», «العلاج بالرقى من الكتاب والسنة» and «شرح أسماء الله
  * الحسنى في ضوء الكتاب والسنة» by Sa'id ibn Ali ibn Wahf al-Qahtani, as printed.
  */
 @Injectable({ providedIn: 'root' })
-export class DuaService {
+export class BookService {
   /** The backend. */
   private readonly api = inject(ApiClient);
 
@@ -17,8 +17,8 @@ export class DuaService {
    *
    * @returns the books
    */
-  getBooks(): Promise<DtoDuaBooks> {
-    return this.api.get<DtoDuaBooks>('/v1/duas/books', 'no-cache');
+  getBooks(): Promise<DtoBooks> {
+    return this.api.get<DtoBooks>('/v1/books', 'no-cache');
   }
 
   /**
@@ -30,7 +30,7 @@ export class DuaService {
    * @param page the page, from 0
    * @returns the page
    */
-  search(kind: DuaBookKind | null, q: string, book: string | null, page = 0): Promise<DtoAdhkarSearch> {
+  search(kind: BookKind | null, q: string, book: string | null, page = 0): Promise<DtoAdhkarSearch> {
     const params = new URLSearchParams({ q, page: String(page), size: '10' });
     if (kind) {
       params.set('kind', kind);
@@ -38,7 +38,7 @@ export class DuaService {
     if (book) {
       params.set('book', book);
     }
-    return this.api.get<DtoAdhkarSearch>(`/v1/duas/search?${params}`);
+    return this.api.get<DtoAdhkarSearch>(`/v1/books/search?${params}`);
   }
 
   /**
@@ -48,7 +48,7 @@ export class DuaService {
    * @param n the chapter's place in the book, from 1
    * @returns the chapter
    */
-  getChapter(book: DuaBookCode, n: number): Promise<DtoDuaChapter> {
-    return this.api.get<DtoDuaChapter>(`/v1/duas/books/${book}/chapters/${n}`);
+  getChapter(book: BookCode, n: number): Promise<DtoBookChapter> {
+    return this.api.get<DtoBookChapter>(`/v1/books/${book}/chapters/${n}`);
   }
 }

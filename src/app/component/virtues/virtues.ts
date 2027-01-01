@@ -16,7 +16,7 @@ import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
 import { DtoAdhkarSource, DtoAdhkarVirtue } from '@shared/schema/response/adhkar';
 import { DtoHadithCategory, DtoHadithSummaryPage } from '@shared/schema/response/hadith';
 import { AdhkarService } from '@shared/service/integration/adhkar/adhkar.service';
-import { DuaService } from '@shared/service/integration/dua/dua.service';
+import { BookService } from '@shared/service/integration/book/book.service';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService } from '@shared/service/text-display.service';
@@ -65,7 +65,7 @@ export class VirtuesComponent implements OnInit {
   private readonly router = inject(Router);
 
   /** The books of virtues. */
-  private readonly duas = inject(DuaService);
+  private readonly duas = inject(BookService);
 
   /** The hadiths. */
   private readonly hadith = inject(HadithService);

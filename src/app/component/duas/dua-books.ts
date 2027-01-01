@@ -3,7 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
-import { DuaService } from '@shared/service/integration/dua/dua.service';
+import { BookService } from '@shared/service/integration/book/book.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
 import { matchesSearch } from '@shared/utils/search-key';
@@ -45,7 +45,7 @@ export class DuaBooksComponent implements OnInit {
   private readonly router = inject(Router);
 
   /** The books. */
-  private readonly duas = inject(DuaService);
+  private readonly duas = inject(BookService);
 
   /** The interface language. */
   private readonly settings = inject(SettingsService);

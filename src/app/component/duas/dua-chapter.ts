@@ -10,11 +10,11 @@ import { TextFieldComponent } from '@shared/component/general/text-field/text-fi
 import { ToggleGroupComponent, ToggleOption } from '@shared/component/general/toggle-group/toggle-group';
 import { TashkeelPipe } from '@shared/pipes/tashkeel.pipe';
 import { DtoAdhkarQuran } from '@shared/schema/response/adhkar';
-import { DtoDuaChapter, DtoDuaItem, DuaBookCode } from '@shared/schema/response/dua';
+import { DtoBookChapter, DtoBookItem, BookCode } from '@shared/schema/response/book';
 import { PlayerService } from '@shared/service/audio/player.service';
 import { RecitationChoice } from '@shared/service/audio/recitation-choice';
 import { BookPlaceService } from '@shared/service/book-place.service';
-import { DuaService } from '@shared/service/integration/dua/dua.service';
+import { BookService } from '@shared/service/integration/book/book.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
 import { describePage } from '@shared/service/page-head.service';
 import { SettingsService } from '@shared/service/settings.service';
@@ -55,7 +55,7 @@ const HEADER = 120;
 })
 export class DuaChapterComponent {
   /** The book, from the route. */
-  readonly book = input.required<DuaBookCode>();
+  readonly book = input.required<BookCode>();
 
   /** The chapter's place in the book, from the address. */
   readonly chapter = input.required<string>();
@@ -73,7 +73,7 @@ export class DuaChapterComponent {
   readonly to = input<string | undefined>();
 
   /** The books. */
-  private readonly duas = inject(DuaService);
+  private readonly duas = inject(BookService);
 
   /** The interface language. */
   private readonly settings = inject(SettingsService);
@@ -223,7 +223,7 @@ export class DuaChapterComponent {
    * @param chapter the chapter
    * @param item the place of its text, or `null` at its beginning
    */
-  private keepPlace(chapter: DtoDuaChapter, item: number | null): void {
+  private keepPlace(chapter: DtoBookChapter, item: number | null): void {
     this.places.keep(chapter.source.code, { chapter: chapter.number, title: chapter.title, item });
   }
 
@@ -233,7 +233,7 @@ export class DuaChapterComponent {
    * @param i the item
    * @returns whether it is words to be said
    */
-  protected said(i: DtoDuaItem): boolean {
+  protected said(i: DtoBookItem): boolean {
     if (['KALIM_TAYYIB', 'DAWAT_KABIR', 'DUA_TABARANI', 'FADAIL_NASAI', 'YAWM_NASAI', 'YAWM_SUNNI'].includes(this.code())) {
       return !i.heading;
     }
@@ -246,7 +246,7 @@ export class DuaChapterComponent {
    * @param i the item
    * @returns whether it lies between the two places of the address
    */
-  protected meant(i: DtoDuaItem): boolean {
+  protected meant(i: DtoBookItem): boolean {
     return i.position >= Number(this.at() ?? 0) && i.position <= Number(this.to() ?? 0);
   }
 
@@ -259,7 +259,7 @@ export class DuaChapterComponent {
    * @param i the text
    * @returns the figure of the book's edition, or `null`
    */
-  protected figure(i: DtoDuaItem): BookFigure | null {
+  protected figure(i: DtoBookItem): BookFigure | null {
     return figureOf(this.code(), this.number(), i.position);
   }
 
@@ -278,7 +278,7 @@ export class DuaChapterComponent {
    * @param i the item
    * @returns the number
    */
-  protected leftOf(i: DtoDuaItem): number {
+  protected leftOf(i: DtoBookItem): number {
     return this.left()[i.position] ?? i.repeatCount ?? 0;
   }
 
@@ -287,7 +287,7 @@ export class DuaChapterComponent {
    *
    * @param i the item
    */
-  protected tap(i: DtoDuaItem): void {
+  protected tap(i: DtoBookItem): void {
     const left = this.leftOf(i) > 0 ? this.leftOf(i) - 1 : (i.repeatCount ?? 0);
     this.left.update((all) => ({ ...all, [i.position]: left }));
     if (left === 0 && this.browser && 'vibrate' in navigator) {
@@ -321,7 +321,7 @@ export class DuaChapterComponent {
    * @param i the item
    * @returns plain text
    */
-  protected copyText(i: DtoDuaItem): string {
+  protected copyText(i: DtoBookItem): string {
     return adhkarPlainText(i.body);
   }
 
@@ -332,7 +332,7 @@ export class DuaChapterComponent {
    * @param i the item
    * @returns the source lines
    */
-  protected copySource(c: DtoDuaChapter, i: DtoDuaItem): string {
+  protected copySource(c: DtoBookChapter, i: DtoBookItem): string {
     const notes = i.body.footnotes.map((f, k) => `(${mushafNumber(k + 1)}) ${f.text}`);
     const page = i.page === null ? '' : ` · ص ${mushafNumber(i.page)}`;
     return [`«${c.source.title}» — ${c.source.author}${page}`, ...notes].join('\n');

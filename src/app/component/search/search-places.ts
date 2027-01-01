@@ -8,7 +8,7 @@ import { topicKey } from '@component/topics/topic-texts';
 import { SECTION_GROUPS, sectionLink } from '@shared/constants/sections';
 import { LifePartName } from '@shared/schema/response/life';
 import { DictionaryService } from '@shared/service/integration/dictionary/dictionary.service';
-import { DuaService } from '@shared/service/integration/dua/dua.service';
+import { BookService } from '@shared/service/integration/book/book.service';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
 import { LifeService } from '@shared/service/integration/life/life.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
@@ -87,7 +87,7 @@ export class SearchPlacesComponent {
   private readonly hadith = inject(HadithService);
 
   /** The books. */
-  private readonly duas = inject(DuaService);
+  private readonly duas = inject(BookService);
 
   /** The dictionary. */
   private readonly dictionary = inject(DictionaryService);

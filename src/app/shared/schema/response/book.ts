@@ -1,7 +1,7 @@
 import { DtoAdhkarText } from '@shared/schema/response/adhkar';
 
 /** The books of duas, ruqyah, the Names of Allah, the adhkar, the virtues and the books of knowledge by their code in the backend's addresses. */
-export type DuaBookCode =
+export type BookCode =
   | 'DUA_KITAB_SUNNAH'
   | 'RUQYAH_KITAB_SUNNAH'
   | 'ASMA_SHARH'
@@ -50,14 +50,14 @@ export type DuaBookCode =
   | 'KABAIR_DHAHABI';
 
 /** What a book holds: the section it is shown in. */
-export type DuaBookKind = 'DUA' | 'RUQYAH' | 'NAMES' | 'ADHKAR' | 'VIRTUES' | 'KNOWLEDGE';
+export type BookKind = 'DUA' | 'RUQYAH' | 'NAMES' | 'ADHKAR' | 'VIRTUES' | 'KNOWLEDGE';
 
-/** The printed book a text comes from (`DtoDuaSource`) — shown with every answer. */
-export interface DtoDuaSource {
+/** The printed book a text comes from (`DtoBookSource`) — shown with every answer. */
+export interface DtoBookSource {
   /** The book's code. */
-  readonly code: DuaBookCode;
+  readonly code: BookCode;
   /** What it holds. */
-  readonly kind: DuaBookKind;
+  readonly kind: BookKind;
   /** Its title. */
   readonly title: string;
   /** Its author. */
@@ -70,8 +70,8 @@ export interface DtoDuaSource {
   readonly notice: string;
 }
 
-/** A chapter in the list of its book (`DtoDuaChapterSummary`). */
-export interface DtoDuaChapterSummary {
+/** A chapter in the list of its book (`DtoBookChapterSummary`). */
+export interface DtoBookChapterSummary {
   /** Its place in the book, from 1. */
   readonly number: number;
   /** Its title as printed. */
@@ -84,8 +84,8 @@ export interface DtoDuaChapterSummary {
   readonly itemCount: number;
 }
 
-/** One of the Names of Allah as the book lists it (`DtoDuaName`). */
-export interface DtoDuaName {
+/** One of the Names of Allah as the book lists it (`DtoNameOfAllah`). */
+export interface DtoNameOfAllah {
   /** The book's own number, from 1 to 99 or 100. */
   readonly number: number;
   /** The Name as the title of its entry writes it. */
@@ -94,24 +94,24 @@ export interface DtoDuaName {
   readonly chapter: number;
 }
 
-/** A book with the list of its chapters (`DtoDuaBook`). */
-export interface DtoDuaBook {
+/** A book with the list of its chapters (`DtoBook`). */
+export interface DtoBook {
   /** The book. */
-  readonly source: DtoDuaSource;
+  readonly source: DtoBookSource;
   /** Its chapters, in order. */
-  readonly chapters: readonly DtoDuaChapterSummary[];
+  readonly chapters: readonly DtoBookChapterSummary[];
   /** The Names of Allah it explains; empty for the other books. */
-  readonly names: readonly DtoDuaName[];
+  readonly names: readonly DtoNameOfAllah[];
 }
 
-/** The books (`DtoDuaBooks`). */
-export interface DtoDuaBooks {
+/** The books (`DtoBooks`). */
+export interface DtoBooks {
   /** The books, in order. */
-  readonly books: readonly DtoDuaBook[];
+  readonly books: readonly DtoBook[];
 }
 
-/** A dua, a numbered point, a paragraph between them or a heading (`DtoDuaItem`). */
-export interface DtoDuaItem {
+/** A dua, a numbered point, a paragraph between them or a heading (`DtoBookItem`). */
+export interface DtoBookItem {
   /** Its place in the chapter, from 1. */
   readonly position: number;
   /** The book's own number, or `null` for a paragraph or a heading. */
@@ -128,8 +128,8 @@ export interface DtoDuaItem {
   readonly repeatText: string | null;
 }
 
-/** One chapter with all it holds (`DtoDuaChapter`). */
-export interface DtoDuaChapter {
+/** One chapter with all it holds (`DtoBookChapter`). */
+export interface DtoBookChapter {
   /** Its place in the book. */
   readonly number: number;
   /** Its title. */
@@ -141,11 +141,11 @@ export interface DtoDuaChapter {
   /** Its own text when it is prose, or the footnote of its title, or `null`. */
   readonly intro: DtoAdhkarText | null;
   /** Its duas, points, paragraphs and headings, in order. */
-  readonly items: readonly DtoDuaItem[];
+  readonly items: readonly DtoBookItem[];
   /** The chapter before, or `null`. */
   readonly previous: number | null;
   /** The chapter after, or `null`. */
   readonly next: number | null;
   /** The book. */
-  readonly source: DtoDuaSource;
+  readonly source: DtoBookSource;
 }

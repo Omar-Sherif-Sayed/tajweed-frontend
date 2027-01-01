@@ -2,8 +2,8 @@ import { computed, effect, inject, Signal, signal, WritableSignal } from '@angul
 import { Router } from '@angular/router';
 import { CreateInfiniteQueryResult, InfiniteData, injectInfiniteQuery } from '@tanstack/angular-query-experimental';
 import { DtoAdhkarSearch } from '@shared/schema/response/adhkar';
-import { DuaBookKind } from '@shared/schema/response/dua';
-import { DuaService } from '@shared/service/integration/dua/dua.service';
+import { BookKind } from '@shared/schema/response/book';
+import { BookService } from '@shared/service/integration/book/book.service';
 
 /** How long typing must rest before the texts are searched, in milliseconds. */
 const REST = 300;
@@ -41,9 +41,9 @@ export interface BookSearch {
  * @param book the code of the book chosen, or `null` for all
  * @returns the search
  */
-export function injectBookSearch(kind: () => DuaBookKind | null, book: () => string | null): BookSearch {
+export function injectBookSearch(kind: () => BookKind | null, book: () => string | null): BookSearch {
   const router = inject(Router);
-  const duas = inject(DuaService);
+  const duas = inject(BookService);
   const query = signal('');
   const searched = signal('');
   const found = injectInfiniteQuery(() => ({

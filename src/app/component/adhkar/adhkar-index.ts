@@ -10,7 +10,7 @@ import { BookSourceComponent } from '@component/duas/book-source';
 import { ADHKAR_BOOKS, booksBeside, HISN } from '@component/duas/dua-items';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 import { AdhkarService } from '@shared/service/integration/adhkar/adhkar.service';
-import { DuaService } from '@shared/service/integration/dua/dua.service';
+import { BookService } from '@shared/service/integration/book/book.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
 import { matchesSearch } from '@shared/utils/search-key';
@@ -40,7 +40,7 @@ export class AdhkarIndexComponent implements OnInit {
   private readonly router = inject(Router);
 
   /** The other books. */
-  private readonly duas = inject(DuaService);
+  private readonly duas = inject(BookService);
 
   /** The adhkar. */
   private readonly adhkar = inject(AdhkarService);

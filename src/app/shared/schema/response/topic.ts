@@ -1,6 +1,6 @@
 import { DtoAdhkarAyah } from './adhkar';
 import { DtoCredit } from './credit';
-import { DuaBookCode } from './dua';
+import { BookCode } from './book';
 import { DtoCollectionHadith, DtoHadithPlace } from './hadith';
 
 /** A passage of the Quran in a subject, from the Tanzil text (`DtoTopicPassage`). */
@@ -144,7 +144,7 @@ export interface DtoHadithChapter {
 /** A chapter of a scholar's book, by its title (`DtoTopicScholarChapter`). */
 export interface DtoTopicScholarChapter {
   /** The book's code. */
-  readonly book: DuaBookCode;
+  readonly book: BookCode;
   /** The book's title. */
   readonly bookTitle: string;
   /** Its author. */

@@ -13,7 +13,7 @@ import { chosenTitle } from '@component/hadith/hadith-titles';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
 import { BookPlaceService, PlacedBook } from '@shared/service/book-place.service';
 import { AdhkarService } from '@shared/service/integration/adhkar/adhkar.service';
-import { DuaService } from '@shared/service/integration/dua/dua.service';
+import { BookService } from '@shared/service/integration/book/book.service';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
 import { TafsirService } from '@shared/service/integration/tafsir/tafsir.service';
 import { ReadingService } from '@shared/service/reading.service';
@@ -78,7 +78,7 @@ export class BooksComponent implements OnInit {
   readonly q = input<string>();
 
   /** The books read chapter by chapter. */
-  private readonly duas = inject(DuaService);
+  private readonly duas = inject(BookService);
 
   /** «حصن المسلم». */
   private readonly adhkar = inject(AdhkarService);

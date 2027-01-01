@@ -1,4 +1,4 @@
-import { DtoDuaBook, DtoDuaItem } from '@shared/schema/response/dua';
+import { DtoBook, DtoBookItem } from '@shared/schema/response/book';
 import { booksBeside, chapterParts, HISN, isSaid, listedBook, listOf, NAME_BOOKS, noticeOf, originOf, shownItems, shownNames } from './dua-items';
 
 /**
@@ -10,7 +10,7 @@ import { booksBeside, chapterParts, HISN, isSaid, listedBook, listOf, NAME_BOOKS
  * @param change what differs from a plain item
  * @returns the item
  */
-function item(position: number, number: number | null, text: string, change: Partial<DtoDuaItem> = {}): DtoDuaItem {
+function item(position: number, number: number | null, text: string, change: Partial<DtoBookItem> = {}): DtoBookItem {
   return { position, number, heading: false, page: 1, body: { text, footnotes: [], quran: [] }, repeatCount: null, repeatText: null, ...change };
 }
 
@@ -58,7 +58,7 @@ describe('dua items', () => {
 
   it('knows a book beside a section’s first one by its name in the address, and shows only those the backend has', () => {
     expect(['TIBB_NABAWI', 'RUQYAH_KITAB_SUNNAH', HISN].map(listOf)).toEqual(['tibb', null, null]);
-    const book = { source: { code: 'ASMA_KHATTABI' } } as DtoDuaBook;
+    const book = { source: { code: 'ASMA_KHATTABI' } } as DtoBook;
     expect(booksBeside(NAME_BOOKS, [book])).toEqual([{ list: 'khattabi', book }]);
     expect(booksBeside(NAME_BOOKS, undefined)).toEqual([]);
     expect(['JABR_KHWARIZMI', 'TIBB_NABAWI', 'RUQYAH_KITAB_SUNNAH'].map(noticeOf)).toEqual(['books.wikisource', 'names.openiti', 'dua.notice']);

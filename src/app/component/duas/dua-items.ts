@@ -1,4 +1,4 @@
-import { DtoDuaBook, DtoDuaChapterSummary, DtoDuaItem, DtoDuaName, DuaBookCode } from '@shared/schema/response/dua';
+import { DtoBook, DtoBookChapterSummary, DtoBookItem, DtoNameOfAllah, BookCode } from '@shared/schema/response/book';
 import { adhkarPlainText } from '@shared/utils/adhkar-text';
 import { matchesSearch } from '@shared/utils/search-key';
 
@@ -11,7 +11,7 @@ export interface DuaSection {
 }
 
 /** Each book's section. */
-export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
+export const DUA_SECTIONS: Readonly<Record<BookCode, DuaSection>> = {
   DUA_KITAB_SUNNAH: { path: 'duas', title: 'feature.f23' },
   RUQYAH_KITAB_SUNNAH: { path: 'ruqyah', title: 'feature.f38' },
   ASMA_SHARH: { path: 'names', title: 'feature.f39' },
@@ -61,13 +61,13 @@ export const DUA_SECTIONS: Readonly<Record<DuaBookCode, DuaSection>> = {
 };
 
 /** The books that explain the Names beside the first one, by their name in the address (`?list=`), in the order they are shown. */
-export const NAME_BOOKS: Readonly<Record<string, DuaBookCode>> = {
+export const NAME_BOOKS: Readonly<Record<string, BookCode>> = {
   zajjaj: 'ASMA_ZAJJAJ',
   khattabi: 'ASMA_KHATTABI',
 };
 
 /** The books of adhkar beside «حصن المسلم», by their name in the address (`?list=`), in the order they are shown. */
-export const ADHKAR_BOOKS: Readonly<Record<string, DuaBookCode>> = {
+export const ADHKAR_BOOKS: Readonly<Record<string, BookCode>> = {
   nawawi: 'ADHKAR_NAWAWI',
   kalim: 'KALIM_TAYYIB',
   yawm: 'YAWM_NASAI',
@@ -76,25 +76,25 @@ export const ADHKAR_BOOKS: Readonly<Record<string, DuaBookCode>> = {
 };
 
 /** The books of duas beside al-Qahtani's, by their name in the address (`?list=`), in the order they are shown. */
-export const DUA_BOOKS: Readonly<Record<string, DuaBookCode>> = {
+export const DUA_BOOKS: Readonly<Record<string, BookCode>> = {
   bayhaqi: 'DAWAT_KABIR',
   tabarani: 'DUA_TABARANI',
 };
 
 /** The books of ruqyah and medicine beside al-Qahtani's, by their name in the address (`?list=`). */
-export const RUQYAH_BOOKS: Readonly<Record<string, DuaBookCode>> = {
+export const RUQYAH_BOOKS: Readonly<Record<string, BookCode>> = {
   tibb: 'TIBB_NABAWI',
 };
 
 /** The books of virtues beside HadeethEnc and «حصن المسلم», by their name in the address (`?list=`), in the order they are shown. */
-export const VIRTUE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
+export const VIRTUE_BOOKS: Readonly<Record<string, BookCode>> = {
   ibnkathir: 'FADAIL_QURAN',
   nasai: 'FADAIL_NASAI',
   tibyan: 'TIBYAN_NAWAWI',
 };
 
 /** The books of knowledge (F14), by their name in the address (`?list=`): those of the hereafter, those of the Lives, then the biographies of the scholars, then the books of the other sciences, each by the years their authors died in. */
-export const KNOWLEDGE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
+export const KNOWLEDGE_BOOKS: Readonly<Record<string, BookCode>> = {
   bath: 'BATH_NUSHUR',
   tadhkira: 'TADHKIRA',
   hadi: 'HADI_ARWAH',
@@ -131,7 +131,7 @@ export const KNOWLEDGE_BOOKS: Readonly<Record<string, DuaBookCode>> = {
 export const HISN = 'HISN_ALMUSLIM';
 
 /** Every book that stands beside a section's first one: their texts are from the OpenITI corpus, but those of {@link WIKISOURCE}. */
-const BESIDE: Readonly<Record<string, DuaBookCode>> = { ...NAME_BOOKS, ...ADHKAR_BOOKS, ...DUA_BOOKS, ...RUQYAH_BOOKS, ...VIRTUE_BOOKS, ...KNOWLEDGE_BOOKS };
+const BESIDE: Readonly<Record<string, BookCode>> = { ...NAME_BOOKS, ...ADHKAR_BOOKS, ...DUA_BOOKS, ...RUQYAH_BOOKS, ...VIRTUE_BOOKS, ...KNOWLEDGE_BOOKS };
 
 /**
  * The name in the address (`?list=`) of a book that stands beside a section's first one.
@@ -164,7 +164,7 @@ export interface ListedBook {
   /** Its name in the address. */
   readonly list: string;
   /** The book. */
-  readonly book: DtoDuaBook;
+  readonly book: DtoBook;
 }
 
 /**
@@ -174,7 +174,7 @@ export interface ListedBook {
  * @param books the backend's books, when they are read
  * @returns those there are
  */
-export function booksBeside(names: Readonly<Record<string, DuaBookCode>>, books: readonly DtoDuaBook[] | undefined): readonly ListedBook[] {
+export function booksBeside(names: Readonly<Record<string, BookCode>>, books: readonly DtoBook[] | undefined): readonly ListedBook[] {
   return Object.entries(names).flatMap(([list, code]) => {
     const book = books?.find((b) => b.source.code === code);
     return book ? [{ list, book }] : [];
@@ -182,7 +182,7 @@ export function booksBeside(names: Readonly<Record<string, DuaBookCode>>, books:
 }
 
 /** The books an address can name, by the book of its route. */
-const LISTED: Readonly<Partial<Record<DuaBookCode, Readonly<Record<string, DuaBookCode>>>>> = {
+const LISTED: Readonly<Partial<Record<BookCode, Readonly<Record<string, BookCode>>>>> = {
   ASMA_SHARH: NAME_BOOKS,
   ADHKAR_NAWAWI: ADHKAR_BOOKS,
   DUA_KITAB_SUNNAH: DUA_BOOKS,
@@ -197,7 +197,7 @@ const LISTED: Readonly<Partial<Record<DuaBookCode, Readonly<Record<string, DuaBo
  * @param book the section's book, from the route
  * @returns the books, none when the section has one book only
  */
-export function booksOf(book: DuaBookCode): Readonly<Record<string, DuaBookCode>> {
+export function booksOf(book: BookCode): Readonly<Record<string, BookCode>> {
   return LISTED[book] ?? {};
 }
 
@@ -208,7 +208,7 @@ export function booksOf(book: DuaBookCode): Readonly<Record<string, DuaBookCode>
  * @param list what the address asks for (`?list=`)
  * @returns the book, or `undefined` when the section has none of that name
  */
-export function listedBook(book: DuaBookCode, list: string | undefined): DuaBookCode | undefined {
+export function listedBook(book: BookCode, list: string | undefined): BookCode | undefined {
   const books = booksOf(book);
   return list !== undefined && Object.hasOwn(books, list) ? books[list] : undefined;
 }
@@ -218,7 +218,7 @@ export interface ChapterPart {
   /** The part's title, or `null` for chapters that stand in none. */
   readonly title: string | null;
   /** Its chapters shown. */
-  readonly chapters: readonly DtoDuaChapterSummary[];
+  readonly chapters: readonly DtoBookChapterSummary[];
 }
 
 /**
@@ -228,7 +228,7 @@ export interface ChapterPart {
  * @param query what the visitor typed
  * @returns the parts that hold any
  */
-export function chapterParts(chapters: readonly DtoDuaChapterSummary[], query: string): readonly ChapterPart[] {
+export function chapterParts(chapters: readonly DtoBookChapterSummary[], query: string): readonly ChapterPart[] {
   const parts: ChapterPart[] = [];
   for (const c of chapters) {
     if (!matchesChapter(c, query)) {
@@ -251,7 +251,7 @@ export function chapterParts(chapters: readonly DtoDuaChapterSummary[], query: s
  * @param query what the visitor typed
  * @returns whether it does
  */
-export function matchesChapter(chapter: DtoDuaChapterSummary, query: string): boolean {
+export function matchesChapter(chapter: DtoBookChapterSummary, query: string): boolean {
   return matchesSearch(`${chapter.part ?? ''} ${chapter.title}`, query);
 }
 
@@ -264,7 +264,7 @@ export type DuaOrigin = 'all' | 'quran' | 'sunnah';
  * @param item the dua
  * @returns its origin
  */
-export function originOf(item: DtoDuaItem): Exclude<DuaOrigin, 'all'> {
+export function originOf(item: DtoBookItem): Exclude<DuaOrigin, 'all'> {
   return item.body.quran.length > 0 ? 'quran' : 'sunnah';
 }
 
@@ -278,7 +278,7 @@ const SAID = /^(?:«|[^:⟦]{0,80}﴿)/;
  * @param item the item
  * @returns whether it gets a card with its tools
  */
-export function isSaid(item: DtoDuaItem): boolean {
+export function isSaid(item: DtoBookItem): boolean {
   return !item.heading && (item.repeatCount !== null || SAID.test(item.body.text));
 }
 
@@ -290,7 +290,7 @@ export function isSaid(item: DtoDuaItem): boolean {
  * @param query what the visitor typed
  * @returns the items, in order
  */
-export function shownItems(items: readonly DtoDuaItem[], origin: DuaOrigin, query: string): readonly DtoDuaItem[] {
+export function shownItems(items: readonly DtoBookItem[], origin: DuaOrigin, query: string): readonly DtoBookItem[] {
   if (origin === 'all' && !query.trim()) {
     return items;
   }
@@ -309,6 +309,6 @@ export function shownItems(items: readonly DtoDuaItem[], origin: DuaOrigin, quer
  * @param query what the visitor typed
  * @returns those shown
  */
-export function shownNames(names: readonly DtoDuaName[], query: string): readonly DtoDuaName[] {
+export function shownNames(names: readonly DtoNameOfAllah[], query: string): readonly DtoNameOfAllah[] {
   return names.filter((n) => matchesSearch(`${n.name} ${n.number}`, query));
 }

@@ -1,9 +1,9 @@
-import { DtoDuaBook } from '@shared/schema/response/dua';
+import { DtoBook } from '@shared/schema/response/book';
 import { DUA_SECTIONS } from '@component/duas/dua-items';
 import { bookAnswer, libraryBook, placeLink, SHELVES } from './library';
 
 /** A book with two chapters (placeholder words). */
-const BOOK: DtoDuaBook = {
+const BOOK: DtoBook = {
   source: { code: 'TADHKIRA', kind: 'KNOWLEDGE', title: 'كتاب', author: 'مؤلف', edition: '', sourceUrl: '', notice: '' },
   chapters: [
     { number: 1, title: 'باب أول', part: null, page: 1, itemCount: 0 },
