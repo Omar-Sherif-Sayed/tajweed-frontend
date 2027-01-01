@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
+import { BookKind } from '@shared/schema/response/book';
 import { BookService } from '@shared/service/integration/book/book.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
@@ -53,13 +54,16 @@ export class DuaBooksComponent implements OnInit {
   /** The section: its path and its title. */
   protected readonly section = computed(() => DUA_SECTIONS[this.book()]);
 
+  /** What the section's books hold. */
+  private readonly kind = computed<BookKind>(() => (this.book() === 'DUA_KITAB_SUNNAH' ? 'DUA' : 'RUQYAH'));
+
   /** The chapter that holds the duas. */
   protected readonly duasChapter = DUAS_CHAPTER;
 
   /** The books with their chapters. */
   protected readonly books = injectQuery(() => ({
-    queryKey: ['dua-books'],
-    queryFn: () => this.duas.getBooks(),
+    queryKey: ['dua-books', this.kind()],
+    queryFn: () => this.duas.getBooks(this.kind()),
     staleTime: 24 * 60 * 60 * 1000,
   }));
 
@@ -80,7 +84,7 @@ export class DuaBooksComponent implements OnInit {
 
   /** The search in the texts. */
   protected readonly search = injectBookSearch(
-    () => (this.book() === 'DUA_KITAB_SUNNAH' ? 'DUA' : 'RUQYAH'),
+    () => this.kind(),
     () => (this.chosen() === 'all' ? null : (listedBook(this.book(), this.chosen()) ?? this.book())),
   );
 

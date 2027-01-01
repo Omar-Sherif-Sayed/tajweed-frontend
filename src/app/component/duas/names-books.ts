@@ -79,8 +79,8 @@ export class NamesBooksComponent {
 
   /** The books with their chapters. */
   protected readonly books = injectQuery(() => ({
-    queryKey: ['dua-books'],
-    queryFn: () => this.duas.getBooks(),
+    queryKey: ['dua-books', 'NAMES'],
+    queryFn: () => this.duas.getBooks('NAMES'),
     staleTime: 24 * 60 * 60 * 1000,
   }));
 

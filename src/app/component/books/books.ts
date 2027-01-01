@@ -103,8 +103,8 @@ export class BooksComponent implements OnInit {
 
   /** The books with their chapters. */
   protected readonly data = injectQuery(() => ({
-    queryKey: ['dua-books'],
-    queryFn: () => this.duas.getBooks(),
+    queryKey: ['dua-books', null],
+    queryFn: () => this.duas.getBooks(null),
     staleTime: 24 * HOUR,
   }));
 

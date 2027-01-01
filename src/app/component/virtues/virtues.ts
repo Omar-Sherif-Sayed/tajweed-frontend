@@ -99,10 +99,10 @@ export class VirtuesComponent implements OnInit {
     return VIRTUE_CATEGORIES.map((id) => all.find((c) => c.id === id)).filter((c): c is DtoHadithCategory => !!c);
   });
 
-  /** The books of duas, of the Names, of adhkar and of virtues. */
+  /** The books of virtues. */
   private readonly allBooks = injectQuery(() => ({
-    queryKey: ['dua-books'],
-    queryFn: () => this.duas.getBooks(),
+    queryKey: ['dua-books', 'VIRTUES'],
+    queryFn: () => this.duas.getBooks('VIRTUES'),
     staleTime: 24 * 60 * 60 * 1000,
   }));
 

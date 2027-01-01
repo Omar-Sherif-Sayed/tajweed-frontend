@@ -63,10 +63,10 @@ export class AdhkarIndexComponent implements OnInit {
     );
   });
 
-  /** The books of duas, of the Names and of adhkar. */
+  /** The books of adhkar. */
   private readonly allBooks = injectQuery(() => ({
-    queryKey: ['dua-books'],
-    queryFn: () => this.duas.getBooks(),
+    queryKey: ['dua-books', 'ADHKAR'],
+    queryFn: () => this.duas.getBooks('ADHKAR'),
     staleTime: 24 * 60 * 60 * 1000,
   }));
 

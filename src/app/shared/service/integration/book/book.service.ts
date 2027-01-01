@@ -13,12 +13,14 @@ export class BookService {
   private readonly api = inject(ApiClient);
 
   /**
-   * The books, each with its chapters. A book can be added at any time: a copy kept by the browser is never shown unasked.
+   * The books, each with its chapters. A section asks for its own kind: the list of every book is ten times heavier, and the page
+   * carries what it asked for. A book can be added at any time: a copy kept by the browser is never shown unasked.
    *
+   * @param kind the kind of the books, or `null` for every book (the library)
    * @returns the books
    */
-  getBooks(): Promise<DtoBooks> {
-    return this.api.get<DtoBooks>('/v1/books', 'no-cache');
+  getBooks(kind: BookKind | null): Promise<DtoBooks> {
+    return this.api.get<DtoBooks>(kind ? `/v1/books?kind=${kind}` : '/v1/books', 'no-cache');
   }
 
   /**
