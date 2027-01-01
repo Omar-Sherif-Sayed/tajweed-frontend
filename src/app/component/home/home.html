@@ -39,6 +39,7 @@
     </div>
   </div>
 </section>
+<tj-load-error [requests]="[surahs, juzs]" />
 <tj-prayer-strip />
 <section class="directory" [attr.aria-label]="'sections.title' | translate">
   @for (list of lives.length ? [tiles, lives] : [tiles]; track $index) {

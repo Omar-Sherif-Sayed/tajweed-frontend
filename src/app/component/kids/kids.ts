@@ -8,6 +8,7 @@ import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { ReciterService } from '@shared/service/integration/reciter/reciter.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber, surahName } from '@shared/utils/quran-text';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
 
 /** The first surah of the short surahs shown to children: an-Naba', the first of the thirtieth juz. */
@@ -25,7 +26,7 @@ const LETTERS = ['ا', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-kids',
-  imports: [TranslatePipe, SelectComponent, ChoiceComponent],
+  imports: [TranslatePipe, SelectComponent, ChoiceComponent, LoadErrorComponent],
   templateUrl: './kids.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -49,14 +50,14 @@ export class KidsComponent {
   protected readonly chosen = signal<number | null>(null);
 
   /** The surahs. */
-  private readonly surahs = injectQuery(() => ({
+  protected readonly surahs = injectQuery(() => ({
     queryKey: ['surahs', this.settings.preferences().lang],
     queryFn: () => this.quran.getSurahs(),
     staleTime: Infinity,
   }));
 
   /** The reciters. */
-  private readonly catalogue = injectQuery(() => ({
+  protected readonly catalogue = injectQuery(() => ({
     queryKey: ['reciters'],
     queryFn: () => this.reciters.getReciters(),
     staleTime: Infinity,

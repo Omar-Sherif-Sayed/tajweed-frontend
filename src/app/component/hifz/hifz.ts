@@ -13,6 +13,7 @@ import { units } from '@shared/utils/mushaf-page';
 import { localNumber, mushafNumber, surahName } from '@shared/utils/quran-text';
 import { ayahRecitations } from '@shared/utils/reciter-list';
 import { dayKey, memorisedAyahs, nextReview, QURAN_AYAHS } from '@shared/utils/study';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
 import { TextFieldComponent } from '@shared/component/general/text-field/text-field';
@@ -35,7 +36,7 @@ interface DrawnAyah {
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-hifz',
-  imports: [TranslatePipe, SelectComponent, ButtonComponent, ChoiceComponent, TextFieldComponent],
+  imports: [TranslatePipe, SelectComponent, ButtonComponent, ChoiceComponent, TextFieldComponent, LoadErrorComponent],
   templateUrl: './hifz.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -126,7 +127,7 @@ export class HifzComponent {
   );
 
   /** The reciters. */
-  private readonly catalogue = injectQuery(() => ({
+  protected readonly catalogue = injectQuery(() => ({
     queryKey: ['reciters'],
     queryFn: () => this.reciters.getReciters(),
     staleTime: Infinity,

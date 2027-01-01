@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { DtoHadithCategory } from '@shared/schema/response/hadith';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { HijriService } from '@shared/service/hijri.service';
 import { HadithService } from '@shared/service/integration/hadith/hadith.service';
 import { SettingsService } from '@shared/service/settings.service';
@@ -19,7 +20,7 @@ import { dateFormat, daysFromNow } from '@shared/utils/dates';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-islamic-days',
-  imports: [TranslatePipe, RouterLink],
+  imports: [TranslatePipe, RouterLink, LoadErrorComponent],
   templateUrl: './islamic-days.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -3,6 +3,8 @@
 
 @if (list().length === 0) {
   <p class="border-t border-border pt-5 text-muted">{{ 'notes.empty' | translate }}</p>
+} @else {
+  <tj-load-error [requests]="[surahs]" />
 }
 <ul class="mt-4">
   @for (n of list(); track n.surah + ':' + n.ayah) {

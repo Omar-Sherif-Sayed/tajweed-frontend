@@ -6,6 +6,7 @@ import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { StudyService } from '@shared/service/study.service';
 import { localNumber, surahName } from '@shared/utils/quran-text';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ButtonComponent } from '@shared/component/general/button/button';
 
 /** A note as listed. */
@@ -25,7 +26,7 @@ interface ListedNote {
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-notes',
-  imports: [TranslatePipe, RouterLink, ButtonComponent],
+  imports: [TranslatePipe, RouterLink, ButtonComponent, LoadErrorComponent],
   templateUrl: './notes.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -40,7 +41,7 @@ export class NotesComponent {
   private readonly quran = inject(QuranService);
 
   /** The surahs. */
-  private readonly surahs = injectQuery(() => ({
+  protected readonly surahs = injectQuery(() => ({
     queryKey: ['surahs', this.settings.preferences().lang],
     queryFn: () => this.quran.getSurahs(),
     staleTime: Infinity,

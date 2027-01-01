@@ -143,6 +143,8 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   `no-store`, is not kept (`PageReport`). The header `Age` says how old a page is; add `?now` to an address to see it drawn anew.
 - **A page asks for what it shows, no more** (2027-01-01): what it asks is carried inside it. A section asks for its own books (`BookService.getBooks('DUA')`); only the library asks for
   all of them. ⚠ A book added to a section's list in `dua-items.ts` must have that section's `kind` in the backend, or the section will not show it.
+- **A page says when an answer did not come** (2027-01-01): one that is empty without it shows `about.unreachable` in its place; one that stays useful without it puts
+  `<tj-load-error [requests]="[surahs, juzs]" />` where the part is missing: the message with «try again», only while an answer is missing.
 - **A number format is made once**: `numberFormat` of `digits.ts`, never `toLocaleString` or `new Intl.NumberFormat` for the numbers of a list.
 - **One functional cookie**, `tajweed_prefs` = `<lang>.<direction>.<0|1>` (`shared/service/preferences.ts`): written only
   in the browser, after the visitor chooses; read by the server to render in the visitor's language and colours.

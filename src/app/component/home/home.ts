@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import { IconComponent } from '@shared/component/general/icon/icon';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { PaintingComponent } from '@shared/component/business/painting/painting';
 import { MinuteClock } from '@shared/service/minute-clock.service';
 import { PrayerStripComponent } from './prayer-strip';
@@ -70,7 +71,7 @@ function destinations(tiles: typeof TILES | typeof LIVES) {
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-home',
-  imports: [TranslatePipe, IconComponent, PaintingComponent, PrayerStripComponent, RouterLink],
+  imports: [TranslatePipe, IconComponent, PaintingComponent, PrayerStripComponent, LoadErrorComponent, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -101,14 +102,14 @@ export class HomeComponent {
   protected readonly lang = computed(() => this.settings.preferences().lang);
 
   /** Cached index shared with the reader. */
-  private readonly surahs = injectQuery(() => ({
+  protected readonly surahs = injectQuery(() => ({
     queryKey: ['surahs', this.lang()],
     queryFn: () => this.quran.getSurahs(),
     staleTime: Infinity,
   }));
 
   /** Juz boundaries are only needed for a saved printed page. */
-  private readonly juzs = injectQuery(() => ({
+  protected readonly juzs = injectQuery(() => ({
     queryKey: ['juzs'],
     queryFn: () => this.quran.getJuzs(),
     enabled: (this.position().page ?? 0) > 1,
