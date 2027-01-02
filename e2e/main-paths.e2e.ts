@@ -386,6 +386,19 @@ test('a search of the dictionary whose answer did not come never says that nothi
   await expect(dictionary.locator('ol a').first()).toBeVisible();
 });
 
+test('one Escape closes a window from any of its controls, its closing button too', async ({ page }) => {
+  await page.goto('/ar/quran/112');
+  const sheet = page.getByRole('dialog');
+  for (const name of ['إغلاق', 'للحفظ']) {
+    await page.locator('#ayah-2').press('Enter');
+    await sheet.getByRole('button', { name }).focus();
+    // Long enough for a tooltip to open, if there were one: it would take the key for itself.
+    await page.waitForTimeout(600);
+    await page.keyboard.press('Escape');
+    await expect(sheet).toHaveCount(0, { timeout: 3_000 });
+  }
+});
+
 test('a page of the mushaf drawn anew when its font comes late leaves the reader at the same ayah', async ({ page }) => {
   let send = (): void => undefined;
   const late = new Promise<void>((done) => (send = done));

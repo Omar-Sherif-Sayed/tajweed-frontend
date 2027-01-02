@@ -11,7 +11,7 @@ import { IconComponent } from '../icon/icon';
   selector: 'tj-icon-button',
   imports: [MatIconButton, MatTooltip, IconComponent],
   template: `
-    <button matIconButton type="button" [attr.aria-label]="label()" [matTooltip]="label()" [disabled]="disabled()" (click)="pressed.emit()">
+    <button matIconButton type="button" [attr.aria-label]="label()" [matTooltip]="label()" [matTooltipDisabled]="!hint()" [disabled]="disabled()" (click)="pressed.emit()">
       @if (icon(); as name) {
         <tj-icon [name]="name" />
       } @else {
@@ -28,6 +28,12 @@ export class IconButtonComponent {
 
   /** What the button does, for screen readers and the tooltip. */
   readonly label = input.required<string>();
+
+  /**
+   * Whether its name is shown beside it. Off for the ✕ of a window, which needs no word: while a tooltip is open it takes the first
+   * Escape for itself, and the window would stay open.
+   */
+  readonly hint = input(true);
 
   /** Whether it can be pressed. */
   readonly disabled = input(false);

@@ -18,7 +18,7 @@ import { IconButtonComponent } from '../icon-button/icon-button';
     >
       <header class="flex items-center gap-2 px-5 pt-4 pb-2">
         <h2 id="sheet-title" class="design-name flex-1 outline-none" tabindex="-1" autofocus>{{ heading() }}</h2>
-        <tj-icon-button [label]="closeLabel()" (pressed)="close()"><span class="text-sm leading-none text-muted" aria-hidden="true">✕</span></tj-icon-button>
+        <tj-icon-button [label]="closeLabel()" [hint]="false" (pressed)="close()"><span class="text-sm leading-none text-muted" aria-hidden="true">✕</span></tj-icon-button>
       </header>
       <div class="min-h-0 overflow-y-auto px-5 pb-6"><ng-content /></div>
     </dialog>
