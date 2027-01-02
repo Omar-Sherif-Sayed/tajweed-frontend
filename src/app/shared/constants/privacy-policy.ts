@@ -53,7 +53,7 @@ export const PRIVACY_POLICY: PolicyText = {
     },
     {
       "kind": "paragraph",
-      "text": "موقعك: يُستخدم لحساب مواقيت الصلاة واتجاه القبلة والمساجد القريبة على جهازك، ولا يُرسل إلى خادمنا أبدًا. ويمكنك بدلًا من ذلك اختيار مدينة بيدك."
+      "text": "موقعك: يُستخدم لحساب مواقيت الصلاة واتجاه القبلة على جهازك، ولا يُرسل مكانك إلى خادمنا أبدًا. وفي «المساجد القريبة» يطلب التطبيق من خادمنا مساجد المربعات المحيطة بك (نحو ١١٠ كم)، لا مكانك نفسه، وتُحسب المسافات على جهازك."
     },
     {
       "kind": "heading",
@@ -61,7 +61,7 @@ export const PRIVACY_POLICY: PolicyText = {
     },
     {
       "kind": "paragraph",
-      "text": "يطلب التطبيق المحتوى (نص المصحف، والتفاسير، والأحاديث، وقوائم القرّاء والإذاعات) من خادمنا. وككل اتصال بالإنترنت يصل إلى الخادم عنوان IP لجهازك ونوع المتصفح أو التطبيق؛ نستخدم العنوان فقط في الذاكرة لمنع الإفراط في الطلبات (حدّ لعدد الطلبات في الدقيقة)، ولا نحفظه في السجلات، ولا نربطه بأي شخص. لا يُرسل التطبيق إلى خادمنا أي بيانات عنك."
+      "text": "يطلب التطبيق المحتوى (نص المصحف، والتفاسير، والأحاديث، وقوائم القرّاء والإذاعات) من خادمنا. وككل اتصال بالإنترنت يصل إلى الخادم عنوان IP لجهازك ونوع المتصفح أو التطبيق؛ نستخدم العنوان فقط في الذاكرة لمنع الإفراط في الطلبات (حدّ لعدد الطلبات في الدقيقة)، ولا نحفظه في السجلات، ولا نربطه بأي شخص. ولا يُرسل التطبيق إلى خادمنا أي بيانات أخرى عنك."
     },
     {
       "kind": "paragraph",
@@ -159,7 +159,7 @@ export const PRIVACY_POLICY: PolicyText = {
     },
     {
       "kind": "paragraph",
-      "text": "Your location is used to calculate the prayer times, the Qibla and the nearby mosques on your device, and is never sent to our server. You can choose a city by hand instead."
+      "text": "Your location is used to calculate the prayer times and the Qibla on your device; your place is never sent to our server. For «Nearby mosques» the application asks our server for the mosques of the squares around you (about 110 km), not for your place itself, and the distances are measured on your device."
     },
     {
       "kind": "heading",
@@ -167,7 +167,7 @@ export const PRIVACY_POLICY: PolicyText = {
     },
     {
       "kind": "paragraph",
-      "text": "The application asks our server for content (the Quran text, tafsirs, hadiths, the lists of reciters and radio stations). Like every connection on the internet, the server receives your device's IP address and the type of browser or application; we use the address only in memory to limit excessive requests (a limit per minute), we do not keep it in our logs, and we link it to no one. The application sends no data about you to our server."
+      "text": "The application asks our server for content (the Quran text, tafsirs, hadiths, the lists of reciters and radio stations). Like every connection on the internet, the server receives your device's IP address and the type of browser or application; we use the address only in memory to limit excessive requests (a limit per minute), we do not keep it in our logs, and we link it to no one. The application sends no other data about you to our server."
     },
     {
       "kind": "paragraph",
