@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
@@ -11,20 +11,21 @@ import { ReciterService } from '@shared/service/integration/reciter/reciter.serv
 import { TopicService } from '@shared/service/integration/topic/topic.service';
 import { SearchPlacesComponent } from './search-places';
 
-/** How many times the backend was asked for texts. */
-let asked = 0;
+/** What the backend was asked for texts, each with what it was given. */
+let asked: unknown[][] = [];
 
 /**
  * Draws what a search finds, with made-up answers.
  *
  * @param query the words searched
+ * @param books how the books answer: their number, or the status of a failure
  * @returns the component drawn
  */
-async function draw(query: string): Promise<ComponentFixture<SearchPlacesComponent>> {
-  asked = 0;
-  const total = (n: number) => () => {
-    asked++;
-    return Promise.resolve({ total: n });
+async function draw(query: string, books: number | HttpErrorResponse = 0): Promise<ComponentFixture<SearchPlacesComponent>> {
+  asked = [];
+  const total = (place: string, n: number | HttpErrorResponse) => (...given: unknown[]) => {
+    asked.push([place, ...given]);
+    return typeof n === 'number' ? Promise.resolve({ total: n }) : Promise.reject(n);
   };
   TestBed.configureTestingModule({
     imports: [SearchPlacesComponent],
@@ -32,13 +33,13 @@ async function draw(query: string): Promise<ComponentFixture<SearchPlacesCompone
       provideHttpClient(),
       provideRouter([]),
       provideTranslateService(),
-      provideTanStackQuery(new QueryClient()),
-      { provide: HadithService, useValue: { searchCollections: total(5) } },
-      { provide: BookService, useValue: { search: total(0) } },
-      { provide: DictionaryService, useValue: { search: total(2) } },
-      { provide: LifeService, useValue: { getLives: () => Promise.resolve({ parts: [{ part: 'scholars', lives: [{ code: 'one', nameAr: 'فلان الأوّل' }, { code: 'two', nameAr: 'فلان الثاني' }] }] }) } },
-      { provide: TopicService, useValue: { getTopics: () => Promise.resolve({ groups: [{ topics: [{ code: 'test', nameAr: 'الاول في الاختبار' }] }] }) } },
-      { provide: ReciterService, useValue: { getReciters: () => Promise.resolve([{ nameAr: 'قارئ', nameEn: 'Reader' }]) } },
+      provideTanStackQuery(new QueryClient({ defaultOptions: { queries: { retry: false } } })),
+      { provide: HadithService, useValue: { searchCollections: total('hadith', 5) } },
+      { provide: BookService, useValue: { search: total('books', books) } },
+      { provide: DictionaryService, useValue: { search: total('dictionary', 2) } },
+      { provide: LifeService, useValue: { getNames: () => Promise.resolve([{ part: 'scholars', lives: [{ code: 'one', nameAr: 'فلان الأوّل' }, { code: 'two', nameAr: 'فلان الثاني' }] }]) } },
+      { provide: TopicService, useValue: { getNames: () => Promise.resolve([{ code: 'test', nameAr: 'الاول في الاختبار' }]) } },
+      { provide: ReciterService, useValue: { getNames: () => Promise.resolve([{ nameAr: 'قارئ', nameEn: 'Reader' }]) } },
     ],
   });
   const fixture = TestBed.createComponent(SearchPlacesComponent);
@@ -68,9 +69,27 @@ describe('SearchPlacesComponent', () => {
     expect(links).toEqual(['/hadith', '/dictionary']);
   });
 
+  it('asks each place for one text only, and the dictionary only for Arabic letters', async () => {
+    await draw('الاول');
+    expect(asked.map((a) => [a[0], a.at(-1)])).toEqual([['hadith', 1], ['books', 1], ['dictionary', 1]]);
+    TestBed.resetTestingModule();
+    await draw('mercy');
+    expect(asked.map((a) => a[0])).toEqual(['hadith', 'books']);
+  });
+
+  it('names a place that did not answer, not one that refuses the words', async () => {
+    const told = async (status: number): Promise<string> => {
+      TestBed.resetTestingModule();
+      const element = (await draw('الاول', new HttpErrorResponse({ status }))).nativeElement as HTMLElement;
+      return element.querySelector('[data-unanswered]')!.textContent!;
+    };
+    expect(await told(503)).toContain('about.unreachable');
+    expect(await told(400)).toBe('');
+  });
+
   it('asks nothing for a number, which is an ayah or a surah', async () => {
     const element = (await draw('2:255')).nativeElement as HTMLElement;
-    expect(asked).toBe(0);
+    expect(asked).toEqual([]);
     expect(element.querySelector('a')).toBeNull();
   });
 });

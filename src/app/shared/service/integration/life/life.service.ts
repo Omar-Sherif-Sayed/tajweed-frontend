@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { DtoLife, DtoLifePartPage, DtoLifePassage, DtoLives, LifePartName } from '@shared/schema/response/life';
+import { DtoLife, DtoLifePartNames, DtoLifePartPage, DtoLifePassage, DtoLives, LifePartName } from '@shared/schema/response/life';
 import { ApiClient } from '../api';
 
 /** The backend's `life` area («السير»): the prophets, the Seerah, the Companions with the Caliphs, and the scholars. */
@@ -15,6 +15,15 @@ export class LifeService {
    */
   getLives(): Promise<DtoLives> {
     return this.api.get<DtoLives>('/v1/lives');
+  }
+
+  /**
+   * Every life by its name alone, for a search by name.
+   *
+   * @returns the names
+   */
+  getNames(): Promise<readonly DtoLifePartNames[]> {
+    return this.api.get<readonly DtoLifePartNames[]>('/v1/lives/names');
   }
 
   /**

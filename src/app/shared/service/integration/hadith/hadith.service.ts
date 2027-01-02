@@ -69,10 +69,11 @@ export class HadithService {
    * @param collection the collection searched in, or `null` for all
    * @param book the number of its book searched in, or `null` for all
    * @param page the page, from 0
+   * @param size how many on a page
    * @returns the page
    */
-  searchCollections(q: string, collection: string | null, book: string | null, page = 0): Promise<DtoHadithSearch> {
-    const params = new URLSearchParams({ q, page: String(page), size: '10' });
+  searchCollections(q: string, collection: string | null, book: string | null, page = 0, size = 10): Promise<DtoHadithSearch> {
+    const params = new URLSearchParams({ q, page: String(page), size: String(size) });
     if (collection) {
       params.set('collection', collection);
     }

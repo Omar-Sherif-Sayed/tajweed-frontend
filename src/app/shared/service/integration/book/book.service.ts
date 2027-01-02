@@ -29,10 +29,11 @@ export class BookService {
    * @param q words, with or without tashkeel
    * @param book the code of the book searched in, or `null` for all of them
    * @param page the page, from 0
+   * @param size how many on a page
    * @returns the page
    */
-  search(kind: BookKind | null, q: string, book: string | null, page = 0): Promise<DtoBookSearch> {
-    const params = new URLSearchParams({ q, page: String(page), size: '10' });
+  search(kind: BookKind | null, q: string, book: string | null, page = 0, size = 10): Promise<DtoBookSearch> {
+    const params = new URLSearchParams({ q, page: String(page), size: String(size) });
     if (kind) {
       params.set('kind', kind);
     }

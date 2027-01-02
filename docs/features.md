@@ -39,6 +39,14 @@ general rules only; **a change to a section updates its entry here**.
   language and appearance, saved and loaded by the visitor) and the privacy page (`/privacy`, generated from
   `tajweed-docs/docs/legal/privacy-policy.md` by `tools/sync-design.mjs`, Arabic or English). All on the device;
   no reminder of any kind.
+- **What the visitor keeps is never lost without their word** (`RT-24`, the author, 2027-01-02, [session](../../tajweed-docs/docs/sessions/2027-01-02-kept-on-the-device.md)):
+  - **The rules of each value** are in `shared/utils/kept.ts`: what a good one is, how two become one, how many things it holds. **A new key is written there first**; the type of `LocalStore` refuses any other.
+  - **A list or record** (notes, marks, hifz, khatma, tracker, places, progress) goes through `LocalStore.list(key, empty)`: `value` follows the other tabs, and `update(now => …)` changes what the device
+    holds at that moment. Never write a whole list from a copy in memory. A setting of one small value uses `read` and `write`: the last choice counts.
+  - **A write the browser refuses** is told once a visit by `tj-not-kept` (in the layout), and what was done stays on the screen and in the saved file.
+  - **The settings file** (F47, `settings-file.service.ts`, `settings/load-file.ts`): a file is read and shown first (its date, its counts beside those here). «Add» keeps all that is here, and both texts of a note
+    that differs; «replace all» leaves only what the file holds. The old values are copied to `sessionStorage` first, all is written or nothing, and «undo» joins what was written since.
+  - A note being written keeps the text it began from (`began`), so two tabs on one note keep both.
 - **Zakat** (F42, `/zakat`, 2026-11-27 — the author: both rulings, each under its body): money and savings
   only; the visitor types today's prices (nothing is fetched); Egypt's Dar al-Ifta (85 g of 21-carat gold) and the
   Saudi Permanent Committee / Council of Senior Scholars (the lower of 85 g pure gold and 595 g pure silver) side by
@@ -65,6 +73,7 @@ general rules only; **a change to a section updates its entry here**.
 - **The index's search** writes `?q=` 300 ms after the typing rests: never while a page is being opened, and Enter writes it first — otherwise it cancelled the page (2026-12-27).
 - **One search of the whole application** (F16, `/search?q=`, 2026-12-31): the header's link opens it. `search/search-places.ts` finds names (sections, subjects, Lives, reciters) and how many texts answer in the hadiths, the books and the dictionary, each
   opening its own search with the same words; under it the Quran's results. **A page with a list of names gets `tj-list-search`** above it, compared with `matchesSearch`; a page of a few fixed items does not.
+  **It asks for names and numbers only** (2027-01-02, `RT-24`): `…/names` of the reciters, the lives and the subjects, and one text of each place for its total. A place that does not answer is named, with «try again»; the dictionary is asked only for Arabic letters.
 - **Worship and the area around** (2026-11-29): the virtues (F29, `/virtues` — HadeethEnc's own virtue categories,
   `shared/utils/virtues.ts`; each hadith with HadeethEnc's Arabic grade, only sahih and hasan listed); the blessed days
   (F35, `/islamic-days` — the next date of each in the Umm al-Qura calendar with the visitor's adjustment, linked to
@@ -120,7 +129,7 @@ general rules only; **a change to a section updates its entry here**.
   Language choice stays in Settings and first launch.
 - **Settings and F19 (2026-12-25, ChatGPT)** — The two screens that select a direction share
   `shared/component/business/appearance` and the plain, rounded variant of `tj-painting`. First launch saves on Start.
-  Settings saves immediately and retains the version 1 file format. The first six launch previews load eagerly to
+  Settings saves immediately and retains the version 1 file format (how a file is loaded: «What the visitor keeps», below). The first six launch previews load eagerly to
   keep the largest visible image out of lazy loading. A phone requests the 384 px previews.
   `/:lang/why` and `/:lang/sections/f19` open `/:lang/why/:direction`. Unknown ids return 404. Previewing does
   not change preferences. Only the lazy page imports the generated `shared/constants/design-reasons.json`.

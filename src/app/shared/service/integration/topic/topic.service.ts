@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { DtoTopic, DtoTopicPassagePage, DtoTopics, DtoTopicStation } from '@shared/schema/response/topic';
+import { DtoTopic, DtoTopicName, DtoTopicPassagePage, DtoTopicStation, DtoTopics } from '@shared/schema/response/topic';
 import { ApiClient } from '../api';
 
 /** The backend's `topic` area (F54): the subjects, their stations, and the ayahs whose explanation names them. */
@@ -15,6 +15,15 @@ export class TopicService {
    */
   getTopics(): Promise<DtoTopics> {
     return this.api.get<DtoTopics>('/v1/topics');
+  }
+
+  /**
+   * Every subject by its name alone, for a search by name.
+   *
+   * @returns the names
+   */
+  getNames(): Promise<readonly DtoTopicName[]> {
+    return this.api.get<readonly DtoTopicName[]>('/v1/topics/names');
   }
 
   /**

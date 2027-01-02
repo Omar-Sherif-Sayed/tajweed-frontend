@@ -46,6 +46,16 @@ export interface DtoRecitationSummary {
   readonly hasTimings: boolean;
 }
 
+/** A reciter by his name alone (`GET /v1/reciters/names` — `DtoReciterName`). */
+export interface DtoReciterName {
+  /** His id. */
+  readonly id: number;
+  /** His Arabic name. */
+  readonly nameAr: string;
+  /** His English name. */
+  readonly nameEn: string;
+}
+
 /** A reciter with his recitations (`DtoReciter`). */
 export interface DtoReciter {
   /** His id. */

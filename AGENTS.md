@@ -168,7 +168,8 @@ public/paintings/              GENERATED watercolours, three widths per theme an
   come only from the tokens (`var(--t-…)`, or Tailwind's `bg-surface`, `text-muted`, `border-border` …).
 - **What stays on the device** (`LocalStore`, keys `tajweed.*`): the reading position, text size, ayah markers, the
   chosen recitation, the place, the prayer method and Asr school, the Hijri adjustment. Never sent anywhere; a page
-  works when storage is refused. What depends on it (or on the clock, the time zone, the location) is shown only after
+  works when storage is refused. **A list the visitor makes is changed only through `LocalStore.list`, and a new key is written in `utils/kept.ts` first** ([rules](docs/features.md)).
+  What depends on it (or on the clock, the time zone, the location) is shown only after
   hydration (`afterNextRender`), so the server's page and the browser's agree.
 - **The Quran text** is drawn exactly as the backend sends it (parent `AGENTS.md` §6.1) in Amiri Quran: the basmala
   heading is the first ayah's own first four words (`splitBasmala`); search tints the matched words of the received text

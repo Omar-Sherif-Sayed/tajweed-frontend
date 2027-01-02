@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { DtoRecitation, DtoReciter, DtoSurahTimings, DtoSurahWaveform } from '@shared/schema/response/reciter';
+import { DtoRecitation, DtoReciter, DtoReciterName, DtoSurahTimings, DtoSurahWaveform } from '@shared/schema/response/reciter';
 import { ApiClient } from '../api';
 
 /** The backend's `reciter` area (F3, F4, F11). */
@@ -15,6 +15,15 @@ export class ReciterService {
    */
   getReciters(): Promise<DtoReciter[]> {
     return this.api.get<DtoReciter[]>('/v1/reciters');
+  }
+
+  /**
+   * Every reciter by his name alone, for a search by name.
+   *
+   * @returns the names
+   */
+  getNames(): Promise<readonly DtoReciterName[]> {
+    return this.api.get<readonly DtoReciterName[]>('/v1/reciters/names');
   }
 
   /**

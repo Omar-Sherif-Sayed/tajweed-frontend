@@ -19,6 +19,14 @@ export interface DtoTopicPassage {
   readonly tafsir: readonly string[];
 }
 
+/** A subject by its name alone (`GET /v1/topics/names` — `DtoTopicName`). */
+export interface DtoTopicName {
+  /** Its code, used in the paths. */
+  readonly code: string;
+  /** Its Arabic name. */
+  readonly nameAr: string;
+}
+
 /** A subject in the list (`DtoTopicSummary`). */
 export interface DtoTopicSummary {
   /** Its code, used in the paths. */

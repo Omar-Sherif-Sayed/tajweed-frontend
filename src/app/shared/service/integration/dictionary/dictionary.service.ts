@@ -30,10 +30,11 @@ export class DictionaryService {
    * @param q a root, a word or a sentence
    * @param books the codes of the chosen books; none for all
    * @param page the page, from 0
+   * @param size how many on a page
    * @returns the results
    */
-  search(q: string, books: readonly string[], page: number): Promise<DtoDictionarySearch> {
-    const params = new URLSearchParams({ q, page: String(page) });
+  search(q: string, books: readonly string[], page: number, size = 20): Promise<DtoDictionarySearch> {
+    const params = new URLSearchParams({ q, page: String(page), size: String(size) });
     if (books.length) {
       params.set('dictionaries', books.join(','));
     }

@@ -46,6 +46,14 @@ export interface DtoLifeName {
   readonly nameAr: string;
 }
 
+/** A part of the lives, with the name of each (`GET /v1/lives/names` — `DtoLifePartNames`). */
+export interface DtoLifePartNames {
+  /** Its name in the addresses. */
+  readonly part: LifePartName;
+  /** Its lives, in order. */
+  readonly lives: readonly DtoLifeName[];
+}
+
 /** A life, counted (`DtoLifeSummary`). */
 export interface DtoLifeSummary extends DtoLifeName {
   /** The Hijri year of death, or null when no source here records it. */
