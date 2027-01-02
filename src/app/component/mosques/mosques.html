@@ -7,8 +7,8 @@
   @if (prayer.place()) {
     @if (home.isPending()) {
       <p class="mt-4 text-sm text-muted" role="status">{{ 'common.loading' | translate }} {{ 'mosques.firstTime' | translate }}</p>
-    } @else if (home.isError()) {
-      <p class="mt-5 text-sm text-muted" role="status">{{ 'mosques.unavailable' | translate }}</p>
+    } @else if (home.isLoadingError()) {
+      <tj-load-error [requests]="[home]" message="mosques.unavailable" />
     } @else if (home.data(); as a) {
       @if (around.isPending()) {
         <p class="design-meta mt-5" role="status">{{ 'mosques.moreComing' | translate }}</p>

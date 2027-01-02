@@ -7,7 +7,7 @@
 >
   <div class="flex items-center justify-between pb-2">
     <b id="language-picker-title" class="text-sm">{{ 'firstLaunch.chooseLanguage' | translate }}</b>
-    <tj-icon-button [label]="'common.close' | translate" (pressed)="closed.emit()"><span class="text-muted" aria-hidden="true">✕</span></tj-icon-button>
+    <tj-icon-button [label]="'common.close' | translate" (pressed)="closed.emit()"><span class="text-sm leading-none text-muted" aria-hidden="true">✕</span></tj-icon-button>
   </div>
   <tj-text-field
     type="search"

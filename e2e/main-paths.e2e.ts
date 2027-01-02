@@ -367,6 +367,20 @@ test('a page whose answer did not come asks for it again at a press', async ({ p
   await expect(again).toHaveCount(0);
 });
 
+test('a search of the dictionary whose answer did not come never says that nothing was found', { tag: '@content' }, async ({ page }) => {
+  await page.goto('/ar/dictionary');
+  await page.route('**/v1/dictionaries/search*', (route) => route.abort());
+  const dictionary = page.locator('tj-dictionary');
+  await dictionary.getByRole('searchbox').fill('الصبر');
+  await dictionary.getByRole('searchbox').press('Enter');
+  const again = dictionary.getByRole('button', { name: 'حاول مرة أخرى' });
+  await expect(again).toBeVisible();
+  await expect(dictionary).not.toContainText('لم يُعثر على شيء');
+  await page.unroute('**/v1/dictionaries/search*');
+  await again.click();
+  await expect(dictionary.locator('ol a').first()).toBeVisible();
+});
+
 test('both short design links honour the saved direction and previewing another leaves it alone', async ({ page }) => {
   await page.goto('/ar/settings');
   await page.locator('.direction-card').filter({ has: page.locator('img[src*="/sinwan-"]') }).click();

@@ -45,6 +45,9 @@
   }
 }
 
+// The closing button of a window: as large as a finger needs, and no larger.
+dialog[open] > header tj-icon-button > button { width: 44px; height: 44px; padding: 0; }
+
 // On small screens the translated hint can be longer than a single-line input.
 .design-search { container-type: inline-size; }
 .design-hint { display: none; }

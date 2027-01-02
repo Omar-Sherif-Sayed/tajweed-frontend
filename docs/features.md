@@ -129,7 +129,7 @@ general rules only; **a change to a section updates its entry here**.
   Its tafsir link opens the reader with `?ayah=<n>&tafsir=1`, which shows the ayah's tafsirs at once.
 - **The surah reader's position (2026-12-25)** — save it with `untracked` inside an effect: an effect that reads the position it
   saves runs again at every scroll and pulls the page back to `?ayah=`.
-- **The sheet of an ayah is a `tj-sheet`** (F26, 2027-01-01, [session](../../tajweed-docs/docs/sessions/2027-01-01-design-first-five.md)): on a computer it stands in the middle, as the reciters' window. «Play» closes it
+- **The sheet of an ayah is a `tj-sheet`** (F26, 2027-01-01, [session](../../tajweed-docs/docs/sessions/2027-01-01-design-first-five.md)): on a computer it stands in the middle, as the reciters' window. The ✕ of every window is small and quiet (14 px in a button of 44; the author, 2027-01-02), and the title has the focus first. «Play» closes it
   through the sheet, so that the focus goes back to the ayah. In «Mountains» the recited ayah has a frame in the surah view and a line under it on the printed pages, where a frame would cross the next line's letters.
 - **The reciters' list** (F3, the author 2026-12-28): the name and the number of recitations only, in the alphabetical order of the interface language (`sortReciters` in `shared/utils/reciter-list.ts`: a
   space counts for nothing); a press opens the recitations in a window (`tj-sheet`, `shared/component/general/sheet`: the browser's `<dialog>`), and the one chosen closes it and goes up to where it is played.

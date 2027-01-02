@@ -4,7 +4,7 @@ import { IconButtonComponent } from '../icon-button/icon-button';
 /**
  * A window over the page with a title and content of the page's own: in the middle of a wide screen, at the bottom of
  * a phone. The browser's own `<dialog>`: it keeps the keyboard inside, closes with Escape and gives the focus back to
- * the button that opened it. The page draws it while it is open and takes it away when {@link closed} is emitted.
+ * the button that opened it. Its title has the focus first, so that it is read, and the closing button stays quiet. The page draws it while it is open and takes it away when {@link closed} is emitted.
  */
 @Component({
   selector: 'tj-sheet',
@@ -17,8 +17,8 @@ import { IconButtonComponent } from '../icon-button/icon-button';
       (close)="closed.emit()"
     >
       <header class="flex items-center gap-2 px-5 pt-4 pb-2">
-        <h2 id="sheet-title" class="design-name flex-1">{{ heading() }}</h2>
-        <tj-icon-button [label]="closeLabel()" (pressed)="close()"><span class="text-muted" aria-hidden="true">✕</span></tj-icon-button>
+        <h2 id="sheet-title" class="design-name flex-1 outline-none" tabindex="-1" autofocus>{{ heading() }}</h2>
+        <tj-icon-button [label]="closeLabel()" (pressed)="close()"><span class="text-sm leading-none text-muted" aria-hidden="true">✕</span></tj-icon-button>
       </header>
       <div class="min-h-0 overflow-y-auto px-5 pb-6"><ng-content /></div>
     </dialog>

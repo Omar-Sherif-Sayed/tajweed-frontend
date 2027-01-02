@@ -25,7 +25,7 @@ export interface AskedRequest {
   template: `
     @if (failed() || asking()) {
       <div class="my-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-dotsoft p-3 text-sm">
-        <p role="status">{{ (asking() ? 'common.loading' : missing() ? 'search.noResults' : 'about.unreachable') | translate }}</p>
+        <p role="status">{{ (asking() ? 'common.loading' : missing() ? 'search.noResults' : message()) | translate }}</p>
         @if (!missing()) {
           <tj-button variant="text" [disabled]="asking()" (pressed)="retry()">{{ 'common.retry' | translate }}</tj-button>
         }
@@ -38,6 +38,9 @@ export interface AskedRequest {
 export class LoadErrorComponent {
   /** The requests of the page whose answers it shows. */
   readonly requests = input.required<readonly AskedRequest[]>();
+
+  /** What it says: the server cannot be reached, unless the page has a closer word. */
+  readonly message = input('about.unreachable');
 
   /** Whether the visitor pressed «try again» and the answer has not come yet. */
   protected readonly asking = signal(false);

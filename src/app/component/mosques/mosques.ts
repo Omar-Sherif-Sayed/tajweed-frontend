@@ -1,6 +1,7 @@
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
+import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { PlaceFormComponent } from '@shared/component/business/place-form/place-form';
 import { DtoCredit } from '@shared/schema/response/credit';
 import { DtoMosque } from '@shared/schema/response/mosque';
@@ -40,7 +41,7 @@ const SHOWN = 30;
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-mosques',
-  imports: [TranslatePipe, PlaceFormComponent],
+  imports: [LoadErrorComponent, TranslatePipe, PlaceFormComponent],
   templateUrl: './mosques.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

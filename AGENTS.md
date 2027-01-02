@@ -146,7 +146,7 @@ public/paintings/              GENERATED watercolours, three widths per theme an
 - **A page asks for what it shows, no more** (2027-01-01): what it asks is carried inside it. A section asks for its own books (`BookService.getBooks('DUA')`); only the library asks for
   all of them. ⚠ A book added to a section's list in `book-items.ts` must have that section's `kind` in the backend, or the section will not show it.
 - **A page says when an answer did not come** (2027-01-01): every page puts `<tj-load-error [requests]="[surahs, juzs]" />` in the place of what is missing: the message with «try again», only while an
-  answer is missing; for what the backend does not have (`isMissing`: 404, 400) «nothing was found», without the button. In a chain of `@if` its condition is `isLoadingError()`, never `isError()`: an
+  answer is missing; for what the backend does not have (`isMissing`: 404, 400) «nothing was found», without the button; `message` gives a closer word than the general one (the mosques). In a chain of `@if` its condition is `isLoadingError()`, never `isError()`: an
   answer kept from before stays on the page when asking for it again fails.
 - **A number format is made once**: `numberFormat` of `digits.ts`, never `toLocaleString` or `new Intl.NumberFormat` for the numbers of a list.
 - **One functional cookie**, `tajweed_prefs` = `<lang>.<direction>.<0|1>` (`shared/service/preferences.ts`): written only

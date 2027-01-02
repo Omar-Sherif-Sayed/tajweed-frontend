@@ -92,6 +92,11 @@ describe('LoadErrorComponent', () => {
     fixture.detectChanges();
     expect(el.textContent).toBe('search.noResults');
     expect(el.querySelector('button')).toBeNull();
+    fixture.componentRef.setInput('requests', [failed(503)]);
+    fixture.componentRef.setInput('message', 'TEST');
+    fixture.detectChanges();
+    expect(el.querySelector('[role="status"]')!.textContent).toBe('TEST');
+    fixture.componentRef.setInput('message', 'about.unreachable');
     for (const requests of [[failed(0)], [failed(503)], [failed(404), failed(500)]]) {
       fixture.componentRef.setInput('requests', requests);
       fixture.detectChanges();
