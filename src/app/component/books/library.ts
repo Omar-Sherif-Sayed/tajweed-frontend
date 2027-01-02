@@ -23,7 +23,7 @@ export const SHELVES: readonly Shelf[] = [
   { title: 'feature.f23', books: { tabarani: 'DUA_TABARANI', bayhaqi: 'DAWAT_KABIR', dua: 'DUA_KITAB_SUNNAH' } },
   { title: 'feature.f38', books: { tibb: 'TIBB_NABAWI', ruqyah: 'RUQYAH_KITAB_SUNNAH' } },
   { title: 'topics.group.hereafter', books: { bath: 'BATH_NUSHUR', tadhkira: 'TADHKIRA', hadi: 'HADI_ARWAH', takhwif: 'TAKHWIF_NAR', ahwal: 'AHWAL_QUBUR' } },
-  { title: 'sections.group.lives', books: { hisham: 'SIRA_IBN_HISHAM', zad: 'ZAD_MAAD', qisas: 'QISAS_ANBIYA', isaba: 'ISABA_IBN_HAJAR', khulafa: 'TARIKH_KHULAFA' } },
+  { title: 'sections.group.lives', books: { hisham: 'SIRA_IBN_HISHAM', shamail: 'SHAMAIL_TIRMIDHI', zad: 'ZAD_MAAD', qisas: 'QISAS_ANBIYA', isaba: 'ISABA_IBN_HAJAR', khulafa: 'TARIKH_KHULAFA' } },
   {
     title: 'books.biographies',
     books: {

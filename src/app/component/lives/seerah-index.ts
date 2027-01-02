@@ -24,6 +24,9 @@ import { StageBarsComponent } from './stage-bars';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SeerahIndexComponent {
+  /** The subjects on the Prophet ﷺ and his city, which open from here. */
+  protected readonly subjects = ['prophet-day', 'shamail', 'madinah'] as const;
+
   /** The Lives. */
   private readonly service = inject(LifeService);
 
@@ -49,10 +52,22 @@ export class SeerahIndexComponent {
   /** What is typed in the search box. */
   protected readonly query = signal('');
 
+  /** The groups that are stages: those with chapters of Ibn Hisham of their own. */
+  protected readonly stageGroups = computed(() => (this.data.data()?.part.groups ?? []).filter((g) => g.chapterFrom !== null));
+
+  /** The name of the group of battles. */
+  protected readonly battlesName = computed(() => {
+    const group = this.data.data()?.part.groups.find((g) => g.code === 'battles');
+    return group ? this.names.whole(group) : '';
+  });
+
+  /** The battles among the events, in their order. */
+  protected readonly battles = computed(() => (this.data.data()?.part.lives ?? []).filter((l) => l.groups.includes('battles')));
+
   /** The stages with their events and their chapters; with a search, those whose title answers. */
   protected readonly stages = computed(() => {
     const d = this.data.data();
-    const all = (d?.part.groups ?? []).map((stage) => ({
+    const all = this.stageGroups().map((stage) => ({
       stage,
       events: d!.part.lives.filter((l) => l.groups.includes(stage.code)).map((event) => ({ event, date: this.date(event), books: event.books.map((b) => b.titleAr).join('، ') })),
       chapters: d!.chapters.filter((c) => c.number >= (stage.chapterFrom ?? 0) && c.number <= (stage.chapterTo ?? 0)).map((c) => ({ ...c, list: listOf(c.book) })),

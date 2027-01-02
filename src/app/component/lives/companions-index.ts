@@ -16,6 +16,9 @@ import { injectGroupNames } from './life-texts';
 /** The chapter of Ibn Hisham that names the mothers of the believers. */
 const MOTHERS = 260;
 
+/** The chapters of Ibn Hisham that name the people of a group. */
+const NAMED_IN: Readonly<Record<string, readonly number[]>> = { mothers: [MOTHERS], badr: [147, 148], uhud: [163] };
+
 /** The Companions (F21): their names with a search and their groups, a group with the hadith or the chapter it is known by, and the lists of Badr and al-Aqabah as Ibn Hisham gives them. */
 @Component({
   host: { class: 'design-page' },
@@ -63,10 +66,10 @@ export class CompanionsIndexComponent {
   /** The hadiths the group is known by. */
   protected readonly hadiths = computed(() => (this.data.data()?.hadiths ?? []).filter((h) => h.group === this.shown()).map((h) => h.hadith));
 
-  /** The chapters shown under the names: of the mothers in their group, and the lists of names with every name. */
+  /** The chapters shown under the names: those that name the people of the group, and the lists of names with every name. */
   protected readonly chapters = computed(() => {
     const all = this.data.data()?.chapters ?? [];
-    return this.query() ? [] : this.shown() === 'mothers' ? all.filter((c) => c.number === MOTHERS) : this.shown() ? [] : all.filter((c) => c.number !== MOTHERS);
+    return this.query() ? [] : this.shown() ? all.filter((c) => NAMED_IN[this.shown()]?.includes(c.number)) : all.filter((c) => c.number !== MOTHERS);
   });
 
   /**

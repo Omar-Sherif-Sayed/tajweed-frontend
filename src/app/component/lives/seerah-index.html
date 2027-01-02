@@ -8,7 +8,7 @@
   <p class="mt-6 text-sm text-muted">{{ 'common.loading' | translate }}</p>
 } @else if (data.isLoadingError()) {
   <tj-load-error [requests]="[data]" />
-} @else if (data.data(); as d) {
+} @else if (data.data()) {
   <tj-list-search [label]="'common.search' | translate" [(query)]="query" />
   @if (next(); as e) {
     <a class="main" [routerLink]="['/', lang(), 'lives', 'seerah', e.code]">
@@ -19,8 +19,23 @@
       }
     </a>
   }
-  <tj-stage-bars [stages]="d.part.groups" [height]="92" />
+  <nav class="names" data-subjects [attr.aria-label]="'feature.f54' | translate">
+    @for (t of subjects; track t) {
+      <a class="design-chip" [routerLink]="['/', lang(), 'topics', t]">{{ 'topics.name.' + t | translate }}</a>
+    }
+  </nav>
+  <tj-stage-bars [stages]="stageGroups()" [height]="92" />
   <p class="design-meta">{{ 'lives.columns' | translate }}</p>
+  @if (battles().length && !query().trim()) {
+    <div class="battles" id="battles" data-battles>
+      <h2 class="design-heading">{{ battlesName() }}</h2>
+      <ol class="names">
+        @for (b of battles(); track b.code) {
+          <li><a class="design-chip" lang="ar" dir="rtl" [routerLink]="['/', lang(), 'lives', 'seerah', b.code]">{{ b.nameAr }}</a></li>
+        }
+      </ol>
+    </div>
+  }
   @for (s of stages(); track s.stage.code) {
     <section [id]="s.stage.code">
       <div class="stage">

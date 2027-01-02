@@ -44,7 +44,7 @@ describe('dua items', () => {
     expect(['siwan', 'uyun', 'siyar', 'husn'].map((l) => listedBook('BATH_NUSHUR', l))).toEqual(['SIWAN_HIKMA', 'UYUN_ANBA', 'SIYAR_NUBALA', 'HUSN_MUHADARA']);
     expect(['jabr', 'manazir', 'nuzhat', 'buldan', 'tashrih'].map((l) => listedBook('BATH_NUSHUR', l))).toEqual(['JABR_KHWARIZMI', 'MANAZIR_HAYTHAM', 'NUZHAT_IDRISI', 'BULDAN_YAQUT', 'TASHRIH_NAFIS']);
     expect(listedBook('BATH_NUSHUR', 'jami')).toBe('JAMI_ULUM');
-    expect(['kabair', 'itiqad', 'isaba', 'wahidi', 'lubab', 'madarij', 'shuab'].map((l) => listedBook('BATH_NUSHUR', l))).toEqual(['KABAIR_DHAHABI', 'ITIQAD_BAYHAQI', 'ISABA_IBN_HAJAR', 'ASBAB_WAHIDI', 'LUBAB_SUYUTI', 'MADARIJ_SALIKIN', 'SHUAB_IMAN']);
+    expect(['kabair', 'itiqad', 'isaba', 'wahidi', 'lubab', 'madarij', 'shuab', 'shamail'].map((l) => listedBook('BATH_NUSHUR', l))).toEqual(['KABAIR_DHAHABI', 'ITIQAD_BAYHAQI', 'ISABA_IBN_HAJAR', 'ASBAB_WAHIDI', 'LUBAB_SUYUTI', 'MADARIJ_SALIKIN', 'SHUAB_IMAN', 'SHAMAIL_TIRMIDHI']);
     expect(listedBook('FADAIL_QURAN', 'hadi')).toBeUndefined();
     expect(listedBook('ADHKAR_NAWAWI', 'kalim')).toBe('KALIM_TAYYIB');
     expect(listedBook('ADHKAR_NAWAWI', 'yawm')).toBe('YAWM_NASAI');

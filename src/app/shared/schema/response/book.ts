@@ -53,7 +53,8 @@ export type BookCode =
   | 'LUBAB_SUYUTI'
   | 'ASBAB_WAHIDI'
   | 'MADARIJ_SALIKIN'
-  | 'SHUAB_IMAN';
+  | 'SHUAB_IMAN'
+  | 'SHAMAIL_TIRMIDHI';
 
 /** What a book holds: the section it is shown in. */
 export type BookKind = 'DUA' | 'RUQYAH' | 'NAMES' | 'ADHKAR' | 'VIRTUES' | 'KNOWLEDGE';

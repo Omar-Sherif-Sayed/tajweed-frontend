@@ -5,6 +5,9 @@
 .design-title { margin-top: 14px; }
 .main { margin-top: 14px; }
 tj-stage-bars { margin-top: 34px; }
+.names { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.battles { margin-top: 40px; }
+.battles .names { margin-top: 12px; }
 section { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px 40px; margin-top: 46px; scroll-margin-top: 90px; }
 .stage { position: sticky; top: 90px; align-self: start; }
 .stage h2 { margin-bottom: 0; }

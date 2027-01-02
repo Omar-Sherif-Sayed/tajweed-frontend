@@ -53,7 +53,7 @@ test('design 7 shows the painting, a place prompt and the destinations that are 
 test('a subject leads from its path to a station, ayahs before hadiths, and remembers it @content', async ({ page }) => {
   await page.goto('/ar/topics');
   const index = page.locator('tj-topics-index');
-  await expect(index.locator('.group li')).toHaveCount(62);
+  await expect(index.locator('.group li')).toHaveCount(66);
   await index.getByRole('searchbox').fill('النار');
   await expect(index.locator('.group li')).toHaveCount(1);
   await index.getByRole('searchbox').fill('');
@@ -139,6 +139,11 @@ test('the Lives lead to a prophet, his ayahs first, and to an event the device r
   await expect(page.locator('tj-seerah-index .done')).toHaveCount(1);
   await expect(page.locator('tj-seerah-index .done')).toContainText('غزوة أحد');
   await expect(page.locator('tj-seerah-index .main')).toContainText('تابع');
+  // The battles stand in a list of their own, and the subjects on the Prophet ﷺ open from here.
+  await expect(page.locator('tj-seerah-index [data-battles] li')).toHaveCount(18);
+  await page.locator('tj-seerah-index [data-subjects] a').first().click();
+  await expect(page).toHaveURL(/\/ar\/topics\/prophet-day$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('يوم النبي ﷺ');
 });
 
 test('the Companions are found by a group and by a name, and the caliphs have their page @content', async ({ page }) => {
@@ -149,7 +154,7 @@ test('the Companions are found by a group and by a name, and the caliphs have th
   await page.locator('tj-companions-index').getByRole('button', { name: 'كل الأسماء' }).click();
   // The lives of the other Companions stand in Ibn Hajar's book: the page leads there.
   await expect(page.locator('[data-isaba]')).toHaveAttribute('href', /\/ar\/books\?list=isaba$/);
-  await expect(people).toHaveCount(73);
+  await expect(people).toHaveCount(125);
   await page.getByRole('searchbox').fill('بلال');
   await expect(people).toHaveCount(1);
   await page.goto('/ar/lives/caliphs');
@@ -1225,7 +1230,7 @@ test('the books of the scholars: chosen, read, searched, and reached from the st
   await page.goto('/ar/books');
   // Fifteen shelves: the tafsirs, the collections of hadith, and the books read by chapters.
   await expect(page.locator('[data-shelf]')).toHaveCount(15);
-  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(52);
+  await expect(page.locator('[data-shelf] a[href*="/books?list="]')).toHaveCount(53);
   await expect(page.locator('[data-shelf] a[href*="tafsir="]')).toHaveCount(7);
   await expect(page.locator('[data-begun]')).toHaveCount(0);
   await page.locator('[data-shelf] a[href*="list=tadhkira"]').click();

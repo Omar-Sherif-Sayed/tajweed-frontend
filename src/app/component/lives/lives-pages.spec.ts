@@ -12,6 +12,7 @@ import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { LifeProgressService } from '@shared/service/life-progress.service';
 import { CompanionsIndexComponent } from './companions-index';
 import { LifeDetailComponent } from './life-detail';
+import { SeerahIndexComponent } from './seerah-index';
 
 /**
  * A made-up life.
@@ -160,5 +161,48 @@ describe('the pages of the Lives', () => {
     box.dispatchEvent(new Event('input'));
     fixture.detectChanges();
     expect(names()).toEqual(['جيم']);
+  });
+
+  it('show under a group only the chapters that name its people', async () => {
+    const chapter = (number: number) => ({ book: 'SIRA_IBN_HISHAM', number, title: `LIST ${number}`, opening: null });
+    const page = {
+      part: { part: 'companions', groups: [{ code: 'uhud', nameAr: 'TEST UHUD', chapterFrom: null, chapterTo: null }], lives: [life('c-a', 'ألف', { groups: ['uhud'] })] },
+      hadiths: [],
+      links: [],
+      chapters: [147, 163, 260].map(chapter),
+    } as unknown as DtoLifePartPage;
+    const fixture = draw(CompanionsIndexComponent, { getPart: () => Promise.resolve(page) }, { group: 'uhud' });
+    const el = fixture.nativeElement as HTMLElement;
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(el.textContent).toContain('LIST 163');
+    });
+    expect(el.textContent).not.toContain('LIST 147');
+    expect(el.textContent).not.toContain('LIST 260');
+  });
+
+  it('keep the battles out of the stages of the biography, in a list of their own', async () => {
+    const page: DtoLifePartPage = {
+      part: {
+        part: 'seerah',
+        groups: [
+          { code: 'year-2', nameAr: 'TEST YEAR', chapterFrom: 1, chapterTo: 2 },
+          { code: 'battles', nameAr: 'TEST BATTLES', chapterFrom: null, chapterTo: null },
+        ],
+        lives: [life('one', 'حدث', { groups: ['year-2'] }), life('two', 'غزوة', { groups: ['year-2', 'battles'] })],
+      },
+      hadiths: [],
+      links: [],
+      chapters: [],
+    };
+    const fixture = draw(SeerahIndexComponent, { getPart: () => Promise.resolve(page) }, {});
+    const el = fixture.nativeElement as HTMLElement;
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(el.querySelectorAll('section')).toHaveLength(1);
+    });
+    expect([...el.querySelectorAll('section .path h3')].map((h) => h.textContent)).toEqual(['حدث', 'غزوة']);
+    expect([...el.querySelectorAll('[data-battles] a')].map((a) => a.textContent)).toEqual(['غزوة']);
+    expect([...el.querySelectorAll('[data-subjects] a')].map((a) => a.getAttribute('href')?.split('/').pop())).toEqual(['prophet-day', 'shamail', 'madinah']);
   });
 });

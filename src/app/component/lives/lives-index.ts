@@ -76,7 +76,7 @@ export class LivesIndexComponent {
     const scholars = part('scholars');
     return {
       prophets: part('prophets').lives.filter((l) => l.code !== 'muhammad'),
-      seerah: part('seerah'),
+      stages: part('seerah').groups.filter((g) => g.chapterFrom !== null),
       caliphs: companions.lives.filter((l) => l.groups.includes('caliphs')),
       companions,
       groups: companions.groups.map((g) => ({ group: g, lives: companions.lives.filter((l) => l.groups.includes(g.code)).length })),
