@@ -381,6 +381,50 @@ test('a search of the dictionary whose answer did not come never says that nothi
   await expect(dictionary.locator('ol a').first()).toBeVisible();
 });
 
+test('a page of the mushaf drawn anew when its font comes late leaves the reader at the same ayah', async ({ page }) => {
+  let send = (): void => undefined;
+  const late = new Promise<void>((done) => (send = done));
+  await page.route('**/qf-fonts/**', async (route) => {
+    await late;
+    await route.continue();
+  });
+  await page.goto('/ar/quran/page/604');
+  const ayah = page.locator('[data-ayah="112:1"]').first();
+  await ayah.press('Enter');
+  await expect(page.getByRole('dialog').locator(':focus')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(ayah).toBeFocused();
+  const words = await ayah.textContent();
+  send();
+  // Where the fonts are not (they are never committed), the page stays as it was: the reader's place is the same.
+  await expect.poll(async () => (await ayah.textContent()) !== words || !process.env['E2E_FONTS'], { timeout: 15_000 }).toBe(true);
+  await expect(ayah).toBeFocused();
+});
+
+test('the first Tab offers to skip to the content, and the keyboard goes on from there', async ({ page }) => {
+  await page.goto('/ar/topics');
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('button', { name: 'تخطَّ إلى المحتوى' });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => !!document.activeElement?.closest('main'))).toBe(true);
+  await expect(skip).not.toBeInViewport();
+  await page.goto('/ar/quran/page/151');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('الصفحة ١٥١ · الأعراف');
+});
+
+test('letters twice as large keep every page inside the screen of a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ['misbaha', 'quran/page/151', 'tracker', 'kids', 'prayer', '', 'settings', 'recitation']) {
+    await page.goto(`/ar/${path}`);
+    await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), { message: path }).toBeLessThanOrEqual(390);
+  }
+});
+
 test('both short design links honour the saved direction and previewing another leaves it alone', async ({ page }) => {
   await page.goto('/ar/settings');
   await page.locator('.direction-card').filter({ has: page.locator('img[src*="/sinwan-"]') }).click();

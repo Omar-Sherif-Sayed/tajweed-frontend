@@ -27,7 +27,7 @@
 </ul>
 
 <h2 class="design-section">{{ 'kids.letters' | translate }}</h2>
-<div class="grid grid-cols-7 gap-1.5 text-center sm:gap-3" lang="ar" dir="rtl">
+<div class="grid grid-cols-7 gap-1.5 text-center max-sm:grid-cols-[repeat(auto-fit,minmax(2.5rem,1fr))] sm:gap-3" lang="ar" dir="rtl">
   @for (l of letters; track l) {
     <span class="rounded-2xl border border-border py-2 font-quran text-2xl sm:py-4 sm:text-4xl text-ink">{{ l }}</span>
   }

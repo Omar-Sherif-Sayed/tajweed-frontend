@@ -32,3 +32,9 @@ describe('matchesSearch', () => {
     expect(matchesSearch('١١٤ · الناس', '114')).toBe(true);
   });
 });
+
+describe('searchKey and the places where a long word may be divided', () => {
+  it('reads the word whole', () => {
+    expect(searchKey('Auswendig\u00adlernen')).toBe('auswendiglernen');
+  });
+});

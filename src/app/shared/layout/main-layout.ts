@@ -2,6 +2,7 @@ import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyR
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PlayerBarComponent } from '@shared/component/business/player-bar/player-bar';
+import { ButtonComponent } from '@shared/component/general/button/button';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
 import { IconComponent } from '@shared/component/general/icon/icon';
 import { LogoMarkComponent } from '@shared/component/general/icon/logo-mark';
@@ -21,7 +22,7 @@ const LINKS = [
 /** The shared header, responsive navigation and persistent player. */
 @Component({
   selector: 'tj-main-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe, IconComponent, LogoMarkComponent, PlayerBarComponent, ChoiceComponent],
+  imports: [ButtonComponent, RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe, IconComponent, LogoMarkComponent, PlayerBarComponent, ChoiceComponent],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,7 +1,7 @@
 @for (p of parts(); track p.chapters[0].number) {
   @if (p.title) {
-    <details class="rounded-2xl border border-border bg-surface px-4 py-3" [open]="!!query().trim()">
-      <summary class="cursor-pointer font-bold text-ink" lang="ar" dir="rtl">{{ p.title }} <span class="text-sm font-normal text-muted">({{ num(p.chapters.length) }})</span></summary>
+    <details class="rounded-2xl border border-border bg-surface px-4 open:pb-3" [open]="!!query().trim()">
+      <summary class="cursor-pointer py-3 font-bold text-ink" lang="ar" dir="rtl">{{ p.title }} <span class="text-sm font-normal text-muted">({{ num(p.chapters.length) }})</span></summary>
       <ng-container [ngTemplateOutlet]="rows" [ngTemplateOutletContext]="{ $implicit: p.chapters }" />
     </details>
   } @else {

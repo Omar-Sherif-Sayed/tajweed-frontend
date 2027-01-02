@@ -11,8 +11,8 @@ li::after { content: ''; position: absolute; inset-inline-start: 0; top: 50px; w
 h2 { font: 700 clamp(1.8rem, 3.6vw, 2.4rem)/1.5 'Amiri', serif; color: var(--t-ink); }
 a:hover h2 { color: var(--t-dot); }
 div > p { margin-top: 4px; color: var(--t-muted); }
-.names { display: flex; flex-wrap: wrap; gap: 0 18px; }
-.names a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 700 1.2rem/1.5 'Amiri', serif; color: var(--t-ink); }
+.names { display: flex; flex-wrap: wrap; gap: 0 2px; margin-inline-start: -8px; }
+.names a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 40px; padding-inline: 8px; min-height: 44px; font: 700 1.2rem/1.5 'Amiri', serif; color: var(--t-ink); }
 .names a:hover { color: var(--t-dot); }
 .names small { color: var(--t-muted); font-size: .9rem; font-weight: 400; }
 @media (max-width: 860px) { li { grid-template-columns: minmax(0, 1fr); padding-inline-start: 34px; } }

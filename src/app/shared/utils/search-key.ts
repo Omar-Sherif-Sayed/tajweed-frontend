@@ -14,6 +14,7 @@
 export function searchKey(text: string): string {
   return text
     .normalize('NFKD')
+    .replace(/\u00ad/g, '')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[\u064b-\u065f]|\u0670|\u0640|[\u06d6-\u06ed]/g, '')

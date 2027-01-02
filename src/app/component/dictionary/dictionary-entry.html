@@ -9,7 +9,7 @@
 } @else if (entry.data(); as e) {
   @if (tabs().length > 1) {
     <nav class="mt-5" [attr.aria-label]="('dictionary.root' | translate) + ' ' + e.roots.join('، ')">
-      <ul class="flex gap-2 max-sm:-mx-3 max-sm:overflow-x-auto max-sm:px-3 max-sm:pb-1 sm:flex-wrap">
+      <ul class="flex gap-2 max-sm:-mx-[12px] max-sm:overflow-x-auto max-sm:px-[12px] max-sm:pb-1 sm:flex-wrap">
         @for (t of shownTabs(); track t.dictionary) {
           <li class="shrink-0 whitespace-nowrap">
             <a

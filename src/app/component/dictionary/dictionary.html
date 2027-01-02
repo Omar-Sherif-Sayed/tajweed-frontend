@@ -28,7 +28,7 @@
     </form>
 
     @if (query()) {
-      <div class="mt-4 flex gap-2 max-sm:-mx-3 max-sm:overflow-x-auto max-sm:px-3 max-sm:pb-1 sm:flex-wrap" role="group" [attr.aria-label]="'dictionary.books' | translate">
+      <div class="mt-4 flex gap-2 max-sm:-mx-[12px] max-sm:overflow-x-auto max-sm:px-[12px] max-sm:pb-1 sm:flex-wrap" role="group" [attr.aria-label]="'dictionary.books' | translate">
         <tj-button class="shrink-0 whitespace-nowrap" [selected]="!chosen().length && !shownKind()" (pressed)="choose(null)">{{ 'dictionary.allBooks' | translate }}</tj-button>
         @for (g of found(); track g.category) {
           <tj-button class="shrink-0 whitespace-nowrap" [selected]="shownKind() === g.category" (pressed)="chooseKind(g.category)">
@@ -99,7 +99,7 @@
               <a
                 [routerLink]="['/', lang(), 'dictionary']"
                 [queryParams]="{ letter: l }"
-                class="design-number font-heading text-xl"
+                class="design-number size-11! min-w-11! rounded-full! font-heading text-xl"
                 [class.bg-dotsoft]="l === shownLetter()"
                 [attr.aria-current]="l === shownLetter() ? 'true' : null"
                 >{{ l }}</a

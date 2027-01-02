@@ -127,7 +127,8 @@
     "retry": "Tekrar dene",
     "search": "Ara",
     "remove": "Kaldır",
-    "noMatch": "Eşleşen sonuç yok"
+    "noMatch": "Eşleşen sonuç yok",
+    "skip": "İçeriğe geç"
   },
   "player": {
     "choose": "Kâri seçin",

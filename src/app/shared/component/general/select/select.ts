@@ -99,7 +99,7 @@ let nextId = 0;
               [id]="optionId(i)"
               role="option"
               [attr.aria-selected]="o.value === value()"
-              class="cursor-pointer rounded-md px-2 py-1 text-sm text-ink"
+              class="cursor-pointer content-center rounded-md px-2 py-1 text-sm text-ink pointer-coarse:min-h-11"
               [class.bg-dotsoft]="i === active()"
               [class.font-bold]="o.value === value()"
               (mousedown)="$event.preventDefault()"

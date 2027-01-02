@@ -19,7 +19,11 @@
       >
         <tj-text-toolbar class="mb-3 border-b border-border pb-2" section="hadith" [text]="copyText(t)" [source]="copySource(t, d.sourceUrl)" />
         <div [style.zoom]="display.scale()">
-          <h1 class="font-heading text-2xl font-bold text-ink">{{ t.title | tashkeel: keep }}</h1>
+          @if ($first) {
+            <h1 class="font-heading text-2xl font-bold text-ink">{{ t.title | tashkeel: keep }}</h1>
+          } @else {
+            <h2 class="font-heading text-2xl font-bold text-ink">{{ t.title | tashkeel: keep }}</h2>
+          }
           <h2 class="mt-3 text-sm font-bold text-muted">{{ 'hadith.text' | translate }}</h2>
           @if (t.hadeethIntro) {
             <p class="reading mt-1">{{ t.hadeethIntro | tashkeel: keep }}</p>

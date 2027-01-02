@@ -17,7 +17,7 @@
       <article [id]="e.section.id" class="scroll-mt-24 border-b border-border py-4 last:border-b-0 md:flex md:items-start md:justify-between md:gap-8">
         <div class="min-w-0">
         <h3 class="font-heading text-lg font-bold text-ink">
-          <a [routerLink]="e.link" class="underline decoration-dot decoration-dotted decoration-1 underline-offset-4 hover:bg-dotsoft">{{ 'feature.' + e.section.id | translate }}</a>
+          <a [routerLink]="e.link" class="tap underline decoration-dot decoration-dotted decoration-1 underline-offset-4 hover:bg-dotsoft">{{ 'feature.' + e.section.id | translate }}</a>
         </h3>
         <p class="mt-1">@for (p of e.what; track $index) {@if (p.label) {<b class="text-ink">{{ p.text }}</b>} @else {{{ p.text }}}}</p>
         @if (e.steps.length) {

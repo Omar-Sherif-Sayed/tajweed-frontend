@@ -40,7 +40,7 @@
     "hijri": "Calendario dell'Egira",
     "sources": "Fonti",
     "tafsir": "Tafsir",
-    "hifz": "Memorizzazione",
+    "hifz": "Memoriz­zazione",
     "khatma": "Khatma e porzione quotidiana",
     "notes": "Le mie note",
     "tracker": "Registro di preghiera e digiuno",
@@ -127,7 +127,8 @@
     "retry": "Riprova",
     "search": "Cerca",
     "remove": "Rimuovi",
-    "noMatch": "Nessun risultato"
+    "noMatch": "Nessun risultato",
+    "skip": "Vai al contenuto"
   },
   "player": {
     "choose": "Scegli un recitatore",
@@ -523,7 +524,7 @@
   },
   "adhkar": {
     "search": "Cerca nei capitoli",
-    "searchAll": "Cerca un capitolo o una parola negli adhkar",
+    "searchAll": "Cerca un capitolo o una parola",
     "items": "Adhkar: {{n}}",
     "preface": "Prefazione dell'autore",
     "sourcesTitle": "Le due fonti",

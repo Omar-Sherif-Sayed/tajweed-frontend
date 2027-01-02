@@ -127,7 +127,8 @@
     "retry": "Réessayer",
     "search": "Rechercher",
     "remove": "Supprimer",
-    "noMatch": "Aucun résultat"
+    "noMatch": "Aucun résultat",
+    "skip": "Aller au contenu"
   },
   "player": {
     "choose": "Choisir un récitateur",
@@ -523,7 +524,7 @@
   },
   "adhkar": {
     "search": "Chercher un chapitre",
-    "searchAll": "Chercher un chapitre, ou un mot dans les adhkar",
+    "searchAll": "Un chapitre, ou un mot des adhkar",
     "items": "Adhkar : {{n}}",
     "preface": "Préface de l'auteur",
     "sourcesTitle": "Les deux sources",
@@ -546,7 +547,7 @@
     "all": "Tous les chapitres"
   },
   "books": {
-    "searchAll": "Chercher un chapitre, ou un mot dans les livres",
+    "searchAll": "Un chapitre, ou un mot des livres",
     "nChapters": "Chapitres : {{n}}",
     "nFound": "Passages : {{n}}",
     "biographies": "Biographies des savants",

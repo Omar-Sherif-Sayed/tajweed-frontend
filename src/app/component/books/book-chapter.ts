@@ -22,6 +22,7 @@ import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService, TextSection } from '@shared/service/text-display.service';
 import { bookPlainText, hasTashkeel } from '@shared/utils/book-text';
 import { localNumber, mushafNumber, reportLink } from '@shared/utils/quran-text';
+import { isMarked } from '@shared/utils/tashkeel';
 import { BookFigure, figureOf, mapOf } from './book-figures';
 import { BOOK_SECTIONS, ItemOrigin, isSaid, listedBook, listOf, noticeOf, originOf, shownItems } from './book-items';
 
@@ -55,6 +56,9 @@ const HEADER = 120;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BookChapterComponent {
+  /** Whether the title has its tashkeel, and needs more room between its lines. */
+  protected readonly isMarked = isMarked;
+
   /** The book, from the route. */
   readonly book = input.required<BookCode>();
 

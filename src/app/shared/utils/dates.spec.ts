@@ -48,3 +48,12 @@ describe('the dates of the interface', () => {
     }
   });
 });
+
+describe('a time in Urdu', () => {
+  it('is set apart from its line, so that «AM» stays after the hour; a date is not', () => {
+    const at = new Date(2027, 0, 2, 5, 6);
+    expect(dateFormat('ur', { hour: 'numeric', minute: '2-digit' }).format(at)).toMatch(/^\u2066.*5:06.*\u2069$/);
+    expect(dateFormat('ur', { day: 'numeric', month: 'long' }).format(at)).not.toContain('\u2066');
+    expect(dateFormat('ar', { hour: 'numeric', minute: '2-digit' }).format(at)).not.toContain('\u2066');
+  });
+});

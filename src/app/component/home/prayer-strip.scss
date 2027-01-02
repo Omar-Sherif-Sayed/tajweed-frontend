@@ -19,7 +19,7 @@
 a { min-height: 44px; }
 a:focus-visible { outline: 2px solid var(--t-dot); }
 a:hover { text-decoration: underline; }
-.sunpath { min-width: 0; padding-inline: 3%; }
+.sunpath { min-width: 0; padding-inline: 3%; container-type: inline-size; }
 .sunpath > svg { display: block; width: 100%; height: clamp(60px, 7vw, 88px); }
 .sunpath:dir(rtl) > svg { transform: scaleX(-1); }
 .sunpath .orbit { stroke: var(--t-dot); stroke-width: 1.6; stroke-dasharray: 2 5; stroke-linecap: round; }
@@ -52,4 +52,11 @@ a:hover { text-decoration: underline; }
   .stops time .period { display: block; }
   .prayer { justify-content: space-between; padding: 8px 2px; text-align: start; }
   .prayer strong { font-size: 1.34rem; margin-top: 0; }
+}
+
+// Large letters (the visitor's own size): six columns would break the words, so the times stand in two rows without the path.
+@container (max-width: 15rem) {
+  .sunpath > svg { display: none; }
+  .sunpath > .stops { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr)); gap: 12px 4px; }
+  .stops time .period { display: inline; }
 }

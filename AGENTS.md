@@ -210,6 +210,10 @@ public/paintings/              GENERATED watercolours, three widths per theme an
 - **Accessibility**: the templates pass angular-eslint's accessibility rules; a window over the page is always `tj-sheet` (the browser's `<dialog>`: the keyboard stays inside, Escape closes it, the
   focus goes back), never a box of our own; switches use `role="switch"` and `aria-checked`. **axe** (`@axe-core/playwright`, the author, 2027-01-01) looks at 58 pages and the ayah's sheet with the
   end-to-end tests (`e2e/accessibility.e2e.ts`): **a new page is added to its list**. It finds about a third of what hinders: the keyboard and the look are still tried by hand.
+- **Sizes follow the visitor** (2027-01-02): a letter or a box that holds letters is sized in `rem`, never `px`, and nothing is wider than a phone with letters twice as large (a test opens eight pages so). What is pressed is
+  44 px high; a short link that stands alone has the class `tap` (the finger's room around it, the line as it was); a link inside a sentence stays. A list of `tj-select` is taller for a finger only (`pointer-coarse`).
+- **Long words and Nastaliq** (2027-01-02): a word of the home's narrow columns is divided where `SOFT` of `tools/sync-design.mjs` says, never by chance; the hint of a search field is short enough for 295 px in every language.
+  Urdu has line heights of its own in `_design-page.scss`, and its time is set apart (`dates.ts`). A title with its tashkeel takes the class `marked` (`isMarked`).
 - **A found word has the class `found`, the recited ayah `data-playing`** (2027-01-01): «Mountains» marks both by a line (`_design-page.scss`), because its tints are the page's own colour. Never a tint alone for
   something the visitor must see.
 

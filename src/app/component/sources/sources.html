@@ -12,7 +12,7 @@
   <ul class="design-grid" dir="ltr">
     @for (s of shown(); track s.code) {
       <li class="design-row flex-col">
-        <a [href]="s.sourceUrl" class="font-semibold text-ink underline" rel="noopener">{{ s.name }}</a>
+        <a [href]="s.sourceUrl" class="tap font-semibold text-ink underline" rel="noopener">{{ s.name }}</a>
         <span class="design-meta">{{ s.licence }} · {{ s.obtainedOn | localDigits: settings.preferences().lang }}</span>
         <span class="block break-all font-mono text-[.7rem] text-muted">SHA-256 {{ s.sha256 }}</span>
       </li>
@@ -24,7 +24,7 @@
 <ul class="design-grid" dir="ltr">
   @for (s of sites(); track s.name) {
     <li class="design-row flex-col">
-      <a [href]="s.url" class="font-semibold text-ink underline" rel="noopener">{{ s.name }}</a>
+      <a [href]="s.url" class="tap font-semibold text-ink underline" rel="noopener">{{ s.name }}</a>
       <span class="design-meta">{{ s.use }} · {{ s.licence }}</span>
     </li>
   }
@@ -34,13 +34,13 @@
 <ul class="design-grid" dir="ltr">
   @for (f of fonts(); track f.name) {
     <li class="design-row flex-col">
-      <a [href]="f.url" class="font-semibold text-ink underline" rel="noopener">{{ f.name }}</a>
+      <a [href]="f.url" class="tap font-semibold text-ink underline" rel="noopener">{{ f.name }}</a>
       <span class="design-meta">{{ f.use }} · {{ f.licence }}</span>
     </li>
   }
   @for (l of libraries(); track l.name) {
     <li class="design-row flex-col">
-      <a [href]="l.url" class="font-semibold text-ink underline" rel="noopener">{{ l.name }}</a>
+      <a [href]="l.url" class="tap font-semibold text-ink underline" rel="noopener">{{ l.name }}</a>
       <span class="design-meta">{{ l.use }} · {{ l.licence }}</span>
     </li>
   }

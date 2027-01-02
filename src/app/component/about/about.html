@@ -20,7 +20,7 @@
   <ul class="design-grid" dir="ltr">
     @for (s of content.sources; track s.code) {
       <li class="design-row flex-col">
-        <a [href]="s.sourceUrl" class="font-semibold text-ink underline" rel="noopener">{{ s.name }}</a>
+        <a [href]="s.sourceUrl" class="tap font-semibold text-ink underline" rel="noopener">{{ s.name }}</a>
         <span class="design-meta">{{ s.licence }} · {{ s.obtainedOn | localDigits: settings.preferences().lang }}</span>
       </li>
     }

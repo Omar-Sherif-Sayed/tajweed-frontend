@@ -46,6 +46,16 @@ interface BracketState {
 }
 
 /**
+ * Whether a text is written with its tashkeel, so that its lines need more room: a mark in every few letters, not one in a name.
+ *
+ * @param text the text
+ * @returns whether it is
+ */
+export function isMarked(text: string): boolean {
+  return (text.match(TASHKEEL)?.length ?? 0) * 6 > text.length;
+}
+
+/**
  * Removes the tashkeel from a piece of text that is known not to be the Quran.
  *
  * @param text - the text

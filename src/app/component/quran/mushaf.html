@@ -1,9 +1,10 @@
+<h1 class="sr-only">{{ 'quran.page' | translate: { n: num(current()) } }}@if (currentSurah(); as s) { · {{ nameOfSurah(s) }}}</h1>
 <div class="flex flex-wrap items-center gap-2 text-sm">
-  <a [routerLink]="['/', lang(), 'quran']" class="rounded-full border border-border px-3 py-1.5">{{ 'quran.index' | translate }}</a>
+  <a [routerLink]="['/', lang(), 'quran']" class="design-chip">{{ 'quran.index' | translate }}</a>
   @if (currentSurah(); as s) {
-    <a [routerLink]="['/', lang(), 'quran', s]" class="rounded-full border border-border px-3 py-1.5">{{ 'reader.bySurah' | translate }}</a>
+    <a [routerLink]="['/', lang(), 'quran', s]" class="design-chip">{{ 'reader.bySurah' | translate }}</a>
   }
-  <div class="ms-auto flex items-center gap-1.5">
+  <div class="ms-auto flex flex-wrap items-center justify-end gap-1.5">
     <tj-button class="lg:hidden" [disabled]="current() === 1" (pressed)="turn(-1)">
       {{ 'reader.previousPage' | translate }}
     </tj-button>
@@ -195,7 +196,7 @@
 }
 
 @if (selected(); as sel) {
-  <tj-ayah-actions [surah]="sel.surah" [ayah]="sel.ayah" (closed)="closeActions(sel.ayah)" />
+  <tj-ayah-actions [surah]="sel.surah" [ayah]="sel.ayah" (closed)="selected.set(null)" />
 }
 
 <!-- Shared opening artwork from build_opening_pages.py, design ج only. Outside both hideable leaves. -->

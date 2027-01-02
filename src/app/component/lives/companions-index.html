@@ -11,9 +11,9 @@
 } @else if (data.data(); as d) {
   <tj-list-search [label]="'lives.search' | translate" [(query)]="query" />
   <div class="groups" role="group" [attr.aria-label]="'feature.f21' | translate">
-    <tj-choice look="rounded-full px-4 py-2 text-sm" [selected]="!shown()" (pressed)="shown.set('')">{{ 'lives.everyone' | translate }}</tj-choice>
+    <tj-choice look="min-h-11 rounded-full px-4 py-2 text-sm" [selected]="!shown()" (pressed)="shown.set('')">{{ 'lives.everyone' | translate }}</tj-choice>
     @for (g of d.part.groups; track g.code) {
-      <tj-choice look="rounded-full px-4 py-2 text-sm" [selected]="shown() === g.code" (pressed)="shown.set(g.code)">{{ names.whole(g) }}</tj-choice>
+      <tj-choice look="min-h-11 rounded-full px-4 py-2 text-sm" [selected]="shown() === g.code" (pressed)="shown.set(g.code)">{{ names.whole(g) }}</tj-choice>
     }
   </div>
   @if (!query()) {

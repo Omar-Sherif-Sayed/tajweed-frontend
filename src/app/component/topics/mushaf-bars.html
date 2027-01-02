@@ -17,7 +17,7 @@
   <summary>{{ 'topics.numbers' | translate }}</summary>
   <div class="numbers">
     @for (s of surahs(); track s.surah) {
-      <tj-choice look="rounded-full px-3 py-2 text-sm" [selected]="chosen() === s.surah" (pressed)="chosen.set(s.surah)">{{ surahOf(s.surah) }} {{ num(s.ayahs) }}</tj-choice>
+      <tj-choice look="min-h-11 min-w-11 rounded-full px-3 py-2 text-sm" [selected]="chosen() === s.surah" (pressed)="chosen.set(s.surah)">{{ surahOf(s.surah) }} {{ num(s.ayahs) }}</tj-choice>
     }
   </div>
 </details>

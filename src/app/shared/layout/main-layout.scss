@@ -3,13 +3,20 @@
   padding-bottom: var(--bar-space, 0);
 }
 
+// The first stop of the keyboard: seen only while it has the focus.
+.skip { position: fixed; top: 10px; inset-inline-start: 50%; z-index: 60; transform: translate(-50%, -200%); }
+.skip:dir(rtl) { transform: translate(50%, -200%); }
+.skip:focus-within { transform: translate(-50%, 0); }
+.skip:focus-within:dir(rtl) { transform: translate(50%, 0); }
+main:focus { outline: none; }
+
 header {
   position: sticky;
   top: 0;
   z-index: 30;
   background: var(--t-bg);
   border-bottom: 1px solid var(--t-border);
-  font-size: 15px;
+  font-size: .9375rem;
   line-height: 1.6;
 }
 
@@ -45,9 +52,12 @@ main:has(> .design-page) {
   width: min(1240px, 92%);
   max-width: none;
   padding: 0 0 65px;
-  font-size: 15px;
+  font-size: .9375rem;
   line-height: 1.6;
 }
+
+// Nastaliq needs more room between its lines than any other script.
+main:has(> .design-page):lang(ur) { line-height: 2.1; }
 
 @media (max-width: 1100px) {
   .top { gap: 6px; }

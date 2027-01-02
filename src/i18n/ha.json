@@ -127,7 +127,8 @@
     "retry": "Sake gwadawa",
     "search": "Nema",
     "remove": "Cire",
-    "noMatch": "Babu wanda ya dace"
+    "noMatch": "Babu wanda ya dace",
+    "skip": "Tsallaka zuwa abun ciki"
   },
   "player": {
     "choose": "Zaɓi makaranci",
@@ -193,7 +194,7 @@
     "sunrise": "Fitowar rana",
     "dhuhr": "Azahar",
     "asr": "La'asar",
-    "maghrib": "Magariba",
+    "maghrib": "Maga­riba",
     "isha": "Isha",
     "next": "Sallah ta gaba",
     "method": "Hanyar lissafin lokutan sallah",

@@ -127,7 +127,8 @@
     "retry": "Reintentar",
     "search": "Buscar",
     "remove": "Quitar",
-    "noMatch": "No hay coincidencias"
+    "noMatch": "No hay coincidencias",
+    "skip": "Ir al contenido"
   },
   "player": {
     "choose": "Elige un recitador",
@@ -190,7 +191,7 @@
   },
   "prayer": {
     "fajr": "Fajr",
-    "sunrise": "Amanecer",
+    "sunrise": "Ama­necer",
     "dhuhr": "Dhuhr",
     "asr": "Asr",
     "maghrib": "Maghrib",
@@ -523,7 +524,7 @@
   },
   "adhkar": {
     "search": "Buscar capítulos",
-    "searchAll": "Buscar un capítulo o una palabra en los adhkar",
+    "searchAll": "Un capítulo o una palabra",
     "items": "Adhkar: {{n}}",
     "preface": "Prólogo del autor",
     "sourcesTitle": "Las dos fuentes",
@@ -546,7 +547,7 @@
     "all": "Todos los capítulos"
   },
   "books": {
-    "searchAll": "Buscar un capítulo o una palabra en los libros",
+    "searchAll": "Un capítulo, o una palabra de los libros",
     "nChapters": "Capítulos: {{n}}",
     "nFound": "Pasajes: {{n}}",
     "biographies": "Biografías de los sabios",

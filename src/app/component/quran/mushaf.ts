@@ -25,7 +25,7 @@ import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { ReadingService } from '@shared/service/reading.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { juzName, layoutPage, PageLine, quarterLabel, QuarterLabel, spreadStart } from '@shared/utils/mushaf-page';
-import { localNumber, mushafNumber, reportLink } from '@shared/utils/quran-text';
+import { localNumber, mushafNumber, reportLink, surahName } from '@shared/utils/quran-text';
 import { OpeningPageComponent } from './opening-page';
 import { AyahActionsComponent } from './ayah-actions';
 import { MushafJuzListComponent } from './mushaf-juz-list';
@@ -172,6 +172,9 @@ export class MushafComponent {
   /** The ayah whose actions are open, with its surah. */
   protected readonly selected = signal<OpenAyah | null>(null);
 
+  /** The ayah whose actions were opened last, as `surah:ayah`: where the keyboard goes back to. */
+  private opened: string | null = null;
+
   /** The ayah under the pointer, as `surah:ayah` — highlighted whole, across its lines and pages. */
   protected readonly hovered = signal<string | null>(null);
 
@@ -228,6 +231,15 @@ export class MushafComponent {
         cleanup(() => observer.disconnect());
       }
     });
+    // The words of a page are drawn anew when its font comes, and those that had the focus are gone: a reader on the keyboard who
+    // closed the actions of an ayah is given its new words, whether the font came while they were open or after.
+    afterRenderEffect(() => {
+      this.pages().forEach((p) => this.fonts.ready(p.page));
+      const place = this.opened;
+      if (this.browser && place && !this.selected() && this.document.activeElement === this.document.body) {
+        this.spread()?.nativeElement.querySelector<HTMLElement>(`[data-ayah="${place}"]`)?.focus({ preventScroll: true });
+      }
+    });
     afterRenderEffect(() => {
       this.pages();
       this.surahs.data();
@@ -235,19 +247,6 @@ export class MushafComponent {
       this.pages().forEach((p) => this.fonts.ready(p.page));
       this.fitLines();
     });
-  }
-
-  /**
-   * Closes the actions of an ayah. The browser gives the focus back to it, unless the page was drawn anew meanwhile (its font
-   * came): then its words are others, and are given the focus here, so that a reader on the keyboard keeps the place.
-   *
-   * @param ayah the ayah
-   */
-  protected closeActions(ayah: DtoAyah): void {
-    this.selected.set(null);
-    if (this.document.activeElement === this.document.body) {
-      this.spread()?.nativeElement.querySelector<HTMLElement>(`[data-ayah="${this.key(ayah)}"]`)?.focus({ preventScroll: true });
-    }
   }
 
   /**
@@ -268,6 +267,17 @@ export class MushafComponent {
    */
   protected nameCode(n: number): string {
     return String(n).padStart(3, '0');
+  }
+
+  /**
+   * A surah's name in the interface language, for the heading a screen reader hears.
+   *
+   * @param n the surah
+   * @returns its name, or nothing before the surahs have come
+   */
+  protected nameOfSurah(n: number): string {
+    const surah = this.surah(n);
+    return surah ? surahName(surah, this.lang()) : '';
   }
 
   /**
@@ -381,6 +391,7 @@ export class MushafComponent {
    * @param a the ayah
    */
   protected open(a: DtoAyah): void {
+    this.opened = this.key(a);
     const surah = this.surah(a.surahNumber);
     if (surah) {
       this.selected.set({ ayah: a, surah });

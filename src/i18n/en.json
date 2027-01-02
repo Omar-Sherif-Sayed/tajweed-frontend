@@ -127,7 +127,8 @@
     "retry": "Try again",
     "search": "Search",
     "remove": "Remove",
-    "noMatch": "Nothing matches"
+    "noMatch": "Nothing matches",
+    "skip": "Skip to the content"
   },
   "player": {
     "choose": "Choose a reciter",
@@ -523,7 +524,7 @@
   },
   "adhkar": {
     "search": "Search the chapters",
-    "searchAll": "Search for a chapter, or a word in the adhkar",
+    "searchAll": "A chapter, or a word in the adhkar",
     "items": "Adhkar {{n}}",
     "preface": "The author's preface",
     "sourcesTitle": "The two sources",
@@ -546,7 +547,7 @@
     "all": "All chapters"
   },
   "books": {
-    "searchAll": "Search for a chapter, or a word in the books",
+    "searchAll": "A chapter, or a word in the books",
     "nChapters": "Chapters: {{n}}",
     "nFound": "Passages: {{n}}",
     "biographies": "Biographies of the scholars",

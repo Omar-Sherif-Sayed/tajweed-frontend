@@ -1,3 +1,4 @@
+<tj-button class="skip" variant="filled" (pressed)="main.focus()">{{ 'common.skip' | translate }}</tj-button>
 <header #top>
   <div class="top">
     <a [routerLink]="['/', lang()]" class="brand font-heading">
@@ -37,7 +38,7 @@
     </div>
   </div>
 </header>
-<main class="mx-auto max-w-5xl px-4 py-6">
+<main #main tabindex="-1" class="mx-auto max-w-5xl px-4 py-6">
   <router-outlet />
 </main>
 <tj-player-bar #bar />

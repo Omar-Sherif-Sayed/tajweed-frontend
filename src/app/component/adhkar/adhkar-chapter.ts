@@ -14,6 +14,7 @@ import { SettingsService } from '@shared/service/settings.service';
 import { TextDisplayService } from '@shared/service/text-display.service';
 import { bookPlainText } from '@shared/utils/book-text';
 import { localNumber, mushafNumber } from '@shared/utils/quran-text';
+import { isMarked } from '@shared/utils/tashkeel';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
 
@@ -35,6 +36,9 @@ const NEXT_DELAY = 450;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdhkarChapterComponent {
+  /** Whether the title has its tashkeel, and needs more room between its lines. */
+  protected readonly isMarked = isMarked;
+
   /** The chapter's number, from the address. */
   readonly chapter = input.required<string>();
 

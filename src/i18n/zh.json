@@ -127,7 +127,8 @@
     "retry": "重试",
     "search": "搜索",
     "remove": "删除",
-    "noMatch": "没有匹配项"
+    "noMatch": "没有匹配项",
+    "skip": "跳到正文"
   },
   "player": {
     "choose": "选择诵读者",

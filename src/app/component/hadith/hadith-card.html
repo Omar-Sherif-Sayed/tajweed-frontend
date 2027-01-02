@@ -3,7 +3,7 @@
   <tj-text-toolbar class="mb-3 border-b border-border pb-2" section="hadith" [text]="copyText()" [source]="copySource()" [vocalised]="!printed()" />
   @if (query() || placed()) {
     <p class="mb-1">
-      <a [routerLink]="['/', lang(), 'hadith', 'collections', place().collection, place().book.number]" class="font-bold text-ink underline" [attr.lang]="placeLang()">{{ placeName() }}</a>
+      <a [routerLink]="['/', lang(), 'hadith', 'collections', place().collection, place().book.number]" class="tap font-bold text-ink underline" [attr.lang]="placeLang()">{{ placeName() }}</a>
     </p>
   }
   @if (h.number || h.page) {
@@ -64,5 +64,5 @@
   @if (h.explained) {
     <tj-hadith-explanations class="mt-2" [key]="h.explained" />
   }
-  <p class="mt-3 text-sm"><a [href]="h.sourceUrl" rel="noopener" target="_blank" class="text-muted underline">{{ (printed() ? 'book.onShamela' : 'hadith.onSunnahCom') | translate }}</a></p>
+  <p class="mt-3 text-sm"><a [href]="h.sourceUrl" rel="noopener" target="_blank" class="tap text-muted underline">{{ (printed() ? 'book.onShamela' : 'hadith.onSunnahCom') | translate }}</a></p>
 </div>

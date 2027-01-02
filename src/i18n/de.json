@@ -40,7 +40,7 @@
     "hijri": "Hidschri-Kalender",
     "sources": "Quellen",
     "tafsir": "Tafsir",
-    "hifz": "Auswendiglernen",
+    "hifz": "Auswendig­lernen",
     "khatma": "Khatma und tägliche Portion",
     "notes": "Meine Notizen",
     "tracker": "Gebets- und Fastenprotokoll",
@@ -127,7 +127,8 @@
     "retry": "Erneut versuchen",
     "search": "Suchen",
     "remove": "Entfernen",
-    "noMatch": "Keine Treffer"
+    "noMatch": "Keine Treffer",
+    "skip": "Zum Inhalt springen"
   },
   "player": {
     "choose": "Rezitator wählen",
@@ -523,7 +524,7 @@
   },
   "adhkar": {
     "search": "Kapitel durchsuchen",
-    "searchAll": "Ein Kapitel oder ein Wort in den Adhkar suchen",
+    "searchAll": "Kapitel oder Wort suchen",
     "items": "Adhkar: {{n}}",
     "preface": "Vorwort des Verfassers",
     "sourcesTitle": "Die beiden Quellen",
@@ -546,7 +547,7 @@
     "all": "Alle Kapitel"
   },
   "books": {
-    "searchAll": "Ein Kapitel oder ein Wort in den Büchern suchen",
+    "searchAll": "Kapitel oder Wort suchen",
     "nChapters": "Kapitel: {{n}}",
     "nFound": "Stellen: {{n}}",
     "biographies": "Biographien der Gelehrten",
@@ -707,7 +708,7 @@
     "notice": "Eine Stiftung (Waqf) für Allah: Der Verfasser – Allah erbarme sich seiner – erlaubte, das Buch kostenlos zu drucken und zu verbreiten, ohne Kürzung, Zusatz oder Änderung. Der Text ist der der oben genannten Ausgabe; die Ayat stammen aus dem Mushaf-Text (Tanzil)."
   },
   "names": {
-    "search": "Einen Namen oder seine Nummer suchen",
+    "search": "Name oder Nummer suchen",
     "openiti": "Der Text stammt aus dem OpenITI-Korpus, Lizenz CC BY-NC-SA 4.0, ohne die Anmerkungen des Herausgebers; die Ayat stammen aus dem Mushaf-Text (Tanzil).",
     "rest": "Der übrige Teil des Buches"
   },

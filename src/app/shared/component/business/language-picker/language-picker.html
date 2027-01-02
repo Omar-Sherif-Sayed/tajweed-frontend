@@ -41,10 +41,10 @@
     @if (lang.code === current()) {
       <span class="size-1.5 rounded-full bg-dot" aria-hidden="true"></span>
     }
-    <span class="text-[15px] font-bold" [attr.lang]="lang.code" [attr.dir]="lang.dir" [style.font-family]="lang.font">{{ lang.nativeName }}</span>
+    <span class="text-[.9375rem] font-bold" [attr.lang]="lang.code" [attr.dir]="lang.dir" [style.font-family]="lang.font">{{ lang.nativeName }}</span>
     <span class="text-xs text-muted">{{ nameIn(lang.code) }}</span>
     @if (lang.dir === 'rtl') {
-      <span class="ms-auto rounded-full border border-rule px-2 text-[10px] font-bold text-muted">{{ 'firstLaunch.rightToLeft' | translate }}</span>
+      <span class="ms-auto rounded-full border border-rule px-2 text-[.625rem] font-bold text-muted">{{ 'firstLaunch.rightToLeft' | translate }}</span>
     }
   </tj-choice>
 </ng-template>

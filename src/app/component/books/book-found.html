@@ -21,7 +21,7 @@
                 <tj-text-toolbar class="ms-auto" [section]="section()" tools="card" [text]="copyText(h)" [source]="copySource(h)" />
               </div>
               <p class="mb-2" lang="ar" dir="rtl">
-                <a [routerLink]="['/', lang(), path(h), h.chapter]" [queryParams]="place(h)" class="font-bold text-ink underline">{{ h.chapterTitle }}</a>
+                <a [routerLink]="['/', lang(), path(h), h.chapter]" [queryParams]="place(h)" class="tap font-bold text-ink underline">{{ h.chapterTitle }}</a>
                 @if (named()) {
                   <span class="design-meta block">{{ bookTitle(h) }}</span>
                 }

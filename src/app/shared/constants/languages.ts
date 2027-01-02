@@ -32,7 +32,7 @@ export const LANGUAGES: readonly Language[] = [
   { code: 'de', nativeName: 'Deutsch', nameEn: 'German', nameAr: 'الألمانية', dir: 'ltr', font: LATIN },
   { code: 'it', nativeName: 'Italiano', nameEn: 'Italian', nameAr: 'الإيطالية', dir: 'ltr', font: LATIN },
   { code: 'fr', nativeName: 'Français', nameEn: 'French', nameAr: 'الفرنسية', dir: 'ltr', font: LATIN },
-  { code: 'ur', nativeName: 'اردو', nameEn: 'Urdu', nameAr: 'الأردية', dir: 'rtl', font: "'Noto Nastaliq Urdu', serif" },
+  { code: 'ur', nativeName: 'اردو', nameEn: 'Urdu', nameAr: 'الأردية', dir: 'rtl', font: `'Noto Nastaliq Urdu', ${NASKH}` },
   { code: 'hi', nativeName: 'हिन्दी', nameEn: 'Hindi', nameAr: 'الهندية', dir: 'ltr', font: `'Noto Sans Devanagari', ${LATIN}` },
   { code: 'ko', nativeName: '한국어', nameEn: 'Korean', nameAr: 'الكورية', dir: 'ltr', font: `'Noto Sans KR', ${LATIN}` },
   { code: 'id', nativeName: 'Bahasa Indonesia', nameEn: 'Indonesian', nameAr: 'الإندونيسية', dir: 'ltr', font: LATIN },

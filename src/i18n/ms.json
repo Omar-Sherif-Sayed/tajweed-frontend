@@ -127,7 +127,8 @@
     "retry": "Cuba lagi",
     "search": "Cari",
     "remove": "Buang",
-    "noMatch": "Tiada padanan"
+    "noMatch": "Tiada padanan",
+    "skip": "Langkau ke kandungan"
   },
   "player": {
     "choose": "Pilih qari",

@@ -21,6 +21,19 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
 const docs = join(root, '..', 'tajweed-docs', 'docs', 'design');
+
+/** Where a long word of the home's columns may be divided, by language and key. */
+const SOFT = {
+  'de directions.fajr': 'Morgen|',
+  'de prayer.sunrise': 'Sonnen|auf',
+  'de nav.hifz': 'Auswendig|lernen',
+  'es prayer.sunrise': 'Ama|necer',
+  'it nav.hifz': 'Memoriz|zazione',
+  'ru nav.islamicDays': 'Благосло|венные',
+  'sw prayer.maghrib': 'Magha|ribi',
+  'sw prayer.dhuhr': 'Adhu|huri',
+  'ha prayer.maghrib': 'Maga|riba',
+};
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -258,9 +271,12 @@ for (const code of CODES) {
     } else {
       t = params(textOf(code, key));
     }
-    // Soft boundaries in German compounds for the smallest colour and sunrise columns.
-    if (code === 'de' && key === 'directions.fajr') t = t.replace('Morgen', 'Morgen\u00ad');
-    if (code === 'de' && key === 'prayer.sunrise') t = t.replace('Sonnen', 'Sonnen\u00ad');
+    // Soft boundaries in the long words of the smallest columns: a word that does not fit is divided there, with a hyphen.
+    const soft = SOFT[`${code} ${key}`];
+    if (soft) {
+      if (!t.includes(soft.replace('|', ''))) throw new Error(`${code} ${key} has no ${soft}`);
+      t = t.replace(soft.replace('|', ''), soft.replace('|', '\u00ad'));
+    }
     const parts = key.split('.');
     let node = out;
     for (const p of parts.slice(0, -1)) node = node[p] ??= {};

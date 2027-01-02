@@ -127,7 +127,8 @@
     "retry": "再試行",
     "search": "検索",
     "remove": "削除",
-    "noMatch": "一致するものがありません"
+    "noMatch": "一致するものがありません",
+    "skip": "本文へ移動"
   },
   "player": {
     "choose": "朗誦者を選ぶ",

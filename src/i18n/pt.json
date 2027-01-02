@@ -127,7 +127,8 @@
     "retry": "Tentar novamente",
     "search": "Pesquisar",
     "remove": "Remover",
-    "noMatch": "Nenhum resultado"
+    "noMatch": "Nenhum resultado",
+    "skip": "Ir para o conteúdo"
   },
   "player": {
     "choose": "Escolher um recitador",
@@ -523,7 +524,7 @@
   },
   "adhkar": {
     "search": "Pesquisar capítulos",
-    "searchAll": "Pesquisar um capítulo, ou uma palavra nos adhkar",
+    "searchAll": "Um capítulo ou uma palavra",
     "items": "Adhkar: {{n}}",
     "preface": "Prefácio do autor",
     "sourcesTitle": "As duas fontes",
@@ -546,7 +547,7 @@
     "all": "Todos os capítulos"
   },
   "books": {
-    "searchAll": "Pesquisar um capítulo, ou uma palavra nos livros",
+    "searchAll": "Um capítulo, ou uma palavra dos livros",
     "nChapters": "Capítulos: {{n}}",
     "nFound": "Passagens: {{n}}",
     "biographies": "Biografias dos sábios",

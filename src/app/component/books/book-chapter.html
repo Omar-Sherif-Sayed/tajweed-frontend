@@ -8,7 +8,7 @@
   @if (c.part && c.part !== c.title) {
     <p class="design-meta" lang="ar" dir="rtl">{{ c.part }}</p>
   }
-  <h1 class="design-title" lang="ar" dir="rtl">{{ c.title }}</h1>
+  <h1 class="design-title" [class.marked]="isMarked(c.title)" lang="ar" dir="rtl">{{ c.title }}</h1>
   @if (lang() !== 'ar') {
     <p class="design-sub">{{ 'dictionary.arabicOnly' | translate }}</p>
   }

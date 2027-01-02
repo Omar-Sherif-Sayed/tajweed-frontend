@@ -1,4 +1,4 @@
-import { displayHtml, displayText, plainText, stripMarks } from './tashkeel';
+import { displayHtml, displayText, plainText, stripMarks, isMarked } from './tashkeel';
 
 describe('stripMarks', () => {
   it('removes the harakat, tanween, sukun, shadda and the small alef, and keeps the hamza on its seat', () => {
@@ -44,5 +44,14 @@ describe('displayHtml', () => {
 describe('plainText', () => {
   it('gives the words without markup, with their tashkeel', () => {
     expect(plainText('<p>قَالَ &quot;نَعَمْ&quot;</p><p>[quran sura="1"]{الْحَمْدُ}</p>')).toBe('قَالَ "نَعَمْ"\n{الْحَمْدُ}');
+  });
+});
+
+describe('isMarked', () => {
+  it('tells a title written with its tashkeel from one with a single mark', () => {
+    expect(isMarked('أَوْقَاتٌ وَأَحْوَالٌ')).toBe(true);
+    expect(isMarked('فصل: في الأمر بالإخلاص وحسن النيّات')).toBe(false);
+    expect(isMarked('الباب السادس في ذكر طبقاتها')).toBe(false);
+    expect(isMarked('')).toBe(false);
   });
 });

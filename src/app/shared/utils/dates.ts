@@ -57,7 +57,10 @@ export function dateFormat(lang: string, options: Intl.DateTimeFormatOptions, ca
   const names = DATE_NAMES[lang];
   if (!names) {
     const extension = (calendar ? `-ca-${calendar}` : '') + (lang === 'ar' ? '-nu-arab' : '');
-    return new Intl.DateTimeFormat(lang + (extension && `-u${extension}`), options);
+    const intl = new Intl.DateTimeFormat(lang + (extension && `-u${extension}`), options);
+    // «5:06 PM» inside a line written from the right would be read «PM 5:06»: the time is set apart from its line.
+    const timeAlone = lang === 'ur' && !!options.hour && !options.day && !options.weekday;
+    return timeAlone ? { format: (date) => `\u2066${intl.format(date)}\u2069`, formatToParts: (date) => intl.formatToParts(date) } : intl;
   }
   // English gives the numbers of the day in the calendar asked for; only names and order are ours.
   const numbers = new Intl.DateTimeFormat(`en-u-ca-${calendar ?? names.calendar}-nu-latn`, { day: 'numeric', month: 'numeric', year: 'numeric' });

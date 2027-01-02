@@ -127,7 +127,8 @@
     "retry": "Coba lagi",
     "search": "Cari",
     "remove": "Hapus",
-    "noMatch": "Tidak ada yang cocok"
+    "noMatch": "Tidak ada yang cocok",
+    "skip": "Lompat ke isi"
   },
   "player": {
     "choose": "Pilih qari",

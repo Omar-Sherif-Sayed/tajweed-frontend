@@ -127,7 +127,8 @@
     "retry": "Jaribu tena",
     "search": "Tafuta",
     "remove": "Ondoa",
-    "noMatch": "Hakuna kinacholingana"
+    "noMatch": "Hakuna kinacholingana",
+    "skip": "Ruka hadi kwenye maudhui"
   },
   "player": {
     "choose": "Chagua msomaji",
@@ -191,9 +192,9 @@
   "prayer": {
     "fajr": "Alfajiri",
     "sunrise": "Macheo",
-    "dhuhr": "Adhuhuri",
+    "dhuhr": "Adhu­huri",
     "asr": "Alasiri",
-    "maghrib": "Magharibi",
+    "maghrib": "Magha­ribi",
     "isha": "Isha",
     "next": "Swala inayofuata",
     "method": "Njia ya kuhesabu nyakati za swala",

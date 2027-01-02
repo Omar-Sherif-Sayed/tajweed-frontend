@@ -127,7 +127,8 @@
     "retry": "Qayta urinish",
     "search": "Qidirish",
     "remove": "Oʻchirish",
-    "noMatch": "Hech narsa topilmadi"
+    "noMatch": "Hech narsa topilmadi",
+    "skip": "Asosiy mazmunga oʻtish"
   },
   "player": {
     "choose": "Qorini tanlang",
