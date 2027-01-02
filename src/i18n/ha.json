@@ -128,7 +128,8 @@
     "search": "Nema",
     "remove": "Cire",
     "noMatch": "Babu wanda ya dace",
-    "skip": "Tsallaka zuwa abun ciki"
+    "skip": "Tsallaka zuwa abun ciki",
+    "notKept": "Burauza ta ƙi adana wannan a na’urarka; zai ɓace idan aka rufe shafin."
   },
   "player": {
     "choose": "Zaɓi makaranci",
@@ -329,7 +330,20 @@
     "badFile": "Wannan ba fayil ɗin saituna na Tajweed ba ne.",
     "texts": "Rubutu",
     "tashkeel": "Nuna wasula",
-    "tashkeelNote": "Yana aiki a kan adhkar da falala, kuma kowanne yana da nasa maɓalli. Hadisi da tafsiri suna nan da wasulansu har sai an yi alamar ayoyin da suke kawowa; Alƙur’ani Mai Girma yana bayyana kullum da cikakkun wasulansa."
+    "tashkeelNote": "Yana aiki a kan adhkar da falala, kuma kowanne yana da nasa maɓalli. Hadisi da tafsiri suna nan da wasulansu har sai an yi alamar ayoyin da suke kawowa; Alƙur’ani Mai Girma yana bayyana kullum da cikakkun wasulansa.",
+    "loadTitle": "Abin da ke cikin wannan fayil",
+    "loadSaved": "An adana a {{d}}",
+    "loadInFile": "A cikin fayil",
+    "loadHere": "A wannan na’ura",
+    "loadAdd": "Ƙara a kan abin da ke nan",
+    "loadAddNote": "Duk abin da ke wannan na’ura zai zauna tare da saitunansa, kuma a ƙara abin da ke cikin fayil. Idan bayani ya bambanta, rubutun biyu za su zauna.",
+    "loadReplace": "Musanya duka",
+    "loadReplaceNote": "Za a cire duk abin da ke wannan na’ura, abin da ke cikin fayil ya maye gurbinsa. Za ka iya mayar da shi kafin ka rufe wannan shafi.",
+    "loadUnread": "Ƙimomin fayil da ba a iya karantawa ba, ba za a loda su ba: {{n}}",
+    "loadFailed": "Burauza ta ƙi adanawa, don haka komai ya zauna yadda yake.",
+    "loadDone": "An loda fayil.",
+    "loadUndo": "Mayar",
+    "saveUnread": "Ba a iya karanta wani ɓangare na abin da ke wannan na’ura ba, kuma ba ya cikin fayil ɗin da aka adana."
   },
   "sections": {
     "title": "Dukkan sassa",

@@ -1,4 +1,5 @@
-import { APIRequestContext, expect, test as base } from '@playwright/test';
+import { APIRequestContext, expect } from '@playwright/test';
+import { test } from './ready-page';
 
 /*
  * The main paths of the web, in a real browser against a running site and backend (playwright.config.ts). Each test is
@@ -6,26 +7,6 @@ import { APIRequestContext, expect, test as base } from '@playwright/test';
  * dictionary or the meanings: they are in the author's database only, never on GitHub, so CI leaves these out
  * (`--grep-invert @content`) and they run on his computer.
  */
-
-/**
- * A page that is ready for the visitor's hand. The server's page has its content before the application has started, so a
- * test would otherwise press a key that nothing listens to yet (a click is kept by Angular, a key on an ayah is not). An
- * address opened with options of its own (`waitUntil`) is left as it is: that test is about the time before the start.
- */
-const test = base.extend({
-  page: async ({ page }, use) => {
-    const goto = page.goto.bind(page);
-    page.goto = async (url, options): ReturnType<typeof goto> => {
-      const response = await goto(url, options);
-      if (!options) {
-        // Angular takes these marks off when it has started and answered what was pressed before.
-        await page.waitForFunction(() => !document.querySelector('[jsaction]'));
-      }
-      return response;
-    };
-    await use(page);
-  },
-});
 
 test('design 7 shows the painting, a place prompt and the destinations that are ready', async ({ page }) => {
   const response = await page.goto('/ar');
@@ -268,7 +249,8 @@ test('Settings keeps language, night, direction and text display, including a fi
   await tashkeel.click();
   await settings.locator('tj-theme-chips button').first().click();
   await settings.locator('.direction-card').first().click();
-  await Promise.all([page.waitForEvent('load'), input.setInputFiles(await saved.path())]);
+  await input.setInputFiles(await saved.path());
+  await Promise.all([page.waitForEvent('load'), page.getByRole('dialog').getByRole('button', { name: 'Replace all' }).click()]);
   await expect(page.locator('html')).toHaveAttribute('data-direction', 'zar');
   await expect(page.locator('html')).toHaveAttribute('data-night', 'true');
   await expect(tashkeel).not.toBeChecked();

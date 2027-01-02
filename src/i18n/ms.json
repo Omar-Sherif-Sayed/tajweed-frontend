@@ -128,7 +128,8 @@
     "search": "Cari",
     "remove": "Buang",
     "noMatch": "Tiada padanan",
-    "skip": "Langkau ke kandungan"
+    "skip": "Langkau ke kandungan",
+    "notKept": "Pelayar enggan menyimpan ini pada peranti anda; ia akan hilang apabila halaman ditutup."
   },
   "player": {
     "choose": "Pilih qari",
@@ -329,7 +330,20 @@
     "badFile": "Ini bukan fail tetapan Tajweed.",
     "texts": "Teks",
     "tashkeel": "Tunjukkan baris",
-    "tashkeelNote": "Terpakai pada zikir dan kelebihan, dan setiap satunya juga ada suis sendiri. Hadis dan tafsir kekal berbaris sehingga ayat yang dipetiknya ditanda; Al-Quran al-Karim sentiasa dipaparkan dengan baris penuh."
+    "tashkeelNote": "Terpakai pada zikir dan kelebihan, dan setiap satunya juga ada suis sendiri. Hadis dan tafsir kekal berbaris sehingga ayat yang dipetiknya ditanda; Al-Quran al-Karim sentiasa dipaparkan dengan baris penuh.",
+    "loadTitle": "Kandungan fail ini",
+    "loadSaved": "Disimpan pada {{d}}",
+    "loadInFile": "Dalam fail",
+    "loadHere": "Pada peranti ini",
+    "loadAdd": "Tambah kepada yang ada di sini",
+    "loadAddNote": "Semua yang ada pada peranti ini kekal bersama tetapannya, dan kandungan fail ditambah. Jika sesuatu nota berbeza, kedua-dua teksnya kekal.",
+    "loadReplace": "Ganti semua",
+    "loadReplaceNote": "Semua yang ada pada peranti ini dibuang dan diganti dengan kandungan fail. Anda boleh membatalkannya sebelum menutup halaman ini.",
+    "loadUnread": "Nilai dalam fail yang tidak dapat dibaca dan tidak akan dimuatkan: {{n}}",
+    "loadFailed": "Pelayar enggan menyimpannya, jadi semuanya kekal seperti sebelumnya.",
+    "loadDone": "Fail telah dimuatkan.",
+    "loadUndo": "Buat asal",
+    "saveUnread": "Sebahagian daripada yang ada pada peranti ini tidak dapat dibaca dan tiada dalam fail yang disimpan."
   },
   "sections": {
     "title": "Semua bahagian",

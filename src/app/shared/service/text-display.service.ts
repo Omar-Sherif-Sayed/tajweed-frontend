@@ -88,7 +88,7 @@ export class TextDisplayService {
    * @param shown whether the tashkeel is shown there
    */
   setSection(section: TextSection, shown: boolean): void {
-    this.bySection.update((s) => ({ ...s, [section]: shown }));
+    this.bySection.set({ ...this.store.read<Partial<Record<TextSection, boolean>>>('text.tashkeelBySection', this.bySection()), [section]: shown });
     this.store.write('text.tashkeelBySection', this.bySection());
   }
 

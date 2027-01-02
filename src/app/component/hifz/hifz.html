@@ -60,16 +60,16 @@
   <p class="mt-2 text-sm text-muted">{{ 'hifz.none' | translate }}</p>
 }
 <ul class="mt-2">
-  @for (r of study.hifz(); track $index; let i = $index) {
+  @for (r of study.hifz(); track $index) {
     <li class="design-row flex-wrap text-sm">
       <span class="design-name grow basis-40">{{ nameOf(r.surah) }} {{ num(r.from) }} – {{ num(r.to) }}</span>
-      @if (due(i); as d) {
-        <span [class.text-dot]="isDue(i)" [class.font-bold]="isDue(i)" class="text-muted">{{ 'hifz.next' | translate: { d: d } }}</span>
-        <tj-button (pressed)="study.reviewed(i)">{{ 'hifz.reviewed' | translate }}</tj-button>
+      @if (due(r); as d) {
+        <span [class.text-dot]="isDue(r)" [class.font-bold]="isDue(r)" class="text-muted">{{ 'hifz.next' | translate: { d: d } }}</span>
+        <tj-button (pressed)="study.reviewed(r)">{{ 'hifz.reviewed' | translate }}</tj-button>
       } @else {
         <span class="text-muted">{{ 'hifz.doneAll' | translate }}</span>
       }
-      <tj-button variant="text" (pressed)="study.removeRange(i)">{{ 'common.remove' | translate }}</tj-button>
+      <tj-button variant="text" (pressed)="study.removeRange(r)">{{ 'common.remove' | translate }}</tj-button>
     </li>
   }
 </ul>

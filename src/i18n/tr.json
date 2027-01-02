@@ -128,7 +128,8 @@
     "search": "Ara",
     "remove": "Kaldır",
     "noMatch": "Eşleşen sonuç yok",
-    "skip": "İçeriğe geç"
+    "skip": "İçeriğe geç",
+    "notKept": "Tarayıcı bunu cihazınıza kaydetmeyi kabul etmedi; sayfa kapanınca kaybolacak."
   },
   "player": {
     "choose": "Kâri seçin",
@@ -329,7 +330,20 @@
     "badFile": "Bu bir Tajweed ayar dosyası değil.",
     "texts": "Metinler",
     "tashkeel": "Harekeleri göster",
-    "tashkeelNote": "Zikirler ve faziletler için geçerlidir; her birinin kendi anahtarı da vardır. Hadis ve tefsir, alıntıladıkları ayetler işaretlenene kadar harekeleriyle gösterilir; Kur’an-ı Kerim her zaman tam harekeleriyle gösterilir."
+    "tashkeelNote": "Zikirler ve faziletler için geçerlidir; her birinin kendi anahtarı da vardır. Hadis ve tefsir, alıntıladıkları ayetler işaretlenene kadar harekeleriyle gösterilir; Kur’an-ı Kerim her zaman tam harekeleriyle gösterilir.",
+    "loadTitle": "Bu dosyada neler var",
+    "loadSaved": "Kaydedildiği tarih: {{d}}",
+    "loadInFile": "Dosyada",
+    "loadHere": "Bu cihazda",
+    "loadAdd": "Buradakilere ekle",
+    "loadAddNote": "Bu cihazdaki her şey ayarlarıyla birlikte kalır, dosyadakiler eklenir. Bir not farklıysa iki metin de kalır.",
+    "loadReplace": "Tümünü değiştir",
+    "loadReplaceNote": "Bu cihazdaki her şey silinir ve yerini dosyadakiler alır. Bu sayfayı kapatmadan önce geri alabilirsiniz.",
+    "loadUnread": "Dosyada okunamayan ve yüklenmeyecek değerler: {{n}}",
+    "loadFailed": "Tarayıcı kaydetmeyi kabul etmedi, bu yüzden her şey olduğu gibi kaldı.",
+    "loadDone": "Dosya yüklendi.",
+    "loadUndo": "Geri al",
+    "saveUnread": "Bu cihazdakilerin bir kısmı okunamadı ve kaydedilen dosyada yok."
   },
   "sections": {
     "title": "Tüm bölümler",

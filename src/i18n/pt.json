@@ -128,7 +128,8 @@
     "search": "Pesquisar",
     "remove": "Remover",
     "noMatch": "Nenhum resultado",
-    "skip": "Ir para o conteúdo"
+    "skip": "Ir para o conteúdo",
+    "notKept": "O navegador recusou-se a guardar isto no seu dispositivo; será perdido ao fechar a página."
   },
   "player": {
     "choose": "Escolher um recitador",
@@ -329,7 +330,20 @@
     "badFile": "Este não é um ficheiro de definições do Tajweed.",
     "texts": "Textos",
     "tashkeel": "Mostrar as vogais",
-    "tashkeelNote": "Vale para os adhkar e as virtudes, e cada um tem também seu próprio interruptor. O hadith e o tafsir mantêm as vogais até que os versículos que citam sejam marcados; o Nobre Alcorão é sempre mostrado com todas as vogais."
+    "tashkeelNote": "Vale para os adhkar e as virtudes, e cada um tem também seu próprio interruptor. O hadith e o tafsir mantêm as vogais até que os versículos que citam sejam marcados; o Nobre Alcorão é sempre mostrado com todas as vogais.",
+    "loadTitle": "O que este arquivo contém",
+    "loadSaved": "Salvo em {{d}}",
+    "loadInFile": "No arquivo",
+    "loadHere": "Neste dispositivo",
+    "loadAdd": "Adicionar ao que está aqui",
+    "loadAddNote": "Tudo neste dispositivo permanece, com as suas configurações, e o conteúdo do arquivo é adicionado. Se uma nota for diferente, os dois textos permanecem.",
+    "loadReplace": "Substituir tudo",
+    "loadReplaceNote": "Tudo neste dispositivo é removido e substituído pelo conteúdo do arquivo. Pode desfazer antes de fechar esta página.",
+    "loadUnread": "Valores do arquivo que não podem ser lidos e não serão carregados: {{n}}",
+    "loadFailed": "O navegador recusou-se a guardar, por isso tudo continua como estava.",
+    "loadDone": "O arquivo foi carregado.",
+    "loadUndo": "Desfazer",
+    "saveUnread": "Uma parte do que está neste dispositivo não pode ser lida e não está no arquivo guardado."
   },
   "sections": {
     "title": "Todas as secções",

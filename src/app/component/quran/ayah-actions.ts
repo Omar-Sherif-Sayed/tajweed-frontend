@@ -1,4 +1,4 @@
-import { afterRenderEffect, ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, linkedSignal, output, signal, viewChild } from '@angular/core';
+import { afterRenderEffect, ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, linkedSignal, output, signal, untracked, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { listOf } from '@component/books/book-items';
@@ -269,6 +269,9 @@ export class AyahActionsComponent {
   /** The ayah's note, or an empty text. */
   protected readonly note = computed(() => this.study.notes()[`${this.ayah().surahNumber}:${this.ayah().number}`] ?? '');
 
+  /** The note as it was when the visitor began to write: another tab may change it meanwhile. */
+  protected readonly began = linkedSignal<string>(() => (this.ayah(), untracked(this.note)));
+
   /** The note as it is being written, or none before a key is pressed; forgotten when another ayah is opened. */
   protected readonly draft = linkedSignal<string | null>(() => (this.ayah(), null));
 
@@ -294,13 +297,17 @@ export class AyahActionsComponent {
     this.reading.setMarker(this.ayah().surahNumber, this.ayah().number, id);
   }
 
-  /**
-   * Saves the ayah's note (an empty text removes it).
-   *
-   * @param text the note
-   */
-  protected saveNote(text: string): void {
-    this.study.saveNote(this.ayah().surahNumber, this.ayah().number, text);
+  /** Opens the note for writing, or closes it; what was written and not saved waits. */
+  protected toggleWriting(): void {
+    if (!this.writing() && this.draft() === null) {
+      this.began.set(this.note());
+    }
+    this.writing.update((w) => !w);
+  }
+
+  /** Saves the ayah's note (an empty text removes it). */
+  protected saveNote(): void {
+    this.study.saveNote(this.ayah().surahNumber, this.ayah().number, this.draft() ?? this.began(), this.began());
     this.draft.set(null);
     this.writing.set(false);
   }

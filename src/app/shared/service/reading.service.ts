@@ -1,4 +1,5 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable, Signal, signal } from '@angular/core';
+import { ByAyah, withAyah } from '@shared/utils/kept';
 import { LocalStore } from './local-store';
 
 /** Where the visitor stopped reading. */
@@ -41,14 +42,20 @@ export class ReadingService {
   /** The browser's storage. */
   private readonly store = inject(LocalStore);
 
+  /** Where the visitor stopped, as the device keeps it. */
+  private readonly keptPosition = this.store.list('position', null);
+
+  /** The markers, as the device keeps them. */
+  private readonly keptMarkers = this.store.list('markers', {});
+
   /** Where the visitor stopped, or `null`. */
-  readonly position = signal<ReadingPosition | null>(this.store.read<ReadingPosition | null>('position', null));
+  readonly position: Signal<ReadingPosition | null> = this.keptPosition.value;
 
   /** The index of the text size in {@link TEXT_SIZES}. */
   readonly textSize = signal<number>(this.store.read('textSize', 1));
 
   /** The markers: `surah:ayah` → a marker colour's id. */
-  readonly markers = signal<Readonly<Record<string, string>>>(this.store.read('markers', {}));
+  readonly markers: Signal<ByAyah> = this.keptMarkers.value;
 
   /**
    * Remembers where the visitor is reading.
@@ -62,9 +69,7 @@ export class ReadingService {
     if (current?.surah === surah && current.ayah === ayah && current.page === page) {
       return;
     }
-    const next: ReadingPosition = page ? { surah, ayah, page } : { surah, ayah };
-    this.position.set(next);
-    this.store.write('position', next);
+    this.keptPosition.update(() => (page ? { surah, ayah, page } : { surah, ayah }));
   }
 
   /**
@@ -86,14 +91,7 @@ export class ReadingService {
    * @param colourId a marker colour's id, or `null` to remove the marker
    */
   setMarker(surah: number, ayah: number, colourId: string | null): void {
-    const next = { ...this.markers() };
-    if (colourId) {
-      next[`${surah}:${ayah}`] = colourId;
-    } else {
-      delete next[`${surah}:${ayah}`];
-    }
-    this.markers.set(next);
-    this.store.write('markers', next);
+    this.keptMarkers.update((now) => withAyah(now, `${surah}:${ayah}`, colourId));
   }
 
   /**

@@ -128,7 +128,8 @@
     "search": "Buscar",
     "remove": "Quitar",
     "noMatch": "No hay coincidencias",
-    "skip": "Ir al contenido"
+    "skip": "Ir al contenido",
+    "notKept": "El navegador no aceptó guardar esto en su dispositivo; se perderá al cerrar la página."
   },
   "player": {
     "choose": "Elige un recitador",
@@ -329,7 +330,20 @@
     "badFile": "Este no es un archivo de ajustes de Tajweed.",
     "texts": "Textos",
     "tashkeel": "Mostrar las vocales",
-    "tashkeelNote": "Se aplica a los adhkar y las virtudes, y cada sección tiene también su propio interruptor. El hadiz y el tafsir conservan sus vocales hasta que se marquen las aleyas que citan; el Noble Corán se muestra siempre con todas sus vocales."
+    "tashkeelNote": "Se aplica a los adhkar y las virtudes, y cada sección tiene también su propio interruptor. El hadiz y el tafsir conservan sus vocales hasta que se marquen las aleyas que citan; el Noble Corán se muestra siempre con todas sus vocales.",
+    "loadTitle": "Qué contiene este archivo",
+    "loadSaved": "Guardado el {{d}}",
+    "loadInFile": "En el archivo",
+    "loadHere": "En este dispositivo",
+    "loadAdd": "Añadir a lo que hay aquí",
+    "loadAddNote": "Todo lo de este dispositivo se conserva, con sus ajustes, y se añade lo que contiene el archivo. Si una nota difiere, se conservan los dos textos.",
+    "loadReplace": "Reemplazar todo",
+    "loadReplaceNote": "Se elimina todo lo de este dispositivo y lo sustituye lo que contiene el archivo. Puede deshacerlo antes de cerrar esta página.",
+    "loadUnread": "Valores del archivo que no se pueden leer y no se cargarán: {{n}}",
+    "loadFailed": "El navegador no aceptó guardarlo, así que todo sigue como estaba.",
+    "loadDone": "El archivo se ha cargado.",
+    "loadUndo": "Deshacer",
+    "saveUnread": "Una parte de lo que hay en este dispositivo no se puede leer y no está en el archivo guardado."
   },
   "sections": {
     "title": "Todas las secciones",

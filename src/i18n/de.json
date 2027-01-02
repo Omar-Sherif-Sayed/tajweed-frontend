@@ -128,7 +128,8 @@
     "search": "Suchen",
     "remove": "Entfernen",
     "noMatch": "Keine Treffer",
-    "skip": "Zum Inhalt springen"
+    "skip": "Zum Inhalt springen",
+    "notKept": "Der Browser hat abgelehnt, dies auf Ihrem Gerät zu speichern; beim Schließen der Seite geht es verloren."
   },
   "player": {
     "choose": "Rezitator wählen",
@@ -329,7 +330,20 @@
     "badFile": "Das ist keine Tajweed-Einstellungsdatei.",
     "texts": "Texte",
     "tashkeel": "Vokalzeichen zeigen",
-    "tashkeelNote": "Gilt für die Adhkar und die Vorzüge; jeder Bereich hat auch einen eigenen Schalter. Hadith und Tafsir behalten ihre Vokalzeichen, bis die zitierten Verse markiert sind; der edle Koran wird immer mit allen Vokalzeichen gezeigt."
+    "tashkeelNote": "Gilt für die Adhkar und die Vorzüge; jeder Bereich hat auch einen eigenen Schalter. Hadith und Tafsir behalten ihre Vokalzeichen, bis die zitierten Verse markiert sind; der edle Koran wird immer mit allen Vokalzeichen gezeigt.",
+    "loadTitle": "Was diese Datei enthält",
+    "loadSaved": "Gespeichert am {{d}}",
+    "loadInFile": "In der Datei",
+    "loadHere": "Auf diesem Gerät",
+    "loadAdd": "Zum Vorhandenen hinzufügen",
+    "loadAddNote": "Alles auf diesem Gerät bleibt mit seinen Einstellungen erhalten, und der Inhalt der Datei kommt hinzu. Weicht eine Notiz ab, bleiben beide Texte.",
+    "loadReplace": "Alles ersetzen",
+    "loadReplaceNote": "Alles auf diesem Gerät wird entfernt, und der Inhalt der Datei tritt an seine Stelle. Sie können es rückgängig machen, bevor Sie diese Seite schließen.",
+    "loadUnread": "Werte in der Datei, die nicht lesbar sind und nicht geladen werden: {{n}}",
+    "loadFailed": "Der Browser hat das Speichern abgelehnt, daher bleibt alles, wie es war.",
+    "loadDone": "Die Datei ist geladen.",
+    "loadUndo": "Rückgängig machen",
+    "saveUnread": "Ein Teil der Daten auf diesem Gerät ist nicht lesbar und fehlt in der gespeicherten Datei."
   },
   "sections": {
     "title": "Alle Bereiche",

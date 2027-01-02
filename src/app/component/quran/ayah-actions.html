@@ -71,7 +71,7 @@
     <tj-button (pressed)="share()">
       {{ (shared() ? 'actions.copied' : 'actions.share') | translate }}
     </tj-button>
-    <tj-button [expanded]="writing()" (pressed)="writing.set(!writing())">
+    <tj-button [expanded]="writing()" (pressed)="toggleWriting()">
       {{ 'notes.add' | translate }}
     </tj-button>
   </div>
@@ -82,10 +82,10 @@
           [rows]="3"
           [label]="'notes.placeholder' | translate"
           [placeholder]="'notes.placeholder' | translate"
-          [value]="note()"
+          [value]="draft() ?? began()"
           (valueChange)="draft.set($event)"
         />
-        <tj-button variant="filled" class="mt-1" (pressed)="saveNote(draft() ?? note())">
+        <tj-button variant="filled" class="mt-1" (pressed)="saveNote()">
           {{ 'notes.save' | translate }}
         </tj-button>
       } @else {

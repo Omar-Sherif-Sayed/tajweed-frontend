@@ -1,8 +1,8 @@
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SettingsService } from '@shared/service/settings.service';
-import { DAY_ITEMS, StudyService } from '@shared/service/study.service';
-import { dayKey } from '@shared/utils/study';
+import { StudyService } from '@shared/service/study.service';
+import { DAY_ITEMS, dayKey } from '@shared/utils/study';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
 import { dateFormat } from '@shared/utils/dates';
 

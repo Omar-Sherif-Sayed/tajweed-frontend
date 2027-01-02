@@ -1,4 +1,4 @@
-import { afterNextRender, inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable } from '@angular/core';
 import { LocalStore } from './local-store';
 
 /**
@@ -10,13 +10,11 @@ export class LifeProgressService {
   /** The browser's storage. */
   private readonly store = inject(LocalStore);
 
-  /** The codes of the events opened. */
-  readonly opened = signal<ReadonlySet<string>>(new Set());
+  /** The codes, as the device keeps them. */
+  private readonly kept = this.store.list('seerah', [], true);
 
-  /** Reads what the device keeps. */
-  constructor() {
-    afterNextRender(() => this.opened.set(new Set(this.store.read<readonly string[]>('seerah', []))));
-  }
+  /** The codes of the events opened. */
+  readonly opened = computed<ReadonlySet<string>>(() => new Set(this.kept.value()));
 
   /**
    * Remembers that an event was opened.
@@ -24,8 +22,6 @@ export class LifeProgressService {
    * @param code its code
    */
   open(code: string): void {
-    const next = new Set([...this.store.read<readonly string[]>('seerah', []), code]);
-    this.opened.set(next);
-    this.store.write('seerah', [...next]);
+    this.kept.update((now) => [...new Set([...now, code])]);
   }
 }

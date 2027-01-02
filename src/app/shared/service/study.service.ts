@@ -1,60 +1,43 @@
-import { inject, Injectable, signal } from '@angular/core';
-import { dayKey, HifzRange, REVIEW_AFTER_DAYS } from '@shared/utils/study';
+import { inject, Injectable, Signal } from '@angular/core';
+import { bothTexts, ByAyah, sameRange, withAyah } from '@shared/utils/kept';
+import { dayKey, DayItem, DayRecord, HifzRange, Khatma, REVIEW_AFTER_DAYS } from '@shared/utils/study';
 import { LocalStore } from './local-store';
-
-/** A khatma in progress (F31). */
-export interface Khatma {
-  /** In how many days. */
-  readonly days: number;
-  /** The day it started (`YYYY-MM-DD`). */
-  readonly started: string;
-  /** The last page read (0 = none). */
-  readonly readThrough: number;
-}
-
-/** What was done on a day (F37): the five prayers and the fast. */
-export interface DayRecord {
-  /** Fajr. */
-  readonly fajr?: boolean;
-  /** Dhuhr. */
-  readonly dhuhr?: boolean;
-  /** Asr. */
-  readonly asr?: boolean;
-  /** Maghrib. */
-  readonly maghrib?: boolean;
-  /** Isha. */
-  readonly isha?: boolean;
-  /** The fast. */
-  readonly fast?: boolean;
-}
-
-/** What a day record holds, as keys. */
-export type DayItem = keyof DayRecord;
-
-/** The day record's items, in order. */
-export const DAY_ITEMS: readonly DayItem[] = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'fast'];
 
 /**
  * The visitor's study tools, kept on the device only (AGENTS.md §2 — no accounts; privacy policy §2): memorised ranges
  * and their reviews (F30), the khatma (F31), notes on ayahs (F32), the prayer and fasting record (F37). No reminder of
  * any kind (the only notification is the adhan).
+ *
+ * Every change is written onto what the device holds at that moment, which another tab may have changed (`LocalStore.list`).
  */
 @Injectable({ providedIn: 'root' })
 export class StudyService {
   /** The browser's storage. */
   private readonly store = inject(LocalStore);
 
+  /** The memorised ranges, as the device keeps them. */
+  private readonly keptHifz = this.store.list('hifz', []);
+
+  /** The khatma, as the device keeps it. */
+  private readonly keptKhatma = this.store.list('khatma', null);
+
+  /** The notes, as the device keeps them. */
+  private readonly keptNotes = this.store.list('notes', {});
+
+  /** The prayer and fasting record, as the device keeps it. */
+  private readonly keptTracker = this.store.list('tracker', {});
+
   /** The memorised ranges. */
-  readonly hifz = signal<readonly HifzRange[]>(this.store.read('hifz', []));
+  readonly hifz: Signal<readonly HifzRange[]> = this.keptHifz.value;
 
   /** The khatma, or `null`. */
-  readonly khatma = signal<Khatma | null>(this.store.read<Khatma | null>('khatma', null));
+  readonly khatma: Signal<Khatma | null> = this.keptKhatma.value;
 
   /** The notes: `surah:ayah` → text. */
-  readonly notes = signal<Readonly<Record<string, string>>>(this.store.read('notes', {}));
+  readonly notes: Signal<ByAyah> = this.keptNotes.value;
 
   /** The prayer and fasting record: day key → record. */
-  readonly tracker = signal<Readonly<Record<string, DayRecord>>>(this.store.read('tracker', {}));
+  readonly tracker: Signal<Readonly<Record<string, DayRecord>>> = this.keptTracker.value;
 
   /**
    * Adds a memorised range; its reviews start today.
@@ -64,31 +47,32 @@ export class StudyService {
    * @param to the last ayah
    */
   addRange(surah: number, from: number, to: number): void {
-    const next = [...this.hifz(), { surah, from: Math.min(from, to), to: Math.max(from, to), learned: dayKey(new Date()), reviews: 0 }];
-    this.hifz.set(next);
-    this.store.write('hifz', next);
+    const range: HifzRange = { surah, from: Math.min(from, to), to: Math.max(from, to), learned: dayKey(new Date()), reviews: 0 };
+    this.keptHifz.update((now) => [...now, range]);
   }
 
   /**
    * Records a review of a range.
    *
-   * @param index the range's place in the list
+   * @param range the range, as it is shown
    */
-  reviewed(index: number): void {
-    const next = this.hifz().map((r, i) => (i === index ? { ...r, reviews: Math.min(REVIEW_AFTER_DAYS.length, r.reviews + 1) } : r));
-    this.hifz.set(next);
-    this.store.write('hifz', next);
+  reviewed(range: HifzRange): void {
+    this.keptHifz.update((now) => {
+      const at = placeOf(now, range);
+      return now.map((r, i) => (i === at ? { ...r, reviews: Math.min(REVIEW_AFTER_DAYS.length, r.reviews + 1) } : r));
+    });
   }
 
   /**
    * Removes a range.
    *
-   * @param index the range's place in the list
+   * @param range the range, as it is shown
    */
-  removeRange(index: number): void {
-    const next = this.hifz().filter((_, i) => i !== index);
-    this.hifz.set(next);
-    this.store.write('hifz', next);
+  removeRange(range: HifzRange): void {
+    this.keptHifz.update((now) => {
+      const at = placeOf(now, range);
+      return now.filter((_, i) => i !== at);
+    });
   }
 
   /**
@@ -97,9 +81,7 @@ export class StudyService {
    * @param days in how many days
    */
   startKhatma(days: number): void {
-    const k: Khatma = { days, started: dayKey(new Date()), readThrough: 0 };
-    this.khatma.set(k);
-    this.store.write('khatma', k);
+    this.keptKhatma.update(() => ({ days, started: dayKey(new Date()), readThrough: 0 }));
   }
 
   /**
@@ -108,48 +90,54 @@ export class StudyService {
    * @param page the last page read
    */
   readKhatmaThrough(page: number): void {
-    const k = this.khatma();
-    if (k) {
-      const next = { ...k, readThrough: Math.max(k.readThrough, page) };
-      this.khatma.set(next);
-      this.store.write('khatma', next);
-    }
+    this.keptKhatma.update((k) => k && { ...k, readThrough: Math.max(k.readThrough, page) });
   }
 
   /** Ends the khatma. */
   endKhatma(): void {
-    this.khatma.set(null);
-    this.store.write('khatma', null);
+    this.keptKhatma.update(() => null);
   }
 
   /**
-   * Saves a note on an ayah, or removes it when the text is empty.
+   * Saves a note on an ayah, or removes it when the text is empty. When another tab has changed the same note since the
+   * visitor began to write, both texts stay.
    *
    * @param surah the surah
    * @param ayah the ayah
    * @param text the note
+   * @param seen the note as it was when the visitor began; without it, as it is shown now
    */
-  saveNote(surah: number, ayah: number, text: string): void {
-    const next = { ...this.notes() };
-    if (text.trim()) {
-      next[`${surah}:${ayah}`] = text.trim();
-    } else {
-      delete next[`${surah}:${ayah}`];
-    }
-    this.notes.set(next);
-    this.store.write('notes', next);
+  saveNote(surah: number, ayah: number, text: string, seen?: string): void {
+    const key = `${surah}:${ayah}`;
+    const began = seen ?? this.notes()[key] ?? '';
+    const written = text.trim();
+    this.keptNotes.update((now) => {
+      const kept = now[key] ?? '';
+      const next = written === began ? kept : kept === began || !kept ? written : written ? bothTexts(kept, written) : kept;
+      return withAyah(now, key, next);
+    });
   }
 
   /**
-   * Ticks or unticks an item of a day.
+   * Ticks or unticks an item of a day: the opposite of what is shown.
    *
    * @param day the day key
    * @param item the prayer or the fast
    */
   toggle(day: string, item: DayItem): void {
-    const record = this.tracker()[day] ?? {};
-    const next = { ...this.tracker(), [day]: { ...record, [item]: !record[item] } };
-    this.tracker.set(next);
-    this.store.write('tracker', next);
+    const done = !this.tracker()[day]?.[item];
+    this.keptTracker.update((now) => ({ ...now, [day]: { ...now[day], [item]: done } }));
   }
+}
+
+/**
+ * Where a shown range stands in the list the device holds now.
+ *
+ * @param now the list
+ * @param range the range, as it is shown
+ * @returns its place, or −1 when another tab has removed it
+ */
+function placeOf(now: readonly HifzRange[], range: HifzRange): number {
+  const exact = now.findIndex((r) => sameRange(r, range) && r.reviews === range.reviews);
+  return exact >= 0 ? exact : now.findIndex((r) => sameRange(r, range));
 }

@@ -12,7 +12,7 @@ import { StudyService } from '@shared/service/study.service';
 import { units } from '@shared/utils/mushaf-page';
 import { localNumber, mushafNumber, surahName } from '@shared/utils/quran-text';
 import { ayahRecitations } from '@shared/utils/reciter-list';
-import { dayKey, memorisedAyahs, nextReview, QURAN_AYAHS } from '@shared/utils/study';
+import { dayKey, HifzRange, memorisedAyahs, nextReview, QURAN_AYAHS } from '@shared/utils/study';
 import { LoadErrorComponent } from '@shared/component/business/load-error/load-error';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
@@ -211,24 +211,22 @@ export class HifzComponent {
   /**
    * A range's next review, written in the interface language.
    *
-   * @param index the range's place in the list
+   * @param range the range
    * @returns the date, or `null` when its schedule is done
    */
-  protected due(index: number): string | null {
-    const r = this.study.hifz()[index];
-    const d = r ? nextReview(r) : null;
+  protected due(range: HifzRange): string | null {
+    const d = nextReview(range);
     return d ? dateFormat(this.lang(), { day: 'numeric', month: 'long' }).format(new Date(`${d}T12:00:00`)) : null;
   }
 
   /**
    * Whether a range's review is due today or late.
    *
-   * @param index the range's place in the list
+   * @param range the range
    * @returns `true` when due
    */
-  protected isDue(index: number): boolean {
-    const r = this.study.hifz()[index];
-    const d = r ? nextReview(r) : null;
+  protected isDue(range: HifzRange): boolean {
+    const d = nextReview(range);
     const today = this.today();
     return !!d && !!today && d <= today;
   }

@@ -128,7 +128,8 @@
     "search": "Rechercher",
     "remove": "Supprimer",
     "noMatch": "Aucun résultat",
-    "skip": "Aller au contenu"
+    "skip": "Aller au contenu",
+    "notKept": "Le navigateur a refusé de conserver ceci sur votre appareil ; ce sera perdu à la fermeture de la page."
   },
   "player": {
     "choose": "Choisir un récitateur",
@@ -329,7 +330,20 @@
     "badFile": "Ce n'est pas un fichier de réglages Tajweed.",
     "texts": "Textes",
     "tashkeel": "Afficher les voyelles",
-    "tashkeelNote": "S’applique aux adhkar et aux vertus, et chaque section a aussi son propre interrupteur. Le hadith et le tafsir gardent leurs voyelles tant que les versets qu’ils citent ne sont pas repérés ; le Noble Coran est toujours affiché avec toutes ses voyelles."
+    "tashkeelNote": "S’applique aux adhkar et aux vertus, et chaque section a aussi son propre interrupteur. Le hadith et le tafsir gardent leurs voyelles tant que les versets qu’ils citent ne sont pas repérés ; le Noble Coran est toujours affiché avec toutes ses voyelles.",
+    "loadTitle": "Ce que contient ce fichier",
+    "loadSaved": "Enregistré le {{d}}",
+    "loadInFile": "Dans le fichier",
+    "loadHere": "Sur cet appareil",
+    "loadAdd": "Ajouter à ce qui est ici",
+    "loadAddNote": "Tout ce qui est sur cet appareil reste, avec ses réglages, et le contenu du fichier s’y ajoute. Si une note diffère, les deux textes restent.",
+    "loadReplace": "Tout remplacer",
+    "loadReplaceNote": "Tout ce qui est sur cet appareil est supprimé et remplacé par le contenu du fichier. Vous pouvez annuler avant de fermer cette page.",
+    "loadUnread": "Valeurs du fichier illisibles, qui ne seront pas chargées : {{n}}",
+    "loadFailed": "Le navigateur a refusé l’enregistrement ; tout reste donc comme avant.",
+    "loadDone": "Le fichier est chargé.",
+    "loadUndo": "Annuler",
+    "saveUnread": "Une partie de ce qui est sur cet appareil est illisible et n’est pas dans le fichier enregistré."
   },
   "sections": {
     "title": "Toutes les sections",

@@ -128,7 +128,8 @@
     "search": "Qidirish",
     "remove": "Oʻchirish",
     "noMatch": "Hech narsa topilmadi",
-    "skip": "Asosiy mazmunga oʻtish"
+    "skip": "Asosiy mazmunga oʻtish",
+    "notKept": "Brauzer buni qurilmangizda saqlashni rad etdi; sahifa yopilganda yo‘qoladi."
   },
   "player": {
     "choose": "Qorini tanlang",
@@ -329,7 +330,20 @@
     "badFile": "Bu «Tajvid» sozlamalari fayli emas.",
     "texts": "Matnlar",
     "tashkeel": "Harakatlarni koʻrsatish",
-    "tashkeelNote": "Azkorlar va fazilatlarga tatbiq etiladi, har birining oʻz kaliti ham bor. Hadis va tafsir ulardagi iqtibos keltirilgan oyatlar belgilanmaguncha harakatlari bilan koʻrsatiladi; Qurʼoni Karim doimo toʻliq harakatlari bilan koʻrsatiladi."
+    "tashkeelNote": "Azkorlar va fazilatlarga tatbiq etiladi, har birining oʻz kaliti ham bor. Hadis va tafsir ulardagi iqtibos keltirilgan oyatlar belgilanmaguncha harakatlari bilan koʻrsatiladi; Qurʼoni Karim doimo toʻliq harakatlari bilan koʻrsatiladi.",
+    "loadTitle": "Bu faylda nimalar bor",
+    "loadSaved": "Saqlangan vaqti: {{d}}",
+    "loadInFile": "Faylda",
+    "loadHere": "Bu qurilmada",
+    "loadAdd": "Bu yerdagilarga qo‘shish",
+    "loadAddNote": "Bu qurilmadagi hamma narsa sozlamalari bilan qoladi, fayldagilar qo‘shiladi. Agar biror qayd farq qilsa, ikkala matn ham qoladi.",
+    "loadReplace": "Hammasini almashtirish",
+    "loadReplaceNote": "Bu qurilmadagi hamma narsa o‘chiriladi va o‘rnini fayldagilar egallaydi. Bu sahifani yopishdan oldin qaytarishingiz mumkin.",
+    "loadUnread": "Fayldagi o‘qib bo‘lmagan va yuklanmaydigan qiymatlar: {{n}}",
+    "loadFailed": "Brauzer saqlashni rad etdi, shuning uchun hamma narsa avvalgidek qoldi.",
+    "loadDone": "Fayl yuklandi.",
+    "loadUndo": "Qaytarish",
+    "saveUnread": "Bu qurilmadagi ma’lumotlarning bir qismini o‘qib bo‘lmadi, u saqlangan faylda yo‘q."
   },
   "sections": {
     "title": "Barcha boʻlimlar",

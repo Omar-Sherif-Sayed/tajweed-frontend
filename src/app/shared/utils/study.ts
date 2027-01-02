@@ -115,6 +115,38 @@ export function memorisedAyahs(ranges: readonly HifzRange[]): number {
   return seen.size;
 }
 
+/** A khatma in progress (F31). */
+export interface Khatma {
+  /** In how many days. */
+  readonly days: number;
+  /** The day it started (`YYYY-MM-DD`). */
+  readonly started: string;
+  /** The last page read (0 = none). */
+  readonly readThrough: number;
+}
+
+/** What was done on a day (F37): the five prayers and the fast. */
+export interface DayRecord {
+  /** Fajr. */
+  readonly fajr?: boolean;
+  /** Dhuhr. */
+  readonly dhuhr?: boolean;
+  /** Asr. */
+  readonly asr?: boolean;
+  /** Maghrib. */
+  readonly maghrib?: boolean;
+  /** Isha. */
+  readonly isha?: boolean;
+  /** The fast. */
+  readonly fast?: boolean;
+}
+
+/** What a day record holds, as keys. */
+export type DayItem = keyof DayRecord;
+
+/** The day record's items, in order. */
+export const DAY_ITEMS: readonly DayItem[] = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'fast'];
+
 /** The settings file (F47): what the device keeps, to load on another device — there are no accounts. */
 export interface SettingsFile {
   /** Always `tajweed`. */

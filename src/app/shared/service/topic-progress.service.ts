@@ -1,4 +1,4 @@
-import { afterNextRender, inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable, Signal } from '@angular/core';
 import { LocalStore } from './local-store';
 
 /**
@@ -10,13 +10,11 @@ export class TopicProgressService {
   /** The browser's storage. */
   private readonly store = inject(LocalStore);
 
-  /** A subject's code → the places of its stations opened, from 1. */
-  readonly opened = signal<Readonly<Record<string, readonly number[]>>>({});
+  /** The stations, as the device keeps them. */
+  private readonly kept = this.store.list('topics', {}, true);
 
-  /** Reads what the device keeps. */
-  constructor() {
-    afterNextRender(() => this.opened.set(this.store.read('topics', {})));
-  }
+  /** A subject's code → the places of its stations opened, from 1. */
+  readonly opened: Signal<Readonly<Record<string, readonly number[]>>> = this.kept.value;
 
   /**
    * Remembers that a station was opened.
@@ -25,9 +23,6 @@ export class TopicProgressService {
    * @param position the station's place, from 1
    */
   open(code: string, position: number): void {
-    const kept = this.store.read<Readonly<Record<string, readonly number[]>>>('topics', {});
-    const next = kept[code]?.includes(position) ? kept : { ...kept, [code]: [...(kept[code] ?? []), position] };
-    this.opened.set(next);
-    this.store.write('topics', next);
+    this.kept.update((now) => (now[code]?.includes(position) ? now : { ...now, [code]: [...(now[code] ?? []), position] }));
   }
 }

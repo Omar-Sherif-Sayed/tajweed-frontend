@@ -128,7 +128,8 @@
     "search": "Cari",
     "remove": "Hapus",
     "noMatch": "Tidak ada yang cocok",
-    "skip": "Lompat ke isi"
+    "skip": "Lompat ke isi",
+    "notKept": "Peramban menolak menyimpan ini di perangkat Anda; ini akan hilang saat halaman ditutup."
   },
   "player": {
     "choose": "Pilih qari",
@@ -329,7 +330,20 @@
     "badFile": "Ini bukan berkas pengaturan Tajweed.",
     "texts": "Teks",
     "tashkeel": "Tampilkan harakat",
-    "tashkeelNote": "Berlaku untuk zikir dan keutamaan, dan masing-masing juga punya sakelarnya sendiri. Hadis dan tafsir tetap berharakat sampai ayat yang dikutipnya ditandai; Al-Qur’an Al-Karim selalu ditampilkan dengan harakat lengkap."
+    "tashkeelNote": "Berlaku untuk zikir dan keutamaan, dan masing-masing juga punya sakelarnya sendiri. Hadis dan tafsir tetap berharakat sampai ayat yang dikutipnya ditandai; Al-Qur’an Al-Karim selalu ditampilkan dengan harakat lengkap.",
+    "loadTitle": "Isi berkas ini",
+    "loadSaved": "Disimpan pada {{d}}",
+    "loadInFile": "Di berkas",
+    "loadHere": "Di perangkat ini",
+    "loadAdd": "Tambahkan ke yang ada di sini",
+    "loadAddNote": "Semua yang ada di perangkat ini tetap, beserta pengaturannya, dan isi berkas ditambahkan. Jika sebuah catatan berbeda, kedua teksnya tetap ada.",
+    "loadReplace": "Ganti semua",
+    "loadReplaceNote": "Semua yang ada di perangkat ini dihapus dan digantikan isi berkas. Anda dapat mengurungkannya sebelum menutup halaman ini.",
+    "loadUnread": "Nilai dalam berkas yang tidak terbaca dan tidak akan dimuat: {{n}}",
+    "loadFailed": "Peramban menolak menyimpannya, jadi semuanya tetap seperti semula.",
+    "loadDone": "Berkas telah dimuat.",
+    "loadUndo": "Urungkan",
+    "saveUnread": "Sebagian data di perangkat ini tidak terbaca dan tidak ada di berkas yang disimpan."
   },
   "sections": {
     "title": "Semua bagian",

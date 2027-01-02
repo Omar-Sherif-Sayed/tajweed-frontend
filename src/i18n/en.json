@@ -128,7 +128,8 @@
     "search": "Search",
     "remove": "Remove",
     "noMatch": "Nothing matches",
-    "skip": "Skip to the content"
+    "skip": "Skip to the content",
+    "notKept": "The browser refused to keep this on your device; it will be lost when the page is closed."
   },
   "player": {
     "choose": "Choose a reciter",
@@ -329,7 +330,20 @@
     "badFile": "This is not a Tajweed settings file.",
     "texts": "Texts",
     "tashkeel": "Show tashkeel",
-    "tashkeelNote": "Applies to the adhkar and the virtues, and each has its own switch too. Hadith and tafsir keep their tashkeel until the ayahs they quote are marked; the Noble Quran is always shown with its full tashkeel."
+    "tashkeelNote": "Applies to the adhkar and the virtues, and each has its own switch too. Hadith and tafsir keep their tashkeel until the ayahs they quote are marked; the Noble Quran is always shown with its full tashkeel.",
+    "loadTitle": "What this file holds",
+    "loadSaved": "Saved on {{d}}",
+    "loadInFile": "In the file",
+    "loadHere": "On this device",
+    "loadAdd": "Add to what is here",
+    "loadAddNote": "Everything on this device stays, with its settings, and what the file holds is added. When a note differs, both texts stay.",
+    "loadReplace": "Replace all",
+    "loadReplaceNote": "Everything on this device is removed, and what the file holds takes its place. You can undo it before you close this page.",
+    "loadUnread": "Values in the file that cannot be read and will not be loaded: {{n}}",
+    "loadFailed": "The browser refused to keep it, so everything stays as it was.",
+    "loadDone": "The file is loaded.",
+    "loadUndo": "Undo",
+    "saveUnread": "A part of what is on this device cannot be read, and it is not in the saved file."
   },
   "sections": {
     "title": "All sections",

@@ -1,21 +1,14 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LocalStore } from '@shared/service/local-store';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber } from '@shared/utils/quran-text';
+import { DayTotal } from '@shared/utils/kept';
 import { dayKey } from '@shared/utils/study';
 import { ButtonComponent } from '@shared/component/general/button/button';
 import { ChoiceComponent } from '@shared/component/general/choice/choice';
 import { ToggleGroupComponent, ToggleOption } from '@shared/component/general/toggle-group/toggle-group';
-
-/** The day's total, kept on the device. */
-interface DayTotal {
-  /** The day, `YYYY-MM-DD` in the visitor's time. */
-  readonly day: string;
-  /** How many times were counted that day. */
-  readonly total: number;
-}
 
 /** The counts the visitor can choose: 33, 100, or open (no round). */
 const TARGETS = [33, 100, 0] as const;
@@ -57,23 +50,20 @@ export class MisbahaComponent {
   /** The rounds finished. */
   protected readonly rounds = signal(0);
 
-  /** The day's total (read in the browser only). */
-  protected readonly today = signal<DayTotal | null>(null);
+  /** The total of the last day counted, as the device keeps it (read in the browser only). */
+  private readonly kept = this.store.list('misbahaToday', null, true);
+
+  /** The day's total. */
+  protected readonly today = computed<DayTotal | null>(() => {
+    const last = this.kept.value();
+    return last?.day === dayKey(new Date()) ? last : null;
+  });
 
   /** The interface language's code. */
   protected readonly lang = computed(() => this.settings.preferences().lang);
 
   /** The ring's progress, 0 to 1 (an open count keeps the ring full). */
   protected readonly progress = computed(() => (this.target() ? this.count() / this.target() : 1));
-
-  /** Reads the day's total once the page is in the browser. */
-  constructor() {
-    afterNextRender(() => {
-      const key = dayKey(new Date());
-      const saved = this.store.read<DayTotal | null>('misbahaToday', null);
-      this.today.set(saved && saved.day === key ? saved : { day: key, total: 0 });
-    });
-  }
 
   /** Counts one; at the end of a round, starts the next and vibrates briefly where the device can. */
   protected tap(): void {
@@ -88,11 +78,8 @@ export class MisbahaComponent {
     } else {
       this.count.set(next);
     }
-    const key = dayKey(new Date());
-    const current = this.today();
-    const day: DayTotal = { day: key, total: (current && current.day === key ? current.total : 0) + 1 };
-    this.today.set(day);
-    this.store.write('misbahaToday', day);
+    const day = dayKey(new Date());
+    this.kept.update((now) => ({ day, total: (now?.day === day ? now.total : 0) + 1 }));
   }
 
   /**

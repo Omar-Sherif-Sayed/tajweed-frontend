@@ -1,4 +1,4 @@
-import { afterNextRender, computed, inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, Signal } from '@angular/core';
 import { LocalStore } from './local-store';
 
 /** Where the visitor stopped in a book. */
@@ -28,8 +28,11 @@ export class BookPlaceService {
   /** The browser's storage. */
   private readonly store = inject(LocalStore);
 
+  /** The places, as the device keeps them. */
+  private readonly kept = this.store.list('books', {}, true);
+
   /** A book → where the visitor stopped in it. */
-  readonly places = signal<Readonly<Record<string, BookPlace>>>({});
+  readonly places: Signal<Readonly<Record<string, BookPlace>>> = this.kept.value;
 
   /** The books begun, the last read first. */
   readonly recent = computed<readonly PlacedBook[]>(() =>
@@ -38,11 +41,6 @@ export class BookPlaceService {
       .sort((a, b) => b.at - a.at),
   );
 
-  /** Reads what the device keeps. */
-  constructor() {
-    afterNextRender(() => this.places.set(this.read()));
-  }
-
   /**
    * Remembers where the visitor stopped in a book.
    *
@@ -50,17 +48,6 @@ export class BookPlaceService {
    * @param place the place
    */
   keep(book: string, place: Omit<BookPlace, 'at'>): void {
-    const next = { ...this.read(), [book]: { ...place, at: Date.now() } };
-    this.places.set(next);
-    this.store.write('books', next);
-  }
-
-  /**
-   * What the device keeps.
-   *
-   * @returns the places
-   */
-  private read(): Readonly<Record<string, BookPlace>> {
-    return this.store.read<Readonly<Record<string, BookPlace>>>('books', {});
+    this.kept.update((now) => ({ ...now, [book]: { ...place, at: Date.now() } }));
   }
 }

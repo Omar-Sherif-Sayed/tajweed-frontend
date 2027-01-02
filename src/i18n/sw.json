@@ -128,7 +128,8 @@
     "search": "Tafuta",
     "remove": "Ondoa",
     "noMatch": "Hakuna kinacholingana",
-    "skip": "Ruka hadi kwenye maudhui"
+    "skip": "Ruka hadi kwenye maudhui",
+    "notKept": "Kivinjari kimekataa kuhifadhi hili kwenye kifaa chako; litapotea ukurasa ukifungwa."
   },
   "player": {
     "choose": "Chagua msomaji",
@@ -329,7 +330,20 @@
     "badFile": "Hili si faili la mipangilio ya Tajweed.",
     "texts": "Maandishi",
     "tashkeel": "Onyesha irabu",
-    "tashkeelNote": "Inatumika kwa adhkar na fadhila, na kila moja lina swichi yake pia. Hadithi na tafsiri zinabaki na irabu zake hadi aya wanazonukuu zitakapowekwa alama; Qur’ani Tukufu huonyeshwa daima na irabu zake zote."
+    "tashkeelNote": "Inatumika kwa adhkar na fadhila, na kila moja lina swichi yake pia. Hadithi na tafsiri zinabaki na irabu zake hadi aya wanazonukuu zitakapowekwa alama; Qur’ani Tukufu huonyeshwa daima na irabu zake zote.",
+    "loadTitle": "Yaliyomo katika faili hili",
+    "loadSaved": "Ilihifadhiwa: {{d}}",
+    "loadInFile": "Kwenye faili",
+    "loadHere": "Kwenye kifaa hiki",
+    "loadAdd": "Ongeza kwenye yaliyopo hapa",
+    "loadAddNote": "Kila kilicho kwenye kifaa hiki kinabaki pamoja na mipangilio yake, na yaliyomo katika faili yanaongezwa. Kidokezo kikitofautiana, maandishi yote mawili yanabaki.",
+    "loadReplace": "Badilisha yote",
+    "loadReplaceNote": "Kila kilicho kwenye kifaa hiki kinaondolewa, na yaliyomo katika faili yanachukua nafasi yake. Unaweza kutendua kabla ya kufunga ukurasa huu.",
+    "loadUnread": "Thamani za faili zisizosomeka na ambazo hazitapakiwa: {{n}}",
+    "loadFailed": "Kivinjari kimekataa kuhifadhi, kwa hiyo kila kitu kimebaki kama kilivyokuwa.",
+    "loadDone": "Faili limepakiwa.",
+    "loadUndo": "Tendua",
+    "saveUnread": "Sehemu ya yaliyo kwenye kifaa hiki haikusomeka, na haipo katika faili lililohifadhiwa."
   },
   "sections": {
     "title": "Sehemu zote",
