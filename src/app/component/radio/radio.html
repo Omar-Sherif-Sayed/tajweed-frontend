@@ -44,7 +44,7 @@
 @if (radios.data(); as d) {
   <p class="mt-4 text-xs text-muted" dir="ltr">
     @for (c of d.credits; track c.name) {
-      <a [href]="c.url" rel="noopener" class="underline">{{ c.name }}</a>
+      <a [href]="c.sourceUrl" rel="noopener" class="underline">{{ c.name }}</a>
     }
   </p>
 }

@@ -900,6 +900,14 @@ test('playback keeps trying through a broken source and says it is reconnecting 
   await expect(page.getByRole('status').filter({ hasText: 'جارٍ إعادة الاتصال' })).toBeHidden({ timeout: 60_000 });
 });
 
+test('the sources named on the player and under the radio lead to their sites', async ({ page }) => {
+  await page.goto('/ar/kids');
+  await page.locator('tj-kids li button:enabled').first().click();
+  await expect(page.locator('tj-player-bar a[rel=noopener]').first()).toHaveAttribute('href', /^https:\/\/(www\.)?mp3quran\.net/);
+  await page.goto('/ar/radio');
+  await expect(page.locator('tj-radio a[rel=noopener]').first()).toHaveAttribute('href', /^https:\/\/(www\.)?mp3quran\.net/);
+});
+
 test('the seven tracker days fit a phone and keep the same choices at desktop width', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/ar/tracker');

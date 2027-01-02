@@ -60,7 +60,7 @@
     @if (credits().length) {
       <p class="mx-auto max-w-5xl px-4 pb-1.5 text-[0.7rem] text-muted" dir="ltr">
         @for (c of credits(); track c.name; let last = $last) {
-          <a [href]="c.url" rel="noopener" class="underline">{{ c.name }}</a>{{ last ? '' : ' · ' }}
+          <a [href]="c.sourceUrl" rel="noopener" class="underline">{{ c.name }}</a>{{ last ? '' : ' · ' }}
         }
       </p>
     }

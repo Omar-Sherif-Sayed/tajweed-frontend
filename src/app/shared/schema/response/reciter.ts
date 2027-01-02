@@ -1,5 +1,4 @@
 import { DtoContentSource } from './appinfo';
-import { DtoCredit } from './credit';
 
 /** A riwayah (`DtoRiwayah`). */
 export interface DtoRiwayah {
@@ -99,7 +98,7 @@ export interface DtoRecitation {
   /** Its sources, in order. */
   readonly sources: readonly DtoAudioSource[];
   /** The credits to show on the player. */
-  readonly credits: readonly DtoCredit[];
+  readonly credits: readonly DtoContentSource[];
 }
 
 /** One ayah's place in a surah file (`DtoAyahTiming`), in milliseconds; ayah 0 is what comes before ayah 1. */

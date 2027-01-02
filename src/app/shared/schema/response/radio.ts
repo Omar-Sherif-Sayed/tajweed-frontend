@@ -1,4 +1,4 @@
-import { DtoCredit } from './credit';
+import { DtoContentSource } from './appinfo';
 import { DtoRiwayah } from './reciter';
 
 /** A stream of a station (`DtoRadioStream`). */
@@ -38,5 +38,5 @@ export interface DtoRadios {
   /** The stations, in order. */
   readonly stations: readonly DtoRadioStation[];
   /** The credits (mp3quran). */
-  readonly credits: readonly DtoCredit[];
+  readonly credits: readonly DtoContentSource[];
 }
